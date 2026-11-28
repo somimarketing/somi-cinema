@@ -1,5 +1,5 @@
-/* Freefield web UI. Upstream's values stay here untouched; SOMI FX overrides the
-   tokens below from web/css/somi-fx.css, which index.html loads after this file.
+/* Freefield web UI. Upstream's values stay here untouched; SOMI XL overrides the
+   tokens below from web/css/somi-xl.css, which index.html loads after this file.
    The two @font-face rules are gone: the Somi UI Design System allows one family,
    Segoe UI, and no self-hosted font file. web/fonts is therefore removed. */
 

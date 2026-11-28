@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure an app on the card that is actually in this machine.
 
-Phase 3 is the gate on SOMI FX. Every verdict in docs/somi/hardware.md so far
+Phase 3 is the gate on SOMI XL. Every verdict in docs/somi/hardware.md so far
 comes from docs/vram-measured.json, which the lab produced on an L40S with its
 memory capped to imitate a 12 GB card, on Linux, with the RAM physically present.
 Ampere kernels differ, nvfp4 and mxfp8 are dequantized rather than run natively on
@@ -31,7 +31,7 @@ What it reads, and how honestly:
 A run that fails is recorded as a failure with its error, because "did not finish
 at 12 GB" is a measurement too.
 
-MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI FX.
+MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI XL.
 """
 
 from __future__ import annotations

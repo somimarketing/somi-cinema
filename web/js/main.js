@@ -3,7 +3,7 @@
 //   #/image #/video #/audio            the studios (open the last app used there)
 //   #/library          history and lab examples                       #/vram      the VRAM map
 import { el, closePopover, toast, api } from "./util.js";
-import { BRAND } from "./somi-fx-brand.js";
+import { BRAND } from "./somi-xl-brand.js";
 import { t } from "./i18n.js";
 import { loadCatalog, byId, lastAppFor, studioOf, FEATURED, hosted, modelsPanel } from "./catalog.js";
 import { topbar, gpuState, pollGpu } from "./nav.js";

@@ -1,4 +1,4 @@
-// What a hosted SOMI FX allows: a passcode at the door and a cap on runs. Off unless configured.
+// What a hosted SOMI XL allows: a passcode at the door and a cap on runs. Off unless configured.
 //   FREEFIELD_PASSCODE          every request needs it: once as ?key=… (it becomes a cookie), or the form at /
 //   FREEFIELD_MAX_RUNS_PER_DAY  runs started per UTC day across all visitors (counted in <out>/limits.json)
 //   FREEFIELD_MAX_ACTIVE        runs going at the same time
@@ -204,7 +204,7 @@ function same(a: string, b: string): boolean {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-/** The page a visitor without the cookie gets: one field for the passcode. SOMI FX builds its own, with
+/** The page a visitor without the cookie gets: one field for the passcode. SOMI XL builds its own, with
  *  the official lockup and Spanish for clients, in server/somi-door.ts. */
 export const DOOR_HTML = SOMI_DOOR_HTML;
 
@@ -214,8 +214,8 @@ const WHERE: Record<string, { en: string; es: string }> = {
     es: "Está en el log del pod en RunPod (Logs), en la línea que empieza con Passcode, y en el link de arriba de esa línea." },
   "Vast.ai": { en: "It is in the instance's log on Vast.ai, on the line that starts with Passcode, and in the link above it.",
     es: "Está en el log de la instancia en Vast.ai, en la línea que empieza con Passcode, y en el link de arriba de esa línea." },
-  "this computer": { en: "It is in the window of the SOMI FX launcher, and in the container's log (docker logs freefield).",
-    es: "Está en la ventana del lanzador de SOMI FX, y en el log del contenedor (docker logs freefield)." },
+  "this computer": { en: "It is in the window of the SOMI XL launcher, and in the container's log (docker logs freefield).",
+    es: "Está en la ventana del lanzador de SOMI XL, y en el log del contenedor (docker logs freefield)." },
 };
 
 /** The door of a pod or of your own GPU: the same form, and where its owner finds the passcode. */
@@ -223,7 +223,7 @@ export function ownerDoor(backend: string, acceptLanguage = ""): string {
   const where = WHERE[backend];
   if (!where) return DOOR_HTML;
   const es = /^es\b/i.test(acceptLanguage.trim());
-  const text = es ? `Este estudio SOMI FX es privado. Escribe su código. ${where.es}` : `This SOMI FX studio is private. Enter its passcode. ${where.en}`;
+  const text = es ? `Este estudio SOMI XL es privado. Escribe su código. ${where.es}` : `This SOMI XL studio is private. Enter its passcode. ${where.en}`;
   return DOOR_HTML.replace(DOOR_TEXT, text)
     .replace(DOOR_LANG, `<html lang="${es ? "es" : "en"}">`).replace(DOOR_BUTTON, es ? DOOR_BUTTON : ">Open</button>");
 }

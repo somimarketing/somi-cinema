@@ -5,13 +5,13 @@
 // neither does the studio. Dark is the default, because a studio looks at
 // artwork all day and a bright page competes with it.
 //
-// The theme is one attribute on <html>, which web/css/somi-fx.css keys its light
+// The theme is one attribute on <html>, which web/css/somi-xl.css keys its light
 // stage off. Applied before first paint from index.html's module, so the page
 // never flashes the wrong stage.
 
 import { el } from "./util.js";
 
-const KEY = "somi-fx-theme";
+const KEY = "somi-xl-theme";
 const DARK = "dark";
 const LIGHT = "light";
 

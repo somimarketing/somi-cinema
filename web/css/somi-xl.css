@@ -1,4 +1,4 @@
-/* SOMI FX theme. Loaded after app.css, which it only overrides.
+/* SOMI XL theme. Loaded after app.css, which it only overrides.
 
    Every value comes from the Somi UI Design System, audited from somi-crm-pro at
    commit 8cecd27: the same tokens the Somi CRM and the Client Portal run on. This
@@ -11,7 +11,7 @@
    surface, a control fill or body text. There is no mandatory accent colour, and
    the primary action is simply the opposite of its background.
 
-   Upstream ships dark only. SOMI FX ships both: dark is the default and
+   Upstream ships dark only. SOMI XL ships both: dark is the default and
    [data-theme="light"] on <html> is the light stage. */
 
 :root {
@@ -123,7 +123,7 @@
 
    What it needs is the call-site pass the design system asks for anyway, which is
    "never a hex at the call site": replace those 205 occurrences with the tokens
-   above, verify each band on screen, then wire web/js/somi-fx-theme.js into the
+   above, verify each band on screen, then wire web/js/somi-xl-theme.js into the
    top bar. That is a piece of work with a visual review in it, not a find and
    replace, so it is phase 6's remainder and not something to ship unlooked at. */
 [data-theme="light"] {
@@ -198,28 +198,28 @@
   background: var(--panel-2);
 }
 
-/* The official lockup: Somito and the lowercase fx, as artwork rather than live
-   text. Two files, one per stage, so the artwork is never filtered or recoloured.
-   Height is set and width follows, because the lockup is 1121 by 595 and only its
-   height should ever be chosen. */
-.somi-fx-lockup {
+/* The official lockup: the XL mark, as artwork rather than live text. Two files,
+   one per stage, so the artwork is never filtered or recoloured. Height is set and
+   width follows, because the mark is 205 by 110 and only its height should ever be
+   chosen. */
+.somi-xl-lockup {
   display: inline-flex;
   align-items: center;
   flex: none;
 }
-.somi-fx-lockup img {
+.somi-xl-lockup img {
   display: block;
-  /* 26px matches the mark upstream drew here, and keeps Somito's ears and eyes
-     legible; below about 20px they close up. */
+  /* 26px matches the mark upstream drew here. The cuts that make the X and the L
+     are a few units wide in a 205 unit mark, so much smaller and they close up. */
   height: 26px;
   width: auto;
 }
-.somi-fx-lockup .on-light { display: none; }
-[data-theme="light"] .somi-fx-lockup .on-dark { display: none; }
-[data-theme="light"] .somi-fx-lockup .on-light { display: block; }
+.somi-xl-lockup .on-light { display: none; }
+[data-theme="light"] .somi-xl-lockup .on-dark { display: none; }
+[data-theme="light"] .somi-xl-lockup .on-light { display: block; }
 
-/* Somito alone, square, for the desktop-icon card. */
-.somi-fx-icon {
+/* The icono mark, square, for the desktop-icon card. */
+.somi-xl-icon {
   width: 34px;
   height: 34px;
   border-radius: var(--r-lg);

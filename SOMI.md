@@ -1,6 +1,6 @@
-# SOMI FX
+# SOMI XL
 
-SOMI FX is Somi's creative production platform for image, video, audio and VFX,
+SOMI XL is Somi's creative production platform for image, video, audio and VFX,
 built on [Freefield](https://github.com/neuregex/freefield) by Sammir Femat
 (neuregex), which rebuilds Higgsfield's creative apps on ComfyUI and open-weights
 models.
@@ -10,7 +10,8 @@ architecture, interior design and motion graphics. Each gets a workspace, which 
 a presentation layer over the same catalogue, never a fork of it.
 
 **Cinema is one of those workspaces, not the platform.** It is the filmmaking
-workspace, and it keeps its name. The platform is SOMI FX. The repository and the
+workspace, and it keeps its name. The platform is SOMI XL, at xl.somi.city. It was
+named SOMI CINEMA, then briefly SOMI FX, before settling on XL. The repository and the
 local directory are still called `somi-cinema`; renaming either one would break a
 working installation for nothing, so they stay until there is a reason.
 
@@ -25,9 +26,9 @@ documents are in [`docs/somi/`](docs/somi/).
 | [`docs/somi/upstream.md`](docs/somi/upstream.md) | How to take upstream changes without losing ours |
 | [`docs/somi/workstation.md`](docs/somi/workstation.md) | The workstation as actually read, 28 Nov 2026 |
 | [`docs/somi/local-models.md`](docs/somi/local-models.md) | Which models are already here and what they unlock |
-| [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI FX naming, the design system and the artwork |
+| [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI XL naming, the design system and the artwork |
 | [`docs/somi/measured-3060.md`](docs/somi/measured-3060.md) | What the real RTX 3060 does, run by run |
-| [`docs/somi/hosting.md`](docs/somi/hosting.md) | Going live at fx.somi.city: the decision, the cost, every step |
+| [`docs/somi/hosting.md`](docs/somi/hosting.md) | Going live at xl.somi.city: the decision, the cost, every step |
 
 ## What this is not
 
@@ -100,11 +101,11 @@ last request, and keeps models in a persistent volume. Auto-shutdown is therefor
 already built and costs nothing to add.
 
 The idle wait was upstream's fixed 10 minutes. It is now `FREEFIELD_SCALEDOWN`,
-read at deploy time with 600 as the default, and SOMI FX deploys with 60. With
+read at deploy time with 600 as the default, and SOMI XL deploys with 60. With
 clips arriving one at a time through the day, about 80 per cent of the bill was
 that idle window: roughly 122 USD a month against 34 for the same ten clips a day.
 
-**Clients reach it at fx.somi.city through a Vercel rewrite**, because Modal's own
+**Clients reach it at xl.somi.city through a Vercel rewrite**, because Modal's own
 custom domains need its 250 USD Team plan and Somi is already on Vercel Pro. The
 reasoning, the costs and the steps are in [`docs/somi/hosting.md`](docs/somi/hosting.md).
 
@@ -134,7 +135,7 @@ request rather than living as a private patch.
 
 ### The design system is not ours to invent
 
-SOMI FX follows the **Somi UI Design System**, audited from `somimarketing/somi-crm-pro`
+SOMI XL follows the **Somi UI Design System**, audited from `somimarketing/somi-crm-pro`
 at commit `8cecd27`: the same tokens the Somi CRM and the Client Portal run on.
 Where that document and this one disagree, **that document wins**, because it is
 read from a live codebase and this one is a plan.
@@ -142,7 +143,7 @@ read from a live codebase and this one is a plan.
 It arrived after the first draft of this file and overruled two decisions below.
 Both are corrected here rather than left to be discovered.
 
-The tokens live in [`web/css/somi-fx.css`](web/css/somi-fx.css), which `index.html`
+The tokens live in [`web/css/somi-xl.css`](web/css/somi-xl.css), which `index.html`
 loads after `app.css` and which overrides upstream's token block. Upstream's own
 values are left untouched in `app.css`, so a merge has nothing to fight.
 
@@ -210,7 +211,7 @@ Gradients, shaders and atmospheric backgrounds are welcome, as artwork: built fr
 `color-mix()` on the `--art-*` tokens over an Ink or Tinto base, with slow
 ease-in-out loops, all stopped under reduced motion.
 
-Upstream ships dark only, with an acid-yellow accent. SOMI FX ships both themes:
+Upstream ships dark only, with an acid-yellow accent. SOMI XL ships both themes:
 dark is the default, `[data-theme="light"]` is the light stage. Dark is relit, not
 inverted, which is why no `--art-*` value changes between them.
 
@@ -222,7 +223,7 @@ no grain or noise textures, no generic AI dashboard.
 Upstream merges must stay cheap. So:
 
 - **Tokens over edits.** Change the custom properties in
-  [`web/css/somi-fx.css`](web/css/somi-fx.css), which overrides upstream's token
+  [`web/css/somi-xl.css`](web/css/somi-xl.css), which overrides upstream's token
   block from a file upstream does not have. Never component internals, and never
   `app.css`'s own values.
 - **New files over modified files.** Somi additions live in files upstream does
@@ -234,7 +235,7 @@ Upstream merges must stay cheap. So:
 
 ### Rules that do not bend
 
-- Never damage the existing ComfyUI installation on the workstation. SOMI FX
+- Never damage the existing ComfyUI installation on the workstation. SOMI XL
   clones its own ComfyUI at upstream's pinned commit, in its own directory.
 - Never download a model without approval.
 - Never rent a GPU, start a paid service or run a paid job without approval.
@@ -254,8 +255,8 @@ Upstream merges must stay cheap. So:
 | 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink | **Done.** Own ComfyUI at `e3bee7f`, both nodes pinned, 46 GB hardlinked, studio on `127.0.0.1:3000`. No pack downloaded yet. |
 | 3 | Measure the real RTX 3060, pack by pack, and regenerate `hardware.md` from those runs | **Started.** First app measured: [`measured-3060.md`](docs/somi/measured-3060.md). The rest need downloads. |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
-| 5 | Cloud mode on Modal, one measured run, confirm scale to zero. Clients at fx.somi.city through a Vercel rewrite | **Decided and prepared** ([`hosting.md`](docs/somi/hosting.md)). Waiting on the Modal account. |
-| 6 | The SOMI FX design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-fx.css`](web/css/somi-fx.css)). Artwork landed 28 Nov and is wired in. Remaining: the light stage. |
+| 5 | Cloud mode on Modal, one measured run, confirm scale to zero. Clients at xl.somi.city through a Vercel rewrite | **Decided and prepared** ([`hosting.md`](docs/somi/hosting.md)). Waiting on the Modal account. |
+| 6 | The SOMI XL design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-xl.css`](web/css/somi-xl.css)). Artwork landed 28 Nov and is wired in. Remaining: the light stage. |
 | 7 | The workspace grouping (filmmaking, photography, advertising, architecture, interior design, motion graphics) and the Spanish catalogue | Ready to start: a presentation layer over `section`, no manifest change |
 | 8 | Claude-driven generation, documented. First imported custom app. | Blocked on phase 4 |
 | 9 | Somi's own creative tools, one at a time, each validated on a GPU | Blocked on phase 8 |

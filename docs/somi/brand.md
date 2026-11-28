@@ -1,8 +1,9 @@
-# SOMI FX: the name, the design system, and what is missing
+# SOMI XL: the name, the design system and the artwork
 
 ## The name
 
-The platform is **SOMI FX**. It was SOMI CINEMA until 28 Nov 2026.
+The platform is **SOMI XL**, at **xl.somi.city**. It was SOMI CINEMA, then SOMI FX
+for a few hours, both on 28 Nov 2026.
 
 **Cinema is now a workspace inside it**, the filmmaking one, and it keeps its name.
 The platform serves more than one industry, each with its own workspace:
@@ -29,7 +30,7 @@ every mention in `SOMI.md`, `docs/somi/` and the tools.
 **Not renamed, on purpose:**
 
 - **`explore.made`**, "Made with Freefield". That gallery is one lab result per app
-  from upstream's own GPU runs. SOMI FX did not make those images.
+  from upstream's own GPU runs. SOMI XL did not make those images.
 - **`how.ours`**, "quantized by Freefield". Upstream quantized the lite copies.
 
 Both are provenance, not product identity, and changing either would be a false
@@ -41,13 +42,13 @@ claim. The MIT attribution in `LICENSE`, `README.md` and `SOMI.md` is untouched.
 
 ## The design system
 
-SOMI FX follows the **Somi UI Design System**, audited from
+SOMI XL follows the **Somi UI Design System**, audited from
 `somimarketing/somi-crm-pro` at commit `8cecd27`: the same tokens the Somi CRM and
 the Client Portal run on. It is the master reference. **Where it and `SOMI.md`
 disagree, it wins**, because it is read from a live codebase and `SOMI.md` is a
 plan.
 
-Everything lives in [`web/css/somi-fx.css`](../../web/css/somi-fx.css), loaded
+Everything lives in [`web/css/somi-xl.css`](../../web/css/somi-xl.css), loaded
 after `app.css`, overriding upstream's token block from a file upstream does not
 have. No Somi value is written at a call site, and `app.css` keeps upstream's own
 values so a merge has nothing to fight.
@@ -81,52 +82,62 @@ The first draft of `SOMI.md` got two things wrong. Both are corrected.
 
 ### One deliberate deviation
 
-The design system says always link the Adobe Fonts kit and never self-host. SOMI FX
+The design system says always link the Adobe Fonts kit and never self-host. SOMI XL
 links it, but **without blocking render**: `media="print"` until `onload`. A studio
 bound to `127.0.0.1` must not wait on a CDN, and Windows resolves Segoe UI locally
 anyway, so with the kit blocked the page is unchanged. No font file is committed.
 
 ## The artwork
 
-Delivered 28 Nov 2026 and wired in. The type-only stand-in is gone; nothing in the
-identity is approximated any more.
+The mark is **XL**: a solid arch split down the middle, with the X cut into the left
+half and the L into the right. Delivered 28 Nov 2026 in two cuts and two inks.
 
 | Asset | File | Where |
 | --- | --- | --- |
-| Lockup, white | `web/brand/somi-fx-4-combinada-blanco.svg` | the top bar, on the dark stage |
-| Lockup, black | `web/brand/somi-fx-4-combinada-negro.svg` | the same, when the light stage lands |
+| Mark, white | `web/brand/xl-main-blanco.svg` | the top bar and the passcode page, on the dark stage |
+| Mark, Midnight | `web/brand/xl-main-midnight.svg` | the same, when the light stage lands |
+| Icon cut, white and Midnight | `web/brand/xl-icono-{blanco,midnight}.svg` | the source of the favicon |
+| Favicon | `web/brand/somi-xl-icon.svg` | the browser tab and the desktop-icon card |
 | `somi` wordmark, white and black | `web/brand/somi-semibold-{blanco,negro}.svg` | anywhere the platform is not the subject |
-| Somito, squared | `web/brand/somi-fx-icon.svg` | the favicon and the desktop-icon card |
 
-All four delivered files are outlined paths with fixed fills, no scripts and no
-external references. They are used as they are: the design system says never
-recolour a letter or the i-dot, so the stage picks a file rather than filtering
-one. `web/css/somi-fx.css` shows the white lockup on dark and the black one on
-light, which is the pattern `BrandWordmark` already uses in the portal.
+**main and icono are the same mark with different cuts.** In a 205 by 110 unit
+drawing, icono opens the cuts that form the X and the L by a few units. At reading
+size the difference does not show. At favicon size it is the difference between an
+X and a blot, which is why the favicon is built from icono and everything else uses
+main.
+
+All the delivered files are a single outlined path with a fixed fill, no scripts and
+no external references. They are used as they are: the design system says never
+recolour a letter, so the stage picks a file rather than filtering one.
+`web/css/somi-xl.css` shows the white mark on dark and the Midnight one on light,
+the pattern `BrandWordmark` already uses in the portal.
 
 ### The favicon is built, not drawn
 
-The delivered lockup is 1121 by 595, which is wrong for a square icon, and no
-Somito-only file came with it. So `web/brand/somi-fx-icon.svg` takes the lockup's
-**first path, which is Somito**, unchanged, and gives it a square viewBox computed
-from its real bounding box: `getBBox()` in the browser returned `x 7.2, y 16.6,
-w 153.9, h 174.4`, which through the path's own `matrix(2.72089 0 0 2.72089
-88.682 163.333)` is `x 108.3, y 208.5, w 418.7, h 474.5` in user space. The square
-is the taller axis plus 14 per cent of clear space, centred.
+The mark is 205 by 110, too wide for a square tab icon, and no square version came
+with it. So `web/brand/somi-xl-icon.svg` takes the icono path unchanged and gives it
+a square viewBox from its real extent, read straight off the path data: `x 0, y
+14.74, w 205, h 95.26`. The square is the longer axis plus 12 per cent, centred.
 
-No path data was edited. A favicon sits on browser chrome that may be light or
-dark, so it carries its own ground: white Somito on a Midnight square, corner
-radius 22 per cent of the side.
-
-Regenerate it from the lockup at any time; the arithmetic is in the commit that
-added it.
+A favicon sits on browser chrome that may be light or dark, so it carries its own
+ground: the white mark on a Midnight square, corner radius 22 per cent of the side.
+No path data was edited.
 
 ### Sizes in use
 
 | Place | Height |
 | --- | ---: |
-| Top bar lockup | 26px |
+| Top bar | 26px |
+| Passcode page | 44px |
 | Desktop-icon card | 34px square |
 
-26px because that is the mark upstream drew in the same slot, and because below
-about 20px Somito's ears and eyes close up.
+26px in the top bar because that is the mark upstream drew in the same slot. The
+cuts in main are a few units wide in a 205 unit mark, so it should not go much
+smaller than that anywhere but the favicon.
+
+### The earlier lockup
+
+For a few hours on 28 Nov the platform was SOMI FX, with a lockup of Somito and a
+lowercase fx. Those files are removed from `web/brand` and remain in git history. The
+`somi` wordmark files from the same delivery stay, because the Somi name still needs
+a mark wherever the platform is not the subject.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Commercial-use status of every SOMI FX app, from the licences in its app.json.
+"""Commercial-use status of every SOMI XL app, from the licences in its app.json.
 
     python tools/somi_licences.py            # write docs/somi/licences.md
     python tools/somi_licences.py --print    # to stdout instead

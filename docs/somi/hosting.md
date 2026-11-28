@@ -1,4 +1,4 @@
-# Going live at fx.somi.city
+# Going live at xl.somi.city
 
 The decision, the cost, and every step in order. Researched 28 Nov 2026; prices
 from official pages that day. The full comparison of eleven options is in
@@ -6,12 +6,12 @@ from official pages that day. The full comparison of eleven options is in
 
 ## The decision
 
-**The GPU runs on Modal, and fx.somi.city is a Vercel rewrite in front of it.**
+**The GPU runs on Modal, and xl.somi.city is a Vercel rewrite in front of it.**
 
 - **Modal** bills the GPU by the second and switches it off when idle. The
   Starter plan is 0 USD a month and includes 30 USD of compute a month. Volumes
   are free up to 1 TiB, so the models cost nothing to store.
-- **Vercel** forwards fx.somi.city to the studio's `.modal.run` address with one
+- **Vercel** forwards xl.somi.city to the studio's `.modal.run` address with one
   rewrite in [`infra/somi-vercel/vercel.json`](../../infra/somi-vercel/vercel.json).
   Somi is already on Vercel Pro, which this needs: Hobby is for non-commercial use
   only. somi.city's DNS, its wildcard and portal.somi.city are not touched.
@@ -23,13 +23,13 @@ Ruled out, and why:
 | Option | Why not |
 | --- | --- |
 | Modal custom domains | Team plan, 250 USD a month |
-| Cloudflare partial DNS for fx.somi.city | Business plan, 200 to 250 USD a month |
+| Cloudflare partial DNS for xl.somi.city | Business plan, 200 to 250 USD a month |
 | A rented GPU left on | 250 to 800 USD a month |
 | A tunnel to the home PC | The PC must stay on, and one 3060 queues every client |
 | A plain CNAME from Vercel to a Cloudflare tunnel | Does not work: Cloudflare only proxies hostnames in its own account |
 
 If the Vercel rewrite fails the 100 MB upload test, the fallback is Caddy on a
-4 to 6 USD DigitalOcean droplet with an A record for `fx`: no body or timeout
+4 to 6 USD DigitalOcean droplet with an A record for `xl`: no body or timeout
 limits beyond the studio's own.
 
 ## What it costs
@@ -119,18 +119,18 @@ The first is the GPU backend. The second is the studio's web page, CPU only, wit
 the passcode, a daily run cap and a cap of 2 runs at once (`FREEFIELD_MAX_ACTIVE`).
 It prints the `https://<workspace>--freefield-demo.modal.run` address.
 
-### 5. fx.somi.city
+### 5. xl.somi.city
 
 1. Put the workspace name into `infra/somi-vercel/vercel.json` in place of
    `WORKSPACE`.
 2. **Owner, or with approval through the Vercel connector:** create a Vercel
    project from `infra/somi-vercel/`, framework Other, no build command, and add
-   the domain `fx.somi.city`. Because somi.city's DNS is on Vercel, Vercel writes
-   the record itself, and the specific `fx` record wins over the wildcard.
+   the domain `xl.somi.city`. Because somi.city's DNS is on Vercel, Vercel writes
+   the record itself, and the specific `xl` record wins over the wildcard.
 
 ### 6. Test before a client sees it
 
-- A 100 MB upload through fx.somi.city.
+- A 100 MB upload through xl.somi.city.
 - Log in with the passcode, reload, and stay logged in.
 - One full video run, start to finish.
 - How long the first run after an idle period takes. That is the cold start; set

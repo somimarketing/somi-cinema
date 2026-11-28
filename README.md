@@ -1,6 +1,6 @@
-> ### SOMI FX
+> ### SOMI XL
 >
-> This is Somi's fork of Freefield, developed as **SOMI FX**: a creative
+> This is Somi's fork of Freefield, developed as **SOMI XL**: a creative
 > production platform for filmmaking, photography, advertising, architecture,
 > interior design and motion graphics. Cinema is the filmmaking workspace inside
 > it, not the platform. The repository keeps its `somi-cinema` name.

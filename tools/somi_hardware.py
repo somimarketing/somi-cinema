@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How each SOMI FX app behaves on the workstation, and when to send it to a cloud GPU.
+"""How each SOMI XL app behaves on the workstation, and when to send it to a cloud GPU.
 
     python tools/somi_hardware.py            # write docs/somi/hardware.md
     python tools/somi_hardware.py --print    # to stdout instead
@@ -22,7 +22,7 @@ Apps are grouped in packs, and a pack is one pipeline, so the heaviest measured 
 a pack decides for every app in it. An app whose weights fit whole inside the card is
 `vram` whatever its pack does.
 
-WORKSTATION below is the one machine SOMI FX runs on. Change it there, nowhere else.
+WORKSTATION below is the one machine SOMI XL runs on. Change it there, nowhere else.
 Re-run this after every lab run on the real card.
 """
 from __future__ import annotations

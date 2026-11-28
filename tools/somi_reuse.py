@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What the workstation already has, measured against every pack.
 
-SOMI.md decides that SOMI FX reuses an existing model collection by
+SOMI.md decides that SOMI XL reuses an existing model collection by
 hardlink and never writes into it. Before anything can be hardlinked, somebody
 has to know which files are already there and which packs they satisfy. That is
 this script. It reads. It writes one report and nothing else.
@@ -24,7 +24,7 @@ Sizes in a pack manifest are decimal GB: 20.97 GB is 20.97e9 bytes, which is
 19.53 GiB on disk. Comparing a manifest figure against a GiB reading makes every
 file look 7 per cent short, so everything here is bytes until it is printed.
 
-MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI FX.
+MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI XL.
 """
 
 from __future__ import annotations

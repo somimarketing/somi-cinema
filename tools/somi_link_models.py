@@ -29,7 +29,7 @@ Link count 2 is the normal, healthy state for a linked file: the original name a
 the studio's name. A count of 1 on the studio side means the link was replaced by
 a copy, which is the thing worth knowing about.
 
-MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI FX.
+MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI XL.
 """
 
 from __future__ import annotations

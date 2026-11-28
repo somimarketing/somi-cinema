@@ -80,7 +80,7 @@ Two things follow for Phase 2:
 
 - **The clone is still necessary.** Upstream pins ComfyUI at `e3bee7f`; this install
   is `cab5f4e1` (v0.46.3), and neither of upstream's two pinned custom nodes is
-  installed. SOMI FX clones its own at the pinned commit, as decided.
+  installed. SOMI XL clones its own at the pinned commit, as decided.
 - **Nothing here is in the way.** A separate clone with its own environment and its
   own `extra_model_paths.yaml` cannot disturb this install, and model reuse is by
   hardlink, which does not write into the collection.

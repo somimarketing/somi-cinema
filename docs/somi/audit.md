@@ -49,7 +49,7 @@ custom_nodes[] -> { repo, commit }
 vram       -> { peak_gb, measured_on }
 ```
 
-Every control SOMI FX needs for a custom tool already exists in that list:
+Every control SOMI XL needs for a custom tool already exists in that list:
 uploads, prompts, negative prompts, model choice, aspect ratio, resolution,
 duration, seed, steps, presets and reference images.
 

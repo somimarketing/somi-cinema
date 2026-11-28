@@ -1,4 +1,4 @@
-// The page a client sees before the passcode: the first thing SOMI FX shows anyone.
+// The page a client sees before the passcode: the first thing SOMI XL shows anyone.
 //
 // Upstream's door is a lime form titled "Freefield" that calls the studio a demo. That is
 // wrong for paying clients on three counts, so this file builds Somi's: the official lockup,
@@ -28,10 +28,10 @@ function asset(name: string): string {
   }
 }
 
-// The lockup goes in as markup, with its <title> kept so a screen reader says "somi fx".
-const lockup = asset("somi-fx-4-combinada-blanco.svg")
-  .replace(/^<svg\b/, '<svg class="lockup" role="img" aria-label="SOMI FX"');
-const icon = asset("somi-fx-icon.svg");
+// The XL mark goes in as markup. It has no <title> of its own, so role and label name it.
+const lockup = asset("xl-main-blanco.svg")
+  .replace(/^<svg\b/, '<svg class="lockup" role="img" aria-label="SOMI XL"');
+const icon = asset("somi-xl-icon.svg");
 const favicon = icon ? `data:image/svg+xml;base64,${Buffer.from(icon).toString("base64")}` : "";
 
 /** What ownerDoor() looks for and replaces. */
@@ -42,7 +42,7 @@ export const DOOR_BUTTON = ">Abrir</button>";
 export const SOMI_DOOR_HTML = `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#111111">
-<title>SOMI FX</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
+<title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <style>
 :root{color-scheme:dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111111;color:#ffffff;
@@ -59,5 +59,5 @@ button:active{transform:scale(.97)}
 :focus-visible{outline:2px solid #f9753a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style></head>
-<body><form method="get" action="/">${lockup}<h1>SOMI FX</h1><p>${DOOR_TEXT}</p>
+<body><form method="get" action="/">${lockup}<h1>SOMI XL</h1><p>${DOOR_TEXT}</p>
 <input name="key" type="password" autocomplete="current-password" aria-label="Código de acceso" required autofocus><button>Abrir</button></form></body></html>`;
