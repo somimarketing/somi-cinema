@@ -3,6 +3,7 @@
 //   #/image #/video #/audio            the studios (open the last app used there)
 //   #/library          history and lab examples                       #/vram      the VRAM map
 import { el, closePopover, toast, api } from "./util.js";
+import { BRAND } from "./somi-fx-brand.js";
 import { t } from "./i18n.js";
 import { loadCatalog, byId, lastAppFor, studioOf, FEATURED, hosted, modelsPanel } from "./catalog.js";
 import { topbar, gpuState, pollGpu } from "./nav.js";
@@ -50,7 +51,7 @@ function render({ keepScroll = false, keepPopover = false } = {}) {
   bar?.update(view.active);
   if (!keepScroll) window.scrollTo(0, 0);
   const app = view.app;
-  document.title = app ? `${app.name} · Freefield` : "Freefield";
+  document.title = app ? `${app.name} · ${BRAND.name}` : BRAND.name;
 }
 
 const strip = modelsStrip();   // under the top bar: a download on its way, apps waiting for a license

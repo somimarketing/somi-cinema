@@ -208,8 +208,15 @@
   letter-spacing: -.02em;
   text-transform: lowercase;
 }
+/* somi fx, not somifx. A hair of space and a weight step read as two words
+   without a space character, which would break the lockup if it ever wrapped. */
 .logo .somi-fx-fx {
   font-weight: 600;
+  margin-left: .22em;
+}
+/* With no symbol yet, the empty slot must take no room at all. */
+.logo .somi-fx-mark[data-empty] {
+  display: none;
 }
 
 /* The only two places upstream writes the accent as a literal: a lighter lime on
@@ -222,6 +229,35 @@
 }
 .generate:hover {
   box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* The lime is not only in the accent token. Upstream tints six surfaces with it
+   directly, which is why the hero and the promo panel came up olive on a neutral
+   studio. Each one becomes the neutral it was always meant to be. */
+.wave {
+  background: radial-gradient(120% 140% at 50% 120%, var(--panel-2), var(--bg) 70%);
+}
+.promo-lead {
+  background: radial-gradient(140% 100% at 0% 0%, var(--panel-2) 0%, var(--panel) 55%);
+  border-color: var(--line);
+}
+.ws-hero {
+  background: radial-gradient(120% 140% at 0% 0%, var(--panel) 0%, var(--bg) 60%);
+  border-color: var(--line);
+}
+.drop:hover,
+.drop.over {
+  background: var(--panel-2);
+}
+.generate:disabled {
+  background: var(--panel-2);
+  color: var(--faint);
+}
+/* The VRAM meter is a reading, so it is the one place a signature colour belongs:
+   artwork, not a control fill. */
+.vbar > i {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--art-ember) 55%, var(--panel-2)), var(--art-ember));
 }
 
 /* Press. One scale, one duration, and nothing under reduced motion. */
