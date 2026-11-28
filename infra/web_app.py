@@ -35,6 +35,10 @@ if modal.is_local():   # the same guard as infra/modal_app.py: never deploy into
 LIMITS = {
     "FREEFIELD_MAX_RUNS_PER_DAY": os.environ.get("FREEFIELD_MAX_RUNS_PER_DAY", "30"),
     "FREEFIELD_MAX_ACTIVE": os.environ.get("FREEFIELD_MAX_ACTIVE", "2"),
+    # server.ts offers the lite versions on Modal only when this is "1", and only the volume knows whether the
+    # -lite packs are in it. Without it reaching the container, a volume filled with lite packs runs every app
+    # in its full version and every run fails on a file that was never downloaded. Empty keeps the full versions.
+    "FREEFIELD_LITE": os.environ.get("FREEFIELD_LITE", ""),
 }
 BACKEND_URL = os.environ.get("FREEFIELD_BACKEND_URL", "")   # empty: look up the deployed "freefield" app
 

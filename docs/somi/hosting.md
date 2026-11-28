@@ -112,8 +112,12 @@ do not belong on Modal. On Modal, use upstream's `h3-video`, `h3-photo` and
 
 ```
 $env:FREEFIELD_SCALEDOWN = "60"; modal deploy infra/modal_app.py
-$env:FREEFIELD_MAX_RUNS_PER_DAY = "15"; modal deploy infra/web_app.py
+$env:FREEFIELD_MAX_RUNS_PER_DAY = "15"; $env:FREEFIELD_LITE = "1"; modal deploy infra/web_app.py
 ```
+
+`FREEFIELD_LITE=1` is required while the volume holds only lite packs: without it
+the studio runs every app in its full version, and each run fails on a file that
+was never downloaded.
 
 The first is the GPU backend. The second is the studio's web page, CPU only, with
 the passcode, a daily run cap and a cap of 2 runs at once (`FREEFIELD_MAX_ACTIVE`).
