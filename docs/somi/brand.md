@@ -126,7 +126,7 @@ No path data was edited.
 
 ### Motion
 
-Two build animations, delivered 28 Nov 2026, not yet placed in the studio:
+Two build animations, delivered 28 Nov 2026. The horizontal one is the login intro:
 
 | File | What it does | Length |
 | --- | --- | ---: |
@@ -134,8 +134,23 @@ Two build animations, delivered 28 Nov 2026, not yet placed in the studio:
 | `xl-horizontal-01-construccion.mp4` | The same build, then "Somi Extended Library" beside it | 3.8 s |
 
 1920 by 1080, 30 fps, H.264, no audio, about 40 KB each. The light Canvas background
-is baked into the frames, so they belong on the light stage; on the dark passcode
-page they would show as a pale rectangle until a dark version is exported.
+is baked into the frames, so they belong on the light stage.
+
+**The login intro** plays `xl-horizontal-01-construccion.mp4` full screen before the
+dark passcode card, then fades into it. Decisions behind it, all in
+`server/somi-door.ts`:
+
+- **Once per browser.** A `localStorage` flag means returning clients go straight to
+  the card. A wrong code reloads the page, and the intro does not replay.
+- **Never a wall.** Skipped for `prefers-reduced-motion`, on any click or key, if the
+  video cannot play, and after 6 s whatever happens. The card is `inert` while it
+  plays and takes the focus when it ends.
+- **No visible edge.** The screen around the video takes its colour from the decoded
+  first frame in the browser showing it, because browsers convert video colour a
+  shade differently: Chrome draws the encoded `246, 244, 240` as `247, 246, 241`.
+- **Inlined, as a Blob.** The guard closes `/brand` until the passcode is given, so the
+  video travels inside the page and is handed to `<video>` as a Blob URL; Safari will
+  not play an MP4 from a `data:` URL. The page is about 104 KB with it.
 
 ### Sizes in use
 

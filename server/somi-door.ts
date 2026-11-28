@@ -28,13 +28,21 @@ import { fileURLToPath } from "node:url";
 
 const BRAND = join(dirname(fileURLToPath(import.meta.url)), "..", "web", "brand");
 
-function asset(name: string): string {
+function asset(name: string, encoding: "utf8" | "base64" = "utf8"): string {
   try {
-    return readFileSync(join(BRAND, name), "utf8");
+    return readFileSync(join(BRAND, name), encoding);
   } catch {
     return "";   // a missing file costs the artwork, never the door
   }
 }
+
+// The intro: the horizontal lockup building itself, 3.8 s, about 40 KB, once per browser.
+// It is inlined for the same reason as the logos, and handed to the <video> as a Blob URL
+// rather than a data: URL, because Safari will not play an MP4 from a data: URL.
+// Its light Canvas background is baked into the frames; INTRO_GROUND is that colour as the
+// encoder left it, sampled from the frames, so the screen around the video shows no edge.
+const intro = asset("xl-horizontal-01-construccion.mp4", "base64");
+const INTRO_GROUND = "#f6f4f0";
 
 // The XL mark, white for the dark tile. It has no <title> of its own, so role and label name it.
 const mark = asset("xl-main-blanco.svg")
@@ -95,9 +103,16 @@ input:focus-visible{border-color:#a3a3a3}
 :focus-visible{outline:2px solid #f9753a;outline-offset:2px}
 footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;color:#6b6b6b;font-size:11px}
 .somi{display:block;height:13px;width:auto;opacity:.7}
+.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:${INTRO_GROUND};cursor:pointer;
+  transition:opacity 400ms cubic-bezier(.77,0,.175,1)}
+.intro video{display:block;width:min(100%,1100px);height:auto}
+.intro.out{opacity:0;pointer-events:none}
+.no-intro .intro{display:none}
 @media (prefers-reduced-motion:reduce){.go{transition:none}.go:active{transform:none}}
-</style></head>
-<body><main class="card">
+</style>
+<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>
+</head>
+<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<main class="card">
 <header><div class="tile">${mark}</div>
 ${DOOR_HEADING}<p class="sub">${DOOR_TEXT}</p></header>
 <form method="get" action="/">
@@ -109,4 +124,23 @@ ${DOOR_HEADING}<p class="sub">${DOOR_TEXT}</p></header>
 <footer><span>Hecho por</span>${somi}</footer>
 </main>
 <script>document.querySelector(".eye").addEventListener("click",function(){var i=document.getElementById("key"),s=i.type==="password";i.type=s?"text":"password";this.setAttribute("aria-pressed",String(s));this.setAttribute("aria-label",s?"Ocultar código":"Mostrar código");i.focus();});</script>
+${intro ? `<script>
+// Plays once per browser, then the card. Skipped for reduced motion, on a click or a key, if the
+// video cannot play, and after 6 s whatever happens, so the door can never be held shut by it.
+(function(){var d=document.documentElement,o=document.querySelector(".intro"),c=document.querySelector(".card"),k=document.getElementById("key");
+if(!o||d.classList.contains("no-intro"))return;
+var done=false;function finish(){if(done)return;done=true;try{localStorage.setItem("somi-xl-intro","1")}catch(e){}
+o.classList.add("out");c.removeAttribute("inert");setTimeout(function(){o.remove();k.focus()},420)}
+c.setAttribute("inert","");
+try{var b=atob("${intro}"),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var v=o.querySelector("video");v.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));
+// Each browser converts the video's colours a shade differently (Chrome draws the ground one or two
+// levels lighter than the encoded pixels), so the screen takes its colour from the decoded frame.
+v.addEventListener("loadeddata",function(){try{var x=document.createElement("canvas");x.width=x.height=1;
+var g=x.getContext("2d");g.drawImage(v,4,4,1,1,0,0,1,1);var p=g.getImageData(0,0,1,1).data;
+o.style.background="rgb("+p[0]+","+p[1]+","+p[2]+")"}catch(e){}});
+v.addEventListener("ended",finish);v.addEventListener("error",finish);
+var p=v.play();if(p&&p.catch)p.catch(finish)}catch(e){finish()}
+o.addEventListener("click",finish);document.addEventListener("keydown",finish,{once:true});setTimeout(finish,6000)})();
+</script>` : ""}
 </body></html>`;
