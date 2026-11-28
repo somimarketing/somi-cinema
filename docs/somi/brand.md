@@ -2,7 +2,8 @@
 
 ## The name
 
-The platform is **SOMI XL**, at **xl.somi.city**. It was SOMI CINEMA, then SOMI FX
+The platform is **SOMI XL**, at **xl.somi.city**. XL stands for **Somi Extended
+Library**, the name the horizontal lockup spells out in Segoe UI Light beside the mark. It was SOMI CINEMA, then SOMI FX
 for a few hours, both on 28 Nov 2026.
 
 **Cinema is now a workspace inside it**, the filmmaking one, and it keeps its name.
@@ -122,6 +123,19 @@ a square viewBox from its real extent, read straight off the path data: `x 0, y
 A favicon sits on browser chrome that may be light or dark, so it carries its own
 ground: the white mark on a Midnight square, corner radius 22 per cent of the side.
 No path data was edited.
+
+### Motion
+
+Two build animations, delivered 28 Nov 2026, not yet placed in the studio:
+
+| File | What it does | Length |
+| --- | --- | ---: |
+| `xl-marca-01-construccion.mp4` | The mark builds out of nothing in about 2 s, then holds | 3.6 s |
+| `xl-horizontal-01-construccion.mp4` | The same build, then "Somi Extended Library" beside it | 3.8 s |
+
+1920 by 1080, 30 fps, H.264, no audio, about 40 KB each. The light Canvas background
+is baked into the frames, so they belong on the light stage; on the dark passcode
+page they would show as a pale rectangle until a dark version is exported.
 
 ### Sizes in use
 
