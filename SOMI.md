@@ -255,7 +255,7 @@ Upstream merges must stay cheap. So:
 | 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink | **Done.** Own ComfyUI at `e3bee7f`, both nodes pinned, 46 GB hardlinked, studio on `127.0.0.1:3000`. No pack downloaded yet. |
 | 3 | Measure the real RTX 3060, pack by pack, and regenerate `hardware.md` from those runs | **Started.** First app measured: [`measured-3060.md`](docs/somi/measured-3060.md). The rest need downloads. |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
-| 5 | Cloud mode on Modal, one measured run, confirm scale to zero. Clients at xl.somi.city through a Vercel rewrite | **Decided and prepared** ([`hosting.md`](docs/somi/hosting.md)). Waiting on the Modal account. |
+| 5 | Cloud mode on Modal, one measured run, confirm scale to zero. Clients at xl.somi.city through a Vercel rewrite | **Live** at xl.somi.city: Modal for the GPU, a Vercel rewrite for the name ([`hosting.md`](docs/somi/hosting.md)). First client run still to do. |
 | 6 | The SOMI XL design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-xl.css`](web/css/somi-xl.css)). Artwork landed 28 Nov and is wired in. Remaining: the light stage. |
 | 7 | The workspace grouping (filmmaking, photography, advertising, architecture, interior design, motion graphics) and the Spanish catalogue | Ready to start: a presentation layer over `section`, no manifest change |
 | 8 | Claude-driven generation, documented. First imported custom app. | Blocked on phase 4 |

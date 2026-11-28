@@ -121,6 +121,9 @@ It prints the `https://<workspace>--freefield-demo.modal.run` address.
 
 ### 5. xl.somi.city
 
+**Done 28 Nov 2026.** Vercel project `somi-xl`, domain attached, no DNS change.
+Details and the upload test in [`infra/somi-vercel/README.md`](../../infra/somi-vercel/README.md).
+
 1. Put the workspace name into `infra/somi-vercel/vercel.json` in place of
    `WORKSPACE`.
 2. **Owner, or with approval through the Vercel connector:** create a Vercel

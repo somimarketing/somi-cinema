@@ -29,11 +29,34 @@ It is not here because `infra/web_app.py` starts the studio with
 `FREEFIELD_HOST=0.0.0.0`, and `server/guard.ts` accepts any Host when the studio
 listens on a non-loopback address. The passcode still guards every page.
 
-## Test before telling a client
+## Live
 
-- **A 100 MB upload.** An external rewrite runs in Vercel's router, not in a
-  Function, so the 4.5 MB Function body limit should not apply. Vercel does not
-  document a body limit for rewrites, so this has to be tried.
+Deployed 28 Nov 2026 as the Vercel project `somi-xl` in the Somi City team, with
+`xl.somi.city` attached. No DNS record was added or changed: somi.city's `*` record
+is a Vercel-managed alias that already sends every subdomain to Vercel, which then
+routes by name to whichever project claims it. portal.somi.city is untouched.
+
+Vercel Authentication covers the project's own `.vercel.app` addresses but not
+custom domains, so xl.somi.city is public and the studio's passcode is its lock.
+
+To change the target, edit `vercel.json` and redeploy the project.
+
+## Tested
+
+- **The address.** `https://xl.somi.city/` answers through Vercel (`Server:
+  Vercel`) with the studio's passcode page, HTTP 401, in Spanish, with no
+  Freefield or SOMI FX on it.
+- **Large uploads are not blocked by Vercel.** A 99 MB multipart upload streamed
+  through the rewrite for 9 minutes and 84 MB without Vercel refusing it: no 413,
+  and no cut at the router's 120 s mark, which applies to waiting for a response,
+  not to sending one. The test was run without the passcode, so the studio would
+  have answered "locked" at the end. It did not finish because this workstation
+  uploads at about 155 KB/s (1.2 Mbit/s); that is the bottleneck, not Vercel. A
+  client on a faster line will be limited by their own upload speed the same way.
+
+## Still to test
+
+- **A 100 MB upload with the passcode, from a fast connection**, end to end.
 - **The passcode cookie.** Log in at xl.somi.city, reload, and confirm the
   passcode page does not come back.
 - **A 6-minute job.** The router gives up on a single request after 120 s. The
