@@ -429,6 +429,11 @@ def markdown(report: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def write(path: Path, text: str) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
 def main(argv: list[str] | None = None) -> int:
     repo = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -455,9 +460,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     report = build(repo, roots)
-    Path(args.json_out).write_text(
-        json.dumps(report, indent=1) + "\n", encoding="utf-8")
-    Path(args.md_out).write_text(markdown(report), encoding="utf-8")
+    # newline="\n" because .gitattributes is `text=auto eol=lf`: writing CRLF on
+    # Windows leaves the file permanently modified in the working tree after every
+    # regeneration, for no change in content.
+    write(Path(args.json_out), json.dumps(report, indent=1) + "\n")
+    write(Path(args.md_out), markdown(report))
 
     disk = report["on_disk"]
     print(f"{disk['files']} model files, {disk['gb']} GB, in {len(roots)} root(s).")
