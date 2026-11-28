@@ -25,7 +25,8 @@ documents are in [`docs/somi/`](docs/somi/).
 | [`docs/somi/upstream.md`](docs/somi/upstream.md) | How to take upstream changes without losing ours |
 | [`docs/somi/workstation.md`](docs/somi/workstation.md) | The workstation as actually read, 28 Nov 2026 |
 | [`docs/somi/local-models.md`](docs/somi/local-models.md) | Which models are already here and what they unlock |
-| [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI FX naming, the design system, and what is still missing |
+| [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI FX naming, the design system and the artwork |
+| [`docs/somi/measured-3060.md`](docs/somi/measured-3060.md) | What the real RTX 3060 does, run by run |
 
 ## What this is not
 
@@ -241,11 +242,11 @@ Upstream merges must stay cheap. So:
 | --- | --- | --- |
 | 0 | Fork, upstream remote, read the workstation | **Done.** [`workstation.md`](docs/somi/workstation.md) |
 | 1 | This decision record and the reference documents | **Done** |
-| 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink, `image-flux3` and `upscale` | Needs approval for Python dependencies and `npm ci`. Model downloads separate. |
-| 3 | Measure the real RTX 3060. Run the 64 in-VRAM apps, then the 16 RAM-offload ones, then a sample of the 38 pagefile ones. Retest `motion-transfer` and `upscale-video`. Regenerate `docs/somi/hardware.md` from those runs. | Blocked on phase 2. Pagefile already sized. Three `video-h3` apps can be measured with no download. |
+| 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink | **Done.** Own ComfyUI at `e3bee7f`, both nodes pinned, 46 GB hardlinked, studio on `127.0.0.1:3000`. No pack downloaded yet. |
+| 3 | Measure the real RTX 3060, pack by pack, and regenerate `hardware.md` from those runs | **Started.** First app measured: [`measured-3060.md`](docs/somi/measured-3060.md). The rest need downloads. |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
 | 5 | Cloud mode on Modal, one measured run, confirm scale to zero | Needs a Modal account and approval |
-| 6 | The SOMI FX design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-fx.css`](web/css/somi-fx.css)). Waiting on the Somi symbol for the lockup and the favicon. |
+| 6 | The SOMI FX design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-fx.css`](web/css/somi-fx.css)). Artwork landed 28 Nov and is wired in. Remaining: the light stage. |
 | 7 | The workspace grouping (filmmaking, photography, advertising, architecture, interior design, motion graphics) and the Spanish catalogue | Ready to start: a presentation layer over `section`, no manifest change |
 | 8 | Claude-driven generation, documented. First imported custom app. | Blocked on phase 4 |
 | 9 | Somi's own creative tools, one at a time, each validated on a GPU | Blocked on phase 8 |

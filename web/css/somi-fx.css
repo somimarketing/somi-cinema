@@ -198,25 +198,32 @@
   background: var(--panel-2);
 }
 
-/* The lowercase fx wordmark, set in Segoe UI Light beside the Somi symbol.
-   Temporary: the official lockup is artwork, never live text, and this is what
-   stands in until that file lands. */
-.logo {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: 17px;
-  letter-spacing: -.02em;
-  text-transform: lowercase;
+/* The official lockup: Somito and the lowercase fx, as artwork rather than live
+   text. Two files, one per stage, so the artwork is never filtered or recoloured.
+   Height is set and width follows, because the lockup is 1121 by 595 and only its
+   height should ever be chosen. */
+.somi-fx-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
 }
-/* somi fx, not somifx. A hair of space and a weight step read as two words
-   without a space character, which would break the lockup if it ever wrapped. */
-.logo .somi-fx-fx {
-  font-weight: 600;
-  margin-left: .22em;
+.somi-fx-lockup img {
+  display: block;
+  /* 26px matches the mark upstream drew here, and keeps Somito's ears and eyes
+     legible; below about 20px they close up. */
+  height: 26px;
+  width: auto;
 }
-/* With no symbol yet, the empty slot must take no room at all. */
-.logo .somi-fx-mark[data-empty] {
-  display: none;
+.somi-fx-lockup .on-light { display: none; }
+[data-theme="light"] .somi-fx-lockup .on-dark { display: none; }
+[data-theme="light"] .somi-fx-lockup .on-light { display: block; }
+
+/* Somito alone, square, for the desktop-icon card. */
+.somi-fx-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-lg);
+  flex: none;
 }
 
 /* The only two places upstream writes the accent as a literal: a lighter lime on

@@ -5,7 +5,7 @@
  "section": "video",
  "summary": "A clip with sound from a prompt, on the exact MiniMax H3 files this workstation already holds: the int8 transformer with the nvfp4 text encoder.",
  "pack": "video-h3",
- "status": "draft",
+ "status": "ready",
  "workflow": "workflow.api.json",
  "source": {
   "template": "video_minimax_h3_t2v.json",
@@ -150,5 +150,9 @@
  "test": {
   "prompt": "a cat yawns on a sunny windowsill",
   "duration": 2
+ },
+ "vram": {
+  "peak_gb": 11.35,
+  "measured_on": "RTX 3060 12 GB, Windows, tools/somi_measure.py"
  }
 }

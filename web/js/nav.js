@@ -2,7 +2,7 @@
 // every app is judged against, gpupicker.js), language, and the GPU pill that tells whether the backend is warm (and
 // wakes it on request; looking never starts it).
 import { el, icon, api, popover, closePopover, toast, live } from "./util.js";
-import { BRAND, brandMark, brandWordmark } from "./somi-fx-brand.js";
+import { BRAND, brandLockup } from "./somi-fx-brand.js";
 import { t, lang, LANGS, setLang } from "./i18n.js";
 import { byId, FEATURED } from "./catalog.js";
 import { attachMenus } from "./menu.js";
@@ -114,7 +114,7 @@ export function topbar({ onLang }) {
     .map(([label, hash, ic]) => el("a", { class: "opt", href: hash, onclick: closePopover }, icon(ic), label))));
   const bar = el("header", { class: "topbar" },
     menuBtn,
-    el("a", { class: "logo", href: "#/", "aria-label": BRAND.name }, brandMark(), brandWordmark()),
+    el("a", { class: "logo", href: "#/", "aria-label": BRAND.name }, brandLockup()),
     nav,
     el("div", { class: "nav-right" }, vram, langBtn, gpuPill(), el("a", { class: "btn lime small cta", href: "#/image" }, icon("spark"), t("nav.create"))));
   attachMenus(bar, links);

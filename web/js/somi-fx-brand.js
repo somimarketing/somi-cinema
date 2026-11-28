@@ -1,37 +1,41 @@
 // Everything the studio shows about who it is. One file, so a brand change is one
 // diff and upstream's modules stay upstream's.
 //
-// The lockup is the official Somi symbol plus the lowercase fx wordmark. The
-// symbol is artwork and is not invented here: until that file lands, the wordmark
-// stands alone, which is a real Somi lockup and not a placeholder shape. Drop the
-// asset in, set SYMBOL below, and the slot lights up everywhere at once.
+// The lockup is the official artwork: Somito and the lowercase fx, as outlined
+// paths, never live text. Two files rather than one recoloured file, because the
+// design system ships a dark-ink version and a white version and switches between
+// them per theme instead of filtering one. web/css/somi-fx.css shows the right one.
 
 import { el } from "./util.js";
 
 export const BRAND = {
   name: "SOMI FX",
-  // what the wordmark reads, lowercase, in two weights
-  word: "somi",
-  wordAccent: "fx",
-  // The official symbol, as a data URI or a path under web/. null means the
-  // wordmark shows on its own.
-  symbol: null,
+  // The whole lockup, Somito plus the wordmark.
+  lockup: {
+    dark: "brand/somi-fx-4-combinada-blanco.svg",
+    light: "brand/somi-fx-4-combinada-negro.svg",
+  },
+  // Somito alone, squared up for a favicon or an avatar.
+  icon: "brand/somi-fx-icon.svg",
+  // The somi wordmark without fx, for anywhere the platform is not the subject.
+  wordmark: {
+    dark: "brand/somi-semibold-blanco.svg",
+    light: "brand/somi-semibold-negro.svg",
+  },
 };
 
-/** The symbol slot. Renders nothing while BRAND.symbol is null. */
-export function brandMark() {
-  const span = el("span", { class: "mark somi-fx-mark", "aria-hidden": "true" });
-  if (!BRAND.symbol) {
-    span.dataset.empty = "";
-    return span;
-  }
-  span.append(el("img", { src: BRAND.symbol, alt: "", class: "somi-fx-symbol" }));
-  return span;
+/** The lockup, both files, the stage decides which shows. */
+export function brandLockup(cls = "") {
+  return el("span", { class: `somi-fx-lockup ${cls}`.trim() },
+    el("img", { class: "on-dark", src: BRAND.lockup.dark, alt: BRAND.name,
+                width: "1121", height: "595", decoding: "async" }),
+    el("img", { class: "on-light", src: BRAND.lockup.light, alt: "",
+                "aria-hidden": "true", width: "1121", height: "595",
+                decoding: "async" }));
 }
 
-/** somi fx, lowercase, Light then Semibold. */
-export function brandWordmark() {
-  return el("span", { class: "word somi-fx-word" },
-    BRAND.word,
-    el("span", { class: "somi-fx-fx" }, BRAND.wordAccent));
+/** Somito alone, square. */
+export function brandIcon(cls = "") {
+  return el("img", { class: `somi-fx-icon ${cls}`.trim(), src: BRAND.icon,
+                     alt: "", "aria-hidden": "true", decoding: "async" });
 }

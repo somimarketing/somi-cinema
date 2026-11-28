@@ -84,7 +84,13 @@ def ram_in_use_gb() -> tuple[float, float]:
 
 
 def vram_used_gb() -> tuple[float, float]:
-    """(biggest single compute process, whole card), both GiB."""
+    """(biggest single compute process, whole card), both GiB.
+
+    The per-process figure is [N/A] on a GeForce card in WDDM mode, which is every
+    consumer card on a Windows desktop, so on this workstation it reads 0 and the
+    card total is the only real number. That is why both are recorded and why the
+    report prefers the card.
+    """
     smi = shutil.which("nvidia-smi")
     if not smi:
         return (0.0, 0.0)
@@ -93,7 +99,8 @@ def vram_used_gb() -> tuple[float, float]:
         out = subprocess.run(
             [smi, "--query-compute-apps=used_memory", "--format=csv,noheader,nounits"],
             capture_output=True, text=True, timeout=10).stdout
-        values = [float(v) for v in re.findall(r"\d+", out)]
+        # "[N/A]" must not be read as a number, and neither must a pid
+        values = [float(v) for v in re.findall(r"^\s*(\d+)\s*$", out, re.M)]
         if values:
             per_process = max(values) / 1024
     except Exception:
@@ -174,12 +181,17 @@ def run_once(app: str, variant: str, sets: dict[str, str], out_dir: Path,
 
     produced = sorted({p.name for p in out_dir.iterdir()} - before)
     ok = code == 0 and bool(produced)
+    # The per-process figure is unavailable on a consumer card; fall back to the
+    # card total so peak_gb is always the best VRAM number there is, and say which
+    # one it came from rather than leaving a silent 0.
+    vram_source = "process" if sampler.peak_vram else "card"
+    peak_vram = sampler.peak_vram or sampler.peak_vram_card
     row = {
         "ok": ok,
-        # ComfyUI moved weights between RAM and the card when the peak is under
-        # what the pipeline needs whole: the lab records the same flag.
-        "offloaded": bool(sampler.peak_ram > 1 and sampler.peak_vram < 11.5),
-        "peak_gb": round(sampler.peak_vram, 2),
+        # Paged beyond physical RAM: that is what the pagefile tier means here.
+        "offloaded": bool(sampler.peak_commit > sampler.peak_ram + 1),
+        "peak_gb": round(peak_vram, 2),
+        "peak_gb_source": vram_source,
         "peak_gb_card": round(sampler.peak_vram_card, 2),
         "ram_peak_gb": round(sampler.peak_ram, 2),
         "commit_peak_gb": round(sampler.peak_commit, 2),

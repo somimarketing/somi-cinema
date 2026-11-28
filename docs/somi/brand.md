@@ -86,17 +86,47 @@ links it, but **without blocking render**: `media="print"` until `onload`. A stu
 bound to `127.0.0.1` must not wait on a CDN, and Windows resolves Segoe UI locally
 anyway, so with the kit blocked the page is unchanged. No font file is committed.
 
-## What is still missing
+## The artwork
 
-Everything below is waiting on an asset, and nothing here was invented in the
-meantime. No bunny was drawn, no symbol was approximated.
+Delivered 28 Nov 2026 and wired in. The type-only stand-in is gone; nothing in the
+identity is approximated any more.
 
-| Missing | Where it goes | What stands in today |
+| Asset | File | Where |
 | --- | --- | --- |
-| The Somi symbol | `BRAND.symbol` in [`web/js/somi-fx-brand.js`](../../web/js/somi-fx-brand.js) | Nothing. The slot renders empty and the wordmark carries the lockup alone, which is a real Somi lockup rather than a placeholder shape. |
-| The official lockup artwork | the same file | Live text: `somi` in Light, `fx` in Semibold, lowercase. The design system says the wordmark is outlined artwork and never live text, so this is temporary by definition. |
-| The favicon | `web/index.html` | The lowercase `fx` wordmark, white on Midnight, as an inline SVG. |
+| Lockup, white | `web/brand/somi-fx-4-combinada-blanco.svg` | the top bar, on the dark stage |
+| Lockup, black | `web/brand/somi-fx-4-combinada-negro.svg` | the same, when the light stage lands |
+| `somi` wordmark, white and black | `web/brand/somi-semibold-{blanco,negro}.svg` | anywhere the platform is not the subject |
+| Somito, squared | `web/brand/somi-fx-icon.svg` | the favicon and the desktop-icon card |
 
-Dropping the symbol in is a one-line change: set `BRAND.symbol` to a path under
-`web/` or a data URI, and the slot lights up in the nav and the desktop-icon card
-at once.
+All four delivered files are outlined paths with fixed fills, no scripts and no
+external references. They are used as they are: the design system says never
+recolour a letter or the i-dot, so the stage picks a file rather than filtering
+one. `web/css/somi-fx.css` shows the white lockup on dark and the black one on
+light, which is the pattern `BrandWordmark` already uses in the portal.
+
+### The favicon is built, not drawn
+
+The delivered lockup is 1121 by 595, which is wrong for a square icon, and no
+Somito-only file came with it. So `web/brand/somi-fx-icon.svg` takes the lockup's
+**first path, which is Somito**, unchanged, and gives it a square viewBox computed
+from its real bounding box: `getBBox()` in the browser returned `x 7.2, y 16.6,
+w 153.9, h 174.4`, which through the path's own `matrix(2.72089 0 0 2.72089
+88.682 163.333)` is `x 108.3, y 208.5, w 418.7, h 474.5` in user space. The square
+is the taller axis plus 14 per cent of clear space, centred.
+
+No path data was edited. A favicon sits on browser chrome that may be light or
+dark, so it carries its own ground: white Somito on a Midnight square, corner
+radius 22 per cent of the side.
+
+Regenerate it from the lockup at any time; the arithmetic is in the commit that
+added it.
+
+### Sizes in use
+
+| Place | Height |
+| --- | ---: |
+| Top bar lockup | 26px |
+| Desktop-icon card | 34px square |
+
+26px because that is the mark upstream drew in the same slot, and because below
+about 20px Somito's ears and eyes close up.
