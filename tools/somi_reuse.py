@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What the workstation already has, measured against every pack.
 
-SOMI.md decides that SOMI CINEMA reuses an existing model collection by
+SOMI.md decides that SOMI FX reuses an existing model collection by
 hardlink and never writes into it. Before anything can be hardlinked, somebody
 has to know which files are already there and which packs they satisfy. That is
 this script. It reads. It writes one report and nothing else.
@@ -24,7 +24,7 @@ Sizes in a pack manifest are decimal GB: 20.97 GB is 20.97e9 bytes, which is
 19.53 GiB on disk. Comparing a manifest figure against a GiB reading makes every
 file look 7 per cent short, so everything here is bytes until it is printed.
 
-MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI CINEMA.
+MIT, copyright 2026 Sammir Femat (neuregex). Part of SOMI FX.
 """
 
 from __future__ import annotations
@@ -80,7 +80,9 @@ def discover_roots(comfy: Path | None) -> list[tuple[Path, str]]:
                 except OSError:
                     continue
                 for base in _yaml_base_paths(text):
-                    found.append((Path(base), f"Comfy Desktop instance config {cfg.name}"))
+                    # The file name carries an instance id, which is a machine
+                    # identifier, so the origin names the kind of file, not the file.
+                    found.append((Path(base), "Comfy Desktop instance config"))
 
     if comfy:
         extra = comfy / "extra_model_paths.yaml"
@@ -327,6 +329,22 @@ def build(repo: Path, roots: list[tuple[Path, str]]) -> dict:
     }
 
 
+def anonymise(path: str) -> str:
+    """Swap the user profile for the environment variable that stands for it.
+
+    The markdown is committed to a public repository, so it must not carry a home
+    directory. The variables are not a redaction: they are what Windows resolves
+    these paths from, so the result is still a path somebody can paste. The JSON
+    keeps the literal paths and is gitignored.
+    """
+    text = str(path)
+    for var in ("LOCALAPPDATA", "APPDATA", "USERPROFILE"):
+        value = os.environ.get(var)
+        if value and text.lower().startswith(value.lower()):
+            return f"%{var}%" + text[len(value):]
+    return text
+
+
 def markdown(report: dict) -> str:
     out: list[str] = []
     w = out.append
@@ -339,7 +357,7 @@ def markdown(report: dict) -> str:
     w("Model roots read:")
     w("")
     for root in report["roots"]:
-        w(f"- `{root['path']}` — {root['origin']}")
+        w(f"- `{anonymise(root['path'])}` — {root['origin']}")
     w("")
     disk = report["on_disk"]
     w(f"{disk['files']} model files, {disk['gb']} GB. "

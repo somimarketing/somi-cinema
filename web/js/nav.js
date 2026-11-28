@@ -1,7 +1,8 @@
 // The top bar: studios (with a menu of their apps on hover, menu.js), featured apps, the "My GPU" chip (the card size
 // every app is judged against, gpupicker.js), language, and the GPU pill that tells whether the backend is warm (and
 // wakes it on request; looking never starts it).
-import { el, icon, logoMark, api, popover, closePopover, toast, live } from "./util.js";
+import { el, icon, api, popover, closePopover, toast, live } from "./util.js";
+import { BRAND, brandMark, brandWordmark } from "./somi-fx-brand.js";
 import { t, lang, LANGS, setLang } from "./i18n.js";
 import { byId, FEATURED } from "./catalog.js";
 import { attachMenus } from "./menu.js";
@@ -113,7 +114,7 @@ export function topbar({ onLang }) {
     .map(([label, hash, ic]) => el("a", { class: "opt", href: hash, onclick: closePopover }, icon(ic), label))));
   const bar = el("header", { class: "topbar" },
     menuBtn,
-    el("a", { class: "logo", href: "#/", "aria-label": "Freefield" }, logoMark(), el("span", { class: "word" }, "freefield")),
+    el("a", { class: "logo", href: "#/", "aria-label": BRAND.name }, brandMark(), brandWordmark()),
     nav,
     el("div", { class: "nav-right" }, vram, langBtn, gpuPill(), el("a", { class: "btn lime small cta", href: "#/image" }, icon("spark"), t("nav.create"))));
   attachMenus(bar, links);

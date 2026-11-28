@@ -6,7 +6,7 @@ decimal GB, as the manifests are.
 
 Model roots read:
 
-- `C:\Users\offic\AppData\Local\Comfy-Desktop\ComfyUI-Shared\models` — Comfy Desktop instance config inst-1794113425456.yaml
+- `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared\models` — Comfy Desktop instance config
 
 10 model files, 68.08 GB. 7 of them are files a pack asks for.
 

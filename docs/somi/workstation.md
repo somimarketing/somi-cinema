@@ -66,21 +66,21 @@ Comfy Desktop 2, and it is nested one level deeper than the handover assumed:
 
 | | |
 | --- | --- |
-| Install | `C:\Users\offic\AppData\Local\Comfy-Desktop\ComfyUI-Installs\ComfyUI` |
+| Install | `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Installs\ComfyUI` |
 | Checkout | the `ComfyUI\` directory inside it |
 | Version | 0.46.3, git `cab5f4e1`, 24 Nov 2026 |
 | Environment | `ComfyUI\.venv`, a `uv` environment whose home is `standalone-env` |
 | Python, torch | 3.13.12, torch 2.12.1+cu130, CUDA 13.0, `cuda.is_available()` true |
 | Frontend | 1.59.6, templates 0.11.118, 102 packages |
 | Custom nodes | **none** |
-| Model root | `C:\Users\offic\AppData\Local\Comfy-Desktop\ComfyUI-Shared\models` |
+| Model root | `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared\models` |
 | Inputs, outputs | `ComfyUI-Shared\input`, `ComfyUI-Shared\output` |
 
 Two things follow for Phase 2:
 
 - **The clone is still necessary.** Upstream pins ComfyUI at `e3bee7f`; this install
   is `cab5f4e1` (v0.46.3), and neither of upstream's two pinned custom nodes is
-  installed. SOMI CINEMA clones its own at the pinned commit, as decided.
+  installed. SOMI FX clones its own at the pinned commit, as decided.
 - **Nothing here is in the way.** A separate clone with its own environment and its
   own `extra_model_paths.yaml` cannot disturb this install, and model reuse is by
   hardlink, which does not write into the collection.
@@ -89,7 +89,7 @@ The model root is **not** declared in `extra_model_paths.yaml`. Comfy Desktop 2
 writes a per-instance config instead:
 
 ```
-%APPDATA%\Comfy Desktop\instance-model-paths\inst-1794113425456.yaml
+%APPDATA%\Comfy Desktop\instance-model-paths\inst-*.yaml
 ```
 
 Anything reading this machine's model paths has to read that file. Two of our own

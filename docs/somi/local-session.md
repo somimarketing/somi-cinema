@@ -25,8 +25,8 @@ The two likely causes, and which one fits each folder:
 
 | Folder | Likely cause |
 | --- | --- |
-| `C:\Users\offic\AppData\Local\Comfy-Desktop\...\ComfyUI` | `AppData` is a hidden directory directly under the home directory. Remote Control does not serve those to cloud sessions. This one probably cannot be fixed by updating anything. |
-| `C:\Users\offic\OneDrive\Desktop\somi` | Not hidden, so more likely the Claude app on Windows needs a version that serves folders from that location. |
+| `%LOCALAPPDATA%\Comfy-Desktop\...\ComfyUI` | `AppData` is a hidden directory directly under the home directory. Remote Control does not serve those to cloud sessions. This one probably cannot be fixed by updating anything. |
+| `%USERPROFILE%\OneDrive\Desktop\somi` | Not hidden, so more likely the Claude app on Windows needs a version that serves folders from that location. |
 | `dev` | Same as above. |
 
 Neither cause is confirmed: the computer withheld the reason, so updating the
@@ -100,7 +100,7 @@ Then paste this as the first message:
 > the audit for this project; follow it. You are on the Windows workstation it
 > describes. Do Phase 0 and Phase 2: run `tools\somi_inventory.ps1`, report what
 > you find, then install local mode. Do not modify my existing ComfyUI at
-> `C:\Users\offic\AppData\Local\Comfy-Desktop\ComfyUI-Installs\ComfyUI`, do not
+> `%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Installs\ComfyUI`, do not
 > download a model, and do not install a dependency without asking me first.
 
 Nothing is lost in the handover. `SOMI.md` carries every decision and why, and

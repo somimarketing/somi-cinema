@@ -1,6 +1,6 @@
-> ### SOMI CINEMA
+> ### SOMI FX
 >
-> This is Somi's fork of Freefield, developed as **SOMI CINEMA**. The decision
+> This is Somi's fork of Freefield, developed as **SOMI FX**. The decision
 > record is [`SOMI.md`](SOMI.md); the reference documents are in
 > [`docs/somi/`](docs/somi/). Upstream is
 > [neuregex/freefield](https://github.com/neuregex/freefield) by Sammir Femat,

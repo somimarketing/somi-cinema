@@ -1,9 +1,18 @@
-# SOMI CINEMA
+# SOMI FX
 
-SOMI CINEMA is Somi's creative studio for image, video, audio and VFX production,
+SOMI FX is Somi's creative production platform for image, video, audio and VFX,
 built on [Freefield](https://github.com/neuregex/freefield) by Sammir Femat
 (neuregex), which rebuilds Higgsfield's creative apps on ComfyUI and open-weights
 models.
+
+The platform serves more than one industry: filmmaking, photography, advertising,
+architecture, interior design and motion graphics. Each gets a workspace, which is
+a presentation layer over the same catalogue, never a fork of it.
+
+**Cinema is one of those workspaces, not the platform.** It is the filmmaking
+workspace, and it keeps its name. The platform is SOMI FX. The repository and the
+local directory are still called `somi-cinema`; renaming either one would break a
+working installation for nothing, so they stay until there is a reason.
 
 This file is the decision record. Read it before changing anything. The reference
 documents are in [`docs/somi/`](docs/somi/).
@@ -16,6 +25,7 @@ documents are in [`docs/somi/`](docs/somi/).
 | [`docs/somi/upstream.md`](docs/somi/upstream.md) | How to take upstream changes without losing ours |
 | [`docs/somi/workstation.md`](docs/somi/workstation.md) | The workstation as actually read, 28 Nov 2026 |
 | [`docs/somi/local-models.md`](docs/somi/local-models.md) | Which models are already here and what they unlock |
+| [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI FX naming, the design system, and what is still missing |
 
 ## What this is not
 
@@ -112,55 +122,99 @@ The change is a backend registry, one `Runner` per backend id, and a per-instanc
 base URL. It is small and useful to everyone, so it goes upstream as a pull
 request rather than living as a private patch.
 
+### The design system is not ours to invent
+
+SOMI FX follows the **Somi UI Design System**, audited from `somimarketing/somi-crm-pro`
+at commit `8cecd27`: the same tokens the Somi CRM and the Client Portal run on.
+Where that document and this one disagree, **that document wins**, because it is
+read from a live codebase and this one is a plan.
+
+It arrived after the first draft of this file and overruled two decisions below.
+Both are corrected here rather than left to be discovered.
+
+The tokens live in [`web/css/somi-fx.css`](web/css/somi-fx.css), which `index.html`
+loads after `app.css` and which overrides upstream's token block. Upstream's own
+values are left untouched in `app.css`, so a merge has nothing to fight.
+
 ### Typography
 
-Segoe UI is the Somi default, shared with the Somi CRM and the client portal.
+One family: **Segoe UI**. No second family, and no self-hosted font file.
 
 ```css
---font-sans: "Segoe UI Variable Text", "Segoe UI", "Inter Variable", "Inter",
-             system-ui, sans-serif;
---font-display: "Segoe UI Variable Display", "Segoe UI", "Inter Variable",
-                "Inter", system-ui, sans-serif;
+--font: "segoe-ui", "Segoe UI Variable Text", "Segoe UI", system-ui,
+        -apple-system, sans-serif;
 ```
 
-- Windows resolves Segoe UI locally, so the studio works with no network. That is
-  the path this studio actually runs on.
-- Inter stays as the offline fallback. It is already self-hosted in
-  `web/fonts/inter.woff2`.
-- The Adobe Fonts kit `mwl5cya` is a progressive enhancement only, never a
-  dependency. The studio must render correctly with the kit blocked.
-- No proprietary font file is committed or served from this repository.
-- Headlines use weight 700 to 900 with tracking from `-0.02em` to `-0.04em`, set
-  once as tokens.
-- `web/fonts/archivo.woff2` and the `--display` token that loads it are removed in
-  the design phase.
+- **Inter is out.** The design system forbids it by name, and
+  `web/fonts/inter.woff2` is deleted along with `archivo.woff2`. Both `@font-face`
+  rules are gone from `app.css`.
+- Windows resolves Segoe UI locally, so the studio still works with no network.
+  That is the path this studio actually runs on.
+- The Adobe Fonts kit `mwl5cya` is linked, as the design system requires, but
+  loaded without blocking render: `media="print"` until `onload`. With the kit
+  blocked the local family is used and the page is unchanged. This is the one
+  deliberate deviation from "always link the kit", and the reason is that a studio
+  on `127.0.0.1` must not wait on a CDN.
+- **Headlines are Light (300), not Bold.** The earlier decision here said weight
+  700 to 900. The design system sets page titles in Light and calls Semibold and
+  Bold accents, so the type is quiet and the artwork is loud. Tracking stays
+  `-0.02em`.
+- Sentence case, not uppercase. Upstream's wide uppercase display face is gone
+  with Archivo.
 
 ### Colour
 
-Black and white are the constant. The accent colours are used selectively, never
-all at once.
+**Black and white are the permanent foundation.** There is no mandatory accent
+colour. Only two things are ever filled: the action you want, and the action you
+cannot undo. Everything else is a chip.
+
+Neutral foundation:
+
+| Name | Value | Role |
+| --- | --- | --- |
+| Canvas | `#F7F6F2` | Light page |
+| White | `#FFFFFF` | Light raised surface |
+| Stone | `#EFEEE9` | Light quiet fill |
+| Midnight | `#1C1C1C` | Dark page, light-mode text, primary on light |
+| Graphite | `#252525` | Dark raised surface |
+| Ink | `#111111` | Dark depth, overlays |
+
+The signature palette is **artwork only**: a hero, a poster wall, a chart, an
+attention dot. Never a surface, a control fill or body text.
 
 | Name | Value |
 | --- | --- |
-| Midnight | `#1C1C1A` |
-| Pacific Blue | `#16336F` |
-| Coastal Mist | `#B1BFE2` |
-| Sandstone | `#F0EEDF` |
-| Sunset Signal | `#FF492A` |
+| Sea Glass | `#8DDAC7` |
+| Mist | `#D9EAE3` |
+| Blush | `#F7B8D9` |
+| Bougainvillea | `#F77DA8` |
+| Ember | `#F9753A` |
+| Chiltepín | `#C8371F` |
+| Tinto | `#481314` |
 
-Upstream ships dark only, with an acid-yellow accent. SOMI CINEMA ships both
-themes. Every value is a token in `web/app.css`. No colour is written at a call
-site.
+**Retired, never use again:** `#1C1C1A` (old Midnight), Pacific Blue `#16336F`,
+Coastal Mist `#B1BFE2`, Sandstone `#F0EEDF`, Sunset Signal `#FF492A`, `#303030`.
+The first draft of this file listed five of those as the palette. They are gone.
 
-No neon, no cyberpunk, no gaming interface, no RGB glow, no heavy
-glassmorphism, no generic AI dashboard.
+Gradients, shaders and atmospheric backgrounds are welcome, as artwork: built from
+`color-mix()` on the `--art-*` tokens over an Ink or Tinto base, with slow
+ease-in-out loops, all stopped under reduced motion.
+
+Upstream ships dark only, with an acid-yellow accent. SOMI FX ships both themes:
+dark is the default, `[data-theme="light"]` is the light stage. Dark is relit, not
+inverted, which is why no `--art-*` value changes between them.
+
+No neon, no cyberpunk, no gaming interface, no RGB glow, no heavy glassmorphism,
+no grain or noise textures, no generic AI dashboard.
 
 ### Where our code goes
 
 Upstream merges must stay cheap. So:
 
-- **Tokens over edits.** Change the custom properties at the top of
-  `web/app.css`, not component internals.
+- **Tokens over edits.** Change the custom properties in
+  [`web/css/somi-fx.css`](web/css/somi-fx.css), which overrides upstream's token
+  block from a file upstream does not have. Never component internals, and never
+  `app.css`'s own values.
 - **New files over modified files.** Somi additions live in files upstream does
   not have. Prefer a new module to a changed one.
 - **Our apps are folders.** A Somi tool is `apps/<id>/app.json` plus
@@ -170,7 +224,7 @@ Upstream merges must stay cheap. So:
 
 ### Rules that do not bend
 
-- Never damage the existing ComfyUI installation on the workstation. SOMI CINEMA
+- Never damage the existing ComfyUI installation on the workstation. SOMI FX
   clones its own ComfyUI at upstream's pinned commit, in its own directory.
 - Never download a model without approval.
 - Never rent a GPU, start a paid service or run a paid job without approval.
@@ -191,8 +245,8 @@ Upstream merges must stay cheap. So:
 | 3 | Measure the real RTX 3060. Run the 64 in-VRAM apps, then the 16 RAM-offload ones, then a sample of the 38 pagefile ones. Retest `motion-transfer` and `upscale-video`. Regenerate `docs/somi/hardware.md` from those runs. | Blocked on phase 2. Pagefile already sized. Three `video-h3` apps can be measured with no download. |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
 | 5 | Cloud mode on Modal, one measured run, confirm scale to zero | Needs a Modal account and approval |
-| 6 | The SOMI CINEMA design system and the full visual rebrand | Needs brand assets |
-| 7 | The studio grouping and the Spanish catalogue | Blocked on phase 6 |
+| 6 | The SOMI FX design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-fx.css`](web/css/somi-fx.css)). Waiting on the Somi symbol for the lockup and the favicon. |
+| 7 | The workspace grouping (filmmaking, photography, advertising, architecture, interior design, motion graphics) and the Spanish catalogue | Ready to start: a presentation layer over `section`, no manifest change |
 | 8 | Claude-driven generation, documented. First imported custom app. | Blocked on phase 4 |
 | 9 | Somi's own creative tools, one at a time, each validated on a GPU | Blocked on phase 8 |
 | 10 | Client portal integration | Needs approval |

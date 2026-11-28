@@ -1,6 +1,6 @@
 # Taking upstream changes
 
-SOMI CINEMA is a fork of [Freefield](https://github.com/neuregex/freefield), which
+SOMI FX is a fork of [Freefield](https://github.com/neuregex/freefield), which
 is active: 120 apps, a lab that measures GPU runs, and new models arriving as they
 are published. Losing that stream would cost more than the fork is worth, so the
 fork is built to keep taking it.

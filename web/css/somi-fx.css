@@ -1,0 +1,208 @@
+/* SOMI FX theme. Loaded after app.css, which it only overrides.
+
+   Every value comes from the Somi UI Design System, audited from somi-crm-pro at
+   commit 8cecd27: the same tokens the Somi CRM and the Client Portal run on. This
+   file maps them onto the token names upstream's app.css already uses, so the
+   whole studio restyles without a single component rule being touched. That is
+   docs/somi/upstream.md's rule: tokens over edits, new files over modified ones.
+
+   The foundation is black and white, permanently. The seven signature colours are
+   artwork: a hero, a poster wall, a chart, an attention dot. They are never a
+   surface, a control fill or body text. There is no mandatory accent colour, and
+   the primary action is simply the opposite of its background.
+
+   Upstream ships dark only. SOMI FX ships both: dark is the default and
+   [data-theme="light"] on <html> is the light stage. */
+
+:root {
+  /* --- neutral foundation, dark ------------------------------------------- */
+  --bg: #1c1c1c;            /* Midnight: the page */
+  --bg-2: #171717;          /* one step down, for wells and insets */
+  --panel: #252525;         /* Graphite: a raised surface */
+  --panel-2: #2c2c2c;       /* a surface on a surface, menu focus */
+  --panel-3: #333333;
+  --line: #383838;          /* border */
+  --line-2: #4a4a4a;        /* line-strong: dashed tiles, idle dots */
+  --ink: #ffffff;
+  --dim: #a3a3a3;           /* muted foreground */
+  --faint: #6b6b6b;
+
+  /* --- the two fills ------------------------------------------------------
+     Only the action you want and the action you cannot undo are filled. On a
+     dark page the action is white; on a light page it is Midnight. Everything
+     else is a chip. */
+  --accent: #ffffff;
+  --accent-ink: #1c1c1c;
+  --accent-soft: rgb(255 255 255 / .10);
+  --bad: #c8371f;           /* destructive holds one value in both themes */
+
+  /* --- signature palette, artwork only ----------------------------------- */
+  --art-sea-glass: #8ddac7;
+  --art-mist: #d9eae3;
+  --art-blush: #f7b8d9;
+  --art-bougainvillea: #f77da8;
+  --art-ember: #f9753a;
+  --art-chiltepin: #c8371f;
+  --art-tinto: #481314;
+  --art-ink: #1c1c1c;
+  --art-paper: #ffffff;
+
+  /* A ring only has to be seen, so it is Ember on dark and Chiltepin on light.
+     It is never a selection marker. */
+  --ring: var(--art-ember);
+  --signal: var(--art-ember);
+
+  /* Upstream's three label colours, remapped onto artwork colours. They sit on
+     small tags with dark text, which is why the light end of the palette is
+     right for them. */
+  --violet: var(--art-sea-glass);
+  --pink: var(--art-bougainvillea);
+  --lite: var(--art-mist);
+  --ok: oklch(0.72 0.16 155);
+  --warn: oklch(0.8 0.15 75);
+
+  /* --- geometry ----------------------------------------------------------
+     The scale, and nothing between it: 4 for the smallest controls, 5 for
+     buttons and inputs, 8 for anything that contains a control, 12 rarely. */
+  --r-sm: 4px;
+  --r: 5px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+
+  /* --- type --------------------------------------------------------------
+     One family. Windows resolves Segoe UI locally, so the studio needs no
+     network; the Adobe kit in index.html is progressive enhancement and never a
+     dependency. No second family, and no self-hosted font file. */
+  --font: "segoe-ui", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "segoe-ui", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* --- motion ------------------------------------------------------------
+     Out for anything that enters, in-out for anything that loops. Never linear
+     for movement, never ease-in for an entrance. */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-reward: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press: 90ms;
+  --release: 160ms;
+  --swap: 240ms;
+  --settle: 400ms;
+  --press-scale: 0.97;
+
+  /* --- elevation ---------------------------------------------------------- */
+  --shadow-hairline: 0 1px 2px 0 rgb(0 0 0 / .4);
+  --shadow-float: 0 8px 24px 0 rgb(0 0 0 / .5);
+
+  color-scheme: dark;
+}
+
+/* The light stage. Dark is relit, not inverted: the same artwork colours on a
+   different neutral ground, which is why no --art-* value changes here. */
+[data-theme="light"] {
+  --bg: #f7f6f2;            /* Canvas */
+  --bg-2: #efeee9;          /* Stone */
+  --panel: #ffffff;
+  --panel-2: #f7f6f2;
+  --panel-3: #efeee9;
+  --line: #e3e1db;
+  --line-2: #c9c6be;
+  --ink: #1c1c1c;
+  --dim: #6b6b6b;
+  --faint: #8c8c8c;
+
+  --accent: #1c1c1c;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(28 28 28 / .08);
+
+  --ring: var(--art-chiltepin);
+  --ok: oklch(0.55 0.13 150);
+  --warn: oklch(0.62 0.14 65);
+
+  --shadow-hairline: 0 1px 2px 0 rgb(28 28 28 / .06);
+  --shadow-float: 0 8px 24px 0 rgb(28 28 28 / .14);
+
+  color-scheme: light;
+}
+
+/* --- what the token swap alone cannot reach ------------------------------
+   Upstream writes a few values at the call site. Each rule below exists because
+   a token could not carry it, and for no other reason. */
+
+/* Upstream's display face is Archivo, wide and uppercase. Somi headlines are
+   Segoe UI Light with tight tracking, in sentence case: the type is quiet and
+   the artwork is loud. */
+.display {
+  font-family: var(--display);
+  font-weight: 300;
+  font-stretch: normal;
+  text-transform: none;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+
+/* A ring only has to be seen. Upstream rings in the accent, which is now white
+   on dark and would read as a selection. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r);
+}
+
+/* The bar is painted with a literal near-black in app.css, so it has to be said
+   again here or it floats free of the page behind it. */
+.topbar {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Same reason: a hardcoded thumb and hover. */
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border: 2px solid var(--bg);
+}
+.nav-main a:hover,
+.icon-btn:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+.nav-main a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--panel-2);
+}
+
+/* The lowercase fx wordmark, set in Segoe UI Light beside the Somi symbol.
+   Temporary: the official lockup is artwork, never live text, and this is what
+   stands in until that file lands. */
+.logo {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 17px;
+  letter-spacing: -.02em;
+  text-transform: lowercase;
+}
+.logo .somi-fx-fx {
+  font-weight: 600;
+}
+
+/* Press. One scale, one duration, and nothing under reduced motion. */
+.btn:active,
+.icon-btn:active {
+  transform: scale(var(--press-scale));
+  transition: transform var(--press) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active,
+  .icon-btn:active {
+    transform: none;
+  }
+}
