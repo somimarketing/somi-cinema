@@ -1,3 +1,12 @@
+> ### SOMI CINEMA
+>
+> This is Somi's fork of Freefield, developed as **SOMI CINEMA**. The decision
+> record is [`SOMI.md`](SOMI.md); the reference documents are in
+> [`docs/somi/`](docs/somi/). Upstream is
+> [neuregex/freefield](https://github.com/neuregex/freefield) by Sammir Femat,
+> MIT licensed, and this fork keeps that notice, that licence and that upstream
+> connection. The original README follows, unchanged.
+
 # Freefield
 
 Open-source Higgsfield on ComfyUI: every app is one folder, every model is open weights.
