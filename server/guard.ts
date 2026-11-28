@@ -224,6 +224,6 @@ export function ownerDoor(backend: string, acceptLanguage = ""): string {
   if (!where) return DOOR_HTML;
   const es = /^es\b/i.test(acceptLanguage.trim());
   const text = es ? `Este estudio SOMI XL es privado. Escribe su código. ${where.es}` : `This SOMI XL studio is private. Enter its passcode. ${where.en}`;
-  return DOOR_HTML.replace(DOOR_TEXT, text).replace(DOOR_HEADING, es ? DOOR_HEADING : "<h1>Welcome back</h1>")
+  return DOOR_HTML.replace(DOOR_TEXT, text).replace(DOOR_HEADING, es ? DOOR_HEADING : "<h1>Sign in with your passcode</h1>")
     .replace(DOOR_LANG, `<html lang="${es ? "es" : "en"}">`).replace(DOOR_BUTTON, es ? DOOR_BUTTON : ">Open</button>");
 }
