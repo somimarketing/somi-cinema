@@ -38,17 +38,35 @@ One workstation: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, Windows. No hardware
 purchase.
 
 VRAM is not the limit. No app measured above 13.4 GB of VRAM at the 12 GB cap.
-**System RAM is the limit**, because offloaded weights live there. That is why
-the local and cloud split falls where it does.
+RAM is where the pressure lands, because offloaded weights live there. But running
+out of RAM is not failing: upstream's `docs/vram-map.md` says an app that does not
+fit "runs, slower", and Windows pages whatever exceeds physical RAM to the SSD.
 
-- **80 apps run locally.** All image, all audio, all utility, and `effects` with
-  Bullet Time for video.
-- **40 apps need cloud.** The LTX-2.5 family (32), MiniMax H3 (4),
-  `camera-moves`, `recast`, `motion-transfer`, `upscale-video`.
+**118 of the 120 apps run on this machine.** Only `motion-transfer` and
+`upscale-video` fail at 12 GB, and both are measured failures to retune, not
+verdicts. Four tiers, in [`docs/somi/hardware.md`](docs/somi/hardware.md):
 
-Those numbers come from the upstream lab's measurements at a 12 GB cap, not from
-the weight-size estimates in `docs/vram-map.json`. The estimates run 4 to 8 GB
-high on RAM. Never classify an app from an estimate.
+| Tier | Apps | What happens |
+| --- | ---: | --- |
+| in VRAM | 64 | The largest step fits in the card. Fast. |
+| RAM offload | 16 | Weights move between RAM and the card each step. Slower. |
+| pagefile | 38 | RAM peak above 26 GB. Windows pages to the SSD. Much slower. |
+| fails | 2 | Did not finish at 12 GB in any version. |
+
+So cloud is a choice about time, not about capability. That is the whole basis of
+the Local and Cloud selector: it shows the local time and the cloud cost, and the
+operator picks.
+
+Every verdict comes from `docs/vram-measured.json`, the lab's runs with ComfyUI's
+memory capped to 12 GB. Never classify an app from the weight-size estimates in
+`docs/vram-map.json`: against the measured apps they run 4 to 8 GB high on RAM.
+
+A correction worth remembering. The first pass of this audit called 40 apps
+"cloud only" because their measured RAM peak was above 32 GB. That was wrong. The
+lab's `ok: true` means the run finished. `h3-video` lite finished at the 12 GB cap
+in 89 seconds using 49.2 GB of RAM, and the operator has since generated a
+five second MiniMax H3 clip on this machine in ComfyUI, which is the same thing
+observed twice.
 
 ### Cloud provider
 
@@ -157,7 +175,7 @@ Upstream merges must stay cheap. So:
 | 0 | Fork, upstream remote, read the workstation | Fork done. Workstation not yet reachable. |
 | 1 | This decision record and the reference documents | In progress |
 | 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink, `image-flux3` and `upscale` | Needs a Hugging Face token and download approval |
-| 3 | Measure the real RTX 3060. Run the 80 local apps. Replace the estimates with measurements. Retest the four that failed. | Blocked on phase 2 |
+| 3 | Measure the real RTX 3060. Run the 64 in-VRAM apps, then the 16 RAM-offload ones, then a sample of the 38 pagefile ones. Size the pagefile. Retest `motion-transfer` and `upscale-video`. Regenerate `docs/somi/hardware.md` from those runs. | Blocked on phase 2 |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
 | 5 | Cloud mode on Modal, one measured run, confirm scale to zero | Needs a Modal account and approval |
 | 6 | The SOMI CINEMA design system and the full visual rebrand | Needs brand assets |
