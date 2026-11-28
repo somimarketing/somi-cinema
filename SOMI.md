@@ -27,6 +27,7 @@ documents are in [`docs/somi/`](docs/somi/).
 | [`docs/somi/local-models.md`](docs/somi/local-models.md) | Which models are already here and what they unlock |
 | [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI FX naming, the design system and the artwork |
 | [`docs/somi/measured-3060.md`](docs/somi/measured-3060.md) | What the real RTX 3060 does, run by run |
+| [`docs/somi/hosting.md`](docs/somi/hosting.md) | Going live at fx.somi.city: the decision, the cost, every step |
 
 ## What this is not
 
@@ -94,10 +95,18 @@ observed twice.
 
 ### Cloud provider
 
-**Modal is Cloud Mode.** It bills per second of work, scales to zero 10 minutes
-after the last request (`scaledown_window=600` in `infra/modal_app.py`), and
-keeps models in a persistent volume. Auto-shutdown is therefore already built and
-costs nothing to add.
+**Modal is Cloud Mode.** It bills per second of work, scales to zero after the
+last request, and keeps models in a persistent volume. Auto-shutdown is therefore
+already built and costs nothing to add.
+
+The idle wait was upstream's fixed 10 minutes. It is now `FREEFIELD_SCALEDOWN`,
+read at deploy time with 600 as the default, and SOMI FX deploys with 60. With
+clips arriving one at a time through the day, about 80 per cent of the bill was
+that idle window: roughly 122 USD a month against 34 for the same ten clips a day.
+
+**Clients reach it at fx.somi.city through a Vercel rewrite**, because Modal's own
+custom domains need its 250 USD Team plan and Somi is already on Vercel Pro. The
+reasoning, the costs and the steps are in [`docs/somi/hosting.md`](docs/somi/hosting.md).
 
 RunPod and Vast.ai stay supported and documented for long batch sessions, where
 an hourly rate on a busy pod beats per-second billing. They have no
@@ -245,7 +254,7 @@ Upstream merges must stay cheap. So:
 | 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink | **Done.** Own ComfyUI at `e3bee7f`, both nodes pinned, 46 GB hardlinked, studio on `127.0.0.1:3000`. No pack downloaded yet. |
 | 3 | Measure the real RTX 3060, pack by pack, and regenerate `hardware.md` from those runs | **Started.** First app measured: [`measured-3060.md`](docs/somi/measured-3060.md). The rest need downloads. |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
-| 5 | Cloud mode on Modal, one measured run, confirm scale to zero | Needs a Modal account and approval |
+| 5 | Cloud mode on Modal, one measured run, confirm scale to zero. Clients at fx.somi.city through a Vercel rewrite | **Decided and prepared** ([`hosting.md`](docs/somi/hosting.md)). Waiting on the Modal account. |
 | 6 | The SOMI FX design system and the full visual rebrand | **Tokens, type, both themes and the naming done** ([`web/css/somi-fx.css`](web/css/somi-fx.css)). Artwork landed 28 Nov and is wired in. Remaining: the light stage. |
 | 7 | The workspace grouping (filmmaking, photography, advertising, architecture, interior design, motion graphics) and the Spanish catalogue | Ready to start: a presentation layer over `section`, no manifest change |
 | 8 | Claude-driven generation, documented. First imported custom app. | Blocked on phase 4 |

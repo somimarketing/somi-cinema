@@ -32,6 +32,12 @@ from infra.common import (COMFY_DIR, build_image, ensure_models, freefield_secre
 
 GPU = os.environ.get("FREEFIELD_GPU", "L40S")
 COMFY_ARGS = os.environ.get("FREEFIELD_COMFY_ARGS", "")   # e.g. "--reserve-vram 1" or "--disable-smart-memory"
+# How long the GPU stays warm after the last request, in seconds. Read at deploy time, like FREEFIELD_GPU.
+# 600 keeps a session of back-to-back runs on one warm container. When runs arrive one at a time through the
+# day, almost all of that window is idle GPU billed by the second: for 10 runs spread out on an L40S it is about
+# 80 per cent of the bill. A window near the cold-start time stops paying for idle without paying twice for
+# runs that land close together. FREEFIELD_SCALEDOWN=60 modal deploy infra/modal_app.py
+SCALEDOWN = int(os.environ.get("FREEFIELD_SCALEDOWN", "600"))
 
 app = modal.App("freefield")
 image = build_image().add_local_python_source("infra")
@@ -56,7 +62,7 @@ def download(pack: str) -> dict:
     volumes={"/models": models_volume},
     secrets=[freefield_secret],
     timeout=24 * 3600,
-    scaledown_window=600,      # stays warm 10 min after the last request
+    scaledown_window=SCALEDOWN,   # stays warm this long after the last request (600 s unless set)
     max_containers=1,          # one ComfyUI owns the GPU; the gateway queues the rest
 )
 @modal.concurrent(max_inputs=64)

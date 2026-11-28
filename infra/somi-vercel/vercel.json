@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "https://WORKSPACE--freefield-demo.modal.run/$1"
+    }
+  ]
+}
