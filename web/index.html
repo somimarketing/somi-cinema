@@ -13,6 +13,9 @@
 <link rel="stylesheet" href="css/somi-fx.css">
 <!-- SOMI FX, built on Freefield: everything on screen comes from /api/apps (the app.json files), web/examples
      (one lab result per app) and /api/history (runs started here, kept in out/history). -->
+<!-- The saved theme, applied before first paint so the page never flashes the
+     wrong stage. The module below would run too late for that. -->
+<script>try{if(localStorage.getItem("somi-fx-theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f7f6f2");}}catch(e){}</script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>

@@ -15,12 +15,28 @@
    [data-theme="light"] on <html> is the light stage. */
 
 :root {
-  /* --- neutral foundation, dark ------------------------------------------- */
-  --bg: #1c1c1c;            /* Midnight: the page */
-  --bg-2: #171717;          /* one step down, for wells and insets */
-  --panel: #252525;         /* Graphite: a raised surface */
-  --panel-2: #2c2c2c;       /* a surface on a surface, menu focus */
-  --panel-3: #333333;
+  /* --- neutral foundation, dark -------------------------------------------
+     The page is Ink, not Midnight, and that is a deliberate reading of the
+     design system rather than a shortcut.
+
+     Ink #111111 is its "dark depth" value, and its starter kit for this studio
+     says to build cinematic stages on "dark Ink or Tinto bases" and to keep the
+     theatre dark where the concept needs it. A studio looking at artwork all day
+     is that concept.
+
+     It also happens to be where upstream already is. app.css writes 99 colours at
+     call sites, and the near-neutral ones cluster between #0b0b0c and #18181b. On
+     an Ink page those sit flush and the raised surfaces below rise above them. On
+     a Midnight page they would read as near-black patches punched into it, with
+     every card darker than the page behind it: hierarchy upside down. So Ink buys
+     a correct dark stage with no edit to upstream's file, which is what
+     docs/somi/upstream.md asks for. Midnight stays the light theme's text and its
+     primary fill. */
+  --bg: #111111;            /* Ink: the page */
+  --bg-2: #0d0d0d;          /* one step down, for wells and insets */
+  --panel: #1c1c1c;         /* Midnight: a raised surface */
+  --panel-2: #252525;       /* Graphite: a surface on a surface, menu focus */
+  --panel-3: #2c2c2c;
   --line: #383838;          /* border */
   --line-2: #4a4a4a;        /* line-strong: dashed tiles, idle dots */
   --ink: #ffffff;
@@ -98,7 +114,18 @@
 }
 
 /* The light stage. Dark is relit, not inverted: the same artwork colours on a
-   different neutral ground, which is why no --art-* value changes here. */
+   different neutral ground, which is why no --art-* value changes here.
+
+   NOT REACHABLE YET, and deliberately not wired to a button. These tokens are
+   correct, but tokens are not enough: app.css paints 99 colours at call sites and
+   about 60 of them are near-black surfaces. Those stay black on a Canvas page, so
+   switching to light today gives a half-inverted screen rather than a light one.
+
+   What it needs is the call-site pass the design system asks for anyway, which is
+   "never a hex at the call site": replace those 205 occurrences with the tokens
+   above, verify each band on screen, then wire web/js/somi-fx-theme.js into the
+   top bar. That is a piece of work with a visual review in it, not a find and
+   replace, so it is phase 6's remainder and not something to ship unlooked at. */
 [data-theme="light"] {
   --bg: #f7f6f2;            /* Canvas */
   --bg-2: #efeee9;          /* Stone */
@@ -183,6 +210,18 @@
 }
 .logo .somi-fx-fx {
   font-weight: 600;
+}
+
+/* The only two places upstream writes the accent as a literal: a lighter lime on
+   hover. Left alone, the primary action would flash acid yellow on a studio whose
+   accent is white. A filled action dims slightly instead, which is what a white
+   fill can do without changing hue. */
+.btn.lime:hover,
+.generate:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--bg));
+}
+.generate:hover {
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 /* Press. One scale, one duration, and nothing under reduced motion. */
