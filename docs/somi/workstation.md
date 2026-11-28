@@ -205,17 +205,65 @@ first run. It was reading the wrong places, and it is our file, so it was fixed:
   section is serialized separately now, and a failure is named in the file under
   `_errors` and on the console.
 
-## What Phase 2 still needs approval for
+## The shortest route to Phase 3, and what it needs approved
 
-Unchanged by any of this, and listed so the ask is in one place:
+Phase 3 is the gate on the project, and the three apps that already run make a
+first measurement cheap. Read first, then approve or cut it down. Every figure
+here was read off this machine or off upstream's own manifests.
 
-1. **Python dependencies.** A virtual environment with the PyTorch CUDA build for
-   an RTX 3060, plus upstream's ComfyUI requirements. No download approval given
-   yet covers these.
-2. **`npm ci`.** Two runtime packages, `@comfyorg/sdk` and `ajv`.
-3. **Model downloads.** Nothing is needed for the three apps that already run. Any
-   pack beyond those is a download and needs a decision, with a Hugging Face token
-   and an accepted licence for the gated repos.
+### Why the first measurement needs no download and no custom node
 
-The pagefile change is **no longer** on this list. Neither is anything that touches
-the existing ComfyUI.
+Checked against upstream's `tools/object_info.json`, which holds the node classes
+of a full install, the two pinned custom nodes included:
+
+| App | Models on disk | Custom nodes it uses |
+| --- | --- | --- |
+| `h3-video` | all 4 | none |
+| `h3-photo` | all 4 | none |
+| `extend-video` | all 4 | none |
+| `reshoot` | 3 of 7 | `CrossViewPrepareClip`, `CrossViewWarp` |
+
+So the first three need core ComfyUI and nothing else. `reshoot` is the odd one
+out in the same pack and is not part of this.
+
+Cross-checked two ways: `tools/somi_reuse.py` and upstream's own
+`local_backend.py download --dry-run` agree to the decimal on every pack —
+22.9 GB missing for the default packs, 35.2 GB for `video-h3-lite`, 11.9 GB for
+`image-krea2-lite`.
+
+### What would be installed
+
+Nothing on this list touches the existing ComfyUI, its environment, its nodes or
+its model collection. It is a separate clone with its own `extra_model_paths.yaml`.
+
+1. **A Python virtual environment** at `C:\somi-studio\venv`, with the PyTorch
+   CUDA build for an RTX 3060. Roughly 3 GB. Nothing is installed into the
+   Comfy Desktop environment.
+2. **`python tools/local_backend.py setup C:\somi-studio\comfy --models C:\somi-studio\models`**, which does exactly this:
+   - clones `Comfy-Org/ComfyUI` and checks out the pinned `e3bee7f`;
+   - `pip install -r requirements.txt` from that clone;
+   - clones `Lightricks/ComfyUI-LTXVideo` at `44c8a36b` and
+     `comfyrob/ComfyUI-CrossViewWarp` at `fbb1e93c`, with their requirements;
+   - `pip install comfy-api-proxy==0.1.6 aiohttp huggingface_hub[hf-xet]`;
+   - writes `extra_model_paths.yaml` **inside its own clone**, pointing at
+     `C:\somi-studio\models`.
+3. **`npm ci`** in this repository. Two runtime packages, `@comfyorg/sdk` and
+   `ajv`.
+
+`--models` must point at `C:\somi-studio\models` and **not** at the existing
+collection. Upstream's downloader writes into whatever that path is, and
+`SOMI.md` forbids writing into a collection somebody maintains by hand. The
+existing files arrive there as hardlinks instead: both paths are on `C:`, so a
+hardlink costs no disk and leaves the originals untouched.
+
+Disk: about 3 GB of Python packages, under 1 GB of checkouts, 0 GB for the
+hardlinked models. `C:` has 560 GB free.
+
+### What is not being asked for
+
+- **No model download.** The first measurement needs none. Later packs are a
+  separate decision, and the gated ones need a Hugging Face token and an accepted
+  licence.
+- **No pagefile or Windows setting change.** Already sized.
+- **No change to the existing ComfyUI.**
+- **No paid service and no rented GPU.** Phase 5 is untouched by this.
