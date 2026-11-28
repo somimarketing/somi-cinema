@@ -1,8 +1,13 @@
 > ### SOMI FX
 >
-> This is Somi's fork of Freefield, developed as **SOMI FX**. The decision
-> record is [`SOMI.md`](SOMI.md); the reference documents are in
-> [`docs/somi/`](docs/somi/). Upstream is
+> This is Somi's fork of Freefield, developed as **SOMI FX**: a creative
+> production platform for filmmaking, photography, advertising, architecture,
+> interior design and motion graphics. Cinema is the filmmaking workspace inside
+> it, not the platform. The repository keeps its `somi-cinema` name.
+>
+> The decision record is [`SOMI.md`](SOMI.md); the reference documents are in
+> [`docs/somi/`](docs/somi/), and the naming and design system are in
+> [`docs/somi/brand.md`](docs/somi/brand.md). Upstream is
 > [neuregex/freefield](https://github.com/neuregex/freefield) by Sammir Femat,
 > MIT licensed, and this fork keeps that notice, that licence and that upstream
 > connection. The original README follows, unchanged.

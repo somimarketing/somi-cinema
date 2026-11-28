@@ -535,5 +535,5 @@ const server = createServer(async (req, res) => {
 // runs that were still going when the server stopped are followed again
 history.resume(async (jobId) => getRunner().jobs().get(jobId));
 
-server.listen(port, host, () => console.log(`freefield on http://${host}:${port} (${apps.length} apps)`
+server.listen(port, host, () => console.log(`SOMI FX on http://${host}:${port} (${apps.length} apps)`
   + (guard.passcode ? " · passcode required" : "") + (guard.maxRunsPerDay ? ` · ${guard.maxRunsPerDay} runs a day` : "")));
