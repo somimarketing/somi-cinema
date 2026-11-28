@@ -112,7 +112,7 @@ test("plain http to a bare IP (a Vast.ai port) gets cookies without Secure; name
 
 test("the door of a pod or your own GPU says where its owner finds the passcode; the demo's stays as it was", () => {
   assert.match(ownerDoor("RunPod"), /pod's log on RunPod/);
-  assert.match(ownerDoor("Vast.ai", "es-MX,es;q=0.9,en;q=0.8"), /lang="es".*log de la instancia en Vast\.ai.*>Abrir</s);
+  assert.match(ownerDoor("Vast.ai", "es-MX,es;q=0.9,en;q=0.8"), /lang="es".*log de la instancia en Vast\.ai.*>Entrar</s);
   assert.match(ownerDoor("this computer", "en-US"), /launcher/);
   assert.equal(ownerDoor("Modal"), DOOR_HTML);
 });
