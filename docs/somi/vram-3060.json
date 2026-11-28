@@ -3,7 +3,9 @@
  "gpu": "NVIDIA GeForce RTX 3060, 12288 MiB",
  "how": "tools/somi_measure.py on the workstation: the real card, Windows, ComfyUI as the studio starts it. VRAM is nvidia-smi's per-process figure; RAM is the system's physical in use and its commit charge, which is what decides whether this machine pages.",
  "runs": [
-  "20261128-110859"
+  "20261128-110859",
+  "20261128-112104",
+  "20261128-112646"
  ],
  "apps": {
   "somi-h3-video": {
@@ -23,6 +25,52 @@
      ],
      "run": "20261128-110859",
      "peak_gb_source": "card"
+    }
+   }
+  },
+  "somi-h3-photo": {
+   "12": {
+    "full": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 11.4,
+     "peak_gb_source": "card",
+     "peak_gb_card": 11.4,
+     "ram_peak_gb": 30.87,
+     "commit_peak_gb": 48.44,
+     "seconds": 342.2,
+     "samples": 301,
+     "case": "somi-h3-photo-somi-3060",
+     "files": [
+      "somi-h3-photo-h3-photo_00001_.mp4"
+     ],
+     "files_in": {
+      "image": "frame.png"
+     },
+     "run": "20261128-112104"
+    }
+   }
+  },
+  "somi-extend-video": {
+   "12": {
+    "full": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 11.41,
+     "peak_gb_source": "card",
+     "peak_gb_card": 11.41,
+     "ram_peak_gb": 31.11,
+     "commit_peak_gb": 49.27,
+     "seconds": 342.6,
+     "samples": 301,
+     "case": "somi-extend-video-somi-3060",
+     "files": [
+      "somi-extend-video-extend-video_00001_.mp4"
+     ],
+     "files_in": {
+      "clip": "clip.mp4"
+     },
+     "run": "20261128-112646"
     }
    }
   }

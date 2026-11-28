@@ -157,11 +157,13 @@ class Sampler:
 
 
 def run_once(app: str, variant: str, sets: dict[str, str], out_dir: Path,
-             timeout: int) -> dict:
+             timeout: int, files: dict[str, str] | None = None) -> dict:
     """Submit one run through the studio's own CLI and watch the machine."""
     cmd = ["npm", "run", "--silent", "app", "--", app, "--out", str(out_dir)]
     for key, value in sets.items():
         cmd += ["--set", f"{key}={value}"]
+    for key, value in (files or {}).items():
+        cmd += ["--file", f"{key}={value}"]
     if variant == "lite":
         cmd.append("--lite")
 
@@ -232,6 +234,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--duration", type=int, default=None,
                         help="shorter clips for a first pass")
     parser.add_argument("--steps", type=int, default=None)
+    # An app whose test names an image or a clip needs the file itself. The test
+    # assets are not in the repository, so the path is given here.
+    parser.add_argument("--file", action="append", default=[], metavar="ID=PATH",
+                        help="an upload for one of the app's inputs; repeatable")
     parser.add_argument("--timeout", type=int, default=3600)
     parser.add_argument("--out", default=str(OUT))
     parser.add_argument("--dir", default=str(ROOT / "out" / "somi-measure"))
@@ -262,7 +268,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{app}: no such app", file=sys.stderr)
             return 1
         test = json.loads(manifest.read_text(encoding="utf-8")).get("test") or {}
-        sets = {k: str(v) for k, v in test.items()}
+        files = dict(pair.split("=", 1) for pair in args.file)
+        upload_ids = {i["id"] for i in json.loads(
+            manifest.read_text(encoding="utf-8")).get("inputs", [])
+            if i.get("type") in ("image", "video", "audio")}
+        # Whatever the test names for an upload is a path the repository does not
+        # ship, so --file replaces it and anything left over is dropped.
+        sets = {k: str(v) for k, v in test.items() if k not in upload_ids}
         if args.duration is not None:
             sets["duration"] = str(args.duration)
         if args.steps is not None:
@@ -270,7 +282,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{app}: {', '.join(f'{k}={v}' for k, v in sets.items()) or 'defaults'}")
         for variant in variants:
             row = run_once(app, variant, sets, Path(args.dir) / app / variant,
-                           args.timeout)
+                           args.timeout, files)
+            row["files_in"] = {k: Path(v).name for k, v in files.items()}
             row["run"] = stamp
             report["apps"].setdefault(app, {}).setdefault(args.card, {})[variant] = row
             out_path.parent.mkdir(parents=True, exist_ok=True)
