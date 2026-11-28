@@ -11,7 +11,9 @@
   "20261128-122637",
   "20261128-122849",
   "20261128-123003",
-  "20261128-123153"
+  "20261128-123153",
+  "20261128-210812",
+  "20261128-210850"
  ],
  "apps": {
   "somi-h3-video": {
@@ -237,6 +239,50 @@
       "clip": "clip.mp4"
      },
      "run": "20261128-123153"
+    }
+   }
+  },
+  "create-image": {
+   "12": {
+    "lite": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 11.32,
+     "peak_gb_source": "card",
+     "peak_gb_card": 11.32,
+     "ram_peak_gb": 19.47,
+     "commit_peak_gb": 44.87,
+     "seconds": 37.7,
+     "samples": 34,
+     "case": "create-image-somi-3060",
+     "files": [
+      "create-image-create-image_00001_.png"
+     ],
+     "files_in": {},
+     "run": "20261128-210812"
+    }
+   }
+  },
+  "poster": {
+   "12": {
+    "lite": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 11.36,
+     "peak_gb_source": "card",
+     "peak_gb_card": 11.36,
+     "ram_peak_gb": 20.23,
+     "commit_peak_gb": 45.62,
+     "seconds": 71.6,
+     "samples": 64,
+     "case": "poster-somi-3060",
+     "files": [
+      "poster-poster_00001_.png"
+     ],
+     "files_in": {
+      "image": "frame.png"
+     },
+     "run": "20261128-210850"
     }
    }
   }

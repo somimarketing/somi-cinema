@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "https://WORKSPACE--freefield-demo.modal.run/$1"
+      "destination": "https://office-47528--freefield-demo.us-east.modal.run/$1"
     }
   ]
 }

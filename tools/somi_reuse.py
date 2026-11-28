@@ -185,7 +185,13 @@ def classify(model: dict, on_disk: dict[str, list[dict]]) -> tuple[str, dict | N
     if not want:
         return "present", candidates[0]
     best = min(candidates, key=lambda c: abs(c["bytes"] - want))
-    if abs(best["bytes"] - want) <= want * SIZE_TOLERANCE:
+    # A manifest rounds gb to two places, so any figure can be off by up to
+    # 0.005 GB whatever the file's size. For a large file the percentage is the
+    # binding limit; for a tiny one the rounding is. mediapipe_face_fp32 is
+    # 0.0054 GB on disk and 0.01 in the manifest: 46 per cent apart, and the same
+    # file.
+    allowed = max(want * SIZE_TOLERANCE, 0.0051 * GB)
+    if abs(best["bytes"] - want) <= allowed:
         return "present", best
     return "wrong-size", best
 
