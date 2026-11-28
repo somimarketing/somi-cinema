@@ -14,6 +14,8 @@ documents are in [`docs/somi/`](docs/somi/).
 | [`docs/somi/hardware.md`](docs/somi/hardware.md) | Which app runs locally, which needs cloud, measured |
 | [`docs/somi/licences.md`](docs/somi/licences.md) | Commercial-use status, app by app |
 | [`docs/somi/upstream.md`](docs/somi/upstream.md) | How to take upstream changes without losing ours |
+| [`docs/somi/workstation.md`](docs/somi/workstation.md) | The workstation as actually read, 28 Nov 2026 |
+| [`docs/somi/local-models.md`](docs/somi/local-models.md) | Which models are already here and what they unlock |
 
 ## What this is not
 
@@ -35,7 +37,18 @@ in this repository and keep their own licences, declared per model in each
 ### Hardware
 
 One workstation: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, Windows. No hardware
-purchase.
+purchase. Read on 28 Nov 2026 and confirmed exactly as assumed:
+[`docs/somi/workstation.md`](docs/somi/workstation.md).
+
+**The studio lives on `C:`, the NVMe SSD.** Three drives report as fixed local
+disks and only two are: `D:` is a 5400 rpm SATA HDD and `G:` is Google Drive. 38
+apps page weights to disk during a run, so the clone, the models and the pagefile
+all stay on the SSD. `D:` is cold storage. `G:` is not storage at all.
+
+**The pagefile needs no change.** It is already 56 GB, system-managed, on `C:`.
+With 32 GB of RAM that commits 88 GB, and the heaviest measured app peaks at
+49.2 GB. Phase 3 therefore needs no Windows setting change, which removes the one
+approval that was expected to block it.
 
 VRAM is not the limit. No app measured above 13.4 GB of VRAM at the 12 GB cap.
 RAM is where the pressure lands, because offloaded weights live there. But running
@@ -172,10 +185,10 @@ Upstream merges must stay cheap. So:
 
 | Phase | Work | State |
 | --- | --- | --- |
-| 0 | Fork, upstream remote, read the workstation | Fork done. Workstation not yet reachable. |
-| 1 | This decision record and the reference documents | In progress |
-| 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink, `image-flux3` and `upscale` | Needs a Hugging Face token and download approval |
-| 3 | Measure the real RTX 3060. Run the 64 in-VRAM apps, then the 16 RAM-offload ones, then a sample of the 38 pagefile ones. Size the pagefile. Retest `motion-transfer` and `upscale-video`. Regenerate `docs/somi/hardware.md` from those runs. | Blocked on phase 2 |
+| 0 | Fork, upstream remote, read the workstation | **Done.** [`workstation.md`](docs/somi/workstation.md) |
+| 1 | This decision record and the reference documents | **Done** |
+| 2 | Local mode: own ComfyUI at the pinned commit, model reuse by hardlink, `image-flux3` and `upscale` | Needs approval for Python dependencies and `npm ci`. Model downloads separate. |
+| 3 | Measure the real RTX 3060. Run the 64 in-VRAM apps, then the 16 RAM-offload ones, then a sample of the 38 pagefile ones. Retest `motion-transfer` and `upscale-video`. Regenerate `docs/somi/hardware.md` from those runs. | Blocked on phase 2. Pagefile already sized. Three `video-h3` apps can be measured with no download. |
 | 4 | Backend registry, Local and Cloud selector, cost estimator, per-backend history | Blocked on phase 3 |
 | 5 | Cloud mode on Modal, one measured run, confirm scale to zero | Needs a Modal account and approval |
 | 6 | The SOMI CINEMA design system and the full visual rebrand | Needs brand assets |

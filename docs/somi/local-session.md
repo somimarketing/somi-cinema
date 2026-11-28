@@ -1,5 +1,16 @@
 # Working on the workstation
 
+> **Settled on 28 Nov 2026.** Path B was taken: a local Claude Code session on the
+> workstation read the machine, fixed six bugs in the inventory script and wrote
+> [`workstation.md`](workstation.md). What it found is there; this document is kept
+> for the handover method, which worked, and because the cloud session's two
+> blockers are unchanged.
+>
+> One correction carried into [`../../SOMI.md`](../../SOMI.md): the paths below put
+> the studio on `D:`. **`D:` is a 5400 rpm SATA HDD and the studio belongs on `C:`,
+> the NVMe SSD.** `G:` is Google Drive, not a disk. Read `workstation.md` before
+> using any path in the Phase 2 list at the end of this file.
+
 This cloud session cannot reach the Windows machine. Two ways round it. The plan
 survives either one, because the plan lives in this repository and not in a
 conversation.
@@ -109,7 +120,8 @@ approval.
 
 1. A Python virtual environment with the PyTorch CUDA build for an RTX 3060, kept
    apart from the Comfy-Desktop environment.
-2. `python tools/local_backend.py setup D:\somi-studio\comfy --models D:\somi-studio\models`.
+2. `python tools/local_backend.py setup C:\somi-studio\comfy --models C:\somi-studio\models`
+   (the handover said `D:`; see the correction at the top of this file).
    This clones **its own** ComfyUI at upstream's pinned commit `e3bee7f` with the
    two pinned custom nodes. The existing install, its nodes, its environment and
    its workflows are not touched.
@@ -119,6 +131,7 @@ approval.
 4. `python tools/local_backend.py download ... image-flux3 --dry-run` first, to
    print exactly what is missing and how big it is, before anything downloads.
 5. A gateway token, `npm ci`, and the studio on `127.0.0.1:3000` only.
-6. The pagefile sized for the heaviest app in use. The worst measured case needs
-   about 49 GB of RAM and pagefile together. This is a Windows setting change and
-   needs approval.
+6. ~~The pagefile sized for the heaviest app in use.~~ **Not needed.** It is
+   already 56 GB, system-managed, on the SSD. With 32 GB of RAM that commits
+   88 GB against a worst measured case of 49.2 GB. No Windows setting change, and
+   no approval to ask for.

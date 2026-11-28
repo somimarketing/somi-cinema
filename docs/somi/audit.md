@@ -173,8 +173,19 @@ geometry_estimation/moge_2_vitl_normal_fp16.safetensors             0.66 GB
 frame_interpolation/film_net_fp16.safetensors                       0.07 GB
 ```
 
-`birefnet`, `film_net_fp16` and `moge_2` are the likely matches, about 1.2 GB of
-22.9 GB. The real figure needs the workstation's drive read.
+`birefnet`, `film_net_fp16` and `moge_2` were the likely matches, about 1.2 GB of
+22.9 GB. The real figure needed the workstation's drive read.
+
+**Read on 28 Nov 2026: the overlap with the default packs is zero.** Not 1.2 GB.
+`background_removal`, `frame_interpolation`, `geometry_estimation` and `detection`
+are all empty on the machine, so `birefnet`, `film_net_fp16` and `moge_2` are not
+there either. The default packs are a full 22.9 GB download.
+
+The guess was wrong in the useful direction, though. The collection holds 68.08 GB
+of models the packs *do* want, just for other packs: the whole MiniMax H3 stack and
+most of Krea 2. Three apps run today with nothing downloaded.
+[`local-models.md`](local-models.md) has the file-by-file map, and
+`python tools/somi_reuse.py` regenerates it.
 
 ## Localization
 
