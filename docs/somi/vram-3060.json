@@ -5,7 +5,13 @@
  "runs": [
   "20261128-110859",
   "20261128-112104",
-  "20261128-112646"
+  "20261128-112646",
+  "20261128-121733",
+  "20261128-122319",
+  "20261128-122637",
+  "20261128-122849",
+  "20261128-123003",
+  "20261128-123153"
  ],
  "apps": {
   "somi-h3-video": {
@@ -71,6 +77,166 @@
       "clip": "clip.mp4"
      },
      "run": "20261128-112646"
+    }
+   }
+  },
+  "upscale-video": {
+   "12": {
+    "lite": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 9.6,
+     "peak_gb_source": "card",
+     "peak_gb_card": 9.6,
+     "ram_peak_gb": 24.92,
+     "commit_peak_gb": 43.14,
+     "seconds": 322.4,
+     "samples": 289,
+     "case": "upscale-video-somi-3060",
+     "files": [
+      "upscale-video-upscale-video_00001_.mp4"
+     ],
+     "files_in": {
+      "clip": "clip.mp4"
+     },
+     "run": "20261128-121733"
+    }
+   }
+  },
+  "upscale": {
+   "12": {
+    "lite": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 5.93,
+     "peak_gb_source": "card",
+     "peak_gb_card": 5.93,
+     "ram_peak_gb": 23.23,
+     "commit_peak_gb": 37.52,
+     "seconds": 7.6,
+     "samples": 7,
+     "case": "upscale-somi-3060",
+     "files": [
+      "upscale-upscale_00001_.png"
+     ],
+     "files_in": {
+      "image": "frame.png"
+     },
+     "run": "20261128-122319"
+    }
+   }
+  },
+  "remove-bg": {
+   "12": {
+    "full": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 5.46,
+     "peak_gb_source": "card",
+     "peak_gb_card": 5.46,
+     "ram_peak_gb": 20.02,
+     "commit_peak_gb": 36.11,
+     "seconds": 3.3,
+     "samples": 3,
+     "case": "remove-bg-somi-3060",
+     "files": [
+      "remove-bg-remove-bg_00001_.png"
+     ],
+     "files_in": {
+      "image": "frame.png"
+     },
+     "run": "20261128-122637"
+    }
+   }
+  },
+  "depth-map": {
+   "12": {
+    "full": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 3.47,
+     "peak_gb_source": "card",
+     "peak_gb_card": 3.47,
+     "ram_peak_gb": 18.8,
+     "commit_peak_gb": 33.74,
+     "seconds": 3.5,
+     "samples": 4,
+     "case": "depth-map-somi-3060",
+     "files": [
+      "depth-map-depth-map_00001_.png"
+     ],
+     "files_in": {
+      "image": "frame.png"
+     },
+     "run": "20261128-122637"
+    }
+   }
+  },
+  "styles": {
+   "12": {
+    "lite": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 11.11,
+     "peak_gb_source": "card",
+     "peak_gb_card": 11.11,
+     "ram_peak_gb": 21.06,
+     "commit_peak_gb": 42.18,
+     "seconds": 66.7,
+     "samples": 60,
+     "case": "styles-somi-3060",
+     "files": [
+      "styles-styles_00001_.png"
+     ],
+     "files_in": {},
+     "run": "20261128-122849"
+    }
+   }
+  },
+  "style-reference": {
+   "12": {
+    "lite": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 11.38,
+     "peak_gb_source": "card",
+     "peak_gb_card": 11.38,
+     "ram_peak_gb": 21.71,
+     "commit_peak_gb": 43.49,
+     "seconds": 106.7,
+     "samples": 96,
+     "case": "style-reference-somi-3060",
+     "files": [
+      "style-reference-style-reference_00001_.png"
+     ],
+     "files_in": {
+      "style": "frame.png"
+     },
+     "run": "20261128-123003"
+    }
+   }
+  },
+  "video-remove-bg": {
+   "12": {
+    "full": {
+     "ok": true,
+     "offloaded": true,
+     "peak_gb": 8.53,
+     "peak_gb_source": "card",
+     "peak_gb_card": 8.53,
+     "ram_peak_gb": 22.1,
+     "commit_peak_gb": 40.33,
+     "seconds": 41.6,
+     "samples": 38,
+     "case": "video-remove-bg-somi-3060",
+     "files": [
+      "video-remove-bg-video-remove-bg_00001_.mp4",
+      "video-remove-bg-video-remove-bg_00002_.mp4"
+     ],
+     "files_in": {
+      "clip": "clip.mp4"
+     },
+     "run": "20261128-123153"
     }
    }
   }

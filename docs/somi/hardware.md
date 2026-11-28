@@ -1,5 +1,13 @@
 # How each app behaves on the workstation
 
+> **Ten apps have now been measured on the real card.** Where this file and
+> [`measured-3060.md`](measured-3060.md) disagree, that one wins: it is this
+> machine, and this file is the lab's L40S capped to 12 GB. The headline so far is
+> that `upscale-video`, listed below as failing at 12 GB in both versions,
+> finished on a short clip. The lab's RAM and VRAM figures otherwise held to
+> within about 1.5 per cent.
+
+
 Written by `tools/somi_hardware.py`. Workstation: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, Windows.
 Physical RAM available to a run: about 26 GB of 32 GB, leaving 6 GB to Windows.
 

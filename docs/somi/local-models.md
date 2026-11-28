@@ -46,7 +46,7 @@ what is left of that pack. A complete pack needs no download at all.
 
 ## Apps that can run with nothing downloaded
 
-3 apps have every file they need already on disk, in the full
+6 apps have every file they need already on disk, in the full
 format or in the smaller copy the same ComfyUI node loads. `Run as` is how
 the app has to be started: `mixed` means some of its files are the full
 build and some are the lite one, which runs, because a lite copy is a
@@ -57,6 +57,9 @@ drop-in for the node that loads it.
 | `extend-video` | video | `video-h3` | 4 | mixed |
 | `h3-photo` | video | `video-h3` | 4 | mixed |
 | `h3-video` | video | `video-h3` | 4 | mixed |
+| `somi-extend-video` | video | `video-h3` | 4 | full |
+| `somi-h3-photo` | video | `video-h3` | 4 | full |
+| `somi-h3-video` | video | `video-h3` | 4 | full |
 
 2 apps need no model files at all: `smoke`, `smoke-invert`.
 
