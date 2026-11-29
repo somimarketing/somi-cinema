@@ -38,19 +38,8 @@ export const dunaTemplate: Data = {
           "Granos de Chiapas y Veracruz tostados cada semana, pan horneado al amanecer y una mesa junto a la ventana esperándote.",
         botonPrincipal: { texto: "Ver el menú", destino: "#menu" },
         botonSecundario: { texto: "Cómo llegar", destino: "#ubicacion" },
-        imagen: "",
+        imagen: "/plantillas/duna/portada.webp",
         disposicion: "dividida",
-      },
-    },
-    {
-      type: "Cifras",
-      props: {
-        id: "Cifras-duna",
-        items: [
-          { valor: "48 h", etiqueta: "del tostado a tu taza" },
-          { valor: "6:30", etiqueta: "abrimos cada mañana" },
-          { valor: "100%", etiqueta: "pan hecho aquí" },
-        ],
       },
     },
     {
@@ -63,7 +52,9 @@ export const dunaTemplate: Data = {
         texto:
           "Hoy tostamos en lotes pequeños para que cada taza sepa a recién hecho. Si lo pruebas una vez, entiendes por qué la gente vuelve.",
         enlace: { texto: "Conoce nuestro café", destino: "#menu" },
-        imagen: "",
+        imagen: "/plantillas/duna/historia.webp",
+        textoAlternativo:
+          "Granos de café recién tostados cayendo en una charola de metal, junto a bolsas de papel.",
         lado: "izquierda",
       },
     },
@@ -90,7 +81,7 @@ export const dunaTemplate: Data = {
           },
         ],
         columnas: "3",
-        estilo: "tarjetas",
+        estilo: "lineas",
       },
     },
     {
@@ -121,10 +112,10 @@ export const dunaTemplate: Data = {
         etiqueta: "El lugar",
         titulo: "Un rincón para quedarte.",
         imagenes: [
-          { imagen: "", pie: "La barra" },
-          { imagen: "", pie: "Tostado de la semana" },
-          { imagen: "", pie: "Pan del día" },
-          { imagen: "", pie: "Mesa junto a la ventana" },
+          { imagen: "/plantillas/duna/la-barra.webp", pie: "La barra" },
+          { imagen: "/plantillas/duna/tostado-de-la-semana.webp", pie: "Tostado de la semana" },
+          { imagen: "/plantillas/duna/pan-del-dia.webp", pie: "Pan del día" },
+          { imagen: "/plantillas/duna/mesa-junto-a-la-ventana.webp", pie: "Mesa junto a la ventana" },
         ],
         disposicion: "mosaico",
       },
