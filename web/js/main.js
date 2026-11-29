@@ -2,6 +2,7 @@
 //   #/                 Explore         #/apps      the app store       #/app/<id>  an app's workspace
 //   #/image #/video #/audio            the studios (open the last app used there)
 //   #/library          history and lab examples                       #/vram      the VRAM map
+//   SOMI XL's bar: #/modelos  #/generar[/<result>]  #/sitios  #/biblioteca (somi-xl-sections.js); #/ is Generar, #/explore Explore
 import { el, closePopover, toast, api } from "./util.js";
 import { BRAND } from "./somi-xl-brand.js";
 import { t } from "./i18n.js";
@@ -16,6 +17,7 @@ import { flags } from "./flags.js";
 import { modelsStrip, startModels, redrawModels } from "./models.js";
 import { desktopIconCard } from "./desktop.js";
 import { mygpu } from "./mygpu.js";
+import { generarView, modelosView, sitiosView, bibliotecaView } from "./somi-xl-sections.js";
 
 const main = el("main", { id: "main", class: "view" });
 let bar = null;
@@ -35,10 +37,16 @@ function route() {
     location.replace(`#/app/${lastAppFor(studio[1])}`);
     return null;
   }
+  const result = /^#\/generar(?:\/([\w-]+))?$/.exec(hash);
+  if (result) return generarView(result[1] ?? null);
+  if (hash.startsWith("#/modelos")) return modelosView();
+  if (hash.startsWith("#/sitios")) return sitiosView();
+  if (hash.startsWith("#/biblioteca")) return bibliotecaView();
+  if (hash.startsWith("#/explore")) return exploreView();
   if (hash.startsWith("#/apps")) return appsView();
   if (hash.startsWith("#/library")) return libraryView();
   if (hash.startsWith("#/vram")) return vramView(gpuState.data?.device ? gpuState.data : null);
-  return exploreView();
+  return generarView();   // SOMI XL opens on Generar; upstream's Explore is still at #/explore
 }
 
 function render({ keepScroll = false, keepPopover = false } = {}) {

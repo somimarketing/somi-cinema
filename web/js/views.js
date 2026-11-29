@@ -120,7 +120,7 @@ let appsFitOnly = false;   // only the apps that fit the chosen card, as they ar
 
 /** The badge of an app's card for the chosen card size: lite, +RAM, needs more RAM, or won't run (nothing when it fits
  *  as it is). Without a card chosen, only the apps that need more than 24 GB say so. */
-function gpuTag(a) {
+export function gpuTag(a) {
   const on = fitOn(a);
   const fit = fitOf(a);
   const title = fit ? t(fit[0], fit[2]) : null;

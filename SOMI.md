@@ -262,6 +262,23 @@ Upstream merges must stay cheap. So:
 - **Fixes go upstream.** Anything that is a genuine improvement, not a Somi
   preference, becomes a pull request to `neuregex/freefield`.
 
+### Navigation
+
+The top bar is **Modelos, Generar, Sitios and Biblioteca**, in Spanish, replacing
+upstream's Explore, Image, Video, Audio, Apps, Library and featured apps. It is a
+presentation layer in [`web/js/somi-xl-sections.js`](web/js/somi-xl-sections.js),
+with no manifest change:
+
+- **Generar** groups apps by the result a client asks for (Foto de producto, Quitar
+  fondo, Video corto), never by model name. `#/` opens it.
+- **Modelos** lists each open model with the apps built on it.
+- **Sitios** is a reserved placeholder with nothing behind it yet.
+- **Biblioteca** is upstream's Library.
+
+Every app stays reachable: `#/app/<id>`, the full store at `#/apps` (linked from
+Generar and Modelos), and upstream's Explore at `#/explore`. The section copy is
+Spanish whatever the language picker says; the rest of the studio still follows it.
+
 ### Rules that do not bend
 
 - Never damage the existing ComfyUI installation on the workstation. SOMI XL
