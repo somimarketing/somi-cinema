@@ -1,0 +1,44 @@
+# Agente IA · plantilla Somi XL (Sitios)
+
+Página de producto para vender un agente de IA de WhatsApp y voz 24/7 a negocios.
+Next.js (App Router) + Tailwind v4 + TypeScript. Motion: GSAP, Lenis, Motion y un shader WebGL propio (orbe del agente). Sin librerías de componentes de terceros.
+
+## Editar
+Todo el contenido vive en `content/site.config.ts`: textos, guion del chat, transcripción de voz, casos, planes, FAQ, colores, tipografías, enlaces e imágenes.
+Reemplaza cada `[DATO]` con información confirmada del cliente. No publiques precios, cifras, integraciones o testimonios sin confirmar.
+
+Marcado: `*texto*` = itálica con serifa, `**texto**` = color de señal.
+
+## Correr
+```
+npm install
+npm run dev -- -p 3440
+npm run build
+```
+
+## Componentes propios
+- `components/agent-orb.tsx`: orbe WebGL (fbm deformado, fresnel, halo). `energy` 0 a 1 lo enciende cuando el agente habla. Póster estático si no hay WebGL; respeta reduced motion; se pausa fuera de pantalla.
+- `components/chat-demo.tsx`: conversación en vivo con indicador de escritura; enciende el orbe del hero.
+- `components/voice.tsx`: transcripción tipo karaoke sincronizada con el orbe.
+- `components/rise-heading.tsx`: encabezados palabra por palabra (texto completo accesible).
+- `components/manifesto.tsx`: texto que se enciende con el scroll (GSAP ScrollTrigger).
+
+## Fotos
+Pexels (licencia libre), créditos en el config: Basith Nazeer, Pavel Danilyuk, Littlehampton Bricks, 小和尚 温柔的, Warren Yip.
+
+## Fuentes
+Kit de Adobe `yxy1zur` (Neue Haas Grotesk, Bookmania). Autoriza el dominio final en el kit; si no, entran Inter, Newsreader y Geist Mono (next/font).
+
+## Fuente de la vista
+
+La vista de muestra usa el kit de Adobe Fonts `yxy1zur`. Ese kit está a nombre de la cuenta de Santy y su licencia cubre solo sus dominios autorizados: no viene con la compra. Antes de publicar, pon tu propio kit en `content/site.config.ts > theme.fonts.adobeKitCss`, o quita el kit y deja que entren los respaldos libres (Inter, Newsreader y Geist Mono, con `next/font`).
+
+## Vista estática
+
+Para exportar una vista estática servida bajo `/plantillas/agente-ia/`:
+
+```bash
+SOMI_VISTA=1 npm run build   # deja el sitio en out/
+```
+
+Con `SOMI_VISTA=1` la app usa `output: "export"`, `basePath`, `trailingSlash` e imágenes sin optimizar. Sin la variable sigue siendo una app Next normal en `/`. Las fotos de `public/images/` están en WebP de hasta 1600 px por lado.
