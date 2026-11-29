@@ -58,6 +58,10 @@ const somi = asset("somi-semibold-negro.svg")
   .replace(/^<svg\b/, '<svg class="somi" role="img" aria-label="somi"')
   .replace(/\swidth="\d+"\s+height="\d+"/, "");
 const icon = asset("somi-xl-icon.svg");
+// The picture beside the form (29 Nov 2026, the owner's pick): the XL glowing on an old green monitor, about 55 KB.
+// Inlined like the rest, because the door is served before anyone may load a file. Decorative: the page says
+// everything in words.
+const art = asset("xl-entrada-crt.webp", "base64");
 const favicon = icon ? `data:image/svg+xml;base64,${Buffer.from(icon).toString("base64")}` : "";
 
 // Lucide: log-in and eye.
@@ -126,6 +130,42 @@ footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top
 .sent b{font-weight:600;color:#1c1c1c;word-break:break-all}
 .link{color:#1c1c1c;font-size:12px;font-weight:600;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.alt{transition:none}.alt:active{transform:none}}
+
+/* The split door (29 Nov 2026): the lockup and the form on the left, the picture in a large rounded panel on the
+   right, after the reference the owner chose. On a phone the picture becomes a banner above the form. Buttons are
+   full pills and the field is a single line, as in the studio's rounder look. */
+body{display:block;padding:0;place-items:initial}
+.door{min-height:100svh;display:grid;grid-template-columns:minmax(360px,1fr) 1.35fr;gap:16px;padding:16px}
+.door.solo{grid-template-columns:1fr}
+.card{width:auto;padding:20px 24px;background:transparent;border:0;border-radius:0;box-shadow:none;
+  display:grid;grid-template-rows:auto 1fr auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:auto;height:26px}
+.words{font-weight:300;font-size:16.5px;line-height:1;white-space:nowrap}
+.inner{align-self:center;justify-self:center;width:min(340px,100%);padding:32px 0}
+header{justify-items:start;text-align:left}
+h1{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.sub{margin:10px 0 0;max-width:34ch;font-size:14px;text-wrap:pretty}
+form{gap:20px;margin-top:28px}
+label{font-weight:400;color:#3d3d3d;font-size:13px}
+input{height:44px;padding:0 42px 0 2px;background:transparent;border:0;border-bottom:1px solid #d9d6ce;border-radius:0}
+input:focus-visible{border-color:#1c1c1c;outline:none}
+.go,.alt{height:46px;border-radius:9999px;font-size:14.5px}
+.alt{border-color:#1c1c1c;background:transparent}
+.alt:hover{background:#efeee9}
+.ways{margin-top:28px}
+.err{border-radius:14px;text-align:left}
+footer{justify-content:flex-start;margin-top:0;font-size:12px}
+.art{position:relative;margin:0;border-radius:28px;overflow:hidden;background:#1f2a24}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+@media (max-width:820px){
+  .door{grid-template-columns:1fr;padding:10px;gap:0}
+  .art{order:-1;height:240px;border-radius:22px}
+  .card{padding:22px 14px 16px;grid-template-rows:auto auto;gap:28px;align-content:start}
+  .brand{display:none}
+  .inner{justify-self:stretch;width:100%;padding:0}
+  h1{font-size:28px}
+}
 `;
 const NO_INTRO = '<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>';
 const INTRO_SCRIPT = intro ? `<script>
@@ -152,17 +192,17 @@ o.addEventListener("click",finish);document.addEventListener("keydown",finish,{o
 function page(heading: string, text: string, body: string, script = ""): string {
   return `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2"><meta name="referrer" content="no-referrer">
 <title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <style>${STYLE}</style>
 ${NO_INTRO}
 </head>
-<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<main class="card">
-<header><div class="tile">${mark}</div>
-${heading}<p class="sub">${text}</p></header>
-${body}
+<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<div class="door${art ? "" : " solo"}"><main class="card">
+<div class="brand">${mark}<span class="words" aria-hidden="true">Somi Extended Library</span></div>
+<div class="inner"><header>${heading}<p class="sub">${text}</p></header>
+${body}</div>
 <footer><span>Hecho por</span>${somi}</footer>
-</main>
+</main>${art ? `<figure class="art" aria-hidden="true"><img src="data:image/webp;base64,${art}" alt="" decoding="async"></figure>` : ""}</div>
 ${script}
 ${INTRO_SCRIPT}
 </body></html>`;
@@ -184,7 +224,7 @@ const MAIL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width
 
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export type DoorState = { sent?: string; error?: string; email?: string };
+export type DoorState = { sent?: string; error?: string; email?: string; confirm?: { token_hash: string; type: string } };
 
 /**
  * The door of the hosted studio with accounts (server/somi-auth.ts): Google, or a magic link by email. The same card,
@@ -193,6 +233,16 @@ export type DoorState = { sent?: string; error?: string; email?: string };
  * reaches the server: the small script reads it there.
  */
 export function authDoor(state: DoorState = {}): string {
+  // The email link lands here first and waits for a tap. Mail apps and link scanners open links to preview them,
+  // and a sign-in link works once: verifying on that first look spent it before the person ever saw it.
+  if (state.confirm) {
+    return page("<h1>Entra a SOMI XL</h1>", "Un paso más: toca el botón para terminar de entrar.",
+      `<form method="post" action="/auth/callback">
+<input type="hidden" name="token_hash" value="${esc(state.confirm.token_hash)}">
+<input type="hidden" name="type" value="${esc(state.confirm.type)}">
+<button class="go" type="submit">${LOGIN}Entrar</button>
+</form>`);
+  }
   if (state.sent) {
     return page("<h1>Revisa tu correo</h1>", "Te mandamos un enlace para entrar. Vence en una hora.",
       `<div class="sent"><p class="sub">Lo enviamos a <b>${esc(state.sent)}</b>. Ábrelo en este mismo navegador. Si no llega en un minuto, revisa el spam.</p>
