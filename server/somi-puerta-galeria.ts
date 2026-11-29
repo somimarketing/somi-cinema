@@ -4,7 +4,7 @@
 //   top bar     XL icono and name, a search field that filters the cards, quiet links (Plantillas, Generar, Cotizar,
 //               Contenido), the cart and "Entrar"; on a narrow screen the links go behind a round menu button
 //   hero        a showcase where the templates take turns (DESTACADAS below), in the proportions of an awards page's
-//               site of the day: a centred meta row with only the date boxed, the name huge in its own display face from
+//               site of the day: a centred meta row with only the date boxed, the name in its own display face from
 //               the XL kit, "por somi", its site in a browser frame most of the page wide, "Ver en vivo" and "Comprar";
 //               dots and a counter to jump, a pause button. A phone keeps every piece, closer.
 //   Plantillas  the templates with a cover each; hovering a cover plays a short scroll of the site
@@ -28,18 +28,19 @@ const CATEGORIA: Record<string, string> = {
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
 };
 
-// The hero showcase, in order: the one place to change it. Each template's name is set huge in its own display face from
-// the XL kit (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. `peso` and `cursiva` must be a
+// The hero showcase, in order: the one place to change it. Each template's name is set in a display face from the XL kit
+// (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's picks are Tangier, Nimbus Sans
+// Extended and Franklin Gothic Compressed; the rest are Neue Haas Grotesk Display or Helvetica Neue, never the same face
+// twice in a row. `peso` and `cursiva` must be a
 // style the kit serves (fonts.adobe.com, web project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or
 // swash face in its own case. A template missing from the catalogue (or without a cover yet) is skipped.
-// Bogart is in the kit too and free to swap in.
 const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; cursiva?: true; mayusculas?: false }[] = [
-  { slug: "torre", titulo: "Torre", fuente: "monte-stella", peso: 700 },
+  { slug: "torre", titulo: "Torre", fuente: "neue-haas-grotesk-display", peso: 700 },
   { slug: "paleta-mercado-arte", titulo: "Paleta", fuente: "tangier", peso: 700, mayusculas: false },
   { slug: "savia", titulo: "Savia", fuente: "nimbus-sans-extended", peso: 700 },
-  { slug: "odonta", titulo: "Odonta", fuente: "new-kansas", peso: 700 },
-  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "new-kansas-swash", peso: 700, cursiva: true, mayusculas: false },
-  { slug: "despacho-legal", titulo: "Despacho", fuente: "rl-folklor", peso: 900 },
+  { slug: "odonta", titulo: "Odonta", fuente: "helvetica-neue-lt-pro", peso: 700 },
+  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "franklin-gothic-compressed", peso: 600 },
+  { slug: "despacho-legal", titulo: "Despacho", fuente: "neue-haas-grotesk-display", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
 ];
 // How long each one stays, in seconds.
@@ -162,8 +163,9 @@ const CSS = `
 .g-meta span{white-space:nowrap}
 .g-fecha{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #c4c0b7;border-radius:4px;white-space:nowrap}
 .g-titulo{margin:26px 0 0;font-weight:700;font-size:clamp(64px,13vw,196px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
-/* the showcase title: one line, sized by the script to fit the width (before it runs, a guess from the letter count) */
-.g-titulo{white-space:nowrap;font-size:clamp(40px,min(13vw,calc((100vw - 48px) / (var(--n,6) * .74))),196px);padding:0 .06em}
+/* the showcase title: one line, about 7vw (56 to 128px) so it never outweighs the site under it; the script only makes a
+   long name smaller to fit (before it runs, a guess from the letter count) */
+.g-titulo{white-space:nowrap;font-size:clamp(40px,min(max(56px,7vw),calc((100vw - 48px) / (var(--n,6) * .74))),128px);padding:0 .06em}
 /* the showcase: the turns sit on top of each other, the one on comes in out of a blur */
 .g-slides{display:grid;width:100%;justify-items:center}
 .g-slide{grid-area:1/1;display:grid;justify-items:center;width:100%;min-width:0}
@@ -324,13 +326,12 @@ document.querySelector(".g-search").addEventListener("submit",function(e){e.prev
 var abiertos=[].slice.call(document.querySelectorAll(".g-gen,.g-menu"));
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;abiertos.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
 document.addEventListener("click",function(e){abiertos.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
-// the showcase: each name is sized to fit on one line once its face has loaded
+// the showcase: each name at about 7vw (56 to 128px), smaller only when it would not fit on one line
 var titulos=[].slice.call(document.querySelectorAll(".g-titulo"));
 var ajusta=function(){titulos.forEach(function(h){
   var t=h.firstElementChild,ancho=h.parentNode.clientWidth;h.style.fontSize="";if(!t||!ancho)return;
-  var movil=innerWidth<760,base=parseFloat(getComputedStyle(h).fontSize),w=t.getBoundingClientRect().width,
-    tope=movil?Math.min(innerWidth*.34,150):Math.max(56,Math.min(innerWidth*.105,196));
-  if(w)h.style.fontSize=Math.min(tope,base*ancho*(movil?.92:.96)/w)+"px"})};
+  var base=parseFloat(getComputedStyle(h).fontSize),w=t.getBoundingClientRect().width,tope=Math.max(56,Math.min(innerWidth*.07,128));
+  if(w)h.style.fontSize=Math.min(tope,base*ancho*.96/w)+"px"})};
 var cola=0,pide=function(){cancelAnimationFrame(cola);cola=requestAnimationFrame(ajusta)};
 ajusta();addEventListener("resize",pide);addEventListener("load",pide);
 if(document.fonts){document.fonts.ready.then(pide);document.fonts.addEventListener("loadingdone",pide)}

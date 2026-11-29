@@ -170,8 +170,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   // the showcase: the featured templates in DESTACADAS order (torre before despacho-legal), each name in its own kit face
   const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
   assert.deepEqual(slides, ["1 de 2: Torre", "2 de 2: Despacho"]);
-  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'monte-stella'/);
-  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'rl-folklor'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'neue-haas-grotesk-display'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'neue-haas-grotesk-display'/);
   assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");
   assert.match(html, /aria-roledescription="carrusel"/);
   assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
