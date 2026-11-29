@@ -4,7 +4,7 @@ import site from "@/content/site.config";
 import PageIntro from "@/components/page-intro";
 import ContactForm from "@/components/contact-form";
 
-export const metadata: Metadata = { title: site.contactPage.title };
+export const metadata: Metadata = { title: "Contacto" };
 
 export default function ContactPage() {
   const p = site.contactPage;

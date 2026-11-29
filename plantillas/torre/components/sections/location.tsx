@@ -66,7 +66,7 @@ export default function Location() {
 
       {/* Mapa */}
       <div data-map className="relative h-[100svh] overflow-hidden bg-night">
-        <svg data-map-svg viewBox={MAP_VIEWBOX} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" role="img" aria-label={`Mapa ilustrativo de ubicación de ${site.brand.name}`}>
+        <svg data-map-svg viewBox={MAP_VIEWBOX} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" role="img" aria-label={`Mapa ilustrativo de la ubicación de ${site.brand.name}`}>
           <g fill="#232323">
             {blocks.map((d) => <path key={d} d={d} />)}
           </g>

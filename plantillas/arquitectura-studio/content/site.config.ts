@@ -53,19 +53,19 @@ const images = {
   heroLadera: img("hero-ladera.webp", "Casa de concreto sobre una ladera con flores silvestres y montañas al fondo", 1600, 1068, "Lachlan Wang / Pexels"),
   miradorCover: img("mirador-cover.webp", "Casa de planta abierta con muro de piedra frente a un prado", 1280, 1600, "João Emanuel / Pexels"),
   miradorCampo: img("mirador-campo.webp", "Volumen de concreto rodeado de campos verdes y árboles", 1334, 1600, "Maverick Frame / Pexels"),
-  luzConcreto: img("luz-concreto.webp", "Luz de sol que entra por una ventana a un cuarto de concreto", 1258, 1600, "Zac Taheriyan / Pexels"),
-  muroCactus: img("muro-cactus.webp", "Cactus frente a un muro de tierra cálida", 1600, 1067, "Nafal Haldis / Pexels"),
+  luzConcreto: img("luz-concreto.webp", "Luz del sol que entra por una ventana a un cuarto de concreto", 1258, 1600, "Zac Taheriyan / Pexels"),
+  muroCactus: img("muro-cactus.webp", "Cactus frente a un muro de tierra de tono cálido", 1600, 1067, "Nafal Haldis / Pexels"),
   pilotesCover: img("pilotes-cover.webp", "Casa de concreto sobre pilotes en un paisaje rocoso y verde", 1360, 1600, "Maverick Frame / Pexels"),
   pilotesAcceso: img("pilotes-acceso.webp", "Casa escalonada en varios niveles con acceso vehicular", 1067, 1600, "Alina Scheck / Pexels"),
   galeriaInterior: img("galeria-interior.webp", "Interior de concreto aparente con luz cenital", 1200, 1600, "Kirill / Pexels"),
   patioCover: img("patio-cover.webp", "Edificios de concreto bajo un cielo despejado", 1067, 1600, "Peter Mollner / Pexels"),
-  patioBlanco: img("patio-blanco.webp", "Edificio blanco contra cielo azul", 1067, 1600, "Victor / Pexels"),
+  patioBlanco: img("patio-blanco.webp", "Edificio blanco bajo un cielo azul", 1067, 1600, "Victor / Pexels"),
   patioVolumen: img("patio-volumen.webp", "Volúmenes escalonados de concreto gris", 1263, 1600, "Simone Hutsch / Pexels"),
-  pabellonCover: img("pabellon-cover.webp", "Voladizo de concreto contra un cielo claro", 1600, 1067, "Lukas S / Pexels"),
+  pabellonCover: img("pabellon-cover.webp", "Voladizo de concreto sobre un cielo claro", 1600, 1067, "Lukas S / Pexels"),
   pabellonEscalera: img("pabellon-escalera.webp", "Escalera de concreto blanco junto a un muro", 1600, 1071, "Rubén García / Pexels"),
   pabellonMuro: img("pabellon-muro.webp", "Luz suave sobre un muro blanco", 1067, 1600, "H&CO / Pexels"),
   sombraLineas: img("sombra-lineas.webp", "Sombras lineales proyectadas sobre un muro", 1600, 1200, "Junion / Pexels"),
-  barroCover: img("barro-cover.webp", "Edificio de tierra color terracota contra cielo azul", 1067, 1600, "Mathieu Gauzy / Pexels"),
+  barroCover: img("barro-cover.webp", "Edificio de tierra color terracota bajo un cielo azul", 1067, 1600, "Mathieu Gauzy / Pexels"),
   barroPuertas: img("barro-puertas.webp", "Construcción de tierra con puertas azules", 1600, 1067, "Baptiste Riethmann / Pexels"),
   galeriaSenal: img("galeria-senal.webp", "Muro de concreto con señalética", 1600, 1096, "Dorsa Masghati / Pexels"),
   pasilloSombra: img("pasillo-sombra.webp", "Pasillo de concreto con columnas y sombras largas", 1600, 1067, "İrfan Simsar / Pexels"),
@@ -90,7 +90,7 @@ const projects: Project[] = [
     summary: "Una casa baja que se abre al prado y deja que el horizonte haga de fachada.",
     body: [
       "La casa se tiende sobre el terreno en una sola planta. Un muro de piedra local ordena el acceso y protege del viento; del otro lado, todo se abre hacia el paisaje.",
-      "Los espacios de día miran al poniente y se protegen con un alero profundo. La luz entra rasante en invierno y se queda afuera en verano. [DATO: confirmar estrategia bioclimática con el cliente]",
+      "Los espacios de día miran al sur y se protegen con un alero profundo. La luz entra rasante en invierno y se queda afuera en verano. [DATO: confirmar estrategia bioclimática con el cliente]",
     ],
     cover: images.miradorCover,
     gallery: [images.miradorCampo, images.luzConcreto, images.muroCactus],
@@ -124,7 +124,7 @@ const projects: Project[] = [
     summary: "Vivienda alrededor de un vacío común donde la sombra es el material principal.",
     body: [
       "Los departamentos se organizan en torno a un patio que ventila, da sombra y reúne. Las circulaciones abiertas convierten cada recorrido en un encuentro.",
-      "Volúmenes escalonados reducen la escala hacia la calle y generan terrazas en cada nivel.",
+      "Los volúmenes escalonados reducen la escala hacia la calle y generan terrazas en cada nivel.",
     ],
     cover: images.patioCover,
     gallery: [images.patioBlanco, images.patioVolumen, images.pasilloSombra],
@@ -158,7 +158,7 @@ const projects: Project[] = [
     summary: "Muros gruesos de tierra que guardan el fresco y hablan el idioma del lugar.",
     body: [
       "La casa recupera técnicas de construcción con tierra y las lleva a una geometría contemporánea. Los muros de gran espesor mantienen una temperatura estable todo el día.",
-      "El color viene del propio suelo del sitio. Nada se pinta, todo se revela.",
+      "El color viene del propio suelo del sitio. Los muros no se pintan: muestran la tierra tal cual.",
     ],
     cover: images.barroCover,
     gallery: [images.barroPuertas, images.muroCactus, images.interiorNicho],
@@ -185,7 +185,7 @@ const projects: Project[] = [
 /* ------------------------------ Sitio ------------------------------ */
 export const site = {
   meta: {
-    title: "[DATO] Arquitectura | Estudio de arquitectura",
+    title: "[DATO] arquitectura | Estudio de arquitectura e interiores",
     description:
       "Estudio de arquitectura y diseño de interiores. Casas, vivienda colectiva y espacios culturales pensados desde el lugar.",
     url: "https://[DATO].com",
@@ -223,7 +223,7 @@ export const site = {
   nav: [
     { label: "Obra", href: "/#obra" },
     { label: "Estudio", href: "/#estudio" },
-    { label: "Proceso", href: "/#proceso" },
+    { label: "Servicios", href: "/#proceso" },
     { label: "Contacto", href: "/#contacto" },
   ],
 
@@ -232,7 +232,7 @@ export const site = {
     title: ["Arquitectura que", "*escucha* al lugar"],
     lead: "Diseñamos casas y espacios que nacen del sitio, de su luz y de quienes los van a habitar.",
     location: "[DATO], Sonora, México",
-    scrollLabel: "Desplaza",
+    scrollLabel: "Conoce el estudio",
     image: images.heroLadera,
   },
 
@@ -247,7 +247,7 @@ export const site = {
     image: images.muroCactus,
     facts: [
       { label: "Proyectos construidos", value: "[DATO]" },
-      { label: "Años de práctica", value: "[DATO]" },
+      { label: "Años de experiencia", value: "[DATO]" },
       { label: "Sede", value: "[DATO]" },
     ],
   },
@@ -258,7 +258,7 @@ export const site = {
     cta: "Ver proyecto",
   },
 
-  marquee: ["Vivienda", "Interiores", "Espacio público", "Paisaje", "Hospitalidad"],
+  marquee: ["Vivienda", "Interiores", "Espacio público", "Paisaje", "Hotelería"],
 
   services: {
     label: "Servicios",
@@ -266,19 +266,19 @@ export const site = {
     items: [
       {
         title: "Arquitectura",
-        text: "Proyecto arquitectónico completo para vivienda, hospitalidad y espacios culturales.",
+        text: "Proyecto arquitectónico completo para vivienda, hotelería y espacios culturales.",
       },
       {
         title: "Interiores",
         text: "Diseño de interiores, mobiliario a medida y selección de materiales.",
       },
       {
-        title: "Paisaje",
+        title: "Paisajismo",
         text: "Integración del proyecto con el terreno, la vegetación local y el agua.",
       },
       {
         title: "Dirección de obra",
-        text: "Supervisión en sitio para que lo construido sea fiel a lo diseñado.",
+        text: "Supervisión en obra para que lo construido sea fiel a lo diseñado.",
       },
     ],
   },
@@ -297,7 +297,7 @@ export const site = {
   featured: {
     label: "Caso destacado",
     slug: "casa-pilotes",
-    intro: "Un recorrido por la casa que decidió no tocar la roca.",
+    intro: "Un recorrido por la casa que decidió no alterar la roca.",
   },
 
   studio: {
@@ -307,7 +307,7 @@ export const site = {
     image: images.maquetaBlanca,
     secondaryImage: images.maquetaNoche,
     team: [
-      { name: "[DATO] Nombre", role: "Fundador, arquitecto" },
+      { name: "[DATO] Nombre", role: "Fundador, arquitectura" },
       { name: "[DATO] Nombre", role: "Socia, interiorismo" },
       { name: "[DATO] Nombre", role: "Proyecto ejecutivo" },
       { name: "[DATO] Nombre", role: "Dirección de obra" },
@@ -320,7 +320,7 @@ export const site = {
       { outlet: "[DATO] Publicación", title: "[DATO] Título del artículo o premio", year: "[DATO]", href: "#" },
       { outlet: "[DATO] Publicación", title: "[DATO] Título del artículo o premio", year: "[DATO]", href: "#" },
       { outlet: "[DATO] Premio", title: "[DATO] Categoría o mención", year: "[DATO]", href: "#" },
-      { outlet: "[DATO] Bienal", title: "[DATO] Selección o exhibición", year: "[DATO]", href: "#" },
+      { outlet: "[DATO] Bienal", title: "[DATO] Selección o exposición", year: "[DATO]", href: "#" },
     ],
   },
 
@@ -345,7 +345,7 @@ export const site = {
   footer: {
     year: "2026",
     legal: "Todos los derechos reservados.",
-    credit: "Sitio por Somi City",
+    credit: "Diseño web por Somi City",
     creditHref: "https://somi.city",
   },
 

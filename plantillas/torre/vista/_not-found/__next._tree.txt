@@ -1,5 +1,5 @@
-:HL["/plantillas/torre/_next/static/chunks/445fkahdbcoje.css","style"]
+:HL["/plantillas/torre/_next/static/chunks/2-j-3k91cqf5r.css","style"]
 :HL["https://use.typekit.net/yxy1zur.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"LZMYvsrvyQCX368C_u2cs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wGqvg0F1_ip1bwdNoQKb5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

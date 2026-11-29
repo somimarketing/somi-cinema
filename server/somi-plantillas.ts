@@ -399,7 +399,7 @@ ${links(p)}
 <a class="pill quiero" href="${quiero(first)}">Comprar<span class="sr"> ${esc(first.nombre)}</span></a></div></div>
 <nav class="indice" aria-label="Elegir plantilla en la rueda"><ol>${list.map((p, i) =>
   `<li><button type="button" aria-current="${i === 0 ? "true" : "false"}">${esc(p.nombre)}</button></li>`).join("")}</ol></nav>
-<p class="pista" aria-hidden="true">Gira con la rueda del ratón o las flechas. Abajo están todas.</p>
+<p class="pista" aria-hidden="true">Gira con la rueda del mouse o con las flechas. Abajo están todas.</p>
 </section>
 <section class="todas" id="todas" aria-labelledby="todas-t" tabindex="-1">
 <h2 id="todas-t">Todas las plantillas</h2>
@@ -440,7 +440,7 @@ const NOT_FOUND = `<!doctype html><html lang="es"><head><meta charset="utf-8"><m
 background:#f7f6f2;color:#1c1c1c;font:15px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center}h1{margin:0;font-size:32px;font-weight:300;letter-spacing:-.02em}
 p{margin:0;color:#6b6b6b}a{justify-self:center;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:9999px;
 background:#1c1c1c;color:#fff;font-weight:600;text-decoration:none}a:focus-visible{outline:2px solid #c8371f;outline-offset:3px}</style></head>
-<body><h1>No encontramos esta página</h1><p>Puede que el enlace esté mal escrito o que la plantilla ya no esté.</p>
+<body><h1>No encontramos esta página</h1><p>Puede que el enlace esté mal escrito o que la plantilla ya no exista.</p>
 <a href="/plantillas">Ver las plantillas</a></body></html>`;
 
 // ---- the handler ----

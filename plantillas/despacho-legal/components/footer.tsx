@@ -44,7 +44,7 @@ export default function Footer() {
       </div>
       <div className="gx">
         <div className="mt-[18vh] grid grid-cols-1 gap-2 border-t border-paper/20 py-[14px] t-small text-paper/55 md:grid-cols-12 md:gap-x-[10px]">
-          <p className="md:col-span-4">©{site.footer.year} {site.brand.name}. {site.footer.rights}</p>
+          <p className="md:col-span-4">© {site.footer.year} {site.brand.name}. {site.footer.rights}</p>
           <p className="md:col-span-8">
             {site.footer.legal.map((l) => <Link key={l.href} href={l.href} className="u-link-in hover:text-paper">{l.label}</Link>)}
           </p>

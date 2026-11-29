@@ -72,7 +72,7 @@ export default function Header() {
         }`}
         aria-hidden={!open}
       >
-        <nav aria-label="Móvil" className="wrap pb-14">
+        <nav aria-label="Menú" className="wrap pb-14">
           <ul className="flex flex-col gap-2">
             {site.nav.map((item, i) => (
               <li

@@ -24,7 +24,7 @@ const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 // One short category per site, for the chip and the hero's meta row.
 const CATEGORIA: Record<string, string> = {
-  "arquitectura-studio": "Arquitectura", "despacho-legal": "Despacho legal", "altiva-corporativa": "Corporativo",
+  "arquitectura-studio": "Arquitectura e interiores", "despacho-legal": "Despacho legal", "altiva-corporativa": "Corporativo",
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
 };
 
@@ -431,7 +431,7 @@ ${medida.length ? `<section class="g-sec g-medida" data-grupo aria-labelledby="g
 <button class="g-up" type="button" aria-label="Volver arriba">${ARRIBA}</button>`;
   return shell({
     intro: true,
-    title: "SOMI XL", description: "Plantillas web, imágenes y video con IA, y tu proyecto cotizado. Elige por dónde empezar.",
+    title: "SOMI XL", description: "Plantillas web, imágenes y video con IA, y cotizaciones a la medida. Elige por dónde empezar.",
     css: CSS,
     top: `<form class="g-search" role="search" action="/plantillas"><label class="sr" for="g-q">Busca una plantilla</label>${BUSCAR}`
       + `<input id="g-q" name="q" type="search" placeholder="Busca una plantilla" autocomplete="off"></form>`
