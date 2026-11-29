@@ -115,7 +115,10 @@ ${s.medida ? `<p class="g-linea">${esc(s.linea)}</p><a class="g-link" href="/cot
 
 const CSS = `
 :root,:root[data-theme="dark"]{color-scheme:light;--bg:#efeee9;--raised:#ffffff;--quiet:#f7f6f2;--fg:#1c1c1c;--dim:#6b6b6b;--line:#e0ded7;
-  --field:#ffffff;--field-line:#dcd9d1;--primary:#1c1c1c;--on-primary:#ffffff;--focus:#c8371f;--shadow:28 28 28}
+  --field:#ffffff;--field-line:#dcd9d1;--primary:#1c1c1c;--on-primary:#ffffff;--focus:#c8371f;--shadow:28 28 28;
+  --btn-line:1px solid #1c1c1c;--btn-hover:#e2e0da}
+/* buttons in Awwwards' two colours (owner's ask, 29 Nov 2026): the dark one is a solid fill, every light one is the page
+   colour with a thin dark outline and no shadow, and a step darker under the pointer (the search's fill) */
 .g-up,.g-sec,.g-hero{scroll-margin-top:24px}
 /* top bar */
 .top{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:20px;padding:18px 32px 0}
@@ -124,7 +127,7 @@ const CSS = `
    no shadow, the icon and placeholder in the text colour */
 .g-search .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--fg);pointer-events:none}
 .g-search input{width:100%;height:44px;padding:0 18px 0 44px;border:1px solid transparent;border-radius:9999px;background:#e2e0da;
-  font:inherit;font-size:14px;color:var(--fg);outline:none;transition:background-color 150ms ease}
+  font:inherit;font-size:14px;color:var(--fg);outline:none;-webkit-appearance:none;appearance:none;transition:background-color 150ms ease}
 .g-search input::placeholder{color:var(--fg);opacity:1}
 @media (hover:hover){.g-search input:hover{background:#dbd9d2}}
 .g-search input:focus-visible{border-color:var(--fg);outline:2px solid var(--focus);outline-offset:2px}
@@ -147,8 +150,9 @@ const CSS = `
 .g-pop .ic{width:16px;height:16px;color:var(--dim)}
 /* the round menu button and its panel, on a narrow screen */
 .g-menu{display:none}
-.g-menu summary{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;background:var(--raised);color:var(--fg);
-  list-style:none;cursor:pointer;box-shadow:0 1px 2px rgb(28 28 28 / .05)}
+.g-menu summary{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;background:var(--bg);color:var(--fg);
+  list-style:none;cursor:pointer;border:var(--btn-line);transition:background 160ms ease}
+@media (hover:hover){.g-menu summary:hover{background:var(--btn-hover)}}
 .g-menu summary::-webkit-details-marker{display:none}
 .g-menu summary .ic{width:20px;height:20px;display:block}
 .g-menu .g-x{display:none}
@@ -189,8 +193,9 @@ const CSS = `
 @keyframes g-llena{to{transform:scaleX(1)}}
 .g-cuenta{min-width:5.2em;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
 .g-cuenta b{font-weight:600;color:var(--fg)}
-.g-sig{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9999px;background:var(--raised);color:var(--fg);
-  cursor:pointer;box-shadow:0 1px 2px rgb(28 28 28 / .05)}
+.g-sig{display:grid;place-items:center;width:44px;height:44px;border:var(--btn-line);border-radius:9999px;background:var(--bg);color:var(--fg);
+  cursor:pointer;transition:background 160ms ease}
+@media (hover:hover){.g-sig:hover{background:var(--btn-hover)}}
 .g-sig .ic{width:17px;height:17px;display:block;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
 @media (hover:hover){.g-sig:hover .ic{transform:translateX(2px)}}
 .g-sig:active{transform:scale(.96)}
@@ -220,10 +225,10 @@ const CSS = `
 @keyframes g-pasa{0%,14%{background-position:0 0}100%{background-position:0 20%}}
 @keyframes g-scroll{from{background-position:0 0}to{background-position:0 100%}}
 .g-actions{display:flex;gap:10px;justify-content:center;margin-top:24px}
-.g-pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid var(--field-line);
-  background:var(--raised);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;
+.g-pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:var(--btn-line);
+  background:var(--bg);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;
   transition:background 160ms cubic-bezier(.23,1,.32,1),transform 90ms cubic-bezier(.23,1,.32,1)}
-.g-pill:hover{background:var(--quiet)}
+.g-pill:hover{background:var(--btn-hover)}
 .g-pill:active{transform:scale(.97)}
 .g-pill.dark{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .g-pill.dark:hover{background:#333333}
@@ -273,8 +278,8 @@ const CSS = `
 .g-band p{margin:18px auto 0;color:var(--dim);max-width:44ch}
 .g-band .g-pill{margin-top:30px}
 footer{background:var(--raised);padding-top:0}
-.g-up{position:fixed;left:22px;bottom:22px;z-index:49;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:10px;
-  background:var(--raised);color:var(--fg);cursor:pointer;box-shadow:0 6px 20px -8px rgb(28 28 28 / .3);opacity:0;pointer-events:none;
+.g-up{position:fixed;left:22px;bottom:22px;z-index:49;display:grid;place-items:center;width:46px;height:46px;border:var(--btn-line);border-radius:10px;
+  background:var(--bg);color:var(--fg);cursor:pointer;opacity:0;pointer-events:none;
   transition:opacity 200ms ease}
 .g-up.on{opacity:1;pointer-events:auto}
 @media (max-width:1100px){.top{position:relative}.g-links{display:none}.g-menu{display:block}.g-nav{gap:10px}}
