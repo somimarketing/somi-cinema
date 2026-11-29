@@ -316,6 +316,32 @@ Every app stays reachable: `#/app/<id>`, the full store at `#/apps` (linked from
 Generar and Modelos), and upstream's Explore at `#/explore`. The section copy is
 Spanish whatever the language picker says; the rest of the studio still follows it.
 
+### The front door
+
+**xl.somi.city leads with what Somi sells, not with the sign-in.** Decided by the
+owner on 29 Nov. A signed-out visitor at `/` sees "¿Qué te trae por aquí hoy?" and
+five cards on a turning ring: Páginas web, Generar imágenes, Generar videos,
+Cotizar mi proyecto, Contenido. The code is in
+[`server/somi-puerta.ts`](server/somi-puerta.ts).
+
+- **Páginas web** opens the public template showcase at `/plantillas`.
+- **Generar** opens the same sign-in card as before, now at `/entrar`. After
+  sign-in it lands on Create Image or H3 Video. Only those two destinations
+  exist, so nothing a visitor types can become a redirect.
+- **Cotizar** is a public form. Each request is one line in
+  `cotizaciones.jsonl` on the web volume, with no IP address. Admins read them
+  in the studio at `#/cotizaciones`.
+- **Contenido** goes to somi.city.
+
+Public routes all follow the pattern PR #4 set: one handler per module, called
+right after the cross-site check and before accounts. Signed in, `/` is still
+the studio. A pod behind its passcode is unchanged.
+
+The ring is our own plain JS, after the "Warp Carousel" reference (MIT). The
+showcase drum is after CrafterUI's "Works Wheel" (MIT, notice kept where
+geometry was ported). Card art uses the signature palette only, with no
+numbers on the cards.
+
 ### Rules that do not bend
 
 - Never damage the existing ComfyUI installation on the workstation. SOMI XL
