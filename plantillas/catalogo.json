@@ -45,8 +45,8 @@
   },
   {
     "slug": "torre",
-    "nombre": "Torre corporativa",
-    "linea": "oficinas clase A",
-    "tipo": "HTML"
+    "nombre": "Torre corporativa · oficinas clase A",
+    "linea": "Sitio para desarrollos de oficinas corporativas clase A, con torres, plantas disponibles, ubicación y una hélice en 3D.",
+    "tipo": "Next.js"
   }
 ]
