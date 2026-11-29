@@ -64,10 +64,11 @@ export const images = {
 } satisfies Record<string, Photo>;
 
 /* WhatsApp: número en formato internacional sin signos ni espacios,
-   por ejemplo 5216221234567. Mientras diga [DATO], los botones abren
-   WhatsApp sin destinatario. */
+   por ejemplo 5216221234567. Vacío, los botones abren WhatsApp sin
+   destinatario. En la vista de muestra cada [DATO] lleva un valor de ejemplo
+   ficticio, marcado "// [DATO] ejemplo". */
 const whatsapp = {
-  number: "[DATO]",
+  number: "", // [DATO] ejemplo: vacío a propósito
   defaultMessage: "Hola, me gustaría agendar una valoración.",
 };
 
@@ -77,9 +78,9 @@ const site = {
     descriptor: "Clínica dental y estética",
     tagline: "Odontología estética y cuidado de la piel",
     description:
-      "Clínica de odontología estética y cuidado facial en [DATO]. Valoración sin prisa, opciones explicadas con claridad y citas por WhatsApp.",
-    url: "[DATO]",
-    city: "[DATO] Ciudad, Estado",
+      "Clínica de odontología estética y cuidado facial en ciudad de ejemplo. Valoración sin prisa, opciones explicadas con claridad y citas por WhatsApp.", // [DATO] ejemplo
+    url: "https://nacar.example", // [DATO] ejemplo
+    city: "Ciudad de ejemplo, Jalisco", // [DATO] ejemplo
   },
 
   theme: {
@@ -117,14 +118,14 @@ const site = {
     lineOne: "Una sonrisa",
     lineTwo: "que se siente",
     accentWord: "tuya.",
-    intro: "Odontología estética y cuidado de la piel en [DATO] Ciudad. Sin prisa, sin letra chica, con todo explicado antes de empezar.",
+    intro: "Odontología estética y cuidado de la piel en ciudad de ejemplo. Sin prisa, sin letra chica, con todo explicado antes de empezar.", // [DATO] ejemplo
     cta: "Agendar valoración",
     secondary: "Ver tratamientos",
     image: images.heroSmile,
     caption: "Valoración con cita previa",
     overlayTitle: "Odontología estética y cuidado de la piel,",
     overlayAccent: "en un solo lugar.",
-    overlayNote: "[DATO] Ciudad, Estado · Atención con cita",
+    overlayNote: "Ciudad de ejemplo, Jalisco · Atención con cita", // [DATO] ejemplo
     scrollHint: "Desliza",
   },
 
@@ -189,14 +190,14 @@ const site = {
         name: "Tratamientos faciales",
         group: "skin",
         summary: "Protocolos de limpieza, hidratación y luminosidad para tu piel.",
-        detail: "Revisamos tu tipo de piel y tu rutina antes de recomendar un protocolo. [DATO] Lista de tratamientos faciales que ofrece la clínica.",
+        detail: "Revisamos tu tipo de piel y tu rutina antes de recomendar un protocolo: limpieza profunda, hidratación, exfoliación suave y luz LED.", // [DATO] ejemplo
         image: images.facialBrush,
       },
       {
         name: "Cuidado de la piel",
         group: "skin",
         summary: "Una rutina hecha para ti, con seguimiento profesional.",
-        detail: "Te ayudamos a ordenar tu rutina con productos y hábitos adecuados para tu piel. [DATO] Productos o marcas que maneja la clínica.",
+        detail: "Te ayudamos a ordenar tu rutina con productos y hábitos adecuados para tu piel, con dermocosméticos que encuentras en farmacia.", // [DATO] ejemplo
         image: images.facialStone,
       },
     ],
@@ -229,7 +230,7 @@ const site = {
         image: images.followUp,
       },
     ],
-    duration: "[DATO] Duración aproximada de la valoración",
+    duration: "La valoración dura unos 45 minutos", // [DATO] ejemplo
   },
 
   clinic: {
@@ -239,13 +240,13 @@ const site = {
     text: "Luz natural, materiales cálidos y silencio. Pensamos cada espacio para que una cita con el dentista se sienta como una pausa en tu día.",
     gallery: [images.roomArch, images.chair, images.vaseRing, images.stoneLight],
     facts: [
-      { label: "Dirección", value: "[DATO] Calle, número, colonia" },
-      { label: "Horario", value: "[DATO] Lunes a viernes, horario" },
-      { label: "Estacionamiento", value: "[DATO]" },
-      { label: "Formas de pago", value: "[DATO]" },
+      { label: "Dirección", value: "Calle de ejemplo 123, colonia Centro" }, // [DATO] ejemplo
+      { label: "Horario", value: "Lunes a viernes de 9:00 a 19:00, sábado de 9:00 a 14:00" }, // [DATO] ejemplo
+      { label: "Estacionamiento", value: "Sí, frente a la clínica" }, // [DATO] ejemplo
+      { label: "Formas de pago", value: "Efectivo, tarjeta y transferencia" }, // [DATO] ejemplo
     ],
     mapLabel: "Abrir en Google Maps",
-    mapUrl: "[DATO]",
+    mapUrl: "#clinica", // [DATO] ejemplo: enlace a Google Maps
   },
 
   team: {
@@ -253,18 +254,18 @@ const site = {
     title: "Quién te atiende",
     intro: "Especialistas que te explican lo que ven y te dicen lo que no hace falta hacer.",
     members: [
-      { name: "[DATO] Nombre del especialista", role: "[DATO] Especialidad", license: "Cédula profesional [DATO]", image: images.doctorOne },
-      { name: "[DATO] Nombre del especialista", role: "[DATO] Especialidad", license: "Cédula profesional [DATO]", image: images.doctorTwo },
-      { name: "[DATO] Nombre del especialista", role: "[DATO] Especialidad", license: "Cédula profesional [DATO]", image: images.doctorThree },
+      { name: "Dra. Sofía Garza", role: "Odontología estética", license: "Cédula profesional: ejemplo", image: images.doctorOne }, // [DATO] ejemplo
+      { name: "Dra. Paula Méndez", role: "Ortodoncia", license: "Cédula profesional: ejemplo", image: images.doctorTwo }, // [DATO] ejemplo
+      { name: "Dr. Andrés Villalobos", role: "Implantes y rehabilitación", license: "Cédula profesional: ejemplo", image: images.doctorThree }, // [DATO] ejemplo
     ],
     note: "Fotos de referencia. Sustitúyelas por retratos reales del equipo.",
   },
 
   testimonial: {
     label: "Pacientes",
-    quote: "[DATO] Testimonio real de un paciente, con su autorización por escrito.",
-    author: "[DATO] Nombre o iniciales",
-    detail: "[DATO] Tratamiento",
+    quote: "Llegué con miedo y salí con un plan claro, por escrito y sin presión. Me explicaron todo dos veces.", // [DATO] ejemplo: testimonio real, con autorización por escrito
+    author: "Paciente de ejemplo", // [DATO] ejemplo
+    detail: "Testimonio de muestra", // [DATO] ejemplo
     image: images.archShadow,
   },
 
@@ -274,7 +275,7 @@ const site = {
     items: [
       {
         q: "¿Cuánto cuesta la valoración?",
-        a: "[DATO] Costo de la valoración y si se descuenta del tratamiento.",
+        a: "La valoración cuesta $500 MXN y se descuenta de tu tratamiento si decides empezar con nosotros.", // [DATO] ejemplo
       },
       {
         q: "¿Cómo agendo?",
@@ -286,7 +287,7 @@ const site = {
       },
       {
         q: "¿Aceptan seguros o meses sin intereses?",
-        a: "[DATO] Seguros, bancos y planes de pago que acepta la clínica.",
+        a: "Aceptamos tarjetas de crédito y débito, y meses sin intereses con bancos participantes. Por ahora no trabajamos con seguros de gastos médicos.", // [DATO] ejemplo
       },
       {
         q: "Me da miedo el dentista. ¿Qué hago?",
@@ -294,7 +295,7 @@ const site = {
       },
       {
         q: "¿Atienden a niños?",
-        a: "[DATO] Edades que atiende la clínica.",
+        a: "Atendemos a partir de los 12 años. Para niños más pequeños te recomendamos a un odontopediatra.", // [DATO] ejemplo
       },
     ],
   },
@@ -305,18 +306,18 @@ const site = {
     text: "Cuéntanos qué te gustaría cambiar. Te respondemos con horarios y lo que necesitas saber antes de venir.",
     cta: "Escribir por WhatsApp",
     image: images.gardenStone,
-    hours: "[DATO] Horario de atención por WhatsApp",
+    hours: "Respondemos por WhatsApp de lunes a sábado, de 9:00 a 19:00", // [DATO] ejemplo
   },
 
   footer: {
     contact: [
-      { label: "WhatsApp", value: "[DATO] +52 000 000 0000" },
-      { label: "Correo", value: "[DATO] hola@clinica.mx" },
-      { label: "Instagram", value: "[DATO] @clinica", href: "[DATO]" },
+      { label: "WhatsApp", value: "+52 55 0000 0000" }, // [DATO] ejemplo
+      { label: "Correo", value: "hola@nacar.example" }, // [DATO] ejemplo
+      { label: "Instagram", value: "@nacar.ejemplo", href: "#" }, // [DATO] ejemplo
     ],
     legal: {
-      sanitaryLead: "Responsable sanitario: [DATO] Nombre, cédula profesional [DATO]",
-      adNotice: "Aviso de publicidad COFEPRIS: [DATO]",
+      sanitaryLead: "Responsable sanitario: Dra. Sofía Garza, cédula profesional: ejemplo", // [DATO] ejemplo
+      adNotice: "Aviso de publicidad COFEPRIS: ejemplo", // [DATO] ejemplo
       disclaimer: "La información de este sitio es orientativa y no sustituye una valoración profesional. Los resultados varían en cada paciente.",
       privacyLabel: "Aviso de privacidad",
       privacyHref: `${base}/aviso-de-privacidad`,
@@ -327,12 +328,12 @@ const site = {
 
   privacy: {
     title: "Aviso de privacidad",
-    updated: "Última actualización: [DATO]",
+    updated: "Última actualización: noviembre de 2026", // [DATO] ejemplo
     body: [
-      "[DATO] Nombre legal del responsable, con domicilio en [DATO], es responsable del tratamiento de tus datos personales.",
-      "[DATO] Finalidades del tratamiento: agendar citas, dar seguimiento clínico y responder tus mensajes.",
-      "[DATO] Datos que se recaban, incluidos datos sensibles de salud, y cómo se protegen.",
-      "[DATO] Cómo ejercer tus derechos ARCO y revocar tu consentimiento.",
+      "Nácar, clínica de ejemplo con domicilio en Calle de ejemplo 123, colonia Centro, ciudad de ejemplo, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
+      "Usamos tus datos para agendar citas, dar seguimiento clínico y responder tus mensajes.", // [DATO] ejemplo
+      "Recabamos tu nombre y tu teléfono y, cuando tu atención lo requiere, datos sensibles de salud. Solo los consulta el personal que te atiende.", // [DATO] ejemplo
+      "Para ejercer tus derechos ARCO o revocar tu consentimiento, escríbenos a hola@nacar.example.", // [DATO] ejemplo
     ],
     back: "Volver al inicio",
   },

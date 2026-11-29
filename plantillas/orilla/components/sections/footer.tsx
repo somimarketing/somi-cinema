@@ -6,7 +6,7 @@ import { waLink } from "@/lib/whatsapp";
 export default function Footer() {
   const f = site.footer;
   const c = site.contact;
-  const ig = c.instagram.includes("[DATO]") ? "#" : `https://instagram.com/${c.instagram.replace("@", "")}`;
+  const ig = /\[DATO\]|ejemplo/.test(c.instagram) ? "#" : `https://instagram.com/${c.instagram.replace("@", "")}`;
   return (
     <footer id="pie" data-nav="dark" className="relative h-[100svh] min-h-[620px]" style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}>
       <div className="fixed bottom-0 left-0 flex h-[100svh] min-h-[620px] w-full flex-col overflow-hidden bg-sea-deep text-foam">

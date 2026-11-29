@@ -135,7 +135,7 @@ export default function Reserve() {
                 <span key={l} className="block">{l}</span>
               ))}
             </address>
-            <a href={contact.mapsUrl} target="_blank" rel="noreferrer" className="link-draw mt-3 inline-block text-salt/80">Abrir en mapas ↗</a>
+            <a href={contact.mapsUrl} {...(contact.mapsUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="link-draw mt-3 inline-block text-salt/80">Abrir en mapas ↗</a>
           </div>
           <div className="grid gap-1.5">
             <p className="label mb-3 text-tide">Contacto</p>

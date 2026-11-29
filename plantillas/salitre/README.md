@@ -21,6 +21,10 @@ npm run build
 ```
 Capturas de QA: `python3 scripts/shoot.py http://localhost:3410 previews/final`
 
+## Datos de ejemplo
+
+Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: los precios de la carta, el horario, la dirección, el teléfono (55 0000 0000), el correo, Instagram, el enlace a mapas, el número de WhatsApp (vacío: el botón abre WhatsApp para elegir contacto), la capacidad, la terraza, el estacionamiento, la historia y el nombre del chef, los grupos y los enlaces a la carta en PDF y al aviso de privacidad. Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+
 ## Fuente de la vista
 
 La vista de muestra usa el kit de Adobe Fonts `yxy1zur`. Ese kit está a nombre de la cuenta de Santy y su licencia cubre solo sus dominios autorizados: no viene con la compra. Antes de publicar, pon tu propio kit en `content/site.config.ts > fonts.stylesheets`, o quita el kit y deja que entren Inter Tight e Instrument Sans de Google Fonts, que ya están en esa lista.

@@ -4,7 +4,8 @@
  * Todo el contenido del sitio vive aquí: textos, imágenes, colores,
  * tipografías, enlaces, carta y reservaciones.
  * Para convertir la plantilla en el sitio de un cliente, edita solo
- * este archivo. Busca "[DATO]" para encontrar cada dato pendiente.
+ * este archivo. Busca "[DATO]" para encontrar cada dato pendiente. En la vista de
+ * muestra cada uno lleva un valor de ejemplo ficticio, marcado "// [DATO] ejemplo".
  *
  * "Salitre" es un nombre de muestra para la plantilla. Cámbialo en
  * brand.name por el nombre real del restaurante.
@@ -72,14 +73,12 @@ export type Dish = {
 
 export type MenuSection = { id: string; title: string; dishes: Dish[] };
 
-const P = "[DATO]"; // precio pendiente
-
 export const site = {
   meta: {
     title: "Salitre · Cocina del mar",
     description: "Cocina del mar a la brasa, frente al agua. Reserva tu mesa.",
     locale: "es_MX",
-    url: "https://[DATO]",
+    url: "https://salitre.example", // [DATO] ejemplo
   },
 
   brand: {
@@ -126,19 +125,19 @@ export const site = {
 
   contact: {
     /** WhatsApp con lada, solo números. Ejemplo: 526221234567 */
-    whatsapp: "[DATO]",
-    phone: "[DATO] Teléfono",
-    email: "[DATO] Correo",
-    instagram: { label: "[DATO] @usuario", href: "https://instagram.com/" },
-    address: ["[DATO] Calle y número", "[DATO] Colonia, ciudad, estado"],
-    mapsUrl: "https://maps.google.com/?q=[DATO]",
+    whatsapp: "", // [DATO] ejemplo: vacío, el botón abre WhatsApp para elegir contacto
+    phone: "55 0000 0000", // [DATO] ejemplo
+    email: "reservas@salitre.example", // [DATO] ejemplo
+    instagram: { label: "@salitre.ejemplo", href: "#" }, // [DATO] ejemplo
+    address: ["Malecón de ejemplo 100", "Colonia Centro, ciudad de ejemplo, Sonora"], // [DATO] ejemplo
+    mapsUrl: "#lugar", // [DATO] ejemplo: enlace a Google Maps
     /** Zona horaria para el reloj de la portada. */
     timeZone: "America/Hermosillo",
     hours: [
-      { days: "Martes a jueves", time: "[DATO]" },
-      { days: "Viernes y sábado", time: "[DATO]" },
-      { days: "Domingo", time: "[DATO]" },
-      { days: "Lunes", time: "[DATO]" },
+      { days: "Martes a jueves", time: "13:00 a 22:00" }, // [DATO] ejemplo
+      { days: "Viernes y sábado", time: "13:00 a 23:30" }, // [DATO] ejemplo
+      { days: "Domingo", time: "13:00 a 19:00" }, // [DATO] ejemplo
+      { days: "Lunes", time: "Cerrado" }, // [DATO] ejemplo
     ],
   },
 
@@ -148,7 +147,7 @@ export const site = {
     lines: ["Del golfo", "a la mesa,"],
     linesEmphasis: "al caer el sol.",
     text: "Pescado entero, mezquite y la mesa frente al agua. Cocina del mar para quedarse hasta tarde.",
-    openNote: "Hoy abrimos a las [DATO]",
+    openNote: "Hoy abrimos a las 13:00", // [DATO] ejemplo
     cta: { label: "Reservar mesa", href: "#reservar" },
   },
 
@@ -176,44 +175,44 @@ export const site = {
     label: "La carta",
     title: "Lo que\nhay *hoy*",
     intro: "Carta de temporada. Cambia según lo que entregue el mar.",
-    footnote: "Carta de ejemplo para la plantilla. Platillos y precios en MXN: [DATO]",
-    pdf: { label: "Descargar carta completa", href: "#" /* [DATO] enlace al PDF */ },
+    footnote: "Carta de ejemplo para la plantilla. Platillos y precios en MXN.", // [DATO] ejemplo
+    pdf: { label: "Descargar carta completa", href: "#" }, // [DATO] ejemplo: enlace al PDF
     sections: [
       {
         id: "crudos",
         title: "Crudos",
         dishes: [
-          { name: "Aguachile verde", note: "Camarón, chiltepín, pepino y cebolla morada", price: P, image: images.aguachile },
-          { name: "Ostiones del día", note: "Limón, salsa de la casa y hielo", price: P, image: images.ostiones },
-          { name: "Ceviche de sierra", note: "Pepino, cilantro y tostada de maíz", price: P, image: images.ceviche },
-          { name: "Tiradito de callo", note: "Aceite de chile seco, sal de mar y cítricos", price: P, image: images.emplatado },
+          { name: "Aguachile verde", note: "Camarón, chiltepín, pepino y cebolla morada", price: "$245", image: images.aguachile }, // [DATO] ejemplo
+          { name: "Ostiones del día", note: "Limón, salsa de la casa y hielo", price: "$260", image: images.ostiones }, // [DATO] ejemplo
+          { name: "Ceviche de sierra", note: "Pepino, cilantro y tostada de maíz", price: "$210", image: images.ceviche }, // [DATO] ejemplo
+          { name: "Tiradito de callo", note: "Aceite de chile seco, sal de mar y cítricos", price: "$280", image: images.emplatado }, // [DATO] ejemplo
         ],
       },
       {
         id: "brasas",
         title: "Brasas",
         dishes: [
-          { name: "Pescado zarandeado", note: "Pieza entera al mezquite, para compartir", price: P, image: images.brasa },
-          { name: "Pulpo a la leña", note: "Salsa de chiles tatemados y hojas verdes", price: P, image: images.pulpo },
-          { name: "Filete del día", note: "Mantequilla de ajo negro y verduras asadas", price: P, image: images.pescado },
-          { name: "Camarón gigante", note: "Abierto a la mitad, ajo y perejil", price: P, image: images.chef },
+          { name: "Pescado zarandeado", note: "Pieza entera al mezquite, para compartir", price: "$590", image: images.brasa }, // [DATO] ejemplo
+          { name: "Pulpo a la leña", note: "Salsa de chiles tatemados y hojas verdes", price: "$420", image: images.pulpo }, // [DATO] ejemplo
+          { name: "Filete del día", note: "Mantequilla de ajo negro y verduras asadas", price: "$360", image: images.pescado }, // [DATO] ejemplo
+          { name: "Camarón gigante", note: "Abierto a la mitad, ajo y perejil", price: "$480", image: images.chef }, // [DATO] ejemplo
         ],
       },
       {
         id: "barra",
         title: "Barra",
         dishes: [
-          { name: "Coctel de la casa", note: "Bacanora, toronja y sal de chiltepín", price: P, image: images.coctel },
-          { name: "Vino blanco por copa", note: "Selección de la semana", price: P, image: images.velaCopas },
-          { name: "Cerveza artesanal", note: "Pregunta por la de temporada", price: P, image: images.terraza },
+          { name: "Coctel de la casa", note: "Bacanora, toronja y sal de chiltepín", price: "$175", image: images.coctel }, // [DATO] ejemplo
+          { name: "Vino blanco por copa", note: "Selección de la semana", price: "$150", image: images.velaCopas }, // [DATO] ejemplo
+          { name: "Cerveza artesanal", note: "Pregunta por la de temporada", price: "$95", image: images.terraza }, // [DATO] ejemplo
         ],
       },
       {
         id: "postres",
         title: "Postres",
         dishes: [
-          { name: "Postre de temporada", note: "[DATO] Descripción", price: P, image: images.velas },
-          { name: "Café de olla", note: "Canela y piloncillo", price: P, image: images.mesaNoche },
+          { name: "Postre de temporada", note: "Pregunta por el de la semana", price: "$140", image: images.velas }, // [DATO] ejemplo
+          { name: "Café de olla", note: "Canela y piloncillo", price: "$55", image: images.mesaNoche }, // [DATO] ejemplo
         ],
       },
     ] as MenuSection[],
@@ -224,12 +223,12 @@ export const site = {
     title: "Frente al *agua*",
     text: "Terraza abierta al mar, salón interior y una barra larga para la espera. Llega antes del atardecer.",
     hero: images.cerro,
-    caption: "[DATO] Ciudad, estado",
+    caption: "Ciudad de ejemplo, Sonora", // [DATO] ejemplo
     gallery: [images.terraza, images.playa, images.salon],
     facts: [
-      { label: "Capacidad", value: "[DATO] personas" },
-      { label: "Terraza", value: "[DATO]" },
-      { label: "Estacionamiento", value: "[DATO]" },
+      { label: "Capacidad", value: "80 personas" }, // [DATO] ejemplo
+      { label: "Terraza", value: "Frente al mar, 40 lugares" }, // [DATO] ejemplo
+      { label: "Estacionamiento", value: "Propio, sin costo" }, // [DATO] ejemplo
     ],
   },
 
@@ -238,9 +237,9 @@ export const site = {
     title: "Poca técnica a la vista.\n*Mucho oficio* detrás.",
     paragraphs: [
       "La cocina trabaja con producto entero, fuego vivo y recetas que se dejan cambiar por la temporada.",
-      "[DATO] Breve historia del chef o de la familia detrás del restaurante.",
+      "El zarandeado se hace como lo hacía la familia en la playa: pescado del día, leña de mezquite y paciencia.", // [DATO] ejemplo: historia del chef o de la familia
     ],
-    signature: "Chef [DATO] Nombre",
+    signature: "Chef Tomás Arce", // [DATO] ejemplo
     images: [images.chef, images.emplatado],
   },
 
@@ -254,12 +253,12 @@ export const site = {
     /** Cuántos días hacia adelante se pueden elegir. */
     daysAhead: 30,
     button: "Enviar por WhatsApp",
-    groups: "Eventos privados y grupos grandes: [DATO]",
+    groups: "Eventos privados y grupos grandes: escríbenos con una semana de anticipación.", // [DATO] ejemplo
   },
 
   footer: {
     note: "Hecho con Somi XL",
-    privacy: { label: "Aviso de privacidad", href: "#" /* [DATO] */ },
+    privacy: { label: "Aviso de privacidad", href: "#" }, // [DATO] ejemplo: enlace al aviso
     credits: "Fotos de referencia: Pexels",
   },
 };

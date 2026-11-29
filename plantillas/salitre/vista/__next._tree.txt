@@ -2,4 +2,4 @@
 :HL["https://use.typekit.net/yxy1zur.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..600&family=Instrument+Sans:wght@400..600&display=swap","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"VkaGpL66lUYvvKXuuOaMY","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"NtJdvyjIKjEA128fGf2O2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -4,6 +4,7 @@
  * Todo el texto, imágenes, colores, tipografías, enlaces y el guion del chat viven aquí.
  * Lo marcado como [DATO] debe reemplazarse con información real y verificable del cliente.
  * Nunca publiques precios, cifras, clientes, integraciones o testimonios que no estén confirmados.
+ * En la vista de muestra cada [DATO] lleva un valor de ejemplo ficticio, marcado "// [DATO] ejemplo".
  *
  * Énfasis tipográfico dentro de los textos:
  *   *texto*   → itálica con serifa (acento editorial)
@@ -31,19 +32,19 @@ const images = {
 const site = {
   brand: {
     // Nombre del producto o de la agencia que vende el agente.
-    name: "[DATO]",
+    name: "Velador", // [DATO] ejemplo: marca inventada para la vista
     tagline: "Agente de IA para WhatsApp y llamadas",
     description:
       "Un agente de IA que atiende WhatsApp y llamadas en nombre de tu negocio, a cualquier hora: responde dudas, agenda citas y toma pedidos.",
-    url: "https://[DATO]",
-    email: "[DATO]",
+    url: "https://velador.example", // [DATO] ejemplo
+    email: "hola@velador.example", // [DATO] ejemplo
     // Enlace directo para probar el agente, ej. https://wa.me/52XXXXXXXXXX?text=Hola
-    whatsappDemo: "https://wa.me/[DATO]",
+    whatsappDemo: "https://wa.me/?text=Hola", // [DATO] ejemplo: abre WhatsApp sin destinatario
     // Enlace para agendar llamada de venta (Calendly, Cal.com, formulario, etc.)
     booking: "#contacto",
-    instagram: "https://instagram.com/[DATO]",
+    instagram: "#", // [DATO] ejemplo: enlace a Instagram
     privacy: "#aviso-de-privacidad",
-    legal: "[DATO] Razón social",
+    legal: "Velador, marca de ejemplo", // [DATO] ejemplo: razón social
   },
 
   theme: {
@@ -181,7 +182,7 @@ const site = {
         image: images.hotel,
         chat: [
           { from: "cliente", text: "¿A qué hora es el check-in?", time: "02:47" },
-          { from: "agente", text: "El check-in es a partir de las [DATO]. ¿Te ayudo con algo para tu llegada?", time: "02:47" },
+          { from: "agente", text: "El check-in es a partir de las 15:00. ¿Te ayudo con algo para tu llegada?", time: "02:47" }, // [DATO] ejemplo
         ] as ChatLine[],
       },
     ],
@@ -194,7 +195,7 @@ const site = {
     // Transcripción de demostración (ilustrativa).
     transcript: [
       { from: "cliente", text: "Hola, quería saber si hoy abren hasta tarde." },
-      { from: "agente", text: "Hola, gracias por llamar. Hoy cerramos a las [DATO]. ¿Te gustaría apartar una mesa?" },
+      { from: "agente", text: "Hola, gracias por llamar. Hoy cerramos a las 11 de la noche. ¿Te gustaría apartar una mesa?" }, // [DATO] ejemplo
       { from: "cliente", text: "Sí, para dos a las ocho." },
       { from: "agente", text: "Perfecto, quedó para dos a las ocho. Te llega la confirmación por WhatsApp." },
     ] as { from: "cliente" | "agente"; text: string }[],
@@ -216,7 +217,7 @@ const site = {
       { title: "Lo conectamos a tus canales", text: "WhatsApp, teléfono, redes y las herramientas que ya usas para agendar o vender." },
       { title: "Lo revisas y mejora contigo", text: "Ves cada conversación desde un panel y ajustamos sus respuestas con el tiempo." },
     ],
-    note: "Tiempo estimado de puesta en marcha: [DATO]",
+    note: "Tiempo estimado de puesta en marcha: de 7 a 10 días hábiles", // [DATO] ejemplo
   },
 
   integrations: {
@@ -238,31 +239,31 @@ const site = {
     items: [
       {
         name: "Esencial",
-        price: "[DATO]",
+        price: "1,490", // [DATO] ejemplo
         for: "Para negocios que quieren dejar de perder mensajes.",
-        features: ["1 canal: WhatsApp", "[DATO] conversaciones al mes", "Respuestas con tu información", "Panel de conversaciones"],
+        features: ["1 canal: WhatsApp", "500 conversaciones al mes", "Respuestas con tu información", "Panel de conversaciones"], // [DATO] ejemplo
         cta: "Empezar",
         featured: false,
       },
       {
         name: "Profesional",
-        price: "[DATO]",
+        price: "2,990", // [DATO] ejemplo
         for: "Para equipos que agendan, venden y dan seguimiento.",
-        features: ["WhatsApp e Instagram", "[DATO] conversaciones al mes", "Agenda conectada a tu calendario", "Recordatorios automáticos", "Reporte mensual"],
+        features: ["WhatsApp e Instagram", "1,500 conversaciones al mes", "Agenda conectada a tu calendario", "Recordatorios automáticos", "Reporte mensual"], // [DATO] ejemplo
         cta: "Agendar demo",
         featured: true,
         badge: "Recomendado",
       },
       {
         name: "Voz",
-        price: "[DATO]",
+        price: "5,490", // [DATO] ejemplo
         for: "Para negocios donde el teléfono no deja de sonar.",
-        features: ["Todo lo de Profesional", "Agente de voz para llamadas", "[DATO] minutos al mes", "Transferencia a tu equipo"],
+        features: ["Todo lo de Profesional", "Agente de voz para llamadas", "300 minutos al mes", "Transferencia a tu equipo"], // [DATO] ejemplo
         cta: "Hablar con ventas",
         featured: false,
       },
     ],
-    footnote: "[DATO] Condiciones: impuestos, plazo mínimo y costo de configuración.",
+    footnote: "Precios de ejemplo, más IVA. Sin plazo forzoso y sin costo de configuración.", // [DATO] ejemplo: impuestos, plazo mínimo y configuración
   },
 
   faq: {
@@ -272,11 +273,11 @@ const site = {
     items: [
       { q: "¿Se nota que es un robot?", a: "Habla con el tono que definas para tu negocio y en español natural. Si alguien pregunta, puede decir con claridad que es un asistente virtual." },
       { q: "¿Qué pasa si no sabe la respuesta?", a: "No inventa. Toma los datos del cliente y te avisa para que una persona dé seguimiento." },
-      { q: "¿Tengo que cambiar mi número de WhatsApp?", a: "[DATO] Explica si se usa el número actual del negocio o uno nuevo, y qué requisitos hay." },
-      { q: "¿Cuánto tarda en estar listo?", a: "[DATO] Tiempo estimado desde la primera llamada hasta tener el agente en línea." },
+      { q: "¿Tengo que cambiar mi número de WhatsApp?", a: "Puedes conservar el número de tu negocio. Antes de conectarlo te explicamos los requisitos de WhatsApp Business; si prefieres, usamos uno nuevo." }, // [DATO] ejemplo
+      { q: "¿Cuánto tarda en estar listo?", a: "Entre 7 y 10 días hábiles desde la primera llamada, según cuántos canales conectemos." }, // [DATO] ejemplo
       { q: "¿Puedo ver lo que contesta?", a: "Sí. Todas las conversaciones quedan en un panel donde puedes revisarlas y pedir ajustes." },
-      { q: "¿Cómo se protegen mis datos y los de mis clientes?", a: "[DATO] Describe dónde se guarda la información y enlaza el aviso de privacidad." },
-      { q: "¿Hay plazo forzoso?", a: "[DATO] Condiciones de contratación y cancelación." },
+      { q: "¿Cómo se protegen mis datos y los de mis clientes?", a: "La información se guarda en servidores con acceso restringido y solo se usa para atender a tus clientes. Puedes pedir que la borremos cuando quieras; los detalles están en el aviso de privacidad." }, // [DATO] ejemplo
+      { q: "¿Hay plazo forzoso?", a: "No. Los planes son mes a mes y puedes cancelar avisando con 30 días de anticipación." }, // [DATO] ejemplo
     ],
   },
 

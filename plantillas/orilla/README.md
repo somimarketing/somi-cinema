@@ -43,6 +43,10 @@ Con "reducir movimiento" no hay scroll suave, fijados ni animaciones: todo se mu
 
 En `public/images/`, de Pexels (licencia libre), con crédito en `credit` dentro del config. Cámbialas por fotos reales del cliente con su `width` y `height`.
 
+## Datos de ejemplo
+
+Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: zonas, precios, recámaras, baños y m² de cada propiedad, sus características, el desarrollo destacado, las distancias, el asesor, el teléfono (55 0000 0000), el correo, la dirección, el horario, Instagram, el número de WhatsApp (vacío: los botones abren WhatsApp para elegir contacto) y el enlace al aviso de privacidad. Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+
 ## Fuente de la vista
 
 La vista de muestra usa el kit de Adobe Fonts `yxy1zur`. Ese kit está a nombre de la cuenta de Santy y su licencia cubre solo sus dominios autorizados: no viene con la compra. Antes de publicar, pon tu propio kit en `content/site.config.ts > theme.fonts.adobeKitCss`, o quita el kit y deja que entren los respaldos libres (Inter, con `next/font`).

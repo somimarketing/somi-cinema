@@ -8,6 +8,9 @@
  * Todo lo marcado [DATO] es información real del cliente que falta confirmar:
  * precios, metros, recámaras, nombres, teléfonos, direcciones. Nunca lo inventes.
  * "Orilla" es un nombre de ejemplo para la plantilla.
+ *
+ * En la vista de muestra cada [DATO] lleva un valor de ejemplo, marcado con el
+ * comentario "// [DATO] ejemplo". Todo es ficticio: cámbialo por los datos del cliente.
  */
 
 export type Photo = { src: string; alt: string; width: number; height: number; credit: string };
@@ -82,13 +85,13 @@ const properties: Property[] = [
     title: "Casa de una planta con alberca infinita",
     type: "casa",
     operation: "venta",
-    zone: "[DATO]",
-    price: "[DATO]",
-    bedrooms: "[DATO]",
-    bathrooms: "[DATO]",
-    area: "[DATO]",
+    zone: "Frente a la bahía", // [DATO] ejemplo
+    price: "$12,800,000 MXN", // [DATO] ejemplo
+    bedrooms: "4", // [DATO] ejemplo
+    bathrooms: "4.5", // [DATO] ejemplo
+    area: "380", // [DATO] ejemplo
     summary: "Una sola planta abierta hacia el agua: portal corrido, terraza de piedra y una alberca que se pierde en el horizonte.",
-    features: ["Vista al mar desde todas las recámaras", "Alberca infinita", "Terraza techada", "Estacionamiento para [DATO] autos"],
+    features: ["Vista al mar desde todas las recámaras", "Alberca infinita", "Terraza techada", "Estacionamiento para 3 autos"], // [DATO] ejemplo
     cover: img.villaAlberca,
     hover: img.terrazaAlberca,
     gallery: [img.villaAlberca, img.terrazaAlberca, img.recamaraTerraza, img.cocinaMarmol],
@@ -98,13 +101,13 @@ const properties: Property[] = [
     title: "Casa de muros color arena",
     type: "casa",
     operation: "venta",
-    zone: "[DATO]",
-    price: "[DATO]",
-    bedrooms: "[DATO]",
-    bathrooms: "[DATO]",
-    area: "[DATO]",
+    zone: "Ladera del cerro", // [DATO] ejemplo
+    price: "$8,950,000 MXN", // [DATO] ejemplo
+    bedrooms: "3", // [DATO] ejemplo
+    bathrooms: "3", // [DATO] ejemplo
+    area: "260", // [DATO] ejemplo
     summary: "Volúmenes macizos que guardan la sombra, patios interiores y un jardín de plantas que casi no piden agua.",
-    features: ["Patio interior", "Jardín desértico", "Muros de alta masa térmica", "Cuarto de servicio: [DATO]"],
+    features: ["Patio interior", "Jardín desértico", "Muros de alta masa térmica", "Cuarto de servicio con baño"], // [DATO] ejemplo
     cover: img.villaMuros,
     hover: img.salaVentanal,
     gallery: [img.villaMuros, img.salaVentanal, img.banoPiedra, img.camaLino],
@@ -114,13 +117,13 @@ const properties: Property[] = [
     title: "Departamento con arcos al mar",
     type: "departamento",
     operation: "renta",
-    zone: "[DATO]",
-    price: "[DATO]",
-    bedrooms: "[DATO]",
-    bathrooms: "[DATO]",
-    area: "[DATO]",
+    zone: "Zona de la marina", // [DATO] ejemplo
+    price: "$38,000 MXN al mes", // [DATO] ejemplo
+    bedrooms: "2", // [DATO] ejemplo
+    bathrooms: "2", // [DATO] ejemplo
+    area: "140", // [DATO] ejemplo
     summary: "Sala de techos altos con arcos abiertos al agua. Para temporadas largas o para quedarse.",
-    features: ["Terraza al mar", "Amueblado: [DATO]", "Amenidades del edificio: [DATO]", "Mascotas: [DATO]"],
+    features: ["Terraza al mar", "Amueblado y equipado", "Alberca y gimnasio en el edificio", "Mascotas pequeñas con previo acuerdo"], // [DATO] ejemplo
     cover: img.interiorArcos,
     hover: img.recamaraTerraza,
     gallery: [img.interiorArcos, img.recamaraTerraza, img.cocinaMarmol],
@@ -130,13 +133,13 @@ const properties: Property[] = [
     title: "Casa sobre el acantilado",
     type: "casa",
     operation: "venta",
-    zone: "[DATO]",
-    price: "[DATO]",
-    bedrooms: "[DATO]",
-    bathrooms: "[DATO]",
-    area: "[DATO]",
+    zone: "Punta rocosa", // [DATO] ejemplo
+    price: "$6,400,000 MXN", // [DATO] ejemplo
+    bedrooms: "2", // [DATO] ejemplo
+    bathrooms: "2", // [DATO] ejemplo
+    area: "150", // [DATO] ejemplo
     summary: "Una casa pequeña en el borde de la roca, con el mar abajo y nada enfrente.",
-    features: ["Acceso a caleta: [DATO]", "Terraza mirador", "Vista abierta al mar"],
+    features: ["Escalera privada a la caleta", "Terraza mirador", "Vista abierta al mar"], // [DATO] ejemplo
     cover: img.casaAcantilado,
     hover: img.salaVentanal,
     gallery: [img.casaAcantilado, img.salaVentanal, img.camaLino],
@@ -146,13 +149,13 @@ const properties: Property[] = [
     title: "Terreno frente al mar",
     type: "terreno",
     operation: "venta",
-    zone: "[DATO]",
-    price: "[DATO]",
+    zone: "Playa norte", // [DATO] ejemplo
+    price: "$4,200,000 MXN", // [DATO] ejemplo
     bedrooms: "",
     bathrooms: "",
-    area: "[DATO]",
+    area: "1,200", // [DATO] ejemplo
     summary: "Un frente de costa para construir desde cero, con la línea del agua como único vecino.",
-    features: ["Frente de playa: [DATO] m", "Uso de suelo: [DATO]", "Servicios: [DATO]"],
+    features: ["Frente de playa: 24 m", "Uso de suelo habitacional", "Luz y agua en la calle"], // [DATO] ejemplo
     cover: img.costaRocosa,
     hover: img.acantilados,
     gallery: [img.costaRocosa, img.acantilados, img.costaAerea],
@@ -162,13 +165,13 @@ const properties: Property[] = [
     title: "Casa de adobe en el desierto",
     type: "casa",
     operation: "renta",
-    zone: "[DATO]",
-    price: "[DATO]",
-    bedrooms: "[DATO]",
-    bathrooms: "[DATO]",
-    area: "[DATO]",
+    zone: "Entre el desierto y la playa", // [DATO] ejemplo
+    price: "$22,000 MXN al mes", // [DATO] ejemplo
+    bedrooms: "2", // [DATO] ejemplo
+    bathrooms: "1", // [DATO] ejemplo
+    area: "120", // [DATO] ejemplo
     summary: "Muros blancos de adobe, puerta de madera y un jardín de cactus a unos minutos de la playa.",
-    features: ["Distancia a la playa: [DATO]", "Jardín de cactus", "Renta mínima: [DATO]"],
+    features: ["A 5 minutos de la playa en auto", "Jardín de cactus", "Renta mínima de 6 meses"], // [DATO] ejemplo
     cover: img.casaAdobe,
     hover: img.camaLino,
     gallery: [img.casaAdobe, img.camaLino, img.banoPiedra],
@@ -178,13 +181,13 @@ const properties: Property[] = [
     title: "Terreno en la ladera con vista",
     type: "terreno",
     operation: "venta",
-    zone: "[DATO]",
-    price: "[DATO]",
+    zone: "Lomas de la bahía", // [DATO] ejemplo
+    price: "$2,750,000 MXN", // [DATO] ejemplo
     bedrooms: "",
     bathrooms: "",
-    area: "[DATO]",
+    area: "850", // [DATO] ejemplo
     summary: "Un lote en pendiente, entre cactus y roca, que mira la bahía de frente.",
-    features: ["Pendiente: [DATO]", "Vista a la bahía", "Servicios: [DATO]"],
+    features: ["Pendiente moderada", "Vista a la bahía", "Luz en la calle"], // [DATO] ejemplo
     cover: img.casaCactus,
     hover: img.playaCardon,
     gallery: [img.casaCactus, img.playaCardon, img.bahiaAtardecer],
@@ -198,7 +201,7 @@ const site = {
     descriptor: "Residencias frente al mar",
     description:
       "Casas, departamentos y terrenos frente al mar, donde el desierto toca el agua. Recorre las propiedades y escríbenos por WhatsApp.",
-    url: "https://[DATO]", // dirección final del sitio
+    url: "https://orilla.example", // [DATO] ejemplo: dirección final del sitio
     locale: "es-MX",
   },
 
@@ -233,13 +236,13 @@ const site = {
   },
 
   contact: {
-    whatsapp: "[DATO]", // número con lada, solo dígitos. Ej. 52XXXXXXXXXX
+    whatsapp: "", // [DATO] ejemplo: número con lada, solo dígitos. Vacío, los botones abren WhatsApp para elegir contacto
     whatsappGreeting: "Hola, vi su sitio y me interesa una propiedad.",
-    phone: "[DATO]",
-    email: "[DATO]",
-    address: "[DATO]",
-    instagram: "[DATO]",
-    hours: "[DATO]",
+    phone: "55 0000 0000", // [DATO] ejemplo
+    email: "hola@orilla.example", // [DATO] ejemplo
+    address: "Calle de ejemplo 100, ciudad de ejemplo, Sonora", // [DATO] ejemplo
+    instagram: "@orilla.ejemplo", // [DATO] ejemplo
+    hours: "Lunes a sábado, de 9:00 a 18:00", // [DATO] ejemplo
   },
 
   nav: {
@@ -310,14 +313,14 @@ const site = {
 
   development: {
     label: "Desarrollo destacado",
-    name: "[DATO]", // nombre del desarrollo
+    name: "Residencias Duna", // [DATO] ejemplo: nombre del desarrollo
     title: "Casas de muros macizos entre el cerro y la bahía",
     text: "Un conjunto de residencias pensado para el clima del desierto: muros gruesos que guardan la sombra, patios que mueven el aire y terrazas orientadas hacia el atardecer.",
     facts: [
-      { label: "Residencias", value: "[DATO]" },
-      { label: "Desde", value: "[DATO] m²" },
-      { label: "Entrega", value: "[DATO]" },
-      { label: "Precio desde", value: "[DATO]" },
+      { label: "Residencias", value: "12" }, // [DATO] ejemplo
+      { label: "Desde", value: "180 m²" }, // [DATO] ejemplo
+      { label: "Entrega", value: "Diciembre de 2027" }, // [DATO] ejemplo
+      { label: "Precio desde", value: "$7,900,000 MXN" }, // [DATO] ejemplo
     ],
     cta: "Pedir el brochure por WhatsApp",
     ctaMessage: "Hola, me interesa recibir el brochure del desarrollo destacado.",
@@ -351,12 +354,12 @@ const site = {
     image: img.costaAerea,
     imageAlt: img.acantilados,
     distances: [
-      { label: "Aeropuerto", value: "[DATO] min" },
-      { label: "Marina", value: "[DATO] min" },
-      { label: "Hospital", value: "[DATO] min" },
-      { label: "Escuelas", value: "[DATO] min" },
-      { label: "Supermercado", value: "[DATO] min" },
-      { label: "Centro", value: "[DATO] min" },
+      { label: "Aeropuerto", value: "25 min" }, // [DATO] ejemplo
+      { label: "Marina", value: "5 min" }, // [DATO] ejemplo
+      { label: "Hospital", value: "20 min" }, // [DATO] ejemplo
+      { label: "Escuelas", value: "10 min" }, // [DATO] ejemplo
+      { label: "Supermercado", value: "8 min" }, // [DATO] ejemplo
+      { label: "Centro", value: "15 min" }, // [DATO] ejemplo
     ],
     sun: { title: "Hoy en la bahía", sunrise: "Amanece", sunset: "Atardece", localTime: "Hora local" },
   },
@@ -375,7 +378,7 @@ const site = {
   agent: {
     label: "Contacto",
     title: "Habla directo con quien conoce cada casa",
-    name: "[DATO]",
+    name: "Daniel Ferrer", // [DATO] ejemplo
     role: "Asesor inmobiliario",
     photo: img.asesor,
     text: "Escríbeme por WhatsApp y te respondo con fotos, planos y disponibilidad. Si prefieres, armamos una visita.",
@@ -395,7 +398,7 @@ const site = {
     image: img.islasAtardecer,
     line: "Te esperamos en la orilla.",
     legal: "Aviso de privacidad",
-    legalHref: "[DATO]",
+    legalHref: "#pie", // [DATO] ejemplo: enlace al aviso de privacidad
     credit: "Fotos: Pexels",
     madeWith: "Hecho con Somi XL",
   },

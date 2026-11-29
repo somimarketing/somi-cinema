@@ -52,7 +52,7 @@ export default function Place() {
         </h2>
         <div className="place-caption wrap absolute inset-x-0 bottom-8 flex items-end justify-between gap-6 text-[13px] text-salt/80">
           <span className="label">{place.caption}</span>
-          <a href={site.contact.mapsUrl} target="_blank" rel="noreferrer" className="link-draw">Cómo llegar ↗</a>
+          <a href={site.contact.mapsUrl} {...(site.contact.mapsUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="link-draw">Cómo llegar ↗</a>
         </div>
       </div>
 

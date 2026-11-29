@@ -77,8 +77,8 @@ export default function Hero() {
             <p className="hero-fade max-w-[30ch] text-[15px] leading-relaxed text-salt/80">{hero.text}</p>
             <a href={hero.cta.href} className="hero-fade group inline-flex w-fit items-center gap-4 text-[15px]">
               <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-salt/40 transition-colors duration-500 group-hover:border-ember group-hover:bg-ember">
-                <span aria-hidden="true" className="transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-x-[140%]">→</span>
-                <span aria-hidden="true" className="absolute -translate-x-[140%] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-x-0">→</span>
+                <span aria-hidden="true" className="absolute inset-0 grid place-items-center transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-x-[140%]">→</span>
+                <span aria-hidden="true" className="absolute inset-0 grid -translate-x-[140%] place-items-center transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:translate-x-0">→</span>
               </span>
               <span className="link-draw">{hero.cta.label}</span>
             </a>

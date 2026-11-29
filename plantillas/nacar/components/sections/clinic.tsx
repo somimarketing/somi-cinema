@@ -51,7 +51,7 @@ export default function Clinic() {
         <div className="col-span-12 mt-8 md:col-span-9 md:col-start-4">
           <a
             href={isDato(c.mapUrl) ? "#clinica" : c.mapUrl}
-            target={isDato(c.mapUrl) ? undefined : "_blank"}
+            target={c.mapUrl.startsWith("http") ? "_blank" : undefined}
             rel="noopener"
             className="t-small inline-flex items-center gap-3 font-medium"
           >

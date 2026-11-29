@@ -51,7 +51,7 @@
   },
   {
     "slug": "orilla",
-    "nombre": "Orilla · bienes raíces frente al mar",
+    "nombre": "Orilla · bienes raíces",
     "linea": "Sitio para inmobiliarias y desarrollos de playa, con propiedades filtrables, un desarrollo destacado, la vida en la zona y contacto por WhatsApp.",
     "tipo": "Next.js"
   },
@@ -69,7 +69,7 @@
   },
   {
     "slug": "nacar",
-    "nombre": "Nácar · clínica dental y estética",
+    "nombre": "Nácar · clínica estética",
     "linea": "Sitio para clínicas de odontología estética y cuidado facial, con tratamientos, primera visita, equipo, preguntas y citas por WhatsApp.",
     "tipo": "Next.js"
   }

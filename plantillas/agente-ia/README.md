@@ -29,6 +29,10 @@ Pexels (licencia libre), créditos en el config: Basith Nazeer, Pavel Danilyuk, 
 ## Fuentes
 Kit de Adobe `yxy1zur` (Neue Haas Grotesk, Bookmania). Autoriza el dominio final en el kit; si no, entran Inter, Newsreader y Geist Mono (next/font).
 
+## Datos de ejemplo
+
+Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: el nombre de la marca ("Velador" es inventado), la URL, el correo, Instagram, el enlace de WhatsApp para probar el agente, la razón social, los precios y límites de cada plan, las condiciones, el tiempo de puesta en marcha, las horas de los guiones y cuatro respuestas de las preguntas frecuentes. Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+
 ## Fuente de la vista
 
 La vista de muestra usa el kit de Adobe Fonts `yxy1zur`. Ese kit está a nombre de la cuenta de Santy y su licencia cubre solo sus dominios autorizados: no viene con la compra. Antes de publicar, pon tu propio kit en `content/site.config.ts > theme.fonts.adobeKitCss`, o quita el kit y deja que entren los respaldos libres (Inter, Newsreader y Geist Mono, con `next/font`).
