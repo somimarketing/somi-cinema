@@ -48,5 +48,29 @@
     "nombre": "Torre · oficinas clase A",
     "linea": "Sitio para desarrollos de oficinas corporativas clase A, con torres, plantas disponibles, ubicación y una espiral animada en 3D.",
     "tipo": "Next.js"
+  },
+  {
+    "slug": "orilla",
+    "nombre": "Orilla · bienes raíces",
+    "linea": "Sitio para inmobiliarias y desarrollos de playa, con propiedades filtrables, un desarrollo destacado, la vida en la zona y contacto por WhatsApp.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "salitre",
+    "nombre": "Salitre · restaurante de mar",
+    "linea": "Sitio para restaurantes de mariscos, con la carta, el recorrido del agua a la mesa, el lugar, la cocina y reservaciones por WhatsApp.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "agente-ia",
+    "nombre": "Agente IA · WhatsApp y voz",
+    "linea": "Página de producto para vender un agente de IA que atiende WhatsApp y llamadas, con chat de demostración, voz, casos, planes y preguntas.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "nacar",
+    "nombre": "Nácar · clínica estética",
+    "linea": "Sitio para clínicas de odontología estética y cuidado facial, con tratamientos, primera visita, equipo, preguntas y citas por WhatsApp.",
+    "tipo": "Next.js"
   }
 ]

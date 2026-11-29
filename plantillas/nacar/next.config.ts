@@ -1,0 +1,35 @@
+import type { NextConfig } from "next";
+
+// SOMI_VISTA=1 npm run build exporta una vista estática en out/, servida bajo
+// /plantillas/nacar/. Sin la variable es una app Next normal.
+const vista = process.env.SOMI_VISTA === "1";
+const base = "/plantillas/nacar";
+
+const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.pexels.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
+    ...(vista ? { unoptimized: true } : {}),
+  },
+  ...(vista
+    ? {
+        output: "export" as const,
+        basePath: base,
+        trailingSlash: true,
+        productionBrowserSourceMaps: false,
+        env: { NEXT_PUBLIC_SOMI_VISTA: "1", NEXT_PUBLIC_BASE_PATH: base },
+      }
+    : {}),
+  turbopack: {
+    // En la vista la raíz es esta carpeta, para que no se cuelen rutas locales en el JS.
+    ...(vista ? { root: process.cwd() } : {}),
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
+    },
+  },
+};
+
+export default nextConfig;
