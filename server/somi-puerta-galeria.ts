@@ -294,8 +294,10 @@ footer{background:var(--raised);padding-top:0}
   .g-ctl{gap:8px;margin-top:20px}.g-dot{padding:0 4px}.g-dot[aria-current] i{width:26px}
 }
 @media (max-width:640px){
-  .top{grid-template-columns:1fr auto;padding:14px 16px 0;gap:12px}
-  .g-search{grid-column:1/-1;grid-row:2}
+  /* the search stays in the bar, between the mark and the menu, like on desktop */
+  .top{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:14px 16px 0;gap:10px}
+  .g-search input{height:44px;padding:0 12px 0 38px}
+  .g-search .ic{left:13px}
   .g-sec{width:calc(100% - 32px);margin-top:96px}
   .g-grid,.g-medida .g-grid,.g-ia{grid-template-columns:1fr}
   .g-head .g-sub{text-align:left}
@@ -314,8 +316,11 @@ footer{background:var(--raised);padding-top:0}
 
 const SCRIPT = `<script>(function(){
 var h=location.hash;if(/^#\\/./.test(h)){location.replace("/entrar"+(/^#\\/app\\/create-image/.test(h)?"?para=imagen":/^#\\/app\\/h3-video/.test(h)?"?para=video":""));return}
-// the search field filters the cards as you type
-var input=document.querySelector(".g-search input"),cards=[].slice.call(document.querySelectorAll(".g-card")),vacio=document.querySelector(".g-vacio"),
+// the search field filters the cards as you type; on a phone, where it sits between the mark and the menu, it just says "Buscar"
+var input=document.querySelector(".g-search input"),corto=matchMedia("(max-width:640px)"),
+  rotulo=function(){input.placeholder=corto.matches?"Buscar":"Busca una plantilla"};rotulo();
+if(corto.addEventListener)corto.addEventListener("change",rotulo);
+var cards=[].slice.call(document.querySelectorAll(".g-card")),vacio=document.querySelector(".g-vacio"),
   live=document.querySelector(".g-live");
 var norm=function(v){return v.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim()};
 function filtra(){var q=norm(input.value),n=0;cards.forEach(function(c){var ok=!q||c.dataset.q.indexOf(q)>=0;c.hidden=!ok;if(ok)n++});

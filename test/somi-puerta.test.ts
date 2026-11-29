@@ -175,6 +175,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");
   assert.match(html, /aria-roledescription="carrusel"/);
   assert.match(html, /<span class="g-av" aria-hidden="true"><svg class="mark g-av-mark"[^>]*viewBox="0 14\.74 205 95\.26"/, "the badge's mark is cropped to its drawing, so it sits centred");
+  assert.match(html, /\.top\{grid-template-columns:auto minmax\(0,1fr\) auto;/, "on a phone the search stays in the bar, between the mark and the menu");
+  assert.doesNotMatch(html, /\.g-search\{grid-column:1\/-1;grid-row:2\}/, "never on a row of its own under the bar");
   assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
   assert.match(html, /class="g-pausa" aria-label="Pausar"/);
   assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");
