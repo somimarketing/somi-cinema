@@ -248,6 +248,35 @@ inverted, which is why no `--art-*` value changes between them.
 No neon, no cyberpunk, no gaming interface, no RGB glow, no heavy glassmorphism,
 no grain or noise textures, no generic AI dashboard.
 
+### Free tools, with no account
+
+Three public pages at `xl.somi.city/herramientas`, the only part of the platform
+that needs no sign-in (accounts, or the passcode where there are none): **quitar-fondo** (`remove-bg`, BiRefNet, MIT),
+**mejorar-foto** (`upscale` fixed at 2×, SeedVR2, Apache-2.0) and
+**ampliar-imagen** (`upscale` at 2× or 4×). They live in
+[`server/somi-tools.ts`](server/somi-tools.ts); `server.ts` only hands them the
+request before the account and passcode checks.
+
+- **Open licences only.** A tool runs an app only if every model it can load,
+  lite copies included, is Apache-2.0 or MIT. It is checked at start-up, so a
+  manifest that changes licence switches its tool off rather than shipping it.
+- **Mejorar and ampliar are the same app.** No other OPEN image app restores a
+  photo, and a new workflow would have to run on a GPU before it could be
+  offered. Mejorar is the 2× restoration with no choices; a same-size version is
+  a candidate for phase 9.
+- **Three a day per address, sixty a day in all**, both per UTC day and both set
+  from the environment. Addresses are never stored: the count keeps an HMAC under
+  a key replaced daily, IPv6 counted by its /64. Free runs also respect the
+  studio's `FREEFIELD_MAX_ACTIVE`, so they never take a client's slot.
+- **The bot check is our own proof of work**, not a captcha vendor: no third-party
+  script, no extra cookie banner, nothing to sign up for. It makes each attempt
+  cost about a second; the counts are the real limit.
+- **Then the invite.** After the third image the page offers "Crea tu cuenta",
+  which goes to `FREEFIELD_SIGNUP_URL`, by default `/`: the account door, where
+  Google or an email link creates the account (docs/somi/accounts.md, "Who can
+  sign up"). If sign-up is closed there, point this somewhere that explains how
+  to get one.
+
 ### Where our code goes
 
 Upstream merges must stay cheap. So:

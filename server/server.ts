@@ -48,6 +48,7 @@ import { hasLite, parseVariant, versionGb, type Variant } from "./variants.ts";
 import { DesktopIcon } from "./desktop.ts";
 import { SupabaseAuth, type Account } from "./somi-auth.ts";
 import { BillingUnavailable, NoBilling, Usage, type Billing } from "./somi-accounts.ts";
+import { freeTools } from "./somi-tools.ts";
 
 const root = repoRoot();
 const { apps, problems } = loadRegistry(root);
@@ -410,12 +411,33 @@ function wake() {
     .catch((e) => { if (waking === started) waking = { ...started, error: (e as Error).message }; });
 }
 
+// SOMI XL: /herramientas, public pages that run three open-licence apps with no passcode (server/somi-tools.ts)
+const free = freeTools({
+  apps: byId,
+  pick: async (app) => {
+    if (!runnable(app)) return null;
+    const { files, downloads } = await backendState();
+    if (!needOf(app, files, downloads)) return "full";
+    return liteHere && hasLite(app) && !needOf(app, files, downloads, "lite") ? "lite" : null;
+  },
+  busy: () => guard.refuse(activeRuns()),
+  start: (app, values, owner, variant) => startRun(app, values, undefined, owner, variant),
+  resolve: resolveValues,
+  get: (id, owner) => history.get(id, owner),
+  file: (id, name, owner) => history.file(id, name, owner),
+  sendFile,
+  outDir,
+  trustForwarded: !origins.loopbackOnly,
+  secure: (req) => !plainHttpToIp(req),
+});
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://local");
     const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     const refusedOrigin = foreign(req, origins);
     if (refusedOrigin) return send(res, 403, { error: refusedOrigin });
+    if (await free(req, res, parts)) return;   // /herramientas is public: before accounts and the passcode
     // SOMI XL accounts: the /auth/* routes, then a session or the door. The passcode is not asked for then.
     let account: Account | null = null;
     if (auth) {
