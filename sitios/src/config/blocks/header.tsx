@@ -2,6 +2,7 @@ import type { ComponentConfig } from "@puckeditor/core";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Art } from "@/components/site/art";
+import { NavMenu } from "@/components/site/nav-menu";
 import { Eyebrow } from "@/components/site/section";
 import { imageField, linkField, siNo } from "@/components/site/fields";
 import { cn } from "@/lib/utils";
@@ -50,8 +51,8 @@ export const Navegacion: ComponentConfig<NavegacionProps> = {
         fija === "si" && "sticky top-0"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6">
-        <a href="#" className="font-display text-xl tracking-tight">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 md:gap-6">
+        <a href="#" className="min-w-0 truncate font-display text-xl tracking-tight">
           {marca}
         </a>
         <nav className="hidden items-center gap-8 text-sm md:flex">
@@ -65,11 +66,14 @@ export const Navegacion: ComponentConfig<NavegacionProps> = {
             </a>
           ))}
         </nav>
-        {boton?.texto && (
-          <Button asChild size="sm">
-            <a href={boton.destino || "#"}>{boton.texto}</a>
-          </Button>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {boton?.texto && (
+            <Button asChild size="sm" className="max-[359px]:hidden">
+              <a href={boton.destino || "#"}>{boton.texto}</a>
+            </Button>
+          )}
+          <NavMenu marca={marca} enlaces={enlaces} boton={boton} />
+        </div>
       </div>
     </header>
   ),

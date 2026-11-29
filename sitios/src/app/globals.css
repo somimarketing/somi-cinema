@@ -43,6 +43,18 @@
 
   --animate-accordion-down: accordion-down 0.22s cubic-bezier(0.2, 0, 0, 1);
   --animate-accordion-up: accordion-up 0.18s cubic-bezier(0.4, 0, 1, 1);
+
+  /* Sheet (phone menu): enter eases out, exit is quicker */
+  --animate-sheet-fade-in: sheet-fade-in 0.24s ease-out;
+  --animate-sheet-fade-out: sheet-fade-out 0.18s ease-in;
+  --animate-sheet-in-right: sheet-in-right 0.28s cubic-bezier(0.2, 0, 0, 1);
+  --animate-sheet-out-right: sheet-out-right 0.2s cubic-bezier(0.4, 0, 1, 1);
+  --animate-sheet-in-left: sheet-in-left 0.28s cubic-bezier(0.2, 0, 0, 1);
+  --animate-sheet-out-left: sheet-out-left 0.2s cubic-bezier(0.4, 0, 1, 1);
+  --animate-sheet-in-top: sheet-in-top 0.28s cubic-bezier(0.2, 0, 0, 1);
+  --animate-sheet-out-top: sheet-out-top 0.2s cubic-bezier(0.4, 0, 1, 1);
+  --animate-sheet-in-bottom: sheet-in-bottom 0.28s cubic-bezier(0.2, 0, 0, 1);
+  --animate-sheet-out-bottom: sheet-out-bottom 0.2s cubic-bezier(0.4, 0, 1, 1);
 }
 
 @keyframes accordion-down {
@@ -53,6 +65,16 @@
   from { height: var(--radix-accordion-content-height); }
   to { height: 0; }
 }
+@keyframes sheet-fade-in { from { opacity: 0; } }
+@keyframes sheet-fade-out { to { opacity: 0; } }
+@keyframes sheet-in-right { from { transform: translateX(100%); } }
+@keyframes sheet-out-right { to { transform: translateX(100%); } }
+@keyframes sheet-in-left { from { transform: translateX(-100%); } }
+@keyframes sheet-out-left { to { transform: translateX(-100%); } }
+@keyframes sheet-in-top { from { transform: translateY(-100%); } }
+@keyframes sheet-out-top { to { transform: translateY(-100%); } }
+@keyframes sheet-in-bottom { from { transform: translateY(100%); } }
+@keyframes sheet-out-bottom { to { transform: translateY(100%); } }
 
 /* Somi XL app chrome: neutral canvas, Segoe UI */
 :root {
