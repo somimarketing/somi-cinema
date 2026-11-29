@@ -120,9 +120,10 @@ video clip is about 5 cents. Idle pod time, not GPU seconds, is the cost risk.
 
 ### Accounts
 
-**State, 28 Nov 2026: merged (PR #5), not deployed.** The live site still asks
-for the passcode until `infra/web_app.py` is deployed with the owner's approval;
-the deploy keeps `FREEFIELD_MAX_RUNS_PER_DAY=15` and `FREEFIELD_LITE=1` set.
+**State: live since 29 Nov 2026** (PR #5, deployed with the owner's approval,
+`FREEFIELD_MAX_RUNS_PER_DAY=15` and `FREEFIELD_LITE=1`). The passcode no longer
+opens xl.somi.city. Not yet confirmed by a real sign-in: the owner's first Google
+and email sign-ins, and making that account admin (`docs/somi/accounts.md`).
 
 **xl.somi.city has accounts, not a passcode.** Each client signs in with Google
 or a magic link by email, through Supabase Auth, and has their own history and
@@ -325,7 +326,7 @@ not a deploy: the live site changes only when `infra/web_app.py` is deployed.
 
 | Date | PR | What | Deployed |
 | --- | --- | --- | --- |
-| 28 Nov 2026 | [#5](https://github.com/somimarketing/somi-cinema/pull/5) | Client accounts on Supabase Auth in place of the passcode ([`accounts.md`](docs/somi/accounts.md)) | Not yet |
-| 29 Nov 2026 | [#2](https://github.com/somimarketing/somi-cinema/pull/2) | The bar is Modelos, Generar, Sitios and Biblioteca | Not yet |
-| 29 Nov 2026 | [#10](https://github.com/somimarketing/somi-cinema/pull/10) | Inicio: "¿Qué quieres crear?" filtered by workspace (Inicio C) | Not yet |
-| 29 Nov 2026 | [#11](https://github.com/somimarketing/somi-cinema/pull/11) | Rounder controls (radius tokens 6/10/14/20, every button and pill a full pill), a Navigation 3 style bar rebuilt in our CSS (no React Bits Pro source in this public repo), the full lockup in the bar, a blur-in heading | Not yet |
+| 28 Nov 2026 | [#5](https://github.com/somimarketing/somi-cinema/pull/5) | Client accounts on Supabase Auth in place of the passcode ([`accounts.md`](docs/somi/accounts.md)) | 29 Nov 2026 |
+| 29 Nov 2026 | [#2](https://github.com/somimarketing/somi-cinema/pull/2) | The bar is Modelos, Generar, Sitios and Biblioteca | 29 Nov 2026 |
+| 29 Nov 2026 | [#10](https://github.com/somimarketing/somi-cinema/pull/10) | Inicio: "¿Qué quieres crear?" filtered by workspace (Inicio C) | 29 Nov 2026 |
+| 29 Nov 2026 | [#11](https://github.com/somimarketing/somi-cinema/pull/11) | Rounder controls (radius tokens 6/10/14/20, every button and pill a full pill), a Navigation 3 style bar rebuilt in our CSS (no React Bits Pro source in this public repo), the full lockup in the bar, a blur-in heading | 29 Nov 2026 |
