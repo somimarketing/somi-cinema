@@ -181,15 +181,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   // the meta row boxes only the date; the site sits in its browser frame
   assert.match(html, /<p class="g-meta"><span>Plantilla destacada<\/span><time class="g-fecha" datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time><span>Oficinas corporativas<\/span><\/p>/);
   assert.match(html, /<span class="g-bar" aria-hidden="true"><i><\/i><i><\/i><i><\/i><span class="g-url">xl\.somi\.city\/plantillas\/torre<\/span><\/span>/);
-  // the cart: one button on each slide's preview and on each template card, none on a made-to-order one; the bag and
-  // its drawer; every piece hidden until the script shows it
-  assert.match(html, /<div class="g-media"><a class="g-panel"[\s\S]*?<button type="button" class="k-add oscuro" data-carrito="torre" data-nombre="Torre" hidden>/);
-  assert.match(html, /<div class="g-compra"><button type="button" class="k-add" data-carrito="despacho-legal" data-nombre="Despacho Legal" hidden>/);
-  assert.doesNotMatch(html, /data-carrito="verda"/, "a made-to-order example does not go in the cart");
-  assert.match(html, /<button type="button" class="k-abre" aria-haspopup="dialog" aria-label="Carrito, vacío" hidden>/);
-  assert.match(html, /<dialog class="k-drawer" aria-labelledby="k-titulo">/);
-  assert.match(html, /Cotizar mi pedido/);
-  assert.match(html, /localStorage\.getItem\(K\)/);
+  assert.match(html, /<a class="g-pill dark" href="\/cotizar\?plantilla=torre">Comprar<span class="sr"> Torre<\/span><\/a>/);
+  assert.doesNotMatch(html, /Lo quiero|carrito/i, "no cart");
   assert.doesNotMatch(html, /\$\d|precio/i, "no prices");
   // the cards: only templates with a desktop cover, made-to-order apart
   assert.doesNotMatch(html, /sin-portada/, "no cover, no card");
@@ -368,46 +361,7 @@ test("/api/cotizaciones: 401 signed out, 403 for a client, newest first for an a
   assert.equal(dora.plantilla, "verda");
   assert.equal(dora.plantilla_nombre, "Verda");
   assert.equal(dora.plantilla_texto, "Sitio a la medida como Verda");
-  // a quote from the cart names every template in it
-  appendFileSync(join(OUT, "cotizaciones.jsonl"), JSON.stringify({ fecha: "2099-01-02T00:00:00.000Z", nombre: "Eli",
-    contacto: "eli@example.com", necesidad: "Las dos.", presupuesto: null, plantilla: "torre", plantillas: ["torre", "despacho-legal"] }) + "\n");
-  const [eli] = (await (await get("/api/cotizaciones", somi.session)).json() as { cotizaciones: Row[] }).cotizaciones;
-  assert.equal(eli.plantilla, "torre");
-  assert.equal(eli.plantilla_nombre, "Torre, Despacho Legal");
-  assert.equal(eli.plantilla_texto, "Plantillas: Torre y Despacho Legal");
   assert.equal((await get("/api/history", "")).status, 401, "the studio's own API is still shut");
-});
-
-test("the cart becomes one quote: /cotizar?carrito= lists each template, the send keeps them all and the thank-you empties the cart", async () => {
-  const page = await (await get("/cotizar?carrito=torre,despacho-legal,torre,Mal,..%2Fx,verda")).text();
-  assert.match(page, /<p class="pedido-t" id="pedido-t">Tu pedido<\/p>/);
-  const chips = [...page.matchAll(/<li class="chip"><span>([^]*?)<\/span><a href="([^"]+)">Quitar/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(chips, [
-    ["Plantilla: <b>Torre</b>", "/cotizar?carrito=despacho-legal,verda"],
-    ["Plantilla: <b>Despacho Legal</b>", "/cotizar?carrito=torre,verda"],
-    ["Sitio a la medida como <b>Verda</b>", "/cotizar?carrito=torre,despacho-legal"]], "each once, the bad ones dropped");
-  assert.match(page, /name="carrito" value="torre,despacho-legal,verda"/);
-  assert.match(page, /name="plantilla" value=""/);
-  assert.match(await (await get("/cotizar?carrito=torre")).text(), /href="\/cotizar">Quitar/, "the last one out leaves the plain form");
-  assert.doesNotMatch(await (await get(`/cotizar?carrito=${Array.from({ length: 20 }, (_, i) => `p${i}`).join(",")}`)).text(),
-    /p12/, "twelve at most");
-  // the send, on a studio of its own (this one's address has used up its quotes)
-  const out = mkdtempSync(join(tmpdir(), "xl-puerta-carrito-"));
-  const local = await start({ FREEFIELD_OUT: out, FREEFIELD_PLANTILLAS: join(OUT, "plantillas") });
-  try {
-    const t = /name="t" value="([^"]+)"/.exec(await (await fetch(`${local.base}/cotizar?carrito=torre,despacho-legal`)).text())![1];
-    await new Promise((r) => setTimeout(r, 3100));
-    const r = await fetch(`${local.base}/cotizar`, { method: "POST", redirect: "manual", headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ nombre: "Eli", contacto: "eli@example.com", necesidad: "Las dos.", plantilla: "", carrito: "torre,despacho-legal,Mal", t }) });
-    assert.equal(r.status, 303, await r.clone().text());
-    assert.equal(r.headers.get("location"), "/cotizar/gracias?pedido=1");
-    const entry = JSON.parse(readFileSync(join(out, "cotizaciones.jsonl"), "utf-8").trim());
-    assert.equal(entry.plantilla, "torre");
-    assert.deepEqual(entry.plantillas, ["torre", "despacho-legal"]);
-    const thanks = await (await fetch(`${local.base}/cotizar/gracias?pedido=1`)).text();
-    assert.match(thanks, /localStorage\.removeItem\("somi-xl-carrito"\)/, "the order is in: the cart empties");
-    assert.doesNotMatch(await (await fetch(`${local.base}/cotizar/gracias`)).text(), /removeItem/, "a plain quote leaves the cart alone");
-  } finally { stop(local.proc); }
 });
 
 test("locally, with no accounts, / is the studio as before and /cotizar works; on a pod behind its passcode, nothing changes", async () => {

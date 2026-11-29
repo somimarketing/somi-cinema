@@ -109,19 +109,14 @@ test("medida entries leave the wheel and the template list for their own group, 
   assert.match(medida, /src="\/plantillas\/portadas\/demo-medida-escritorio\.webp"/);
   assert.match(medida, /href="\/plantillas\/demo-medida\/" target="_blank" rel="noopener">Ver en vivo<span class="sr"> Medida de prueba \(se abre en otra pestaña\)/);
   assert.match(medida, /href="\/cotizar\?plantilla=demo-medida">Cotizar algo así<span class="sr">, como Medida de prueba<\/span>/);
-  assert.doesNotMatch(medida, /Lo quiero/, "a made-to-order example is not for sale");
+  assert.doesNotMatch(medida, /Comprar/, "a made-to-order example is not for sale");
   assert.doesNotMatch(todasHtml, /demo-medida/, "not in the template list");
   const wheel = /<section class="rueda"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
   assert.doesNotMatch(wheel, /Medida de prueba|demo-medida/, "not on the wheel or its index");
   const datos = JSON.parse(/<script type="application\/json" id="datos">([\s\S]*?)<\/script>/.exec(html)![1]);
   assert.deepEqual(datos.map((p: { slug: string }) => p.slug), ["demo-estudio", "sin-vista"]);
   assert.ok(html.indexOf('class="todas"') < html.indexOf('class="medida"'), "the group comes after the templates");
-  assert.match(todasHtml, /Lo quiero<span class="sr"> Estudio de prueba<\/span>/, "templates keep Lo quiero");
-  assert.match(todasHtml, /<button type="button" class="k-add" data-carrito="demo-estudio" data-nombre="Estudio de prueba" hidden>/, "and go in the cart");
-  assert.doesNotMatch(medida, /data-carrito/, "a made-to-order example does not");
-  assert.match(wheel, /class="activa"[\s\S]*data-carrito="demo-estudio"/, "the wheel's card in front has one too");
-  assert.match(html, /<button type="button" class="k-abre"[^>]*hidden>/);
-  assert.match(html, /<dialog class="k-drawer"/);
+  assert.match(todasHtml, /Comprar<span class="sr"> Estudio de prueba<\/span>/, "templates say Comprar");
   assert.doesNotMatch(html, /—/, "no em dashes");
 });
 

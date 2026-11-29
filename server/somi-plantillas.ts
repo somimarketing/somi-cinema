@@ -39,15 +39,12 @@
 //   SOFTWARE.
 //
 // Everything else on the page (the markup, the list, the keyboard, the themes, reduced motion, phones) is ours.
-// Each template, and the one in front on the wheel, has "Agregar al carrito" (server/somi-carrito.ts); the bag in the
-// top bar opens the cart.
 // Under reduced motion, on touch screens and below 1024px there is no wheel at all: the same real list, as a grid.
 
 import { createReadStream, readFileSync, realpathSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CARRITO_ABRE, CARRITO_CSS, CARRITO_DRAWER, CARRITO_SCRIPT, carritoBoton } from "./somi-carrito.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BRAND = join(REPO, "web", "brand");
@@ -284,8 +281,7 @@ var data=JSON.parse(src.textContent),count=data.length;if(!count)return;
 var esc=S.querySelector(".escena"),giro=S.querySelector(".giro"),centro=S.querySelector(".centro"),act=S.querySelector(".activa"),
 cards=[].slice.call(S.querySelectorAll(".carta")),idx=[].slice.call(S.querySelectorAll(".indice button")),
 abrir=d.getElementById("abrir"),N=cards.length,
-nombre=act.querySelector(".nombre"),linea=act.querySelector(".linea"),vivo=act.querySelector(".vivo"),quiero=act.querySelector(".quiero"),
-compra=act.querySelector("[data-carrito]");
+nombre=act.querySelector(".nombre"),linea=act.querySelector(".linea"),vivo=act.querySelector(".vivo"),quiero=act.querySelector(".quiero");
 var CARD_H=.38,CARD_MAX_W=.32,RATIO=1.5,STEP=40,DRUM=2.22,LENS=2.7,RING_R=1.14,BOW=1.82,CULL=1.6,WHEEL_UNITS=900,DRAG_UNITS=420,SETTLE=140,EASE=.12;
 var wide=matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)"),still=matchMedia("(prefers-reduced-motion: reduce)");
 var on=false,turn=0,target=0,active=-1,frame=0,M=null,settle=0,base=null,lock=0;
@@ -299,7 +295,6 @@ cards.forEach(function(c){c.style.width=cw+"px";c.style.height=ch+"px";c.style.m
 function show(i){if(i===active)return;active=i;var p=data[i];nombre.textContent=p.nombre;linea.textContent=p.linea;
 vivo.href="/plantillas/"+p.slug+"/";vivo.querySelector(".sr").textContent=" "+p.nombre+" (se abre en otra pestaña)";
 quiero.href="/cotizar?plantilla="+encodeURIComponent(p.slug);quiero.querySelector(".sr").textContent=" "+p.nombre;
-if(compra){compra.dataset.carrito=p.slug;compra.dataset.nombre=p.nombre;compra.querySelector(".sr").textContent=" "+p.nombre;if(window.SomiCarrito)SomiCarrito.pinta()}
 idx.forEach(function(b,k){b.setAttribute("aria-current",k===i?"true":"false")})}
 function draw(){frame=0;var gap=target-turn;if(Math.abs(gap)<5e-4)turn=target;else turn+=gap*EASE;
 var m=clamp(turn,0,1),pos=Math.max(0,turn-1);giro.style.transform="translateZ("+(-m*M.drumR)+"px)";
@@ -353,7 +348,7 @@ show(0);mode()})();`;
 
 /** The showcase. `covers` says which cover files exist, so a missing one is a plain card, not a broken image.
  *  Templates make the wheel and "Todas las plantillas"; made-to-order entries (grupo "medida") get their own group
- *  below, "Hecho a la medida", with "Cotizar algo así" instead of "Lo quiero". No medida entries, no group. */
+ *  below, "Hecho a la medida", with "Cotizar algo así" instead of "Comprar". No medida entries, no group. */
 export function showcasePage(catalog: Plantilla[], covers: (file: string) => boolean): string {
   const list = catalog.filter((p) => p.grupo !== "medida");
   const medida = catalog.filter((p) => p.grupo === "medida");
@@ -364,7 +359,7 @@ export function showcasePage(catalog: Plantilla[], covers: (file: string) => boo
   const links = (p: Plantilla) => `<div class="botones">
 <a class="chip" href="${vivo(p)}" target="_blank" rel="noopener">Ver en vivo<span class="sr"> ${esc(p.nombre)} (se abre en otra pestaña)</span>${OUT}</a>
 <a class="pill" href="${quiero(p)}">${p.grupo === "medida" ? `Cotizar algo así<span class="sr">, como ${esc(p.nombre)}</span>`
-    : `Lo quiero<span class="sr"> ${esc(p.nombre)}</span>`}</a>${p.grupo === "medida" ? "" : carritoBoton(p.slug, p.nombre)}</div>`;
+    : `Comprar<span class="sr"> ${esc(p.nombre)}</span>`}</a></div>`;
 
   // the ring wants enough cards to read as a closed loop: the real ones first, then decorative repeats
   const ring = list.length ? Array.from({ length: Math.max(list.length, Math.min(12, list.length * 3)) }, (_, k) => list[k % list.length]) : [];
@@ -401,7 +396,7 @@ ${links(p)}
 <div class="activa" aria-live="polite" inert>
 <p class="nombre">${esc(first.nombre)}</p><p class="linea">${esc(first.linea)}</p>
 <div class="botones"><a class="chip vivo" href="${vivo(first)}" target="_blank" rel="noopener">Ver en vivo<span class="sr"> ${esc(first.nombre)} (se abre en otra pestaña)</span>${OUT}</a>
-<a class="pill quiero" href="${quiero(first)}">Lo quiero<span class="sr"> ${esc(first.nombre)}</span></a>${carritoBoton(first.slug, first.nombre)}</div></div>
+<a class="pill quiero" href="${quiero(first)}">Comprar<span class="sr"> ${esc(first.nombre)}</span></a></div></div>
 <nav class="indice" aria-label="Elegir plantilla en la rueda"><ol>${list.map((p, i) =>
   `<li><button type="button" aria-current="${i === 0 ? "true" : "false"}">${esc(p.nombre)}</button></li>`).join("")}</ol></nav>
 <p class="pista" aria-hidden="true">Gira con la rueda del ratón o las flechas. Abajo están todas.</p>
@@ -426,18 +421,16 @@ ${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 <script>try{if(localStorage.getItem("somi-xl-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<style>${STYLE}${CARRITO_CSS}</style>
+<style>${STYLE}</style>
 </head><body>
 <a class="skip" href="#${list.length ? "todas" : "titulo"}">Saltar a la lista de plantillas</a>
 <header class="top"><a class="lock" href="/">${markSvg}<span class="words">Somi Extended Library</span><span class="sr">, volver al inicio</span></a>
-<div class="acts"><a class="chip" href="/">${BACK}Volver</a>${CARRITO_ABRE}
+<div class="acts"><a class="chip" href="/">${BACK}Volver</a>
 <button class="round tema" type="button" aria-label="Cambiar a modo oscuro">${MOON}${SUN}</button></div></header>
 <main>
 ${body}
 </main>
 <footer><span>Hecho por Somi</span><a href="/">Volver al inicio</a></footer>
-${CARRITO_DRAWER}
-${CARRITO_SCRIPT}
 <script>${SCRIPT}</script>
 </body></html>`;
 }
