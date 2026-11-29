@@ -62,6 +62,7 @@ export type HistoriaProps = {
   texto: string;
   enlace: { texto: string; destino: string };
   imagen: string;
+  textoAlternativo?: string;
   lado: "izquierda" | "derecha";
 };
 
@@ -74,6 +75,7 @@ export const Historia: ComponentConfig<HistoriaProps> = {
     texto: { type: "textarea", label: "Texto" },
     enlace: linkField("Enlace opcional"),
     imagen: imageField(),
+    textoAlternativo: { type: "text", label: "Texto alternativo (qué se ve en la imagen)" },
     lado: {
       type: "radio",
       label: "Imagen a la",
@@ -90,13 +92,15 @@ export const Historia: ComponentConfig<HistoriaProps> = {
     texto: "Dos o tres frases sobre tu historia y lo que te hace diferente. La gente compra a quien conoce.",
     enlace: { texto: "", destino: "" },
     imagen: "",
+    textoAlternativo: "",
     lado: "izquierda",
   },
-  render: ({ ancla, etiqueta, titulo, texto, enlace, imagen, lado }) => (
+  render: ({ ancla, etiqueta, titulo, texto, enlace, imagen, textoAlternativo, lado }) => (
     <Section id={ancla}>
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
         <Art
           src={imagen}
+          alt={textoAlternativo}
           seed={1}
           ratio="1/1"
           className={cn("rounded-2xl", lado === "derecha" && "md:order-2")}
