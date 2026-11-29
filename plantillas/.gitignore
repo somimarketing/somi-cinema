@@ -1,0 +1,16 @@
+# Efectos de movimiento que no van en el repositorio público
+# (ver <plantilla>/components/motion/PENDIENTE.md).
+arquitectura-studio/components/motion/ScrollReveal.tsx
+arquitectura-studio/components/motion/ScrollVelocity.tsx
+arquitectura-studio/components/motion/SplitText.tsx
+arquitectura-studio/components/motion/StaggeredText.tsx
+despacho-legal/components/motion/staggered-text.tsx
+despacho-legal/components/motion/glass-flow.tsx
+despacho-legal/components/motion/scroll-mask.tsx
+despacho-legal/components/motion/blur-highlight.tsx
+
+# Builds locales de las plantillas Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo

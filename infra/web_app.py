@@ -78,6 +78,17 @@ image = (
 )
 if (ROOT / "lab" / "flags.json").exists():   # the lab's "mediocre" marks, shown read-only
     image = image.add_local_file(ROOT / "lab" / "flags.json", "/freefield/lab/flags.json")
+# SOMI XL: the site templates' showcase (server/somi-plantillas.ts). Only what is served goes in, in the repo's
+# layout: the catalogue, the covers and each template's static preview. The sources stay out of the image. A
+# preview that is not built yet is skipped rather than failing the deploy.
+PLANTILLAS = ROOT / "plantillas"
+if (PLANTILLAS / "catalogo.json").exists():
+    image = image.add_local_file(PLANTILLAS / "catalogo.json", "/freefield/plantillas/catalogo.json")
+if (PLANTILLAS / "portadas").is_dir():
+    image = image.add_local_dir(PLANTILLAS / "portadas", "/freefield/plantillas/portadas")
+for slug in ("arquitectura-studio", "despacho-legal", "altiva-corporativa", "paleta-mercado-arte"):
+    if (PLANTILLAS / slug / "vista").is_dir():
+        image = image.add_local_dir(PLANTILLAS / slug / "vista", f"/freefield/plantillas/{slug}/vista")
 
 
 def keep_reloading_models(every: float = 300.0) -> None:
