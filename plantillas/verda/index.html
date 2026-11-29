@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verda: the pharmacy that sees it coming</title>
+<meta name="description" content="Verda is a predictive pharmacy. Refill forecasting, real-time interaction checks and adherence intelligence, reviewed by registered pharmacists.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c0e0a'/><path d='M8 9h3l5 14 5-14h3l-6.5 17h-3z' fill='%23cfe08a'/></svg>">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#home" aria-label="Verda home">
+    <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1" y="2" width="4" height="20" rx="1.4"/>
+      <rect x="7.5" y="2" width="2.2" height="12" rx="1.1"/>
+    </svg>
+    <span>Verda</span>
+  </a>
+
+  <nav class="nav__pill" aria-label="Primary">
+    <span class="nav__glider" aria-hidden="true"></span>
+    <a href="#home" class="is-active">Home Page</a>
+    <a href="#about">About</a>
+    <a href="#care">Care</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+
+  <div class="nav__right">
+    <a href="#pricing" class="nav__login">Log in</a>
+    <a href="#pricing" class="btn btn--light btn--sm" data-magnetic>Get started</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ HERO ═════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero__bg" data-parallax="0.28">
+    <img src="assets/img/hero.webp" alt="" aria-hidden="true">
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <p class="eyebrow" data-reveal data-reveal-delay="0">For the patients who refuse to guess.</p>
+
+    <h1 class="display display--xl" data-split data-split-delay="120">
+      Your pharmacy should
+      <em>see it coming.</em>
+    </h1>
+
+    <a href="#pricing" class="btn btn--light" data-reveal data-reveal-delay="520" data-magnetic>
+      Get started <span class="btn__ic" aria-hidden="true">→</span>
+    </a>
+
+    <!-- floating console -->
+    <div class="console" data-reveal-group data-reveal-delay="700">
+      <div class="console__chat" data-reveal-item>
+        <div class="bubble bubble--ghost">You will never miss a dose again.</div>
+        <div class="bubble">You will never guess at an interaction again.</div>
+      </div>
+
+      <div class="console__card" data-reveal-item>
+        <div class="console__glow" aria-hidden="true"></div>
+        <p class="console__title">Adherence Analysis</p>
+
+        <div class="meter">
+          <span class="meter__label">Dose Consistency</span>
+          <span class="meter__track"><i style="--to:86%" data-grow></i></span>
+        </div>
+        <div class="meter">
+          <span class="meter__label">Refill Timing</span>
+          <span class="meter__track meter__track--warm"><i style="--to:71%" data-grow></i></span>
+        </div>
+        <div class="meter">
+          <span class="meter__label">Interaction Safety</span>
+          <span class="meter__track"><i style="--to:94%" data-grow></i></span>
+        </div>
+      </div>
+
+      <div class="console__stat" data-reveal-item>
+        <div class="console__statTop">
+          <p class="stat__num" data-count="94.2" data-decimals="1" data-suffix="%">0%</p>
+          <span class="dot" aria-hidden="true">i</span>
+        </div>
+        <p class="stat__cap">Weekly Adherence</p>
+        <a href="#care" class="btn btn--dark btn--sm">
+          Explore the suite <span class="btn__ic" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__foot">
+    <p class="hero__note" data-reveal data-reveal-delay="900">
+      There are two kinds of patients: those who react, and those who prepare.
+      Verda gives you foresight, real-time interaction checks, adaptive reminders,
+      and pharmacist intelligence.
+    </p>
+    <a href="#about" class="link" data-reveal data-reveal-delay="980">Learn more</a>
+    <span class="hero__scroll" data-reveal data-reveal-delay="980">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══ ABOUT ════════════════════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="about__walls" aria-hidden="true">
+    <div class="wall wall--l"><img src="assets/img/canyon.webp" alt=""></div>
+    <div class="wall wall--r"><img src="assets/img/canyon.webp" alt=""></div>
+  </div>
+
+  <div class="about__inner">
+    <p class="eyebrow" data-reveal>About us</p>
+    <h2 class="display" data-split>
+      Clarity is <em>your best medicine.</em>
+    </h2>
+    <p class="lede" data-reveal data-reveal-delay="320">
+      Most patients manage prescriptions reactively. Few understand what actually drives the
+      outcome. Verda turns pharmacy data into intelligence, surfacing the interactions,
+      the gaps, and the timing behind your treatment. When you can see what truly moves your
+      health, you stop reacting and start directing.
+    </p>
+    <a href="#pricing" class="btn btn--light" data-reveal data-reveal-delay="420" data-magnetic>
+      Get started <span class="btn__ic" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ══ CARE / FEATURES ══════════════════════════════════════════ -->
+<section class="care" id="care">
+  <div class="care__bg" data-parallax="0.16">
+    <img src="assets/img/forest.webp" alt="" aria-hidden="true">
+  </div>
+  <div class="care__veil" aria-hidden="true"></div>
+
+  <div class="care__inner">
+    <p class="eyebrow" data-reveal>Operate with intent</p>
+    <h2 class="display display--lg" data-split>
+      See your next refill <em>before you run out.</em>
+    </h2>
+    <p class="lede lede--center" data-reveal data-reveal-delay="320">
+      Most patients react after the bottle is empty. Verda predicts it before it happens,
+      reading your doses, timing, and habits to reveal what is coming next. You see the gap
+      early and act with intention, not guesswork.
+    </p>
+
+    <div class="cards" data-reveal-group data-reveal-delay="420">
+
+      <!-- card 1 -->
+      <article class="card" data-reveal-item>
+        <div class="card__pane">
+          <div class="card__head">
+            <span class="card__label">Predicted Supply</span>
+          </div>
+          <p class="card__big">
+            <span data-count="18" data-suffix="">0</span><span class="card__unit">days</span>
+          </p>
+          <p class="card__sub">Based on current dosing patterns</p>
+          <div class="bars" data-bars>
+            <i style="--h:34%"></i><i style="--h:46%"></i><i style="--h:41%"></i>
+            <i style="--h:58%"></i><i style="--h:67%"></i><i style="--h:79%"></i>
+            <i style="--h:92%"></i>
+          </div>
+          <div class="bars__axis"><span>w1</span><span>w2</span><span>w3</span><span>w4</span><span>w5</span><span>w6</span><span>w7</span></div>
+        </div>
+        <h3 class="card__title">Refill Forecast</h3>
+        <p class="card__body">Your predicted refill date reflects how consistent dosing and timing influence long-term supply.</p>
+      </article>
+
+      <!-- card 2 -->
+      <article class="card" data-reveal-item>
+        <div class="card__pane card__pane--float">
+          <div class="float float--a">
+            <span class="float__ic" aria-hidden="true">✦</span>
+            <p class="float__num" data-count="78" data-suffix="%">0%</p>
+            <p class="float__cap">Dose Stability</p>
+          </div>
+          <div class="float float--b">
+            <p class="float__kicker">Next Risk Peak</p>
+            <p class="float__big" data-count="25" data-suffix="%">0%</p>
+            <svg class="wave" viewBox="0 0 220 60" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 44 C 26 44, 32 18, 54 18 S 84 46, 106 42 S 138 10, 162 14 S 196 40, 218 22"
+                    fill="none" stroke="url(#wg)" stroke-width="2.5" stroke-linecap="round" data-draw/>
+              <defs>
+                <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7f9440"/><stop offset="1" stop-color="#cfe08a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <p class="float__foot">Predicted interaction risk within the next 48 hours.</p>
+          </div>
+        </div>
+        <h3 class="card__title">Interaction Check</h3>
+        <p class="card__body">Verda forecasts upcoming interaction risk using real-time prescription and activity data.</p>
+      </article>
+
+      <!-- card 3 -->
+      <article class="card" data-reveal-item>
+        <div class="card__pane">
+          <div class="card__head">
+            <span class="card__label">Predicted Adherence</span>
+            <span class="tag">Active</span>
+          </div>
+          <p class="card__big"><span data-count="82" data-suffix="%">0%</span></p>
+          <p class="card__sub">Treatment consistency over the past week</p>
+          <ul class="legend">
+            <li><span class="k k--a"></span>Dose Consistency <b data-count="86" data-suffix="%">0%</b></li>
+            <li><span class="k k--b"></span>Timing Balance <b data-count="85" data-suffix="%">0%</b></li>
+            <li><span class="k k--c"></span>Refill Rhythm <b data-count="83" data-suffix="%">0%</b></li>
+          </ul>
+          <span class="pill">Balanced</span>
+        </div>
+        <h3 class="card__title">Adherence Score</h3>
+        <p class="card__body">This index measures how stable your medication rhythm has been over the past week.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ORACLE ═══════════════════════════════════════════════════ -->
+<section class="oracle" id="oracle">
+  <div class="oracle__inner">
+    <p class="eyebrow" data-reveal>The mind behind Verda</p>
+    <h2 class="display display--lg" data-split>
+      Oracle understands <em>your next move</em>
+    </h2>
+
+    <div class="sphere" data-reveal data-reveal-delay="300">
+      <canvas id="sphere" width="760" height="760" aria-hidden="true"></canvas>
+    </div>
+
+    <p class="lede lede--center" data-reveal data-reveal-delay="420">
+      Oracle connects your prescriptions, timing, and habits into one adaptive model, so every
+      reminder, refill and pharmacist check-in arrives exactly when it matters.
+    </p>
+
+    <div class="stats" data-reveal-group data-reveal-delay="520">
+      <div class="stats__i" data-reveal-item><b data-count="2.4" data-decimals="1" data-suffix="M">0</b><span>Doses tracked</span></div>
+      <div class="stats__i" data-reveal-item><b data-count="31" data-suffix="K">0</b><span>Interactions flagged</span></div>
+      <div class="stats__i" data-reveal-item><b data-count="99.1" data-decimals="1" data-suffix="%">0</b><span>Refills on time</span></div>
+      <div class="stats__i" data-reveal-item><b data-count="24" data-suffix="/7">0</b><span>Pharmacist access</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══════════════════════════════════════════════════ -->
+<section class="pricing" id="pricing">
+  <div class="pricing__inner">
+    <p class="eyebrow" data-reveal>Membership</p>
+    <h2 class="display display--lg" data-split>
+      Care that scales <em>with your life.</em>
+    </h2>
+
+    <div class="plans" data-reveal-group data-reveal-delay="320">
+      <article class="plan" data-reveal-item>
+        <h3 class="plan__name">Essential</h3>
+        <p class="plan__price"><b data-count="0" data-prefix="$">$0</b><span>/month</span></p>
+        <p class="plan__note">Free with any prescription transfer.</p>
+        <ul class="plan__list">
+          <li>Automatic refill reminders</li>
+          <li>Standard interaction screening</li>
+          <li>Free home delivery over $35</li>
+          <li>Pharmacist chat, business hours</li>
+        </ul>
+        <a href="#" class="btn btn--ghost">Get started</a>
+      </article>
+
+      <article class="plan plan--feature" data-reveal-item>
+        <span class="plan__flag">Most chosen</span>
+        <h3 class="plan__name">Verda Plus</h3>
+        <p class="plan__price"><b data-count="14" data-prefix="$">$0</b><span>/month</span></p>
+        <p class="plan__note">Predictive care for ongoing treatment.</p>
+        <ul class="plan__list">
+          <li>Everything in Essential</li>
+          <li>Refill forecasting &amp; supply alerts</li>
+          <li>Real-time interaction intelligence</li>
+          <li>Adherence scoring &amp; weekly review</li>
+          <li>Pharmacist chat, 24/7</li>
+        </ul>
+        <a href="#" class="btn btn--light">Get started</a>
+      </article>
+
+      <article class="plan" data-reveal-item>
+        <h3 class="plan__name">Household</h3>
+        <p class="plan__price"><b data-count="29" data-prefix="$">$0</b><span>/month</span></p>
+        <p class="plan__note">Up to six people on one account.</p>
+        <ul class="plan__list">
+          <li>Everything in Verda Plus</li>
+          <li>Shared household calendar</li>
+          <li>Caregiver access &amp; alerts</li>
+          <li>Cross-member interaction checks</li>
+          <li>Named pharmacist</li>
+        </ul>
+        <a href="#" class="btn btn--ghost">Get started</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════════════ -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__brand">
+      <a class="nav__brand" href="#home">
+        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="2" width="4" height="20" rx="1.4"/>
+          <rect x="7.5" y="2" width="2.2" height="12" rx="1.1"/>
+        </svg>
+        <span>Verda</span>
+      </a>
+      <p class="foot__tag">The pharmacy that sees it coming.</p>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div><h4>Pharmacy</h4><a href="#care">Refill forecast</a><a href="#care">Interaction check</a><a href="#care">Adherence score</a><a href="#oracle">Oracle</a></div>
+      <div><h4>Company</h4><a href="#about">About</a><a href="#">Careers</a><a href="#pricing">Pricing</a><a href="#">Contact</a></div>
+      <div><h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Licensing</a><a href="#">Accessibility</a></div>
+    </nav>
+  </div>
+  <div class="foot__rule" aria-hidden="true"></div>
+  <div class="foot__bot">
+    <p>© 2026 Verda Pharmacy. All rights reserved.</p>
+    <p class="foot__disc">Demonstration site. Verda is a fictional pharmacy: nothing here is medical advice, and no prescriptions are dispensed.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="assets/js/motion.js"></script>
+</body>
+</html>

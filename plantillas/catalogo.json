@@ -22,5 +22,25 @@
     "nombre": "Paleta, mercado de arte",
     "linea": "Sitio para un mercado de arte donde artistas exhiben y venden su obra y coleccionistas descubren piezas originales.",
     "tipo": "HTML"
+  },
+  {
+    "slug": "odonta",
+    "nombre": "Odonta · clínica dental",
+    "linea": "Sitio para clínicas dentales, con ventajas, tecnología, servicios y una invitación a agendar la primera cita.",
+    "tipo": "HTML"
+  },
+  {
+    "slug": "savia",
+    "nombre": "Savia · nutrición y alimentos",
+    "linea": "Sitio para marcas de nutrición y alimentos, con buscador de ingredientes, datos nutricionales, especialistas y testimonios de muestra.",
+    "tipo": "HTML"
+  },
+  {
+    "slug": "verda",
+    "nombre": "Verda",
+    "linea": "Sitio hecho a la medida para una farmacia ficticia, con animaciones propias al desplazarse y una esfera de partículas.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "etiqueta": "Ejemplo en inglés"
   }
 ]
