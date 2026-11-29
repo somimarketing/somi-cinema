@@ -39,6 +39,7 @@ export const dunaTemplate: Data = {
         botonPrincipal: { texto: "Ver el menú", destino: "#menu" },
         botonSecundario: { texto: "Cómo llegar", destino: "#ubicacion" },
         imagen: "/plantillas/duna/portada.webp",
+        textoAlternativo: "Manos de un barista sirviendo leche vaporizada en una taza de barro sobre la barra",
         disposicion: "dividida",
       },
     },

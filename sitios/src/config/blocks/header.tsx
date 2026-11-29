@@ -88,6 +88,7 @@ export type PortadaProps = {
   botonPrincipal: Link;
   botonSecundario: Link;
   imagen: string;
+  textoAlternativo?: string;
   disposicion: "dividida" | "centrada";
 };
 
@@ -100,6 +101,7 @@ export const Portada: ComponentConfig<PortadaProps> = {
     botonPrincipal: linkField("Botón principal"),
     botonSecundario: linkField("Botón secundario"),
     imagen: imageField("Imagen principal"),
+    textoAlternativo: { type: "text", label: "Texto alternativo (qué se ve en la imagen)" },
     disposicion: {
       type: "radio",
       label: "Disposición",
@@ -116,9 +118,10 @@ export const Portada: ComponentConfig<PortadaProps> = {
     botonPrincipal: { texto: "Empezar", destino: "#contacto" },
     botonSecundario: { texto: "Ver más", destino: "#servicios" },
     imagen: "",
+    textoAlternativo: "",
     disposicion: "dividida",
   },
-  render: ({ etiqueta, titulo, subtitulo, botonPrincipal, botonSecundario, imagen, disposicion }) => {
+  render: ({ etiqueta, titulo, subtitulo, botonPrincipal, botonSecundario, imagen, textoAlternativo, disposicion }) => {
     const buttons = (
       <div className={cn("mt-9 flex flex-wrap gap-3", disposicion === "centrada" && "justify-center")}>
         {botonPrincipal?.texto && (
@@ -151,7 +154,7 @@ export const Portada: ComponentConfig<PortadaProps> = {
               </p>
               {buttons}
             </div>
-            <Art src={imagen} seed={3} ratio="21/9" className="mt-16 rounded-2xl" />
+            <Art src={imagen} alt={textoAlternativo} seed={3} ratio="21/9" className="mt-16 rounded-2xl" />
           </div>
         </section>
       );
@@ -168,7 +171,7 @@ export const Portada: ComponentConfig<PortadaProps> = {
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{subtitulo}</p>
             {buttons}
           </div>
-          <Art src={imagen} seed={0} ratio="4/5" className="rounded-2xl" />
+          <Art src={imagen} alt={textoAlternativo} seed={0} ratio="4/5" className="rounded-2xl" />
         </div>
       </section>
     );
