@@ -47,6 +47,12 @@ LIMITS = {
     # sign-in links come back to. Behind the Vercel rewrite the request's own host is the .modal.run one, so it is set.
     "XL_RUNS_PER_DAY": os.environ.get("XL_RUNS_PER_DAY", "5"),
     "XL_SITE_URL": os.environ.get("XL_SITE_URL", "https://xl.somi.city"),
+    # SOMI XL's public /herramientas pages (server/somi-tools.ts). Empty keeps its defaults: 3 runs per address and
+    # 60 in all per UTC day, "Crea tu cuenta" pointing at the account door. FREEFIELD_FREE_TOOLS=0 turns them off.
+    "FREEFIELD_FREE_TOOLS": os.environ.get("FREEFIELD_FREE_TOOLS", ""),
+    "FREEFIELD_FREE_PER_IP": os.environ.get("FREEFIELD_FREE_PER_IP", ""),
+    "FREEFIELD_FREE_PER_DAY": os.environ.get("FREEFIELD_FREE_PER_DAY", ""),
+    "FREEFIELD_SIGNUP_URL": os.environ.get("FREEFIELD_SIGNUP_URL", ""),
 }
 BACKEND_URL = os.environ.get("FREEFIELD_BACKEND_URL", "")   # empty: look up the deployed "freefield" app
 

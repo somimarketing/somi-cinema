@@ -255,6 +255,25 @@ test("without a session every page is the door and every API call is 401; the pa
   assert.equal((await get("/brand/xl-icono-midnight.svg")).status, 401);
 });
 
+test("with accounts on, /herramientas alone is public: no session, no door, and its invite leads to the door", async () => {
+  for (const path of ["/herramientas", "/herramientas/quitar-fondo", "/herramientas/mejorar-foto", "/herramientas/ampliar-imagen"]) {
+    const r = await get(path);
+    assert.equal(r.status, 200, path);
+    const html = await r.text();
+    assert.ok(!/Continuar con Google/.test(html), `${path} is not the door`);
+    if (path !== "/herramientas") assert.match(html, /<a class="go" href="\/">Crea tu cuenta<\/a>/);
+  }
+  const reto = await get("/herramientas/api/reto");
+  assert.equal(reto.status, 200);
+  assert.equal((await reto.json() as { left: number }).left, 3);
+  assert.equal((await get("/robots.txt")).status, 200);
+  assert.equal((await get("/sitemap.xml")).status, 200);
+  // the studio around them stays shut: the history the free runs land in, their raw API, and anything near the name
+  assert.equal((await get("/api/history")).status, 401);
+  assert.equal((await get("/herramientas-falsas")).status, 401);
+  assert.equal((await get("/herramientas/api/resultado/x")).status, 404, "a result is the browser's own, never a way in");
+});
+
 test("Google: the studio starts PKCE and sends the browser to Supabase with the way back", async () => {
   const r = await get("/auth/google");
   assert.equal(r.status, 303);

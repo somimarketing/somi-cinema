@@ -104,6 +104,10 @@ gets the free plan's runs. To close sign-up, turn off "Allow new users to sign
 up" in Authentication, Sign In / Providers, and invite clients from the Users
 page instead. The per-account and studio-wide caps hold either way.
 
+`/herramientas` (and `robots.txt`, `sitemap.xml`) is the one exception to the
+door: three free tools that need no account, with their own limits, whose
+"Crea tu cuenta" button sends people here (server/somi-tools.ts).
+
 ### 6. Somi as admin
 
 **Owner**, in the SQL editor, with Somi's own address:
