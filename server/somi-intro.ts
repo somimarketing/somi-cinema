@@ -1,9 +1,10 @@
 // The SOMI XL intro: the horizontal lockup building itself, 3.8 s, about 40 KB. Shared by the sign-in door
-// (somi-door.ts) and the public home (somi-puerta.ts), so a visitor sees it once per visit wherever they come in.
+// (somi-door.ts) and the public home (somi-puerta.ts).
 //
-// Once per visit, not once ever: the flag lives in sessionStorage ("somi-xl-intro"), so it plays again on each new
-// visit to xl.somi.city (a new tab or a new browser session) but not when moving between the home, /entrar and back
-// in the same tab. Skipped under reduced motion, on a click or a key, if the video cannot play, and after 6 s
+// On the home it plays every time the page opens or reloads (INTRO_HEAD_SIEMPRE), by the owner's wish. On the door it
+// plays once per visit: the flag lives in sessionStorage ("somi-xl-intro"), so it plays again on each new visit to
+// xl.somi.city (a new tab or a new browser session) but not when moving between the home, /entrar and back in the
+// same tab. Skipped under reduced motion, on a click or a key, if the video cannot play, and after 6 s
 // whatever happens, so no page can be held shut by it.
 //
 // The video is inlined and handed to the <video> as a Blob URL rather than a data: URL, because Safari will not play
@@ -38,6 +39,11 @@ export const INTRO_CSS = VIDEO ? `
  *  it never shows. */
 export const INTRO_HEAD = VIDEO
   ? `<script>try{if(sessionStorage.getItem("${KEY}")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script><noscript><style>.intro{display:none}</style></noscript>`
+  : "";
+
+/** The same for the home: every time it opens, whatever this visit has already seen; still never under reduced motion. */
+export const INTRO_HEAD_SIEMPRE = VIDEO
+  ? `<script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script><noscript><style>.intro{display:none}</style></noscript>`
   : "";
 
 /** The overlay itself, first thing in <body>. */

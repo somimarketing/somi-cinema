@@ -31,7 +31,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCookies } from "./guard.ts";
 import { authDoor } from "./somi-door.ts";
-import { INTRO_CSS, INTRO_HEAD, INTRO_MARKUP, introScript } from "./somi-intro.ts";
+import { INTRO_CSS, INTRO_HEAD_SIEMPRE, INTRO_MARKUP, introScript } from "./somi-intro.ts";
 import type { Account } from "./somi-auth.ts";
 import { galeriaPage } from "./somi-puerta-galeria.ts";
 
@@ -433,7 +433,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:24
 @media (prefers-reduced-motion:reduce){.entrar{transition:none}.entrar:active{transform:none}}
 `;
 
-/** `intro` plays the SOMI XL intro (server/somi-intro.ts) over the page, once per visit: only the home asks for it. */
+/** `intro` plays the SOMI XL intro (server/somi-intro.ts) over the page every time it opens: only the home asks for it. */
 export function shell(o: { title: string; description: string; css: string; body: string; top?: string; script?: string; intro?: boolean }): string {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -444,7 +444,7 @@ ${FAVICON ? `<link rel="icon" type="image/svg+xml" href="${FAVICON}">` : ""}
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 ${THEME}
 <style>${BASE_CSS}${o.css}${o.intro ? INTRO_CSS : ""}</style>
-${o.intro ? INTRO_HEAD : ""}
+${o.intro ? INTRO_HEAD_SIEMPRE : ""}
 </head><body>${o.intro ? INTRO_MARKUP : ""}
 <header class="top"><a class="lock" href="/" aria-label="SOMI XL, inicio">${MARK}<span class="words" aria-hidden="true">Somi Extended Library</span></a>${o.top ?? ""}</header>
 ${o.body}

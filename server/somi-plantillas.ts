@@ -348,7 +348,7 @@ show(0);mode()})();`;
 
 /** The showcase. `covers` says which cover files exist, so a missing one is a plain card, not a broken image.
  *  Templates make the wheel and "Todas las plantillas"; made-to-order entries (grupo "medida") get their own group
- *  below, "Hecho a la medida", with "Cotizar algo así" instead of "Lo quiero". No medida entries, no group. */
+ *  below, "Hecho a la medida", with "Cotizar algo así" instead of "Comprar". No medida entries, no group. */
 export function showcasePage(catalog: Plantilla[], covers: (file: string) => boolean): string {
   const list = catalog.filter((p) => p.grupo !== "medida");
   const medida = catalog.filter((p) => p.grupo === "medida");
@@ -359,7 +359,7 @@ export function showcasePage(catalog: Plantilla[], covers: (file: string) => boo
   const links = (p: Plantilla) => `<div class="botones">
 <a class="chip" href="${vivo(p)}" target="_blank" rel="noopener">Ver en vivo<span class="sr"> ${esc(p.nombre)} (se abre en otra pestaña)</span>${OUT}</a>
 <a class="pill" href="${quiero(p)}">${p.grupo === "medida" ? `Cotizar algo así<span class="sr">, como ${esc(p.nombre)}</span>`
-    : `Lo quiero<span class="sr"> ${esc(p.nombre)}</span>`}</a></div>`;
+    : `Comprar<span class="sr"> ${esc(p.nombre)}</span>`}</a></div>`;
 
   // the ring wants enough cards to read as a closed loop: the real ones first, then decorative repeats
   const ring = list.length ? Array.from({ length: Math.max(list.length, Math.min(12, list.length * 3)) }, (_, k) => list[k % list.length]) : [];
@@ -396,7 +396,7 @@ ${links(p)}
 <div class="activa" aria-live="polite" inert>
 <p class="nombre">${esc(first.nombre)}</p><p class="linea">${esc(first.linea)}</p>
 <div class="botones"><a class="chip vivo" href="${vivo(first)}" target="_blank" rel="noopener">Ver en vivo<span class="sr"> ${esc(first.nombre)} (se abre en otra pestaña)</span>${OUT}</a>
-<a class="pill quiero" href="${quiero(first)}">Lo quiero<span class="sr"> ${esc(first.nombre)}</span></a></div></div>
+<a class="pill quiero" href="${quiero(first)}">Comprar<span class="sr"> ${esc(first.nombre)}</span></a></div></div>
 <nav class="indice" aria-label="Elegir plantilla en la rueda"><ol>${list.map((p, i) =>
   `<li><button type="button" aria-current="${i === 0 ? "true" : "false"}">${esc(p.nombre)}</button></li>`).join("")}</ol></nav>
 <p class="pista" aria-hidden="true">Gira con la rueda del ratón o las flechas. Abajo están todas.</p>

@@ -2,9 +2,11 @@
 // a calm light page built like a design-awards gallery. Only the layout grammar is borrowed; the words, marks and type
 // are Somi's.
 //   top bar     XL icono and name, a search field that filters the cards, quiet links (Plantillas, Generar, Cotizar,
-//               Contenido) and "Entrar"; on a narrow screen the links go behind a round menu button
-//   hero        a showcase where the templates take turns (DESTACADAS below): meta row, the name huge in its own display
-//               face from the XL kit, "por somi", its site in a browser frame; dots and a counter to jump, a pause button
+//               Contenido), the cart and "Entrar"; on a narrow screen the links go behind a round menu button
+//   hero        a showcase where the templates take turns (DESTACADAS below), in the proportions of an awards page's
+//               site of the day: a centred meta row with only the date boxed, the name in its own display face from
+//               the XL kit, "por somi", its site in a browser frame most of the page wide, "Ver en vivo" and "Comprar";
+//               dots and a counter to jump, a pause button. A phone keeps every piece, closer.
 //   Plantillas  the templates with a cover each; hovering a cover plays a short scroll of the site
 //   Hecho a la medida, Crea con IA, ¿Tienes un proyecto?
 // Every template comes from plantillas/catalogo.json and shows only once its desktop cover exists. The scroll strips
@@ -26,18 +28,19 @@ const CATEGORIA: Record<string, string> = {
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
 };
 
-// The hero showcase, in order: the one place to change it. Each template's name is set huge in its own display face from
-// the XL kit (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. `peso` and `cursiva` must be a
+// The hero showcase, in order: the one place to change it. It always opens on Torre, then Paleta. Each template's name is set in a display face from the XL kit
+// (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's picks are Tangier, Nimbus Sans
+// Extended and Franklin Gothic Compressed; the rest are Neue Haas Grotesk Display or Helvetica Neue, never the same face
+// twice in a row. `peso` and `cursiva` must be a
 // style the kit serves (fonts.adobe.com, web project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or
 // swash face in its own case. A template missing from the catalogue (or without a cover yet) is skipped.
-// Bogart is in the kit too and free to swap in.
 const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; cursiva?: true; mayusculas?: false }[] = [
-  { slug: "torre", titulo: "Torre", fuente: "monte-stella", peso: 700 },
+  { slug: "torre", titulo: "Torre", fuente: "franklin-gothic-compressed", peso: 600 },
   { slug: "paleta-mercado-arte", titulo: "Paleta", fuente: "tangier", peso: 700, mayusculas: false },
   { slug: "savia", titulo: "Savia", fuente: "nimbus-sans-extended", peso: 700 },
-  { slug: "odonta", titulo: "Odonta", fuente: "new-kansas", peso: 700 },
-  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "new-kansas-swash", peso: 700, cursiva: true, mayusculas: false },
-  { slug: "despacho-legal", titulo: "Despacho", fuente: "rl-folklor", peso: 900 },
+  { slug: "odonta", titulo: "Odonta", fuente: "helvetica-neue-lt-pro", peso: 700 },
+  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "neue-haas-grotesk-display", peso: 700 },
+  { slug: "despacho-legal", titulo: "Despacho", fuente: "helvetica-neue-lt-pro", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
 ];
 // How long each one stays, in seconds.
@@ -80,12 +83,15 @@ function destacadas(lista: Sitio[]): Destacada[] {
   return s ? [{ s, titulo: s.nombre.split(/[\s·,]/)[0] }] : [];
 }
 
+const dia = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "America/Hermosillo" });   // 2026-11-29
 const fecha = (d: Date) => new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Hermosillo" })
   .format(d).replace(".", "");
 // read when a page is built: server/somi-puerta.ts imports this module, so its exports are not ready at load time
 const marca = () => MARK.replace('class="mark"', 'class="mark g-acento"');
 const somi = () => SOMI.replace('class="somi"', 'class="somi g-somi"');
-const avatar = () => `<span class="g-av" aria-hidden="true">${MARK.replace('class="mark"', 'class="mark g-av-mark"')}</span>`;
+// the icono's drawing fills only the lower 87% of its viewBox, so the badge crops the box to the drawing to sit centred
+const avatar = () => `<span class="g-av" aria-hidden="true">${MARK.replace('class="mark"', 'class="mark g-av-mark"')
+  .replace('viewBox="0 0 205 110"', 'viewBox="0 14.74 205 95.26"')}</span>`;
 const svg = (d: string) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const BUSCAR = svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>');   // Lucide search (ISC)
 const ARRIBA = svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>');               // Lucide arrow-up (ISC)
@@ -153,13 +159,15 @@ const CSS = `
 .g-sheet .ic{width:18px;height:18px;color:var(--dim)}
 .g-nav summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:9999px}
 /* hero */
-.g-hero{display:grid;justify-items:center;text-align:center;padding:64px 24px 0}
-.g-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;font-size:13px;color:var(--dim)}
-.g-meta b{font-weight:600;color:var(--fg)}
-.g-meta span{white-space:nowrap}.g-meta i{font-style:normal;margin-right:10px}
-.g-titulo{margin:18px 0 0;font-weight:700;font-size:clamp(64px,13vw,196px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
-/* the showcase title: one line, sized by the script to fit the width (before it runs, a guess from the letter count) */
-.g-titulo{white-space:nowrap;font-size:clamp(40px,min(13vw,calc((100vw - 48px) / (var(--n,6) * .74))),196px);padding:0 .06em}
+.g-hero{display:grid;justify-items:center;text-align:center;padding:56px max(24px,8.5vw) 0}
+/* the meta row: plain words, only the date in a thin square-cornered box, all centred */
+.g-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0;font-size:14px;line-height:1;color:var(--fg)}
+.g-meta span{white-space:nowrap}
+.g-fecha{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #c4c0b7;border-radius:4px;white-space:nowrap}
+.g-titulo{margin:26px 0 0;font-weight:700;font-size:clamp(64px,13vw,196px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+/* the showcase title: one line, about 7vw (56 to 128px) so it never outweighs the site under it; the script only makes a
+   long name smaller to fit (before it runs, a guess from the letter count) */
+.g-titulo{white-space:nowrap;font-size:clamp(40px,min(max(56px,7vw),calc((100vw - 48px) / (var(--n,6) * .74))),128px);padding:0 .06em}
 /* the showcase: the turns sit on top of each other, the one on comes in out of a blur */
 .g-slides{display:grid;width:100%;justify-items:center}
 .g-slide{grid-area:1/1;display:grid;justify-items:center;width:100%;min-width:0}
@@ -189,11 +197,13 @@ const CSS = `
 /* the turn waits while the pointer is on the showcase, while keyboard focus is in it, under the intro, and when paused */
 .g-carr:hover .g-dot i::after,.g-carr:has(:focus-visible) .g-dot i::after,.g-carr.paused .g-dot i::after,
 .intro:not(.out) ~ main .g-dot i::after{animation-play-state:paused}
-.g-by{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-size:14px;color:var(--dim)}
+.g-by{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--dim)}
 .g-av{display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--fg);color:#ffffff;flex:none}
-.g-av-mark{height:9px!important;width:auto}
+.g-av-mark{height:9px!important;width:auto;flex:none}
 .g-somi{height:12px;width:auto;display:block;opacity:.85;color:var(--fg)}
-.g-panel{display:block;width:min(1100px,100%);margin-top:40px;padding:10px;border-radius:16px;background:var(--raised);text-decoration:none;
+/* the site in a browser frame, most of the page wide */
+.g-media{position:relative;width:min(1600px,100%);margin-top:56px}
+.g-panel{display:block;padding:10px;border-radius:16px;background:var(--raised);text-decoration:none;
   box-shadow:0 1px 2px rgb(28 28 28 / .04),0 30px 60px -30px rgb(28 28 28 / .25)}
 .g-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px}
 .g-bar i{width:9px;height:9px;border-radius:9999px;background:#dcd9d1}
@@ -210,7 +220,7 @@ const CSS = `
 @keyframes g-scroll{from{background-position:0 0}to{background-position:0 100%}}
 .g-actions{display:flex;gap:10px;justify-content:center;margin-top:24px}
 .g-pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid var(--field-line);
-  background:var(--raised);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none;
+  background:var(--raised);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;
   transition:background 160ms cubic-bezier(.23,1,.32,1),transform 90ms cubic-bezier(.23,1,.32,1)}
 .g-pill:hover{background:var(--quiet)}
 .g-pill:active{transform:scale(.97)}
@@ -268,14 +278,24 @@ footer{background:var(--raised);padding-top:0}
 .g-up.on{opacity:1;pointer-events:auto}
 @media (max-width:1100px){.top{position:relative}.g-links{display:none}.g-menu{display:block}.g-nav{gap:10px}}
 @media (max-width:1000px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* a phone: every piece stays, closer together; the name fills the width, the frame goes slimmer */
+@media (max-width:759px){
+  .g-hero{padding:36px 16px 0}
+  .g-meta{font-size:13px;gap:6px 10px}
+  .g-fecha{height:26px}
+  .g-titulo{margin-top:20px}
+  .g-by{margin-top:12px}
+  .g-media{margin-top:28px}
+  .g-panel{padding:6px;border-radius:12px}
+  .g-bar{height:22px;gap:5px;padding:0 6px}.g-bar i{width:7px;height:7px}.g-url{font-size:10px;padding:2px 10px}
+  .g-screen{aspect-ratio:4/3;border-radius:7px}
+  .g-actions{margin-top:24px}
+  .g-actions .g-pill{flex:1;justify-content:center;max-width:200px}
+  .g-ctl{gap:8px;margin-top:20px}.g-dot{padding:0 4px}.g-dot[aria-current] i{width:26px}
+}
 @media (max-width:640px){
   .top{grid-template-columns:1fr auto;padding:14px 16px 0;gap:12px}
   .g-search{grid-column:1/-1;grid-row:2}
-  .g-hero{padding-top:40px}
-  .g-meta{row-gap:2px}.g-meta span:last-child{flex-basis:100%}.g-meta span:last-child i{display:none}
-  .g-ctl{gap:8px;margin-top:22px}.g-dot{padding:0 4px}.g-dot[aria-current] i{width:26px}
-  .g-panel{padding:6px;border-radius:12px;margin-top:28px}
-  .g-bar{height:22px}.g-url{font-size:10px}
   .g-sec{width:calc(100% - 32px);margin-top:96px}
   .g-grid,.g-medida .g-grid,.g-ia{grid-template-columns:1fr}
   .g-head .g-sub{text-align:left}
@@ -308,11 +328,11 @@ document.querySelector(".g-search").addEventListener("submit",function(e){e.prev
 var abiertos=[].slice.call(document.querySelectorAll(".g-gen,.g-menu"));
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;abiertos.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
 document.addEventListener("click",function(e){abiertos.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
-// the showcase: each name is sized to fit on one line once its face has loaded
+// the showcase: each name at about 7vw (56 to 128px), smaller only when it would not fit on one line
 var titulos=[].slice.call(document.querySelectorAll(".g-titulo"));
 var ajusta=function(){titulos.forEach(function(h){
   var t=h.firstElementChild,ancho=h.parentNode.clientWidth;h.style.fontSize="";if(!t||!ancho)return;
-  var base=parseFloat(getComputedStyle(h).fontSize),tope=Math.max(56,Math.min(innerWidth*.13,196)),w=t.getBoundingClientRect().width;
+  var base=parseFloat(getComputedStyle(h).fontSize),w=t.getBoundingClientRect().width,tope=Math.max(56,Math.min(innerWidth*.07,128));
   if(w)h.style.fontSize=Math.min(tope,base*ancho*.96/w)+"px"})};
 var cola=0,pide=function(){cancelAnimationFrame(cola);cola=requestAnimationFrame(ajusta)};
 ajusta();addEventListener("resize",pide);addEventListener("load",pide);
@@ -349,15 +369,15 @@ export function galeriaPage(hoy = new Date()): string {
   const lista2 = destacadas(lista), varias = lista2.length > 1;
   const diapo = ({ s: t, titulo, estilo }: Destacada, i: number) => `<div class="g-slide${i === 0 ? " is-on" : ""}" id="g-d${i}"${
     varias ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista2.length}: ${esc(titulo)}"` : ""}${i ? " inert" : ""}>
-<p class="g-meta"><b>Plantilla destacada</b><span><i aria-hidden="true">·</i>${fecha(hoy)}</span><span><i aria-hidden="true">·</i>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span></p>
+<p class="g-meta"><span>Plantilla destacada</span><time class="g-fecha" datetime="${dia(hoy)}">${fecha(hoy)}</time><span>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span></p>
 <h2 class="g-titulo" id="g-t${i}" style="--n:${[...titulo].length}${estilo ? `;${estilo}` : ""}"><span>${esc(titulo)}</span></h2>
 <p class="g-by">${avatar()}<span>por</span>${somi()}</p>
-<a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
+<div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
 <span class="g-bar" aria-hidden="true"><i></i><i></i><i></i><span class="g-url">xl.somi.city/plantillas/${esc(t.slug)}</span></span>
 <span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>
-<span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a>
+<span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a></div>
 <div class="g-actions"><a class="g-pill" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">Ver en vivo${IC.ir}<span class="sr"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a>
-<a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">Lo quiero<span class="sr"> ${esc(t.nombre)}</span></a></div>
+<a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">Comprar<span class="sr"> ${esc(t.nombre)}</span></a></div>
 </div>`;
   const hero = lista2.length ? `<section class="g-hero${varias ? " g-carr" : ""}" ${
     varias ? 'aria-roledescription="carrusel" aria-label="Plantillas destacadas"' : 'aria-labelledby="g-t0"'}>
