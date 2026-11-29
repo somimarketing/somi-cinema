@@ -42,5 +42,11 @@
     "tipo": "HTML",
     "grupo": "medida",
     "etiqueta": "Ejemplo en inglés"
+  },
+  {
+    "slug": "torre",
+    "nombre": "Torre corporativa",
+    "linea": "oficinas clase A",
+    "tipo": "HTML"
   }
 ]

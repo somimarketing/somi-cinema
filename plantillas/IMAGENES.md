@@ -1,6 +1,6 @@
 # Imágenes de las plantillas
 
-Todas las fotos de las plantillas son de Pexels, libres para uso comercial y sin atribución obligatoria. Están en WebP, con el lado mayor de hasta 1600 px; los avatares conservan su tamaño original. La excepción es Verda (ejemplo a la medida, no plantilla): sus tres fotos son generadas, según su README.
+Todas las fotos de las plantillas son de Pexels, libres para uso comercial y sin atribución obligatoria. Están en WebP, con el lado mayor de hasta 1600 px; los avatares conservan su tamaño original. La excepción es Verda (ejemplo a la medida, no plantilla): sus tres fotos son generadas, según su README. En Torre, la primera foto de las torres (`torre-niebla.webp`) es de Santy; las otras 13 son de Pexels.
 
 | Plantilla | Carpeta | Fotos |
 | --- | --- | --- |
@@ -11,5 +11,6 @@ Todas las fotos de las plantillas son de Pexels, libres para uso comercial y sin
 | odonta | `img/` | 21 (incluye avatares de 160 px) |
 | savia | `img/` | 13 (la pera del encabezado se extendió a los lados; la silueta se viró a ámbar) |
 | verda | `assets/img/` | 3, generadas (no son de Pexels) |
+| torre | `public/images/` | 14 (`torre-niebla.webp` es foto de Santy; las otras 13 de Pexels, con su ID en `credit` de `content/site.config.ts`) |
 
 Antes de publicar el sitio de un cliente, cambia las fotos por las del cliente cuando las tenga.
