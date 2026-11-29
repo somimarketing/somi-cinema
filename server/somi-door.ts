@@ -176,6 +176,48 @@ body{display:block;padding:0;min-height:100svh}
 .stage .card{position:relative}
 .stage .card:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.pill,.circle,.scrim{transition:none}.arrow.go-on .circle .ic{animation:none}}
+
+/* From 1024px up the welcome is one line, after portal.somi.city's desktop hero: "Hola, [picture] bienvenido a
+   [Somi XL]" with the picture in a tilted frame and the pill as the words. Letters rise out of a blur one by one and
+   the frames pop in. The pill is a moving fill in the Somi signature colours (a small WebGL shader, below); without
+   WebGL it is a plain Ink pill. Below 1024px the welcome card above stays. */
+.wh{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1024px){
+  .hero{display:none}
+  .top{position:absolute;inset:0 0 auto;width:auto;padding:32px 40px 0}
+  .lock .mark{height:24px}
+  .words{font-size:15px}
+  .wh{display:flex;min-height:100svh;align-items:center;justify-content:center;padding:112px 40px}
+  .wl{display:flex;flex-direction:column;align-items:center;font-size:clamp(72px,7.2vw,112px);font-weight:400;
+    line-height:1.05;letter-spacing:-.045em}
+  .wr{display:flex;align-items:center;justify-content:center;gap:.26em}
+  .wr+.wr{margin-top:.18em}
+  .rise{display:inline-flex;white-space:pre}
+  .rise span{display:inline-block}
+  .wf{position:relative;flex:none;width:1.36em;height:1.12em;overflow:hidden;border-radius:.34em;background:#111111;
+    transform:rotate(-.8deg) skewX(3.5deg);box-shadow:6px 9px 16px rgb(17 17 17 / .26),2px 3px 5px rgb(17 17 17 / .2)}
+  .wf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+  .wh .arrow{width:auto;margin:0;gap:.06em;letter-spacing:0}
+  .wh .pill{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:.82em;padding:0 .62em;font-size:1em;line-height:1;overflow:hidden;isolation:isolate;
+    box-shadow:0 .12em .4em rgb(var(--glow) / .38),0 .04em .1em rgb(17 17 17 / .2)}
+  .wh .pill span{position:relative;z-index:1;font-size:.36em;font-weight:400;line-height:1;letter-spacing:-.01em;color:#ffffff;
+    text-shadow:0 1px 6px rgb(17 17 17 / .45)}
+  .wh .pill canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;border-radius:inherit}
+  .wh .circle{font-size:1em;width:.82em;height:.82em;background:#ffffff;color:#1c1c1c;box-shadow:0 .1em .3em rgb(17 17 17 / .16)}
+  .wh .circle .ic{width:.26em;height:.26em}
+  .wh .arrow:hover .pill{background:#111111}
+  .wh .arrow:hover .pill span{color:#ffffff}
+  .wh .arrow:hover .circle{background:#111111;color:#ffffff}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .rise span{animation:w-rise .42s cubic-bezier(.22,1,.36,1) var(--d,0s) backwards}
+  .wf{animation:w-frame .62s cubic-bezier(.22,1,.36,1) .34s backwards}
+  .wh .arrow{animation:w-action .62s cubic-bezier(.22,1,.36,1) .76s backwards}
+}
+@keyframes w-rise{from{opacity:0;transform:translateY(.24em);filter:blur(8px)}}
+@keyframes w-frame{from{opacity:0;transform:translateY(14px) rotate(-9deg) skewX(3.5deg) scale(.72);filter:blur(8px)}}
+@keyframes w-action{from{opacity:0;transform:translateY(14px) rotate(6deg) scale(.72);filter:blur(8px)}}
 `;
 const NO_INTRO = '<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>';
 const INTRO_SCRIPT = intro ? `<script>
@@ -203,10 +245,58 @@ const HOME = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 const ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
 const CLOSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
+/** Words that rise letter by letter, as the portal's welcome does: 28 ms apart, from `delayS`. */
+function rise(text: string, delayS: number): string {
+  return `<span class="rise" aria-hidden="true">${[...text].map((c, i) =>
+    `<span style="--d:${(delayS + i * 0.028).toFixed(3)}s">${c === " " ? "&nbsp;" : c}</span>`).join("")}</span>`;
+}
+
+// The pill's moving fill: five colours from dark to light, all from the Somi signature palette (the portal's blue glow
+// is not). Sea Glass by default, because it answers the green of the monitor in the frame beside it.
+const PILL_FILLS = {
+  mar: ["#111111", "#0e2a26", "#2f7f70", "#8ddac7", "#d9eae3"],
+  ember: ["#111111", "#481314", "#c8371f", "#f9753a", "#f7b8d9"],
+  buganvilia: ["#111111", "#481314", "#b03a6a", "#f77da8", "#f7b8d9"],
+} as const;
+const PILL_FILL: readonly string[] = PILL_FILLS.mar;
+const hexRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(" ");
+
+// The flow shader of portal.somi.city's ShaderFill ("ember" preset), ported to plain WebGL: one canvas inside the
+// pill, about 30 lines. It pauses when the tab is hidden, draws one still frame under reduced motion, zooms in a
+// little on hover, and leaves the plain Ink pill when WebGL is missing.
+const FILL = `<script>(function(){var b=document.querySelector(".wh .pill");if(!b)return;var cv=b.querySelector("canvas"),
+gl=cv.getContext("webgl",{antialias:false,premultipliedAlpha:false});if(!gl){cv.remove();return}
+var hex=b.dataset.fill.split(","),rgb=function(h){return[1,3,5].map(function(i){return parseInt(h.slice(i,i+2),16)/255})};
+var V="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",
+F="precision mediump float;uniform vec2 r;uniform float t,sc;uniform vec3 c0,c1,c2,c3,c4;"+
+"float h(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}"+
+"vec3 ramp(float x){float s=clamp(x,0.,1.)*4.;vec3 c=mix(c0,c1,smoothstep(0.,1.,s));c=mix(c,c2,smoothstep(1.,2.,s));c=mix(c,c3,smoothstep(2.,3.,s));return mix(c,c4,smoothstep(3.,4.,s));}"+
+"void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y)*sc;"+
+"for(int i=1;i<6;i++){float n=float(i);p.x+=.55/n*sin(n*1.7*p.y+t+.3*n);p.y+=.45/n*cos(n*1.3*p.x+t*.8+.5*n);}"+
+"float v=.5+.5*sin(p.x*1.1+p.y*.9);vec3 col=ramp(pow(v,1.35));"+
+"float g=1.-smoothstep(.2,1.,length((uv-.5)*vec2(1.,1.4)));col*=.75+.25*g;col+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.035;"+
+"gl_FragColor=vec4(clamp(col,0.,1.),1.);}";
+function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,V));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return}gl.useProgram(pr);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var a=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+var u=function(n){return gl.getUniformLocation(pr,n)};["c0","c1","c2","c3","c4"].forEach(function(n,i){gl.uniform3fv(u(n),rgb(hex[i]))});
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches,el=0,last=0,zoom=0,hover=false;
+b.addEventListener("pointerenter",function(){hover=true});b.addEventListener("pointerleave",function(){hover=false});
+function size(){var d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),hh=Math.round(cv.clientHeight*d);
+if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}gl.uniform2f(u("r"),w,hh)}
+function draw(now){var dt=last?Math.min((now-last)/1000,.1):0;last=now;el+=dt*.4;zoom+=((hover?1:0)-zoom)*Math.min(1,dt*6);
+size();gl.uniform1f(u("t"),el+40);gl.uniform1f(u("sc"),2.2*(1-.18*zoom));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+if(!still&&!document.hidden)requestAnimationFrame(draw)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!still){last=0;requestAnimationFrame(draw)}});
+requestAnimationFrame(draw)})();</script>`;
+
 // The pill grows into the card and the card shrinks back into the pill. Plain Web Animations: no library, and the
 // door is a string served before sign-in. Under reduced motion the card simply appears.
-const MORPH = `<script>(function(){var d=document.querySelector(".door"),card=document.querySelector(".stage .card"),pill=document.querySelector(".pill"),
-arrow=document.querySelector(".arrow"),scrim=document.querySelector(".scrim"),hero=document.querySelector(".hero"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,busy=false;
+const MORPH = `<script>(function(){var d=document.querySelector(".door"),card=document.querySelector(".stage .card"),pill,arrow,hero,
+scrim=document.querySelector(".scrim"),pick=function(){var w=matchMedia("(min-width: 1024px)").matches;hero=document.querySelector(w?".wh":".hero");
+pill=hero.querySelector(".pill");arrow=hero.querySelector(".arrow")};pick();var still=matchMedia("(prefers-reduced-motion: reduce)").matches,busy=false;
 function morph(open){var a=pill.getBoundingClientRect(),c=card.getBoundingClientRect();
 var from="translate("+(a.left-c.left)+"px,"+(a.top-c.top)+"px) scale("+(a.width/c.width)+","+(a.height/c.height)+")";
 var k=[{transform:from,borderRadius:"9999px",opacity:.6},{transform:"none",borderRadius:"20px",opacity:1}];
@@ -214,12 +304,12 @@ var o={duration:420,easing:"cubic-bezier(.32,.72,0,1)"};var kids=[].slice.call(c
 var anim=card.animate(open?k:k.slice().reverse(),o);
 kids.forEach(function(e){e.animate(open?[{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0)"}]:[{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(10px)"}],
 {duration:open?250:160,delay:open?140:0,easing:"ease-out",fill:"both"})});return anim.finished}
-function show(){if(busy||d.classList.contains("open"))return;busy=true;arrow.classList.add("go-on");
+function show(){if(busy||d.classList.contains("open"))return;pick();busy=true;arrow.classList.add("go-on");
 setTimeout(function(){arrow.classList.remove("go-on");d.classList.add("open");card.removeAttribute("inert");hero.setAttribute("inert","");
 (still?Promise.resolve():morph(true)).then(function(){busy=false;card.focus({preventScroll:true})})},still?0:300)}
 function hide(){if(busy||!d.classList.contains("open"))return;busy=true;
 (still?Promise.resolve():morph(false)).then(function(){d.classList.remove("open");card.setAttribute("inert","");hero.removeAttribute("inert");busy=false;pill.focus({preventScroll:true})})}
-pill.addEventListener("click",show);document.querySelector(".circle").addEventListener("click",show);
+[].forEach.call(document.querySelectorAll(".pill,.circle"),function(e){e.addEventListener("click",show)});
 scrim.addEventListener("click",hide);document.querySelector(".x").addEventListener("click",hide);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()})})();</script>`;
 
@@ -244,6 +334,11 @@ ${art ? `<figure class="frame" aria-hidden="true"><img src="data:image/webp;base
 <p>Imágenes y video con IA, en un solo estudio.</p>
 <div class="arrow"><button class="pill" type="button" aria-haspopup="dialog">Explorar</button><button class="circle" type="button" tabindex="-1" aria-hidden="true">${ARROW}</button></div>
 </main>
+<main class="wh"${open ? " inert" : ""}>
+<h1 class="sr">Hola, bienvenido a Somi XL.</h1>
+<div class="wl"><div class="wr">${rise("Hola,", 0.14)}${art ? `<span class="wf" aria-hidden="true"><img src="data:image/webp;base64,${art}" alt=""></span>` : ""}${rise("bienvenido", 0.44)}</div>
+<div class="wr">${rise("a", 0.66)}<div class="arrow"><button class="pill" type="button" aria-haspopup="dialog" aria-label="Entrar a Somi XL" data-fill="${PILL_FILL.join(",")}" style="--glow:${hexRgb(PILL_FILL[3])}"><canvas aria-hidden="true"></canvas><span>Somi XL</span></button><button class="circle" type="button" tabindex="-1" aria-hidden="true">${ARROW}</button></div></div></div>
+</main>
 <div class="scrim"></div>
 <div class="stage"><section class="card" role="dialog" aria-modal="true" aria-label="Entrar" tabindex="-1"${open ? "" : " inert"}>
 <button class="x" type="button" aria-label="Cerrar">${CLOSE}</button>
@@ -254,6 +349,7 @@ ${body}
 </section></div>
 </div>
 ${MORPH}
+${FILL}
 ${script}
 ${INTRO_SCRIPT}
 </body></html>`;
