@@ -1,13 +1,13 @@
 [
   {
     "slug": "arquitectura-studio",
-    "nombre": "Arquitectura Studio",
+    "nombre": "Estudio de arquitectura",
     "linea": "Sitio editorial para estudios de arquitectura e interiores, con obra, estudio, proceso y contacto.",
     "tipo": "Next.js"
   },
   {
     "slug": "despacho-legal",
-    "nombre": "Despacho Legal",
+    "nombre": "Despacho legal",
     "linea": "Sitio para despachos de abogados, con áreas de práctica, equipo y formulario de contacto.",
     "tipo": "Next.js"
   },
@@ -19,7 +19,7 @@
   },
   {
     "slug": "paleta-mercado-arte",
-    "nombre": "Paleta, mercado de arte",
+    "nombre": "Paleta · mercado de arte",
     "linea": "Sitio para un mercado de arte donde artistas exhiben y venden su obra y coleccionistas descubren piezas originales.",
     "tipo": "HTML"
   },
@@ -38,15 +38,15 @@
   {
     "slug": "verda",
     "nombre": "Verda",
-    "linea": "Sitio hecho a la medida para una farmacia ficticia, con animaciones propias al desplazarse y una esfera de partículas.",
+    "linea": "Sitio para una farmacia ficticia, con animaciones originales al desplazarte, tarjetas de datos y una esfera de partículas.",
     "tipo": "HTML",
     "grupo": "medida",
     "etiqueta": "Ejemplo en inglés"
   },
   {
     "slug": "torre",
-    "nombre": "Torre corporativa · oficinas clase A",
-    "linea": "Sitio para desarrollos de oficinas corporativas clase A, con torres, plantas disponibles, ubicación y una hélice en 3D.",
+    "nombre": "Torre · oficinas clase A",
+    "linea": "Sitio para desarrollos de oficinas corporativas clase A, con torres, plantas disponibles, ubicación y una espiral animada en 3D.",
     "tipo": "Next.js"
   }
 ]

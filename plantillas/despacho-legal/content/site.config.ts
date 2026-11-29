@@ -117,7 +117,7 @@ const site = {
   home: {
     hero: {
       title: ["Defensa", "clara"],
-      lead: "Resolvemos conflictos legales con estrategia, antes y durante un juicio.",
+      lead: "Resolvemos conflictos legales con estrategia, antes de un juicio y durante él.",
       featuredAreas: ["litigio", "corporativo", "laboral"], // slugs
       cta: { label: "Cómo te ayudamos", href: "#como-ayudamos" },
     },
@@ -129,7 +129,7 @@ const site = {
       heading: "Un juicio cuesta más que dinero",
       highlight: ["más", "dinero"],
       paragraphs: [
-        "Consume tiempo, desgasta relaciones y te saca de lo importante. Por eso buscamos la ruta que proteja tu patrimonio y tu operación, no solo la que gane una audiencia.",
+        "Consume tiempo, desgasta relaciones y te saca de lo importante. Por eso buscamos la ruta que proteja tu patrimonio y tu operación, no solo la que gane en tribunales.",
         "Combinamos negociación, prevención y litigio para que cada decisión legal tenga sentido para tu negocio o tu familia.",
       ],
       cta: { label: "Conoce cómo trabajamos", href: "#proceso" },
@@ -148,7 +148,7 @@ const site = {
       title: "Elige tu camino",
       cards: [
         { title: "¿Diriges una empresa?", link: "Conoce nuestras áreas de práctica", href: "/areas" },
-        { title: "¿Eres área jurídica interna?", link: "Apoyo externo para tu equipo legal", href: "/areas/corporativo" },
+        { title: "¿Trabajas en el área jurídica de una empresa?", link: "Apoyo externo para tu equipo legal", href: "/areas/corporativo" },
         { title: "¿Buscas a un abogado en particular?", link: "Conoce al equipo", href: "/equipo" },
         { title: "¿Tienes un asunto urgente?", link: "Hablemos hoy", href: "/contacto" },
       ],
@@ -159,7 +159,7 @@ const site = {
       title: "Cada asunto pide su propia ruta.",
       highlight: ["propia"],
       note: "(Más allá del tribunal)",
-      text: "Algunos conflictos se ganan en juicio. Muchos otros se resuelven mejor con un buen contrato, una negociación firme o una mediación a tiempo. Te ayudamos a elegir la vía que cuida tus intereses.",
+      text: "Algunos conflictos se ganan en juicio. Muchos otros se evitan con un buen contrato o se resuelven mejor con una negociación firme o una mediación a tiempo. Te ayudamos a elegir la vía que mejor cuide tus intereses.",
       cardLink: "Ver más",
       cta: { label: "Agenda una consulta", href: "/contacto" },
     },
@@ -180,7 +180,7 @@ const site = {
         {
           title: "Prevenir cuesta menos que litigar.",
           text: [
-            "Contratos claros, políticas internas y acuerdos bien documentados evitan la mayoría de los pleitos.",
+            "Contratos claros, políticas internas y acuerdos bien documentados evitan muchos pleitos.",
             "Revisamos tus riesgos antes de que se conviertan en demandas.",
           ],
         },
@@ -192,7 +192,7 @@ const site = {
           ],
         },
         {
-          title: "Cada hora cuenta.",
+          title: "Cuidamos tus recursos.",
           text: [
             "Planeamos el asunto desde el inicio para no gastar recursos en pasos que no suman.",
             "Acordamos contigo el alcance y la forma de trabajo antes de empezar.",
@@ -235,7 +235,7 @@ const site = {
       ],
     },
     closing: {
-      title: "¿Listo para decidir con claridad?",
+      title: "¿Quieres decidir con claridad?",
       text: "Elige la estrategia antes que el desgaste.",
       cta: { label: "Contáctanos", href: "/contacto" },
     },
@@ -246,7 +246,7 @@ const site = {
     title: "Áreas de práctica",
     label: "Lo que hacemos",
     lead: "Asesoría preventiva, negociación y defensa en tribunales. Elige el área de tu asunto.",
-    situationsLabel: "Cuándo te ayudamos",
+    situationsLabel: "En qué te ayudamos",
     approachLabel: "Cómo lo abordamos",
     relatedLabel: "Otras áreas",
   },
@@ -254,9 +254,9 @@ const site = {
     {
       slug: "litigio",
       title: "Litigio civil y mercantil",
-      short: "Defensa en juicios civiles y mercantiles, de la demanda a la ejecución.",
+      short: "Representación en juicios civiles y mercantiles, de la demanda a la ejecución.",
       intro:
-        "Te representamos en juicios civiles y mercantiles con una estrategia clara desde el primer escrito y revisando en cada etapa si conviene negociar.",
+        "Te representamos en juicios civiles y mercantiles con una estrategia clara desde el primer escrito, y en cada etapa revisamos si conviene negociar.",
       image: `${img}justicia.webp`,
       icon: ["..oo.oo.", ".oooxooo", ".ooxxoo.", "..oo.oo."],
       situations: [
@@ -274,7 +274,7 @@ const site = {
     {
       slug: "corporativo",
       title: "Derecho corporativo",
-      short: "Constitución, gobierno corporativo y contratos para operar con orden.",
+      short: "Constitución de sociedades, gobierno corporativo y contratos para operar con orden.",
       intro:
         "Acompañamos a empresas en su estructura legal, sus contratos y sus decisiones de socios para que crezcan con menos riesgos.",
       image: `${img}vidrio-torres.webp`,
@@ -294,14 +294,14 @@ const site = {
     {
       slug: "laboral",
       title: "Derecho laboral",
-      short: "Prevención y defensa patronal ante conflictos con colaboradores.",
+      short: "Prevención y defensa patronal ante conflictos con trabajadores.",
       intro:
         "Ayudamos a empresas a cumplir con la ley laboral y a atender conciliaciones y juicios con una postura firme y bien documentada.",
       image: `${img}biblioteca.webp`,
       icon: ["x..x..x.", "oooooooo", "oooooooo", ".oo..oo."],
       situations: [
-        "Contratos individuales y reglamentos interiores",
-        "Conciliación prejudicial ante el centro de conciliación",
+        "Contratos individuales y reglamentos interiores de trabajo",
+        "Conciliación prejudicial ante el Centro de Conciliación que corresponda",
         "Juicios laborales y defensa patronal",
         "Auditorías de cumplimiento laboral",
       ],
@@ -333,7 +333,7 @@ const site = {
     },
     {
       slug: "amparo",
-      title: "Amparo y constitucional",
+      title: "Amparo y derecho constitucional",
       short: "Protección de tus derechos frente a actos de autoridad.",
       intro:
         "Promovemos juicios de amparo contra actos de autoridad que afecten tus derechos o los de tu empresa.",
@@ -341,12 +341,12 @@ const site = {
       icon: ["oo.oo.oo", "oo.ox.oo", ".oo..oo.", "..oooo.."],
       situations: [
         "Amparo indirecto contra actos administrativos",
-        "Amparo directo contra sentencias",
-        "Suspensión de actos de autoridad",
+        "Amparo directo contra sentencias definitivas",
+        "Suspensión del acto reclamado",
         "Asesoría en procedimientos administrativos",
       ],
       approach: [
-        { title: "Análisis", text: "Identificamos el acto reclamado, la autoridad y los plazos." },
+        { title: "Análisis", text: "Identificamos el acto reclamado, la autoridad responsable y los plazos." },
         { title: "Promoción", text: "Preparamos la demanda y solicitamos la suspensión cuando procede." },
         { title: "Seguimiento", text: "Atendemos audiencias, recursos y cumplimiento de la sentencia." },
       ],
@@ -356,7 +356,7 @@ const site = {
       title: "Mediación y arbitraje",
       short: "Soluciones alternas para resolver sin un juicio largo.",
       intro:
-        "Te representamos en mediaciones y arbitrajes cuando un acuerdo o un procedimiento privado protege mejor tus intereses.",
+        "Te asesoramos y representamos en mediaciones y arbitrajes cuando un acuerdo o un procedimiento privado protege mejor tus intereses.",
       image: `${img}mar-oscuro.webp`,
       icon: ["o.o..o.o", "oooxxooo", ".oooooo.", "...oo..."],
       situations: [
@@ -377,7 +377,7 @@ const site = {
   teamPage: {
     title: "Equipo",
     label: "Quién te acompaña",
-    lead: "Abogados que conocen tu asunto por su nombre y te explican cada paso.",
+    lead: "Abogados que conocen tu asunto a fondo y te explican cada paso.",
     cedulaLabel: "Cédula profesional",
     educationLabel: "Formación",
     areasLabel: "Áreas",
@@ -452,10 +452,10 @@ const site = {
       title: "Cuéntanos tu caso",
       name: "Nombre",
       email: "Correo",
-      phone: "Teléfono",
+      phone: "Teléfono (opcional)",
       topic: "Área de tu asunto",
       message: "Mensaje",
-      privacy: "Acepto el aviso de privacidad.",
+      privacy: "He leído y acepto el aviso de privacidad.",
       submit: "Enviar mensaje",
       sent: "Gracias. Recibimos tu mensaje y te contactaremos pronto.",
     },

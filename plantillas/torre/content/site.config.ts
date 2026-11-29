@@ -56,7 +56,7 @@ const site = {
     wordmark: ["A", "L", "Z", "A"],
     classLabel: "Clase A", // etiqueta corta junto al logotipo
     description:
-      "Centro de negocios clase A en [DATO]. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y ubicación conectada.",
+      "Centro de negocios clase A en [DATO]. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y una ubicación bien comunicada.",
     url: "https://[DATO].mx",
     locale: "es-MX",
   },
@@ -86,7 +86,7 @@ const site = {
   /* ───────────── Navegación ───────────── */
   nav: {
     menuLabel: "Menú",
-    favoritesLabel: "Favoritos",
+    favoritesLabel: "Ver oficinas disponibles",
     cta: { label: "Elige una oficina", href: "#oficinas" },
     links: [
       { label: "Proyecto", href: "#proyecto" },
@@ -114,9 +114,9 @@ const site = {
 
   /* ───────────── 1. Portada ───────────── */
   hero: {
-    title: ["La arquitectura", "del nuevo éxito"],
+    title: ["La arquitectura", "de tu próximo éxito"],
     sideNote: ["[DATO] Clase A", "Centro de negocios", "premium"],
-    scrollLabel: "Desliza",
+    scrollLabel: "Ir al proyecto",
   },
 
   /* ───────────── 2. Impulso (imagen completa + titular dividido) ───────────── */
@@ -129,10 +129,10 @@ const site = {
   /* ───────────── 3. Formato premium (texto + imágenes que suben) ───────────── */
   format: {
     id: "proyecto",
-    lead: "Plantas eficientes e infraestructura premium, vidrio panorámico con vistas abiertas, vestíbulos de lujo y fachadas que miran al futuro. Un nuevo estándar para el entorno de negocios.",
+    lead: "Plantas eficientes e infraestructura premium, vidrio panorámico con vistas abiertas, vestíbulos de lujo. Un nuevo estándar en oficinas corporativas.",
     label: ["Oficinas desde [DATO] m²", "Entrega [DATO]"],
     images: [images.torreCurva, images.lobbyCurvo],
-    headline: ["Un nuevo", "formato", "premium"],
+    headline: ["Un nuevo", "concepto", "de oficinas"],
   },
 
   /* ───────────── 4. Imagen completa ───────────── */
@@ -141,32 +141,32 @@ const site = {
   /* ───────────── 5. Tres torres (hélice al centro) ───────────── */
   towers: {
     id: "torres",
-    intro: "Tres volúmenes de vidrio conectados por un basamento común. Cada torre tiene su propio carácter y comparte la misma calidad.",
+    intro: "Tres volúmenes de vidrio conectados por un basamento común. Cada torre tiene su propio carácter y todas comparten la misma calidad.",
     items: [
       { name: "Torre A", text: "[DATO] niveles de oficinas con plantas libres de [DATO] m² y vistas a [DATO]." },
       { name: "Torre B", text: "[DATO] niveles con terrazas en las plantas superiores y acceso directo desde la plaza." },
-      { name: "Torre C", text: "[DATO] niveles flexibles, desde [DATO] m², ideales para corporativos regionales." },
+      { name: "Torre C", text: "[DATO] niveles con oficinas flexibles desde [DATO] m², ideales para corporativos regionales." },
     ],
   },
 
   /* ───────────── 6. Vidrio y metal (imagen + panel gris con escultura 3D) ───────────── */
   materials: {
     image: images.fachadaJardin,
-    title: "Una armonía inteligente de vidrio curvo y metal radiante",
+    title: "Vidrio curvo y metal en perfecto equilibrio",
     label: "Fachada de doble piel [DATO]",
   },
 
   /* ───────────── 7. Ubicación (negro) ───────────── */
   location: {
     id: "ubicacion",
-    headline: ["En el centro", "de la vida"],
+    headline: ["En el centro", "de todo"],
     image: images.conjuntoParque,
     text: "[DATO] Centro de negocios está pensado para convertirse en un símbolo de la ciudad: un desarrollo de gran escala en una de las zonas de negocios más importantes de [DATO].",
     label: "Ubicación [DATO]",
     // Columnas de distancia. "value" es el número grande, "unit" la unidad. Confirma cada tiempo y quita [DATO].
     columns: [
       { value: "1", unit: "min [DATO]", label: "Centro comercial" },
-      { value: "3", unit: "min [DATO]", label: "Estación de metro" },
+      { value: "3", unit: "min [DATO]", label: "Transporte público" },
       { value: "7", unit: "min [DATO]", label: "Centro de la ciudad" },
       { value: "11", unit: "min [DATO]", label: "Autopista" },
     ],
@@ -176,7 +176,7 @@ const site = {
       // Etiquetas del mapa. x, y en porcentaje del mapa (0 a 100).
       labels: [
         { x: 38, y: 15, text: "[DATO] Parque" },
-        { x: 57, y: 33, text: "[DATO] Metro" },
+        { x: 57, y: 33, text: "[DATO] Estación" },
         { x: 24, y: 41, text: "[DATO] Plaza" },
         { x: 70, y: 58, text: "[DATO] Centro comercial" },
         { x: 31, y: 82, text: "[DATO] Periférico" },
@@ -191,7 +191,7 @@ const site = {
     id: "personas",
     image: images.plazaAmplia,
     headline: ["Diseñado pensando", "en las personas"],
-    text: "El proyecto celebra la libertad y la autosuficiencia. En lugar de torres aisladas, un basamento común las conecta y forma patios abiertos y acogedores.",
+    text: "El proyecto se abre a la ciudad. Las torres no están aisladas: un basamento común las une y forma patios abiertos y acogedores.",
     gallery: [images.plazaTorres, images.plazaAbierta, images.reflejoVidrio],
     note: "[DATO] m² de plaza, jardines y terrazas",
   },
@@ -199,7 +199,7 @@ const site = {
   /* ───────────── 9. Estatus (planta baja) ───────────── */
   status: {
     image: images.plantaBaja,
-    headline: ["Una sensación tangible", "de estatus"],
+    headline: ["Estatus", "desde la entrada"],
     text: "Vestíbulos de [DATO] m de altura, recepción con control de acceso y [DATO] elevadores de alta velocidad por torre.",
   },
 
@@ -207,17 +207,17 @@ const site = {
   floors: {
     id: "niveles",
     label: "Nivel",
-    cta: { label: "Ver plantas", href: "#oficinas" },
+    cta: { label: "Ver oficinas disponibles", href: "#oficinas" },
     items: [
       {
         number: "1",
         image: images.lobbyEstancia,
-        text: "Vestíbulo principal con doble altura, zona de estar para visitas y acceso controlado a los núcleos de elevadores. [DATO]",
+        text: "Vestíbulo principal de doble altura, zona de estar para visitas y acceso controlado a los núcleos de elevadores. [DATO]",
       },
       {
         number: "2",
         image: images.recepcion,
-        text: "Recepción corporativa y salas de juntas compartidas para todos los inquilinos, con reservación en línea. [DATO]",
+        text: "Recepción corporativa y salas de juntas compartidas para todas las empresas del edificio, con reservación en línea. [DATO]",
       },
       {
         number: "3",
@@ -233,12 +233,12 @@ const site = {
     headline: ["Elige", "una oficina"],
     filters: [
       { label: "[DATO] oficinas disponibles", href: "#oficinas", primary: true },
-      { label: "Por superficie y nivel", href: "#oficinas", primary: false },
+      { label: "Buscar por superficie y nivel", href: "#oficinas", primary: false },
     ],
   },
 
   footer: {
-    between: ["© [DATO] 2026", "Precios desde [DATO] MXN/m²", "Ventas +52 [DATO]"], // textos entre letras (uno por hueco)
+    between: ["© 2026 [DATO]", "Precios desde [DATO] MXN/m²", "Ventas +52 [DATO]"], // textos entre letras (uno por hueco)
     links: [
       { label: "Aviso de privacidad", href: "#aviso-de-privacidad" },
       { label: "Instagram", href: "https://instagram.com/[DATO]" },
@@ -246,7 +246,7 @@ const site = {
       { label: "ventas@[DATO].mx", href: "mailto:ventas@[DATO].mx" },
     ],
     legal: "Imágenes ilustrativas. Superficies, precios y fechas sujetos a cambio sin previo aviso.",
-    credit: { label: "Sitio por Somi City", href: "https://somi.city" },
+    credit: { label: "Diseño web por Somi City", href: "https://somi.city" },
   },
 };
 
