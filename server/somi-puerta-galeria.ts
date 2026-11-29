@@ -120,10 +120,13 @@ const CSS = `
 /* top bar */
 .top{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:20px;padding:18px 32px 0}
 .g-search{position:relative;display:block}
-.g-search .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--dim)}
-.g-search input{width:100%;height:44px;padding:0 18px 0 44px;border:1px solid transparent;border-radius:9999px;background:var(--raised);
-  font:inherit;font-size:14px;color:var(--fg);outline:none;box-shadow:0 1px 2px rgb(28 28 28 / .04)}
-.g-search input::placeholder{color:var(--dim)}
+/* the search in Awwwards' colours: a flat fill a step darker than the page (their #ddd on #e9e9e9, here on our warm page),
+   no shadow, the icon and placeholder in the text colour */
+.g-search .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--fg);pointer-events:none}
+.g-search input{width:100%;height:44px;padding:0 18px 0 44px;border:1px solid transparent;border-radius:9999px;background:#e2e0da;
+  font:inherit;font-size:14px;color:var(--fg);outline:none;transition:background-color 150ms ease}
+.g-search input::placeholder{color:var(--fg);opacity:1}
+@media (hover:hover){.g-search input:hover{background:#dbd9d2}}
 .g-search input:focus-visible{border-color:var(--fg);outline:2px solid var(--focus);outline-offset:2px}
 .g-nav{justify-self:end;display:flex;align-items:center;gap:22px}
 .g-links{display:flex;align-items:center;gap:22px}

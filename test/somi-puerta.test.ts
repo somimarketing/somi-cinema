@@ -177,6 +177,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /<span class="g-av" aria-hidden="true"><svg class="mark g-av-mark"[^>]*viewBox="0 14\.74 205 95\.26"/, "the badge's mark is cropped to its drawing, so it sits centred");
   assert.match(html, /\.top\{grid-template-columns:auto minmax\(0,1fr\) auto;/, "on a phone the search stays in the bar, between the mark and the menu");
   assert.doesNotMatch(html, /\.g-search\{grid-column:1\/-1;grid-row:2\}/, "never on a row of its own under the bar");
+  assert.match(html, /\.g-search input\{[^}]*background:#e2e0da;/, "the search is a flat fill a step darker than the page, like Awwwards");
+  assert.match(html, /\.g-search input::placeholder\{color:var\(--fg\);opacity:1\}/, "its placeholder in the text colour");
   assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
   assert.match(html, /<button type="button" class="g-sig" aria-label="Siguiente plantilla"><svg/, "a next arrow, not a pause button");
   assert.doesNotMatch(html, /g-pausa|Pausar/);
