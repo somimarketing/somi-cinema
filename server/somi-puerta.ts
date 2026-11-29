@@ -6,8 +6,10 @@
 //                               sign-in. Already signed in: straight there. Only the keys of DESTINOS are accepted, and
 //                               the cookie holds the key, never an address: nothing a visitor writes becomes a redirect.
 //   GET  /cotizar[?plantilla=<slug>]   the quote form, with the template prefilled (plantillas/catalogo.json names it)
+//   GET  /cotizar?carrito=<slug>,<slug>   the same with every template of the cart (server/somi-carrito.ts), one chip
+//                               each; the quote keeps them all in `plantillas`
 //   POST /cotizar               form-encoded; one JSON line in <FREEFIELD_OUT>/cotizaciones.jsonl, then 303 to
-//   GET  /cotizar/gracias       the thank-you page
+//   GET  /cotizar/gracias[?pedido=1]   the thank-you page; `pedido` (a send from the cart) empties the cart
 //   GET  /api/cotizaciones      every quote request, newest first: an admin's (server.ts routes it after the gate)
 //
 // On only with accounts (SUPABASE_URL) or locally with no guard at all. On a pod behind its passcode nothing here
@@ -33,6 +35,7 @@ import { parseCookies } from "./guard.ts";
 import { authDoor } from "./somi-door.ts";
 import { INTRO_CSS, INTRO_HEAD, INTRO_MARKUP, introScript } from "./somi-intro.ts";
 import type { Account } from "./somi-auth.ts";
+import { CARRITO_MAX, CARRITO_VACIA } from "./somi-carrito.ts";
 import { galeriaPage } from "./somi-puerta-galeria.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -186,11 +189,23 @@ export function contactoValido(v: string): boolean {
   return digits.length >= 7 && digits.length <= 15;
 }
 
+/** `plantillas` only on a quote from the cart: every template in it, the first one also in `plantilla`. */
 export type Cotizacion = {
   fecha: string; nombre: string; contacto: string; necesidad: string; presupuesto: string | null; plantilla: string | null;
+  plantillas?: string[];
 };
 
-type Form = { nombre: string; contacto: string; necesidad: string; presupuesto: string; plantilla: string };
+type Form = { nombre: string; contacto: string; necesidad: string; presupuesto: string; plantilla: string; carrito: string[] };
+
+/** The cart's slugs from "a,b,c": well formed, each once, at most CARRITO_MAX. */
+export function leeCarrito(v: string | null | undefined): string[] {
+  const out: string[] = [];
+  for (const slug of String(v ?? "").split(",").map((x) => x.trim())) {
+    if (SLUG.test(slug) && !out.includes(slug)) out.push(slug);
+    if (out.length >= CARRITO_MAX) break;
+  }
+  return out;
+}
 
 // control characters out (newlines stay in the long answer), the rest kept as typed
 const clean = (v: string, keepLines = false) =>
@@ -250,8 +265,10 @@ export function puertaFor(deps: PuertaDeps): Puerta {
   }
 
   function form(res: ServerResponse, status: number, values: Partial<Form>, error?: string) {
-    const plantilla = values.plantilla && SLUG.test(values.plantilla) ? values.plantilla : "";
-    html(res, status, cotizarPage({ ...values, plantilla, plantillaDe: plantilla ? plantillaDe(plantilla) : null, stamp: stamp(), error }));
+    const carrito = values.carrito ?? [];
+    const plantilla = !carrito.length && values.plantilla && SLUG.test(values.plantilla) ? values.plantilla : "";
+    html(res, status, cotizarPage({ ...values, plantilla, carrito, plantillaDe: plantilla ? plantillaDe(plantilla) : null,
+      pedido: carrito.map((slug) => ({ slug, ...plantillaDe(slug)! })), stamp: stamp(), error }));
   }
 
   async function post(req: IncomingMessage, res: ServerResponse) {
@@ -268,6 +285,7 @@ export function puertaFor(deps: PuertaDeps): Puerta {
     const v: Form = {
       nombre: clean(p.get("nombre") ?? ""), contacto: clean(p.get("contacto") ?? ""), necesidad: clean(p.get("necesidad") ?? "", true),
       presupuesto: clean(p.get("presupuesto") ?? ""), plantilla: SLUG.test(p.get("plantilla") ?? "") ? p.get("plantilla")! : "",
+      carrito: leeCarrito(p.get("carrito")),
     };
     // the hidden field: a person never sees it, a form-filling script fills it. It is thanked and nothing is kept,
     // so it learns nothing to adapt to.
@@ -284,11 +302,12 @@ export function puertaFor(deps: PuertaDeps): Puerta {
     const refused = quota.refuse(address);
     if (refused) return form(res, 429, v, refused === "visitor" ? DICE.visitante : DICE.todos);
     const entry: Cotizacion = { fecha: now().toISOString(), nombre: v.nombre, contacto: v.contacto, necesidad: v.necesidad,
-      presupuesto: v.presupuesto || null, plantilla: v.plantilla || null };
+      presupuesto: v.presupuesto || null, plantilla: v.carrito[0] ?? (v.plantilla || null),
+      ...(v.carrito.length ? { plantillas: v.carrito } : {}) };
     mkdirSync(dirname(file), { recursive: true });
     appendFileSync(file, JSON.stringify(entry) + "\n");   // one line, one request; the address is not in it
     quota.record(address);
-    res.writeHead(303, { location: "/cotizar/gracias", "cache-control": "no-store" });
+    res.writeHead(303, { location: v.carrito.length ? "/cotizar/gracias?pedido=1" : "/cotizar/gracias", "cache-control": "no-store" });
     res.end();
   }
 
@@ -321,7 +340,7 @@ export function puertaFor(deps: PuertaDeps): Puerta {
     }
     if (parts[0] === "cotizar" && parts.length === 1) {
       if (read) {
-        form(res, 200, { plantilla: url.searchParams.get("plantilla") ?? "" });
+        form(res, 200, { plantilla: url.searchParams.get("plantilla") ?? "", carrito: leeCarrito(url.searchParams.get("carrito")) });
         return true;
       }
       if (method === "POST") {
@@ -333,7 +352,7 @@ export function puertaFor(deps: PuertaDeps): Puerta {
       return true;
     }
     if (parts[0] === "cotizar" && parts.length === 2 && parts[1] === "gracias" && read) {
-      html(res, 200, graciasPage());
+      html(res, 200, graciasPage(url.searchParams.get("pedido") === "1"));
       return true;
     }
     return false;
@@ -357,8 +376,12 @@ export function puertaFor(deps: PuertaDeps): Puerta {
           if (!line.trim()) continue;
           try {
             const c = JSON.parse(line) as Cotizacion;
+            const varias = Array.isArray(c.plantillas) ? c.plantillas.filter((x) => typeof x === "string").map(plantillaDe)
+              .filter((x): x is Plantilla => !!x) : [];
             const p = c.plantilla ? plantillaDe(c.plantilla) : null;
-            list.push({ ...c, plantilla_nombre: p?.nombre ?? null, plantilla_texto: p ? rotuloPlantilla(p) : null });
+            list.push(varias.length
+              ? { ...c, plantilla_nombre: varias.map((x) => x.nombre).join(", "), plantilla_texto: rotuloPedido(varias) }
+              : { ...c, plantilla_nombre: p?.nombre ?? null, plantilla_texto: p ? rotuloPlantilla(p) : null });
           } catch { /* a damaged line costs that line only */ }
         }
       } catch { /* none yet */ }
@@ -472,6 +495,8 @@ input{height:46px}
 textarea{min-height:140px;resize:vertical;line-height:1.5}
 input:focus-visible,textarea:focus-visible{border-color:var(--dim);outline:2px solid var(--focus);outline-offset:2px}
 .chip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-radius:9999px;background:var(--quiet);font-size:14px}
+.pedido{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pedido-t{margin:0 0 -8px;font-size:13px;font-weight:600}
 .chip a{font-size:13px;color:var(--dim);text-underline-offset:3px}
 .send{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border:0;border-radius:9999px;background:var(--primary);color:var(--on-primary);
   font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:transform 90ms cubic-bezier(.23,1,.32,1),opacity 160ms ease}
@@ -490,7 +515,7 @@ input:focus-visible,textarea:focus-visible{border-color:var(--dim);outline:2px s
 `;
 
 type Plantilla = { nombre: string; medida: boolean };
-type FormView = Partial<Form> & { plantillaDe: Plantilla | null; stamp: string; error?: string };
+type FormView = Partial<Form> & { plantillaDe: Plantilla | null; pedido?: (Plantilla & { slug: string })[]; stamp: string; error?: string };
 
 /** How a quote names what it started from: "Plantilla: <nombre>", or for a made-to-order example (grupo "medida")
  *  "Sitio a la medida como <nombre>". The chip on /cotizar and the admin list say the same. */
@@ -498,9 +523,22 @@ export function rotuloPlantilla(p: Plantilla, b = (t: string) => t): string {
   return p.medida ? `Sitio a la medida como ${b(p.nombre)}` : `Plantilla: ${b(p.nombre)}`;
 }
 
+/** A quote from the cart: "Plantillas: A, B y C" (one alone reads as rotuloPlantilla). */
+export function rotuloPedido(lista: Plantilla[]): string {
+  if (lista.length === 1) return rotuloPlantilla(lista[0]);
+  const n = lista.map((p) => p.nombre);
+  return `Plantillas: ${n.slice(0, -1).join(", ")} y ${n.at(-1)}`;
+}
+
 export function cotizarPage(v: FormView): string {
-  const val = (k: keyof Form) => esc(v[k] ?? "");
-  const chip = v.plantilla && v.plantillaDe
+  const val = (k: Exclude<keyof Form, "carrito">) => esc(v[k] ?? "");
+  const pedido = v.pedido ?? [];
+  // from the cart: one chip per template, and "Quitar" takes that one out of this request
+  const sin = (slug: string) => { const resto = pedido.filter((p) => p.slug !== slug).map((p) => p.slug); return resto.length ? `/cotizar?carrito=${resto.join(",")}` : "/cotizar"; };
+  const chip = pedido.length
+    ? `<p class="pedido-t" id="pedido-t">Tu pedido</p><ul class="pedido" aria-labelledby="pedido-t">${pedido.map((p) =>
+      `<li class="chip"><span>${rotuloPlantilla(p, (t) => `<b>${esc(t)}</b>`)}</span><a href="${sin(p.slug)}">Quitar<span class="sr"> ${esc(p.nombre)}</span></a></li>`).join("")}</ul>`
+    : v.plantilla && v.plantillaDe
     ? `<p class="chip"><span>${rotuloPlantilla(v.plantillaDe, (t) => `<b>${esc(t)}</b>`)}</span><a href="/cotizar">Quitar</a></p>` : "";
   return shell({
     title: "Cotizar mi proyecto · SOMI XL", description: "Cuéntanos qué necesitas y te escribimos.",
@@ -513,6 +551,7 @@ export function cotizarPage(v: FormView): string {
 ${v.error ? `<p class="err" role="alert">${esc(v.error)}</p>` : ""}
 ${chip}
 <input type="hidden" name="plantilla" value="${val("plantilla")}">
+${pedido.length ? `<input type="hidden" name="carrito" value="${esc(pedido.map((p) => p.slug).join(","))}">` : ""}
 <input type="hidden" name="t" value="${esc(v.stamp)}">
 <div class="row"><label for="nombre">Nombre</label>
 <input id="nombre" name="nombre" autocomplete="name" maxlength="${LIMITES.nombre}" required value="${val("nombre")}"></div>
@@ -531,7 +570,8 @@ ${chip}
   });
 }
 
-export function graciasPage(): string {
+/** `pedido`: the request came from the cart, which is emptied here, once it is safely in. */
+export function graciasPage(pedido = false): string {
   return shell({
     title: "Gracias · SOMI XL", description: "Recibimos tu solicitud.",
     css: FORM_CSS,
@@ -541,5 +581,6 @@ export function graciasPage(): string {
 <p class="lead">Recibimos tu solicitud. La leemos con calma y te contestamos por el medio que nos dejaste.</p>
 <a class="back" href="/">Volver al inicio</a>
 </main>`,
+    script: pedido ? CARRITO_VACIA : "",
   });
 }

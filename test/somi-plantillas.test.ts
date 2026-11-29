@@ -117,6 +117,11 @@ test("medida entries leave the wheel and the template list for their own group, 
   assert.deepEqual(datos.map((p: { slug: string }) => p.slug), ["demo-estudio", "sin-vista"]);
   assert.ok(html.indexOf('class="todas"') < html.indexOf('class="medida"'), "the group comes after the templates");
   assert.match(todasHtml, /Lo quiero<span class="sr"> Estudio de prueba<\/span>/, "templates keep Lo quiero");
+  assert.match(todasHtml, /<button type="button" class="k-add" data-carrito="demo-estudio" data-nombre="Estudio de prueba" hidden>/, "and go in the cart");
+  assert.doesNotMatch(medida, /data-carrito/, "a made-to-order example does not");
+  assert.match(wheel, /class="activa"[\s\S]*data-carrito="demo-estudio"/, "the wheel's card in front has one too");
+  assert.match(html, /<button type="button" class="k-abre"[^>]*hidden>/);
+  assert.match(html, /<dialog class="k-drawer"/);
   assert.doesNotMatch(html, /—/, "no em dashes");
 });
 

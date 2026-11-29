@@ -2,10 +2,13 @@
 // a calm light page built like a design-awards gallery. Only the layout grammar is borrowed; the words, marks and type
 // are Somi's.
 //   top bar     XL icono and name, a search field that filters the cards, quiet links (Plantillas, Generar, Cotizar,
-//               Contenido) and "Entrar"; on a narrow screen the links go behind a round menu button
-//   hero        a showcase where the templates take turns (DESTACADAS below): meta row, the name huge in its own display
-//               face from the XL kit, "por somi", its site in a browser frame; dots and a counter to jump, a pause button
-//   Plantillas  the templates with a cover each; hovering a cover plays a short scroll of the site
+//               Contenido), the cart and "Entrar"; on a narrow screen the links go behind a round menu button
+//   hero        a showcase where the templates take turns (DESTACADAS below): a centred row of outlined labels, the name
+//               huge in its own display face from the XL kit, "por somi", the site's own scroll on a plain rounded panel
+//               with "Agregar al carrito" on its corner; dots and a counter to jump, a pause button. Under 760px the
+//               labels and the byline go, and the name, the panel and the controls share the screen evenly.
+//   Plantillas  the templates with a cover each; hovering a cover plays a short scroll of the site. Each template can
+//               go in the cart (server/somi-carrito.ts), which a quote request takes in one go
 //   Hecho a la medida, Crea con IA, ¿Tienes un proyecto?
 // Every template comes from plantillas/catalogo.json and shows only once its desktop cover exists. The scroll strips
 // are plantillas/portadas/<slug>-recorrido.webp (six screens, stitched); without one a card keeps its still cover.
@@ -15,6 +18,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CARRITO_ABRE, CARRITO_CSS, CARRITO_DRAWER, CARRITO_SCRIPT, carritoBoton } from "./somi-carrito.ts";
 import { IC, MARK, SOMI, shell } from "./somi-puerta.ts";
 
 const RAIZ = process.env.FREEFIELD_PLANTILLAS ?? fileURLToPath(new URL("../plantillas/", import.meta.url));
@@ -105,6 +109,7 @@ function tarjeta(s: Sitio): string {
 <span class="sr">Ver ${esc(s.nombre)} en vivo (se abre en otra pestaña)</span></a>
 <div class="g-info"><p class="g-name">${avatar()}<span><b>${esc(s.nombre)}</b> <span class="g-por">por somi</span></span></p>
 <span class="g-chip">${esc(s.etiqueta ?? cat)}</span></div>
+${s.medida ? "" : `<div class="g-compra">${carritoBoton(s.slug, s.nombre)}</div>`}
 ${s.medida ? `<p class="g-linea">${esc(s.linea)}</p><a class="g-link" href="/cotizar?plantilla=${encodeURIComponent(s.slug)}">Cotizar algo así${FLECHA}<span class="sr"> (${esc(s.nombre)})</span></a>` : ""}
 </article>`;
 }
@@ -154,9 +159,10 @@ const CSS = `
 .g-nav summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:9999px}
 /* hero */
 .g-hero{display:grid;justify-items:center;text-align:center;padding:64px 24px 0}
-.g-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;font-size:13px;color:var(--dim)}
-.g-meta b{font-weight:600;color:var(--fg)}
-.g-meta span{white-space:nowrap}.g-meta i{font-style:normal;margin-right:10px}
+/* the labels above the name: small outlined boxes, centred */
+.g-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.g-meta li{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #cfcbc2;border-radius:9999px;font-size:12px;line-height:1;color:var(--dim);white-space:nowrap}
+.g-meta li:first-child{border-color:var(--fg);color:var(--fg);font-weight:600}
 .g-titulo{margin:18px 0 0;font-weight:700;font-size:clamp(64px,13vw,196px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
 /* the showcase title: one line, sized by the script to fit the width (before it runs, a guess from the letter count) */
 .g-titulo{white-space:nowrap;font-size:clamp(40px,min(13vw,calc((100vw - 48px) / (var(--n,6) * .74))),196px);padding:0 .06em}
@@ -193,12 +199,12 @@ const CSS = `
 .g-av{display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--fg);color:#ffffff;flex:none}
 .g-av-mark{height:9px!important;width:auto}
 .g-somi{height:12px;width:auto;display:block;opacity:.85;color:var(--fg)}
-.g-panel{display:block;width:min(1100px,100%);margin-top:40px;padding:10px;border-radius:16px;background:var(--raised);text-decoration:none;
-  box-shadow:0 1px 2px rgb(28 28 28 / .04),0 30px 60px -30px rgb(28 28 28 / .25)}
-.g-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px}
-.g-bar i{width:9px;height:9px;border-radius:9999px;background:#dcd9d1}
-.g-url{margin:0 auto;padding:3px 14px;border-radius:9999px;background:var(--quiet);font-size:11.5px;color:var(--dim)}
-.g-screen{display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--quiet) 0 0/100% auto no-repeat}
+/* the site itself, no browser around it: a rounded panel, and the cart button on its bottom-right corner */
+.g-media{position:relative;width:min(1100px,100%);margin-top:40px}
+.g-panel{display:block;border-radius:18px;overflow:hidden;text-decoration:none;
+  box-shadow:0 1px 2px rgb(28 28 28 / .05),0 30px 60px -30px rgb(28 28 28 / .3)}
+.g-screen{display:block;aspect-ratio:16/9;background:var(--quiet) 0 0/100% auto no-repeat}
+.g-media .k-add{position:absolute;right:18px;bottom:18px;height:46px;padding:0 20px}
 .g-screen.run{animation:g-hero 32s cubic-bezier(.45,0,.55,1) infinite alternate}
 /* the hero's site waits under the XL intro and starts once it has gone */
 .intro:not(.out) ~ main .g-screen.run{animation-play-state:paused}
@@ -210,13 +216,16 @@ const CSS = `
 @keyframes g-scroll{from{background-position:0 0}to{background-position:0 100%}}
 .g-actions{display:flex;gap:10px;justify-content:center;margin-top:24px}
 .g-pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;border:1px solid var(--field-line);
-  background:var(--raised);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none;
+  background:var(--raised);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;
   transition:background 160ms cubic-bezier(.23,1,.32,1),transform 90ms cubic-bezier(.23,1,.32,1)}
 .g-pill:hover{background:var(--quiet)}
 .g-pill:active{transform:scale(.97)}
 .g-pill.dark{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .g-pill.dark:hover{background:#333333}
 .g-pill .ic{width:16px;height:16px}
+.g-compra{display:flex}
+.g-compra .k-add{height:36px;padding:0 14px;font-size:13px}
+.g-nav .k-abre{border-color:transparent;box-shadow:0 1px 2px rgb(28 28 28 / .05)}
 /* sections */
 .g-sec{width:min(1280px,100% - 48px);margin:140px auto 0}
 .g-label{margin:0;font-size:13px;color:var(--dim)}
@@ -268,14 +277,22 @@ footer{background:var(--raised);padding-top:0}
 .g-up.on{opacity:1;pointer-events:auto}
 @media (max-width:1100px){.top{position:relative}.g-links{display:none}.g-menu{display:block}.g-nav{gap:10px}}
 @media (max-width:1000px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* a phone: no labels, no byline; the name, the panel with its button, the two links, then the controls, evenly apart */
+@media (max-width:759px){
+  .g-hero{padding:36px 16px 0}
+  .g-meta,.g-by{display:none}
+  .g-titulo{margin-top:0}
+  .g-media{margin-top:24px}
+  .g-panel{border-radius:14px}
+  .g-screen{aspect-ratio:4/3}
+  .g-media .k-add{right:10px;bottom:10px;height:40px;padding:0 14px;font-size:13px}
+  .g-actions{margin-top:24px}
+  .g-actions .g-pill{flex:1;justify-content:center;max-width:200px}
+  .g-ctl{gap:8px;margin-top:20px}.g-dot{padding:0 4px}.g-dot[aria-current] i{width:26px}
+}
 @media (max-width:640px){
   .top{grid-template-columns:1fr auto;padding:14px 16px 0;gap:12px}
   .g-search{grid-column:1/-1;grid-row:2}
-  .g-hero{padding-top:40px}
-  .g-meta{row-gap:2px}.g-meta span:last-child{flex-basis:100%}.g-meta span:last-child i{display:none}
-  .g-ctl{gap:8px;margin-top:22px}.g-dot{padding:0 4px}.g-dot[aria-current] i{width:26px}
-  .g-panel{padding:6px;border-radius:12px;margin-top:28px}
-  .g-bar{height:22px}.g-url{font-size:10px}
   .g-sec{width:calc(100% - 32px);margin-top:96px}
   .g-grid,.g-medida .g-grid,.g-ia{grid-template-columns:1fr}
   .g-head .g-sub{text-align:left}
@@ -312,8 +329,9 @@ document.addEventListener("click",function(e){abiertos.forEach(function(d){if(d.
 var titulos=[].slice.call(document.querySelectorAll(".g-titulo"));
 var ajusta=function(){titulos.forEach(function(h){
   var t=h.firstElementChild,ancho=h.parentNode.clientWidth;h.style.fontSize="";if(!t||!ancho)return;
-  var base=parseFloat(getComputedStyle(h).fontSize),tope=Math.max(56,Math.min(innerWidth*.13,196)),w=t.getBoundingClientRect().width;
-  if(w)h.style.fontSize=Math.min(tope,base*ancho*.96/w)+"px"})};
+  var movil=innerWidth<760,base=parseFloat(getComputedStyle(h).fontSize),w=t.getBoundingClientRect().width,
+    tope=movil?Math.min(innerWidth*.34,150):Math.max(56,Math.min(innerWidth*.13,196));
+  if(w)h.style.fontSize=Math.min(tope,base*ancho*(movil?.92:.96)/w)+"px"})};
 var cola=0,pide=function(){cancelAnimationFrame(cola);cola=requestAnimationFrame(ajusta)};
 ajusta();addEventListener("resize",pide);addEventListener("load",pide);
 if(document.fonts){document.fonts.ready.then(pide);document.fonts.addEventListener("loadingdone",pide)}
@@ -349,13 +367,13 @@ export function galeriaPage(hoy = new Date()): string {
   const lista2 = destacadas(lista), varias = lista2.length > 1;
   const diapo = ({ s: t, titulo, estilo }: Destacada, i: number) => `<div class="g-slide${i === 0 ? " is-on" : ""}" id="g-d${i}"${
     varias ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista2.length}: ${esc(titulo)}"` : ""}${i ? " inert" : ""}>
-<p class="g-meta"><b>Plantilla destacada</b><span><i aria-hidden="true">·</i>${fecha(hoy)}</span><span><i aria-hidden="true">·</i>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span></p>
+<ul class="g-meta"><li>Plantilla destacada</li><li>${fecha(hoy)}</li><li>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</li></ul>
 <h2 class="g-titulo" id="g-t${i}" style="--n:${[...titulo].length}${estilo ? `;${estilo}` : ""}"><span>${esc(titulo)}</span></h2>
 <p class="g-by">${avatar()}<span>por</span>${somi()}</p>
-<a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
-<span class="g-bar" aria-hidden="true"><i></i><i></i><i></i><span class="g-url">xl.somi.city/plantillas/${esc(t.slug)}</span></span>
+<div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
 <span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>
 <span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a>
+${carritoBoton(t.slug, t.nombre, "oscuro")}</div>
 <div class="g-actions"><a class="g-pill" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">Ver en vivo${IC.ir}<span class="sr"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a>
 <a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">Lo quiero<span class="sr"> ${esc(t.nombre)}</span></a></div>
 </div>`;
@@ -397,11 +415,12 @@ ${medida.length ? `<section class="g-sec g-medida" data-grupo aria-labelledby="g
 <a class="g-pill dark" href="/cotizar">Cotizar mi proyecto${FLECHA}</a>
 </section>
 </main>
-<button class="g-up" type="button" aria-label="Volver arriba">${ARRIBA}</button>`;
+<button class="g-up" type="button" aria-label="Volver arriba">${ARRIBA}</button>
+${CARRITO_DRAWER}`;
   return shell({
     intro: true,
     title: "SOMI XL", description: "Plantillas web, imágenes y video con IA, y tu proyecto cotizado. Elige por dónde empezar.",
-    css: CSS,
+    css: CSS + CARRITO_CSS,
     top: `<form class="g-search" role="search" action="/plantillas"><label class="sr" for="g-q">Busca una plantilla</label>${BUSCAR}`
       + `<input id="g-q" name="q" type="search" placeholder="Busca una plantilla" autocomplete="off"></form>`
       + `<nav class="g-nav" aria-label="Principal"><div class="g-links"><a href="/plantillas">Plantillas</a>`
@@ -412,7 +431,7 @@ ${medida.length ? `<section class="g-sec g-medida" data-grupo aria-labelledby="g
       + `<div class="g-sheet"><a href="/plantillas">Plantillas${FLECHA}</a><a href="/entrar?para=imagen">Generar imágenes${FLECHA}</a>`
       + `<a href="/entrar?para=video">Generar videos${FLECHA}</a><a href="/cotizar">Cotizar${FLECHA}</a>`
       + `<a href="https://somi.city" rel="noopener">Contenido<span class="sr"> (somi.city)</span>${FLECHA}</a></div></details>`
-      + `<a class="entrar" href="/entrar">Entrar</a></nav>`,
-    body, script: SCRIPT,
+      + `${CARRITO_ABRE}<a class="entrar" href="/entrar">Entrar</a></nav>`,
+    body, script: CARRITO_SCRIPT + SCRIPT,
   });
 }
