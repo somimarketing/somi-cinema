@@ -47,7 +47,9 @@
 .topbar .sx-soon { padding: 0 12px 0 14px; }
 
 @media (max-width: 760px) {
-  .topbar .nav-right { order: 2; flex: none; }
+  /* the mark keeps its width: whatever the right side holds can no longer slide over it */
+  .topbar .logo { flex: none; }
+  .topbar .nav-right { order: 2; flex: none; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .topbar .icon-btn.menu-btn {
     order: 3; width: 40px; height: 40px; background: var(--accent); color: var(--accent-ink);
   }
