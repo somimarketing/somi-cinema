@@ -393,7 +393,7 @@ export function authDoor(state: DoorState = {}): string {
   if (state.sent) {
     return page("<h1>Revisa tu correo</h1>", "Te mandamos un enlace para entrar. Vence en una hora.",
       `<div class="sent"><p class="sub">Lo enviamos a <b>${esc(state.sent)}</b>. Ábrelo en este mismo navegador. Si no llega en un minuto, revisa el spam.</p>
-<a class="link" href="/">Usar otro correo</a></div>`, "", true);
+<a class="link" href="/entrar">Usar otro correo</a></div>`, "", true);
   }
   const expired = "El enlace venció o ya se usó. Pide uno nuevo.";
   const failed = "No pudimos completar la entrada. Intenta de nuevo.";

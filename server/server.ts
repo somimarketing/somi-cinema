@@ -28,6 +28,9 @@
 //   GET    /api/account                      who is signed in, their plan and today's runs
 //   GET    /api/account/usage                everyone's runs today (admins only)
 //   POST   /api/account/checkout             JSON { plan }: buy a plan; 501 until a payment provider exists
+//   GET    /api/cotizaciones                 the quote requests from /cotizar, newest first (admins only; server/somi-puerta.ts)
+// SOMI XL's front door (server/somi-puerta.ts), public: GET / signed out (the chooser), GET /entrar[?para=imagen|video],
+//   GET /cotizar[?plantilla=<slug>] · POST /cotizar · GET /cotizar/gracias
 // Everything else is served from web/ when it exists (with byte ranges, so videos seek everywhere).
 // Hosted (server/guard.ts): FREEFIELD_PASSCODE closes every route behind a passcode, FREEFIELD_MAX_RUNS_PER_DAY and
 // FREEFIELD_MAX_ACTIVE cap the runs (429 past them), lab marks become read-only and uploads are capped at
@@ -46,10 +49,11 @@ import { authDoor } from "./somi-door.ts";
 import { needOf, refusal, type Downloads } from "./models.ts";
 import { hasLite, parseVariant, versionGb, type Variant } from "./variants.ts";
 import { DesktopIcon } from "./desktop.ts";
-import { SupabaseAuth, type Account } from "./somi-auth.ts";
+import { isSecure, SupabaseAuth, type Account } from "./somi-auth.ts";
 import { BillingUnavailable, NoBilling, Usage, type Billing } from "./somi-accounts.ts";
 import { freeTools } from "./somi-tools.ts";
 import { plantillas } from "./somi-plantillas.ts";
+import { puertaFor } from "./somi-puerta.ts";
 
 const root = repoRoot();
 const { apps, problems } = loadRegistry(root);
@@ -432,6 +436,11 @@ const free = freeTools({
   secure: (req) => !plainHttpToIp(req),
 });
 
+// SOMI XL's front door (server/somi-puerta.ts): /entrar and /cotizar are public, and signed out / is the chooser.
+// With accounts, or locally with no guard; on a pod behind its passcode it stays out of the way.
+const puerta = puertaFor({ session: auth ? (req) => auth.session(req) : null, enabled: Boolean(auth) || !guard.hosted, outDir,
+  trustForwarded: !origins.loopbackOnly, secure: isSecure });
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://local");
@@ -440,6 +449,7 @@ const server = createServer(async (req, res) => {
     if (refusedOrigin) return send(res, 403, { error: refusedOrigin });
     if (await free(req, res, parts)) return;   // /herramientas is public: before accounts and the passcode
     if (await plantillas(req, res, parts, url)) return;   // /plantillas is public: before accounts and the passcode
+    if (await puerta(req, res, parts, url)) return;   // /entrar and /cotizar are public: before accounts and the passcode
     // SOMI XL accounts: the /auth/* routes, then a session or the door. The passcode is not asked for then.
     let account: Account | null = null;
     if (auth) {
@@ -448,6 +458,7 @@ const server = createServer(async (req, res) => {
       for (const c of session.cookies) res.appendHeader("set-cookie", c);
       if (!session.account) {
         if (parts[0] === "api") return send(res, 401, { error: "Tu sesión terminó. Vuelve a entrar." });
+        if (!parts.length) return puerta.chooser(res);   // signed out, / is "¿Qué te trae por aquí hoy?"; the door is /entrar
         res.writeHead(401, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
         return res.end(authDoor());
       }
@@ -477,6 +488,7 @@ const server = createServer(async (req, res) => {
     }
     if (parts[0] === "api") {
       const [, area, id, sub, arg] = parts;
+      if (area === "cotizaciones" && parts.length === 2) return puerta.api(req, res, account, hosted);   // admins only
       if (area === "account") {
         if (!account) return send(res, 200, null);   // no accounts here (locally, a pod): the top bar shows no account button
         const plan = billing.plan(account);

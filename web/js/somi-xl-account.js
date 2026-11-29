@@ -1,8 +1,9 @@
 // The account button in the top bar, on the hosted studio with accounts (server/somi-auth.ts): who is signed in,
-// their plan, the runs left today, and the way out. An admin also sees today's usage of every account.
+// their plan, the runs left today, and the way out. An admin also sees today's usage of every account, and the way to
+// the quote requests from /cotizar (#/cotizaciones, somi-xl-cotizaciones.js).
 // Without accounts (locally, on a pod) /api/account answers null and the button never shows.
 // Spanish only: it is client-facing, and the design system makes client-facing text Spanish.
-import { el, icon, api, popover, toast } from "./util.js";
+import { el, icon, api, popover, closePopover, toast } from "./util.js";
 
 let account = null;
 
@@ -57,7 +58,7 @@ export function accountButton() {
         catch (e) { toast(e.message, { error: true }); }
       } }, icon("spark"), "Más corridas"));
     }
-    if (a.admin) lines.push(await usageList());
+    if (a.admin) lines.push(await usageList(), el("a", { class: "btn small", href: "#/cotizaciones", onclick: closePopover }, icon("send"), "Cotizaciones"));
     lines.push(el("button", { class: "btn small", type: "button", onclick: signOut }, "Salir"));
     popover(btn, el("div", { class: "pad", style: { width: "280px", display: "grid", gap: "12px" } }, ...lines), { align: "end" });
   };
