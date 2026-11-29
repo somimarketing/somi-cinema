@@ -35,7 +35,7 @@
 }
 [data-theme="light"] .topbar .nav-main { background: var(--bg-2); }
 .topbar .nav-main a {
-  height: 34px; padding: 0 16px; border-radius: var(--r-pill); color: var(--dim); font-weight: 500;
+  height: 34px; padding: 0 16px; border-radius: var(--r-pill); color: var(--dim); font-weight: 400;
   transition: background var(--release) var(--ease), color var(--release) var(--ease);
 }
 .topbar .nav-main a:hover { color: var(--ink); background: var(--panel-2); }
