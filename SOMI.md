@@ -401,3 +401,4 @@ not a deploy: the live site changes only when `infra/web_app.py` is deployed.
 | 29 Nov 2026 | [#21](https://github.com/somimarketing/somi-cinema/pull/21) | Phone home bar: the search stays in the bar between the mark and the menu, reading "Buscar" | 29 Nov 2026 |
 | 29 Nov 2026 | [#22](https://github.com/somimarketing/somi-cinema/pull/22) | Home showcase: a next arrow in place of the pause and play button | 29 Nov 2026 |
 | 29 Nov 2026 | [#23](https://github.com/somimarketing/somi-cinema/pull/23) | Home search in Awwwards' colours: a flat fill a step darker than the page, icon and placeholder in the text colour | 29 Nov 2026 |
+| 29 Nov 2026 | [#24](https://github.com/somimarketing/somi-cinema/pull/24) | Home buttons in Awwwards' colours: the light ones (menu, next arrow, Ver en vivo, back to top) are the page colour with a thin dark outline, the dark ones stay solid; the search drops iOS's own white field | 29 Nov 2026 |
