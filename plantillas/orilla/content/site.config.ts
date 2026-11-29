@@ -28,7 +28,7 @@ const photo = (file: string, alt: string, width: number, height: number, credit:
 
 /* ───────────── Banco de imágenes (Pexels, licencia libre) ───────────── */
 export const img = {
-  desiertoMar: photo("desierto-mar-aereo.webp", "Vista aérea de la línea donde el desierto rojizo se encuentra con el mar turquesa", 1600, 898, "小鸿 刘 en Pexels · pexels.com/photo/29496194"),
+  desiertoMar: photo("acantilados-playa-atardecer.webp", "Playa entre dos acantilados de roca al atardecer, con rayos de sol sobre el mar", 1600, 1074, "Foto proporcionada por Santy (Somi), 29 nov 2026"),
   villaAlberca: photo("villa-alberca-infinita.webp", "Casa blanca de una planta con alberca infinita frente a la costa", 1600, 1068, "Pexels · pexels.com/photo/12715491"),
   terrazaAlberca: photo("terraza-alberca.webp", "Terraza techada con comedor junto a una alberca que mira al mar", 1600, 1068, "Pexels · pexels.com/photo/12715498"),
   villaMuros: photo("villa-desierto-muros.webp", "Muros de color arena con una ventana alta y plantas del desierto", 1280, 1600, "Pexels · pexels.com/photo/35141528"),
