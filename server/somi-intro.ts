@@ -34,9 +34,10 @@ export const INTRO_CSS = VIDEO ? `
 .no-intro .intro{display:none}
 ` : "";
 
-/** For <head>, after the styles: decides before the first paint whether the overlay shows at all. */
+/** For <head>, after the styles: decides before the first paint whether the overlay shows at all. Without JavaScript
+ *  it never shows. */
 export const INTRO_HEAD = VIDEO
-  ? `<script>try{if(sessionStorage.getItem("${KEY}")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>`
+  ? `<script>try{if(sessionStorage.getItem("${KEY}")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script><noscript><style>.intro{display:none}</style></noscript>`
   : "";
 
 /** The overlay itself, first thing in <body>. */
