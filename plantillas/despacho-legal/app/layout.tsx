@@ -28,9 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-MX" className={`${fallback.variable} antialiased`} style={vars}>
       <head>
-        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href={f.adobeKitCss} />
+        {f.adobeKitCss ? (
+          <>
+            <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href={f.adobeKitCss} />
+          </>
+        ) : null}
       </head>
       <body className="min-h-screen">
         <SmoothScroll />

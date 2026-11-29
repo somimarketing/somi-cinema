@@ -1,0 +1,6 @@
+:HL["/plantillas/arquitectura-studio/_next/static/chunks/0apgtdqh-3-b1.css","style"]
+:HL["https://use.typekit.net/yxy1zur.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"casa-de-tierra","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"proyectos","h":96,"c":"$Q2"}]]
+0:{"b":"kPHXV4dTldp1pkeQ4RiaA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

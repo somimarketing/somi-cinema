@@ -1,11 +1,11 @@
 "use client";
 
 import { Fragment } from "react";
-import SplitText from "@/components/motion/SplitText";
+import MaskedWords from "@/components/motion/palabras-mascara";
 import { parseEmphasis } from "./RichText";
 
 /**
- * Titular con revelado por palabras (SplitText de components/motion, "rise" con máscara).
+ * Titular con revelado por palabras: cada palabra sube desde su propia máscara (MaskedWords).
  * Cada elemento de `lines` es una línea; *palabra* va en itálica serif.
  */
 export default function AnimatedTitle({
@@ -32,21 +32,16 @@ export default function AnimatedTitle({
             return (
               <Fragment key={si}>
                 {si > 0 ? " " : null}
-              <SplitText
-                tag="span"
-                text={text}
-                splitType="words"
-                mask
-                trigger={trigger}
-                delay={60}
-                duration={1.2}
-                ease="expo.out"
-                textAlign="left"
-                rootMargin="0px"
-                from={{ yPercent: 115 }}
-                to={{ yPercent: 0, delay: baseDelay + li * 0.12 + si * 0.08 }}
-                className={seg.em ? "em pr-[0.06em]" : ""}
-              />
+                <MaskedWords
+                  text={text}
+                  start={trigger}
+                  step={0.06}
+                  duration={1.2}
+                  ease="expo.out"
+                  depth={115}
+                  delay={baseDelay + li * 0.12 + si * 0.08}
+                  className={seg.em ? "em pr-[0.06em]" : ""}
+                />
               </Fragment>
             );
           })}

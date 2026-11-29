@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import site from "@/content/site.config";
-import StaggeredText from "@/components/motion/staggered-text";
+import StepText from "@/components/motion/texto-escalonado";
 import { Label } from "@/components/ui/label";
 import { BlockButton } from "@/components/ui/button";
 import { Blinds } from "@/components/ui/blinds";
@@ -28,7 +28,7 @@ export default async function MemberPage({ params }: PageProps<"/equipo/[slug]">
   return (
     <>
       <section className="gx pt-[calc(var(--header-h)+8px)]">
-        <StaggeredText as="h1" text={m.role} segmentBy="words" delay={80} duration={1} direction="bottom" blur={false} className="t-giant" />
+        <StepText as="h1" text={m.role} stagger={0.08} duration={1} className="t-giant" />
       </section>
       <section className="gx mt-[12vh] grid grid-cols-1 md:grid-cols-2">
         <div className="flex flex-col border-t border-line py-[14px] md:border-r md:pr-[10px]">

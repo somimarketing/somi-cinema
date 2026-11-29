@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import site from "@/content/site.config";
-import StaggeredText from "@/components/motion/staggered-text";
+import StepText from "@/components/motion/texto-escalonado";
 import { Label } from "@/components/ui/label";
 import { BlockButton } from "@/components/ui/button";
 import { DotIcon } from "@/components/ui/dot-icon";
@@ -30,7 +30,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
   return (
     <>
       <section className="gx pt-[calc(var(--header-h)+8px)]">
-        <StaggeredText as="h1" text={area.title} segmentBy="words" delay={80} duration={1} direction="bottom" blur={false} className="t-giant max-w-[12ch]" />
+        <StepText as="h1" text={area.title} stagger={0.08} duration={1} className="t-giant max-w-[12ch]" />
         <div className="mt-[14vh] grid grid-cols-1 gap-6 pb-[14px] md:grid-cols-2">
           <div className="flex items-center justify-between md:block">
             <Label className="pt-[8px]">{`${String(idx).padStart(2, "0")} / ${p.title}`}</Label>

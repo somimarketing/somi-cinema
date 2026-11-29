@@ -60,7 +60,8 @@ const site = {
       black: "#000000", // botones y footer
     },
     fonts: {
-      // Kit de Adobe Fonts. Si cambias de kit, actualiza también las familias.
+      // Kit de Adobe Fonts de Somi (solo sirve en los dominios autorizados de Somi).
+      // Para tu sitio: pon aquí la URL de tu propio kit y sus familias, o deja "" para usar solo Inter Tight.
       adobeKitCss: "https://use.typekit.net/yxy1zur.css",
       display: '"neue-haas-grotesk-display"',
       text: '"neue-haas-grotesk-text"',

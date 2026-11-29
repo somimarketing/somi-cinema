@@ -9,8 +9,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { PathCard, AreaCard } from "@/components/ui/cards";
 import { Blinds } from "@/components/ui/blinds";
 import { Wordmark } from "@/components/wordmark";
-import BlurHighlight from "@/components/motion/blur-highlight";
-import ScrollMask from "@/components/motion/scroll-mask";
+import FocusHighlight from "@/components/motion/enfoque-resaltado";
+import ScrollWipe from "@/components/motion/cortina-scroll";
 import Link from "next/link";
 import Closing from "@/components/closing";
 
@@ -18,19 +18,16 @@ const half = "grid grid-cols-1 md:grid-cols-2";
 
 function Accent({ text, words, className }: { text: string; words: string[]; className?: string }) {
   return (
-    <BlurHighlight
-      highlightedBits={words}
-      highlightMode="text"
-      highlightColor="var(--c-accent)"
-      blurAmount={6}
-      inactiveOpacity={0}
-      highlightDelay={0.5}
-      highlightDuration={1.2}
-      viewportOptions={{ once: true, amount: 0.4 }}
+    <FocusHighlight
+      text={text}
+      words={words}
+      color="var(--c-accent)"
+      blur={6}
+      sweepDelay={0.5}
+      sweepDuration={1.2}
+      amount={0.4}
       className={className}
-    >
-      {text}
-    </BlurHighlight>
+    />
   );
 }
 
@@ -176,13 +173,13 @@ export default function Home() {
 
       {/* Interludio */}
       <section className="relative">
-        <ScrollMask variant="wipe" angle={180} src={site.images.interlude} scrollLength={0.8} settle={0.72} radius={0} inset={false} startOnEnter zoom={1.12} feather={18} revealContent background="var(--c-paper)">
+        <ScrollWipe src={site.images.interlude} runway={0.8} settleAt={0.72} zoom={1.12} feather={18} background="var(--c-paper)">
           <div className="gx absolute inset-x-0 top-1/2 grid -translate-y-1/2 grid-cols-2 t-small text-paper md:grid-cols-[1fr_1fr_auto]">
             <Label light>{h.interlude.left}</Label>
             <p className="hidden md:block">{h.interlude.center}</p>
             <Link href={h.interlude.right.href} className="u-link justify-self-end">{h.interlude.right.label}</Link>
           </div>
-        </ScrollMask>
+        </ScrollWipe>
         <Blinds count={10} mode="open" className="absolute inset-x-0 top-0 z-10 h-[18vh]" offset={["start 60%", "start start"]} />
       </section>
 

@@ -3,11 +3,11 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import site from "@/content/site.config";
-import StaggeredText from "@/components/motion/staggered-text";
+import StepText from "@/components/motion/texto-escalonado";
 import { Blinds } from "@/components/ui/blinds";
 import { BlockButton } from "@/components/ui/button";
 
-const GlassFlow = dynamic(() => import("@/components/motion/glass-flow"), { ssr: false });
+const FlutedGlass = dynamic(() => import("@/components/motion/vidrio-estriado"), { ssr: false });
 
 export default function Hero() {
   const h = site.home.hero;
@@ -17,32 +17,17 @@ export default function Hero() {
       {/* Fondo: foto estática (LCP) + vidrio estriado animado encima */}
       <Image src={site.images.hero} alt="" fill priority sizes="100vw" className="object-cover" />
       <div className="absolute inset-0">
-        <GlassFlow
-          imageSrc={site.images.hero}
-          stripeCount={22}
-          angle={0}
-          lensCurvature={0.6}
-          refraction={0.05}
-          edgeWidth={0.015}
-          edgeBrightness={0.06}
-          speed={0.035}
-          chromaticAberration={0.35}
-          edgeSharpness={0.35}
-          waveAmount={0}
-          frostAmount={0.25}
-        />
+        <FlutedGlass src={site.images.hero} flutes={22} drift={0.035} />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-night/55 via-night/10 to-night/40" />
 
       <div className="gx relative z-10 grid h-full grid-cols-1 content-start pt-[calc(var(--header-h)+18px)] md:grid-cols-4 md:gap-x-[10px] md:pt-[calc(var(--header-h)+10px)]">
-        <StaggeredText
+        <StepText
           as="h1"
           text={h.title.join("\n")}
-          segmentBy="words"
-          delay={90}
+          stagger={0.09}
           duration={1.1}
-          direction="bottom"
-          blur
+          soft
           className="t-hero md:col-span-2"
         />
         <p className="t-body mt-6 max-w-[32ch] text-[17px] md:mt-[8px] md:text-[15.5px]">{h.lead}</p>

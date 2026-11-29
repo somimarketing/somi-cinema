@@ -1,5 +1,5 @@
 import { site } from "@/content/site.config";
-import ScrollReveal from "@/components/motion/ScrollReveal";
+import ScrollReading from "@/components/motion/lectura-scroll";
 import ParallaxImage from "@/components/ParallaxImage";
 
 export default function Manifesto() {
@@ -8,17 +8,14 @@ export default function Manifesto() {
     <section id="estudio" className="wrap pt-28 pb-24 md:pt-44 md:pb-40">
       <div className="grid grid-cols-1 gap-y-8 md:grid-cols-12 md:gap-x-8">
         <p className="label md:col-span-3">{m.label}</p>
-        <ScrollReveal
-          containerClassName="md:col-span-9"
+        <ScrollReading
+          text={m.statement}
+          className="md:col-span-9"
           textClassName="font-display font-normal tracking-[-0.02em] [word-spacing:0.05em] leading-[1.12] text-[clamp(1.75rem,3.6vw,3.6rem)] text-ink [text-wrap:pretty]"
-          baseOpacity={0.14}
-          enableBlur={false}
-          baseRotation={0}
-          stagger={0.04}
-          wordAnimationEnd="center center"
-        >
-          {m.statement}
-        </ScrollReveal>
+          dim={0.14}
+          step={0.04}
+          endAt="center center"
+        />
       </div>
 
       <div className="mt-24 grid grid-cols-1 gap-y-12 md:mt-40 md:grid-cols-12 md:gap-x-8">

@@ -32,19 +32,23 @@ content/site.config.ts      Contenido editable (único archivo a modificar)
 app/page.tsx                Portada (orden de secciones)
 app/proyectos/[slug]/       Página de proyecto generada desde el config
 components/sections/        Secciones de la portada
-components/motion/          Efectos de movimiento (SplitText, ScrollReveal, ScrollVelocity, StaggeredText)
+components/motion/          Efectos de movimiento propios de Somi (palabras-mascara, lectura-scroll, cinta-velocidad)
 scripts/shoot.py            Capturas de QA con Playwright (escritorio 1440 y móvil 390)
 ```
 
 ## Movimiento
 
 - Scroll suave con **Lenis**, conectado a **GSAP ScrollTrigger**.
-- Titulares revelados palabra por palabra (**SplitText**), manifiesto que se ilumina con el scroll (**ScrollReveal**), franja de servicios que reacciona a la velocidad del scroll (**ScrollVelocity**), caso destacado fijado con desplazamiento horizontal y parallax en imágenes.
+- Titulares revelados palabra por palabra (**MaskedWords**), manifiesto que se ilumina con el scroll (**ScrollReading**), franja de servicios que reacciona a la velocidad del scroll (**VelocityRibbon**), caso destacado fijado con desplazamiento horizontal y parallax en imágenes.
 - Con `prefers-reduced-motion` todo se muestra en su estado final, sin scroll suave.
 
 ## Efectos de movimiento
 
-`components/motion/` guarda los efectos de texto y scroll (`SplitText`, `ScrollReveal`, `ScrollVelocity`, `StaggeredText`). No están en el repositorio público: pídelos a Somi y colócalos en esa carpeta con los mismos nombres antes de compilar (ver `components/motion/PENDIENTE.md`).
+`components/motion/` tiene los tres efectos, escritos por Somi con GSAP (SplitText y ScrollTrigger) y JavaScript propio:
+
+- `palabras-mascara.tsx` (**MaskedWords**): cada palabra sube desde detrás de una máscara, al cargar o al entrar en pantalla.
+- `lectura-scroll.tsx` (**ScrollReading**): el texto pasa de tenue a pleno, palabra por palabra, al ritmo del scroll.
+- `cinta-velocidad.tsx` (**VelocityRibbon**): una línea que se desliza sin fin y acelera con la velocidad del scroll.
 
 ## Vista estática
 
