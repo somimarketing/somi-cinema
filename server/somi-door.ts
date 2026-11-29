@@ -53,6 +53,10 @@ const INTRO_GROUND = "#f6f4f0";
 const mark = asset("xl-icono-midnight.svg")
   .replace(/^<svg\b/, '<svg class="mark" role="img" aria-label="SOMI XL"')
   .replace(/\swidth="\d+"\s+height="\d+"/, "");
+// The same mark, smaller, beside "Somi Extended Library" in the bar. aria-hidden: the bar is decoration.
+const markSmall = asset("xl-icono-midnight.svg")
+  .replace(/^<svg\b/, '<svg class="mark" aria-hidden="true"')
+  .replace(/\swidth="\d+"\s+height="\d+"/, "");
 // The somi wordmark, in its dark ink, for the credit line. Its own <title>somi</title> names it.
 const somi = asset("somi-semibold-negro.svg")
   .replace(/^<svg\b/, '<svg class="somi" role="img" aria-label="somi"')
@@ -131,50 +135,56 @@ footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top
 .link{color:#1c1c1c;font-size:12px;font-weight:600;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.alt{transition:none}.alt:active{transform:none}}
 
-/* The split door (29 Nov 2026): the lockup and the form on the left, the picture in a large rounded panel on the
-   right, after the reference the owner chose. On a phone the picture becomes a banner above the form. Buttons are
-   full pills and the field is a single line, as in the studio's rounder look. */
-body{display:block;padding:0;place-items:initial}
-.door{min-height:100svh;display:grid;grid-template-columns:minmax(360px,1fr) 1.35fr;gap:16px;padding:16px}
-.door.solo{grid-template-columns:1fr}
-.card{width:auto;padding:20px 24px;background:transparent;border:0;border-radius:0;box-shadow:none;
-  display:grid;grid-template-rows:auto 1fr auto}
-.brand{display:flex;align-items:center;gap:12px}
-.brand .mark{width:auto;height:26px}
-.words{font-weight:300;font-size:16.5px;line-height:1;white-space:nowrap}
-.inner{align-self:center;justify-self:center;width:min(340px,100%);padding:32px 0}
-header{justify-items:start;text-align:left}
-h1{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
-.sub{margin:10px 0 0;max-width:34ch;font-size:14px;text-wrap:pretty}
-form{gap:20px;margin-top:28px}
-label{font-weight:400;color:#3d3d3d;font-size:13px}
-input{height:44px;padding:0 42px 0 2px;background:transparent;border:0;border-bottom:1px solid #d9d6ce;border-radius:0}
-input:focus-visible{border-color:#1c1c1c;outline:none}
-.go,.alt{height:46px;border-radius:9999px;font-size:14.5px}
-.alt{border-color:#1c1c1c;background:transparent}
-.alt:hover{background:#efeee9}
-.ways{margin-top:28px}
-.err{border-radius:14px;text-align:left}
-footer{justify-content:flex-start;margin-top:0;font-size:12px}
-.art{position:relative;margin:0;border-radius:28px;overflow:hidden;background:#1f2a24}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-@media (max-width:820px){
-  .door{grid-template-columns:1fr;padding:10px;gap:0}
-  .art{order:-1;height:240px;border-radius:22px}
-  .card{padding:22px 14px 16px;grid-template-rows:auto auto;gap:28px;align-content:start}
-  .brand{display:none}
-  .inner{justify-self:stretch;width:100%;padding:0}
-  h1{font-size:28px}
-}
+/* The welcome (29 Nov 2026, after portal.somi.city's "Bienvenido de nuevo."): the lockup and a round home button,
+   picture 8 in a tall rounded frame with a soft shadow, a title, one line, and a black pill with a black circle. The
+   pill morphs into the original sign-in card: it grows from the button's place and size into the card while the card's
+   contents come out of a blur. Escape or a tap outside closes it back into the pill. Reduced motion just shows it. */
+body{display:block;padding:0;min-height:100svh}
+.top{width:min(300px,100% - 40px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px 0 0}
+.lock{display:flex;align-items:center;gap:10px;color:#1c1c1c;text-decoration:none}
+.lock .mark{width:auto;height:22px}
+.words{font-weight:300;font-size:14px;line-height:1;white-space:nowrap}
+.home{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;background:#ffffff;color:#1c1c1c;
+  box-shadow:0 1px 2px rgb(28 28 28 / .06),0 6px 18px rgb(28 28 28 / .08)}
+.home .ic{width:18px;height:18px}
+.hero{width:min(300px,100% - 40px);margin:0 auto;min-height:calc(100svh - 64px);display:grid;align-content:center;
+  justify-items:center;gap:0;padding:24px 0 40px;text-align:center}
+.frame{margin:0;width:100%;aspect-ratio:4/5;max-height:48svh;border-radius:28px;overflow:hidden;background:#1f2a24;
+  box-shadow:0 18px 40px rgb(28 28 28 / .18),0 4px 10px rgb(28 28 28 / .08)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero h2{margin:28px -40px 0;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.hero p{margin:10px -24px 0;color:#6b6b6b;font-size:16px;line-height:1.5;text-wrap:balance}
+.arrow{display:flex;gap:4px;width:100%;margin-top:36px}
+.pill,.circle{height:60px;border:0;border-radius:9999px;background:#111111;color:#ffffff;font:inherit;font-size:17px;
+  cursor:pointer;box-shadow:0 10px 24px rgb(17 17 17 / .22);transition:background 200ms cubic-bezier(.23,1,.32,1),color 200ms cubic-bezier(.23,1,.32,1)}
+.pill{flex:1}
+.circle{flex:none;width:60px;display:grid;place-items:center;overflow:hidden}
+.circle .ic{width:20px;height:20px}
+.arrow:hover .pill,.arrow:hover .circle,.arrow.go-on .pill,.arrow.go-on .circle{background:#ffffff;color:#1c1c1c}
+.arrow.go-on .circle .ic{animation:somi-arrow 300ms cubic-bezier(.77,0,.175,1)}
+@keyframes somi-arrow{0%{transform:none}45%{transform:translate(140%,-140%)}46%{transform:translate(-140%,140%)}100%{transform:none}}
+.scrim{position:fixed;inset:0;z-index:5;background:rgb(28 28 28 / .18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;
+  transition:opacity 250ms ease-out}
+.stage{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:20px;pointer-events:none}
+.stage .card{pointer-events:auto;transform-origin:0 0;box-shadow:0 24px 60px rgb(28 28 28 / .2)}
+.door.open .scrim{opacity:1}
+.door:not(.open) .stage,.door:not(.open) .scrim{visibility:hidden}
+.door.open .arrow{visibility:hidden}
+.x{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:9999px;
+  background:#f7f6f2;color:#6b6b6b;cursor:pointer}
+.x .ic{width:16px;height:16px}
+.stage .card{position:relative}
+.stage .card:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.pill,.circle,.scrim{transition:none}.arrow.go-on .circle .ic{animation:none}}
 `;
 const NO_INTRO = '<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>';
 const INTRO_SCRIPT = intro ? `<script>
 // Plays once per browser, then the card. Skipped for reduced motion, on a click or a key, if the
 // video cannot play, and after 6 s whatever happens, so the door can never be held shut by it.
-(function(){var d=document.documentElement,o=document.querySelector(".intro"),c=document.querySelector(".card");
+(function(){var d=document.documentElement,o=document.querySelector(".intro"),c=document.querySelector(".hero");
 if(!o||d.classList.contains("no-intro"))return;
 var done=false;function finish(){if(done)return;done=true;try{localStorage.setItem("somi-xl-intro","1")}catch(e){}
-o.classList.add("out");c.removeAttribute("inert");setTimeout(function(){o.remove();var k=c.querySelector("input");if(k)k.focus()},420)}
+o.classList.add("out");c.removeAttribute("inert");setTimeout(function(){o.remove();var k=c.querySelector(".pill");if(k)k.focus({preventScroll:true})},420)}
 c.setAttribute("inert","");
 try{var b=atob("${intro}"),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
 var v=o.querySelector("video");v.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));
@@ -188,21 +198,62 @@ var p=v.play();if(p&&p.catch)p.catch(finish)}catch(e){finish()}
 o.addEventListener("click",finish);document.addEventListener("keydown",finish,{once:true});setTimeout(finish,6000)})();
 </script>` : "";
 
-/** One card on the light stage: the tile with the mark, a heading, one line, then `body`, and the foot. */
-function page(heading: string, text: string, body: string, script = ""): string {
+// Lucide: house, arrow-up-right and x.
+const HOME = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+const CLOSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+// The pill grows into the card and the card shrinks back into the pill. Plain Web Animations: no library, and the
+// door is a string served before sign-in. Under reduced motion the card simply appears.
+const MORPH = `<script>(function(){var d=document.querySelector(".door"),card=document.querySelector(".stage .card"),pill=document.querySelector(".pill"),
+arrow=document.querySelector(".arrow"),scrim=document.querySelector(".scrim"),hero=document.querySelector(".hero"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,busy=false;
+function morph(open){var a=pill.getBoundingClientRect(),c=card.getBoundingClientRect();
+var from="translate("+(a.left-c.left)+"px,"+(a.top-c.top)+"px) scale("+(a.width/c.width)+","+(a.height/c.height)+")";
+var k=[{transform:from,borderRadius:"9999px",opacity:.6},{transform:"none",borderRadius:"20px",opacity:1}];
+var o={duration:420,easing:"cubic-bezier(.32,.72,0,1)"};var kids=[].slice.call(card.children);
+var anim=card.animate(open?k:k.slice().reverse(),o);
+kids.forEach(function(e){e.animate(open?[{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0)"}]:[{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(10px)"}],
+{duration:open?250:160,delay:open?140:0,easing:"ease-out",fill:"both"})});return anim.finished}
+function show(){if(busy||d.classList.contains("open"))return;busy=true;arrow.classList.add("go-on");
+setTimeout(function(){arrow.classList.remove("go-on");d.classList.add("open");card.removeAttribute("inert");hero.setAttribute("inert","");
+(still?Promise.resolve():morph(true)).then(function(){busy=false;card.focus({preventScroll:true})})},still?0:300)}
+function hide(){if(busy||!d.classList.contains("open"))return;busy=true;
+(still?Promise.resolve():morph(false)).then(function(){d.classList.remove("open");card.setAttribute("inert","");hero.removeAttribute("inert");busy=false;pill.focus({preventScroll:true})})}
+pill.addEventListener("click",show);document.querySelector(".circle").addEventListener("click",show);
+scrim.addEventListener("click",hide);document.querySelector(".x").addEventListener("click",hide);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()})})();</script>`;
+
+/** The welcome, and in its stage the original card: the tile with the mark, a heading, one line, `body`, the foot.
+ *  `open` shows the card from the start, for a page that answers something the visitor did (an error, a sent link). */
+function page(heading: string, text: string, body: string, script = "", open = false): string {
   return `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2"><meta name="referrer" content="no-referrer">
 <title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 <style>${STYLE}</style>
 ${NO_INTRO}
 </head>
-<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<div class="door${art ? "" : " solo"}"><main class="card">
-<div class="brand">${mark}<span class="words" aria-hidden="true">Somi Extended Library</span></div>
-<div class="inner"><header>${heading}<p class="sub">${text}</p></header>
-${body}</div>
+<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<div class="door${open ? " open" : ""}">
+<div class="top"><span class="lock">${markSmall}<span class="words" aria-hidden="true">Somi Extended Library</span></span>
+<a class="home" href="https://somi.city" aria-label="Ir a somi.city">${HOME}</a></div>
+<main class="hero"${open ? " inert" : ""}>
+${art ? `<figure class="frame" aria-hidden="true"><img src="data:image/webp;base64,${art}" alt="" decoding="async"></figure>` : ""}
+<h2>Bienvenido a Somi XL.</h2>
+<p>Imágenes y video con IA, en un solo estudio.</p>
+<div class="arrow"><button class="pill" type="button" aria-haspopup="dialog">Explorar</button><button class="circle" type="button" tabindex="-1" aria-hidden="true">${ARROW}</button></div>
+</main>
+<div class="scrim"></div>
+<div class="stage"><section class="card" role="dialog" aria-modal="true" aria-label="Entrar" tabindex="-1"${open ? "" : " inert"}>
+<button class="x" type="button" aria-label="Cerrar">${CLOSE}</button>
+<header><div class="tile">${mark}</div>
+${heading}<p class="sub">${text}</p></header>
+${body}
 <footer><span>Hecho por</span>${somi}</footer>
-</main>${art ? `<figure class="art" aria-hidden="true"><img src="data:image/webp;base64,${art}" alt="" decoding="async"></figure>` : ""}</div>
+</section></div>
+</div>
+${MORPH}
 ${script}
 ${INTRO_SCRIPT}
 </body></html>`;
@@ -241,12 +292,12 @@ export function authDoor(state: DoorState = {}): string {
 <input type="hidden" name="token_hash" value="${esc(state.confirm.token_hash)}">
 <input type="hidden" name="type" value="${esc(state.confirm.type)}">
 <button class="go" type="submit">${LOGIN}Entrar</button>
-</form>`);
+</form>`, "", true);
   }
   if (state.sent) {
     return page("<h1>Revisa tu correo</h1>", "Te mandamos un enlace para entrar. Vence en una hora.",
       `<div class="sent"><p class="sub">Lo enviamos a <b>${esc(state.sent)}</b>. Ábrelo en este mismo navegador. Si no llega en un minuto, revisa el spam.</p>
-<a class="link" href="/">Usar otro correo</a></div>`);
+<a class="link" href="/">Usar otro correo</a></div>`, "", true);
   }
   const expired = "El enlace venció o ya se usó. Pide uno nuevo.";
   const failed = "No pudimos completar la entrada. Intenta de nuevo.";
@@ -260,5 +311,6 @@ export function authDoor(state: DoorState = {}): string {
 <button class="go" type="submit">${MAIL}Mandarme el enlace</button>
 </form>`, `<script>(function(){var h=new URLSearchParams(location.hash.slice(1));if(!h.get("error"))return;
 var e=document.querySelector(".err");e.textContent=/expired|otp|invalid/i.test((h.get("error_code")||"")+" "+(h.get("error_description")||""))?${JSON.stringify(expired)}:${JSON.stringify(failed)};
-e.hidden=false;history.replaceState(null,"",location.pathname+location.search)})();</script>`);
+e.hidden=false;var d=document.querySelector(".door");d.classList.add("open");document.querySelector(".stage .card").removeAttribute("inert");document.querySelector(".hero").setAttribute("inert","");
+history.replaceState(null,"",location.pathname+location.search)})();</script>`, Boolean(state.error));
 }
