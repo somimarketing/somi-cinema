@@ -41,7 +41,7 @@ function item(c) {
       el("time", { datetime: c.fecha }, Number.isNaN(when.getTime()) ? c.fecha : fecha.format(when))),
     el("div", { class: "cz-meta" },
       contactLink(c.contacto),
-      c.plantilla ? el("span", {}, `Plantilla: ${c.plantilla_nombre ?? c.plantilla}`) : null,
+      c.plantilla ? el("span", {}, c.plantilla_texto ?? `Plantilla: ${c.plantilla_nombre ?? c.plantilla}`) : null,
       c.presupuesto ? el("span", {}, `Presupuesto: ${c.presupuesto}`) : null),
     el("p", {}, c.necesidad));
 }

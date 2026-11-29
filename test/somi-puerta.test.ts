@@ -5,7 +5,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -131,7 +131,8 @@ before(async () => {
   const plantillas = join(OUT, "plantillas");
   mkdirSync(plantillas);
   writeFileSync(join(plantillas, "catalogo.json"), JSON.stringify([
-    { slug: "despacho-legal", nombre: "Despacho Legal", linea: "Para un despacho.", tipo: "next" }]));
+    { slug: "despacho-legal", nombre: "Despacho Legal", linea: "Para un despacho.", tipo: "next" },
+    { slug: "verda", nombre: "Verda", linea: "Un ejemplo hecho a la medida.", grupo: "medida", etiqueta: "Ejemplo en inglés" }]));
   ({ proc: studio, base: BASE } = await start({ FREEFIELD_OUT: OUT, SUPABASE_URL: SB, SUPABASE_ANON_KEY: "anon-key",
     FREEFIELD_PLANTILLAS: plantillas, XL_COTIZAR_PER_IP: "3" }));
 });
@@ -217,6 +218,11 @@ test("/cotizar prefills the template by its catalogue name, shows an unknown slu
   const known = await (await get("/cotizar?plantilla=despacho-legal")).text();
   assert.match(known, /Plantilla: <b>Despacho Legal<\/b>/);
   assert.match(known, /name="plantilla" value="despacho-legal"/);
+  assert.doesNotMatch(known, /Sitio a la medida/, "a template keeps its chip");
+  const medida = await (await get("/cotizar?plantilla=verda")).text();
+  assert.match(medida, /<span>Sitio a la medida como <b>Verda<\/b><\/span>/, "a made-to-order example is not a template");
+  assert.doesNotMatch(medida, /Plantilla: /);
+  assert.match(medida, /name="plantilla" value="verda"/, "the stored quote still names the slug");
   const slug = await (await get("/cotizar?plantilla=x")).text();
   assert.match(slug, /Plantilla: <b>x<\/b>/);
   for (const bad of ["..%2F..%2Fetc", "%3Cscript%3E", "A-Mayus", "a".repeat(41)]) {
@@ -305,9 +311,19 @@ test("/api/cotizaciones: 401 signed out, 403 for a client, newest first for an a
   const somi = await signIn({ id: "u-somi", email: "somi@example.com", app_metadata: { xl_admin: true } });
   const r = await get("/api/cotizaciones", somi.session);
   assert.equal(r.status, 200);
-  const { cotizaciones } = await r.json() as { cotizaciones: { nombre: string; fecha: string; plantilla_nombre: string | null }[] };
+  type Row = { nombre: string; fecha: string; plantilla: string | null; plantilla_nombre: string | null; plantilla_texto: string | null };
+  const { cotizaciones } = await r.json() as { cotizaciones: Row[] };
   assert.deepEqual(cotizaciones.map((c) => c.nombre), ["Carla", "Beto", "Ana Pérez"]);
   assert.equal(cotizaciones[2].plantilla_nombre, "Despacho Legal");
+  assert.equal(cotizaciones[2].plantilla_texto, "Plantilla: Despacho Legal");
+  assert.equal(cotizaciones[1].plantilla_texto, null, "no template, no wording");
+  // a quote that started from a made-to-order example reads the same as its chip
+  appendFileSync(join(OUT, "cotizaciones.jsonl"), JSON.stringify({ fecha: "2099-01-01T00:00:00.000Z", nombre: "Dora",
+    contacto: "dora@example.com", necesidad: "Algo así.", presupuesto: null, plantilla: "verda" }) + "\n");
+  const [dora] = (await (await get("/api/cotizaciones", somi.session)).json() as { cotizaciones: Row[] }).cotizaciones;
+  assert.equal(dora.plantilla, "verda");
+  assert.equal(dora.plantilla_nombre, "Verda");
+  assert.equal(dora.plantilla_texto, "Sitio a la medida como Verda");
   assert.equal((await get("/api/history", "")).status, 401, "the studio's own API is still shut");
 });
 

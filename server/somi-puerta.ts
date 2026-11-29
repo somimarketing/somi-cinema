@@ -239,19 +239,20 @@ export function puertaFor(deps: PuertaDeps): Puerta {
     return now().getTime() - Number(t);
   };
 
-  function nombrePlantilla(slug: string): string | null {
+  /** The catalogue's name for a slug, and whether it is a made-to-order example (grupo "medida") or a template. */
+  function plantillaDe(slug: string): Plantilla | null {
     if (!SLUG.test(slug)) return null;
     try {
-      const list = JSON.parse(readFileSync(join(plantillasDir, "catalogo.json"), "utf-8")) as { slug?: unknown; nombre?: unknown }[];
+      const list = JSON.parse(readFileSync(join(plantillasDir, "catalogo.json"), "utf-8")) as { slug?: unknown; nombre?: unknown; grupo?: unknown }[];
       const hit = Array.isArray(list) ? list.find((p) => p && p.slug === slug) : undefined;
-      if (hit && typeof hit.nombre === "string" && hit.nombre.trim()) return hit.nombre.trim().slice(0, 80);
+      if (hit && typeof hit.nombre === "string" && hit.nombre.trim()) return { nombre: hit.nombre.trim().slice(0, 80), medida: hit.grupo === "medida" };
     } catch { /* no catalogue yet: the slug is the name */ }
-    return slug;
+    return { nombre: slug, medida: false };
   }
 
   function form(res: ServerResponse, status: number, values: Partial<Form>, error?: string) {
     const plantilla = values.plantilla && SLUG.test(values.plantilla) ? values.plantilla : "";
-    html(res, status, cotizarPage({ ...values, plantilla, plantillaNombre: plantilla ? nombrePlantilla(plantilla) : null, stamp: stamp(), error }));
+    html(res, status, cotizarPage({ ...values, plantilla, plantillaDe: plantilla ? plantillaDe(plantilla) : null, stamp: stamp(), error }));
   }
 
   async function post(req: IncomingMessage, res: ServerResponse) {
@@ -351,13 +352,14 @@ export function puertaFor(deps: PuertaDeps): Puerta {
       if ((req.method ?? "GET").toUpperCase() !== "GET") return json(405, { error: "Solo lectura." });
       // with accounts only an admin; without them only the one owner of a studio on their own machine
       if (account ? !account.admin : hosted) return json(403, { error: "Solo para administradores." });
-      const list: (Cotizacion & { plantilla_nombre: string | null })[] = [];
+      const list: (Cotizacion & { plantilla_nombre: string | null; plantilla_texto: string | null })[] = [];
       try {
         for (const line of readFileSync(file, "utf-8").split("\n")) {
           if (!line.trim()) continue;
           try {
             const c = JSON.parse(line) as Cotizacion;
-            list.push({ ...c, plantilla_nombre: c.plantilla ? nombrePlantilla(c.plantilla) : null });
+            const p = c.plantilla ? plantillaDe(c.plantilla) : null;
+            list.push({ ...c, plantilla_nombre: p?.nombre ?? null, plantilla_texto: p ? rotuloPlantilla(p) : null });
           } catch { /* a damaged line costs that line only */ }
         }
       } catch { /* none yet */ }
@@ -661,12 +663,19 @@ input:focus-visible,textarea:focus-visible{border-color:var(--dim);outline:2px s
 @media (prefers-reduced-motion:reduce){.send{transition:none}.send:active{transform:none}}
 `;
 
-type FormView = Partial<Form> & { plantillaNombre: string | null; stamp: string; error?: string };
+type Plantilla = { nombre: string; medida: boolean };
+type FormView = Partial<Form> & { plantillaDe: Plantilla | null; stamp: string; error?: string };
+
+/** How a quote names what it started from: "Plantilla: <nombre>", or for a made-to-order example (grupo "medida")
+ *  "Sitio a la medida como <nombre>". The chip on /cotizar and the admin list say the same. */
+export function rotuloPlantilla(p: Plantilla, b = (t: string) => t): string {
+  return p.medida ? `Sitio a la medida como ${b(p.nombre)}` : `Plantilla: ${b(p.nombre)}`;
+}
 
 export function cotizarPage(v: FormView): string {
   const val = (k: keyof Form) => esc(v[k] ?? "");
-  const chip = v.plantilla && v.plantillaNombre
-    ? `<p class="chip"><span>Plantilla: <b>${esc(v.plantillaNombre)}</b></span><a href="/cotizar">Quitar</a></p>` : "";
+  const chip = v.plantilla && v.plantillaDe
+    ? `<p class="chip"><span>${rotuloPlantilla(v.plantillaDe, (t) => `<b>${esc(t)}</b>`)}</span><a href="/cotizar">Quitar</a></p>` : "";
   return shell({
     title: "Cotizar mi proyecto · SOMI XL", description: "Cuéntanos qué necesitas y te escribimos.",
     css: FORM_CSS,
