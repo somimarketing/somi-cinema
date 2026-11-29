@@ -1,4 +1,4 @@
-// SOMI XL's front door (server/somi-puerta.ts): the chooser at / for whoever is not signed in, /entrar and the
+// SOMI XL's front door (server/somi-puerta.ts): the template gallery at / for whoever is not signed in, /entrar and the
 // destination a sign-in lands on, /cotizar and its limits, and the admin list of quotes. The real server.ts is started
 // against a small fake of Supabase Auth, as test/somi-auth.test.ts does, so what is tested is what xl.somi.city runs.
 import { test, before, after } from "node:test";
@@ -11,7 +11,7 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { clientAddress, contactoValido, DailyQuota, DESTINOS, landing, TARJETAS } from "../server/somi-puerta.ts";
+import { clientAddress, contactoValido, DailyQuota, DESTINOS, landing } from "../server/somi-puerta.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
@@ -132,7 +132,12 @@ before(async () => {
   mkdirSync(plantillas);
   writeFileSync(join(plantillas, "catalogo.json"), JSON.stringify([
     { slug: "despacho-legal", nombre: "Despacho Legal", linea: "Para un despacho.", tipo: "next" },
-    { slug: "verda", nombre: "Verda", linea: "Un ejemplo hecho a la medida.", grupo: "medida", etiqueta: "Ejemplo en inglés" }]));
+    { slug: "verda", nombre: "Verda", linea: "Un ejemplo hecho a la medida.", grupo: "medida", etiqueta: "Ejemplo en inglés" },
+    { slug: "torre", nombre: "Torre", linea: "Para una torre de oficinas.", tipo: "next" },
+    { slug: "sin-portada", nombre: "Sin Portada", linea: "Todavía sin portada.", tipo: "next" }]));
+  // the home shows a template only once its desktop cover exists; torre also has its scroll strip
+  mkdirSync(join(plantillas, "portadas"));
+  for (const f of ["despacho-legal-escritorio", "verda-escritorio", "torre-escritorio", "torre-recorrido"]) writeFileSync(join(plantillas, "portadas", `${f}.webp`), "");
   ({ proc: studio, base: BASE } = await start({ FREEFIELD_OUT: OUT, SUPABASE_URL: SB, SUPABASE_ANON_KEY: "anon-key",
     FREEFIELD_PLANTILLAS: plantillas, XL_COTIZAR_PER_IP: "3" }));
 });
@@ -156,21 +161,34 @@ async function signIn(user: User, cookies = ""): Promise<{ location: string; ses
   return { location: back.headers.get("location")!, session: jar(set.filter((c) => /^xl_(at|rt)=/.test(c))), set };
 }
 
-test("signed out, / is the chooser: its five cards in order, each to its place; the studio around it stays shut", async () => {
+test("signed out, / is the template gallery: the showcase, the templates with a cover, the ways in; the studio around it stays shut", async () => {
   const r = await get("/");
   assert.equal(r.status, 200);
   const html = await r.text();
-  assert.match(html, /<h1>¿Qué te trae por aquí hoy\?<\/h1>/);
+  assert.match(html, /<h1 class="sr">SOMI XL: plantillas web, imágenes y video con IA<\/h1>/);
   assert.doesNotMatch(html, /Continuar con Google/, "not the door");
-  const cards = [...html.matchAll(/<a class="card" href="([^"]+)"[^>]*>.*?<b>([^<]+)<\/b>/g)].map((m) => [m[2], m[1]]);
-  assert.deepEqual(cards, [["Páginas web", "/plantillas"], ["Generar imágenes", "/entrar?para=imagen"], ["Generar videos", "/entrar?para=video"],
-    ["Cotizar mi proyecto", "/cotizar"], ["Contenido", "https://somi.city"]]);
-  assert.equal(TARJETAS.length, 5);
-  assert.match(html, /sitio externo, somi\.city/, "screen readers hear that Contenido leaves the site");
+  // the showcase: the featured templates in DESTACADAS order (torre before despacho-legal), each name in its own kit face
+  const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
+  assert.deepEqual(slides, ["1 de 2: Torre", "2 de 2: Despacho"]);
+  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'monte-stella'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'rl-folklor'/);
+  assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");
+  assert.match(html, /aria-roledescription="carrusel"/);
+  assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
+  assert.match(html, /class="g-pausa" aria-label="Pausar"/);
+  assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");
+  assert.match(html, /href="\/cotizar\?plantilla=torre"/);
+  // the cards: only templates with a desktop cover, made-to-order apart
+  assert.doesNotMatch(html, /sin-portada/, "no cover, no card");
+  assert.match(html, /\/plantillas\/portadas\/verda-escritorio\.webp/);
+  assert.match(html, /id="g-medida"/);
+  for (const href of ["/plantillas", "/entrar?para=imagen", "/entrar?para=video", "/cotizar", "https://somi.city"]) {
+    assert.ok(html.includes(`href="${href}"`), href);
+  }
   assert.match(html, /<a class="entrar" href="\/entrar">Entrar<\/a>/);
-  assert.match(html, /aria-label="Opción anterior"[\s\S]*aria-label="Opción siguiente"/);
-  assert.match(html, /prefers-reduced-motion: reduce/, "reduced motion keeps the plain list");
+  assert.match(html, /prefers-reduced-motion: reduce/);
   assert.match(html, /use\.typekit\.net\/mwl5cya\.css/);
+  assert.doesNotMatch(html, /fonts\.googleapis/, "display faces come from the kit only");
   assert.doesNotMatch(html, /—/, "no em dashes");
   assert.equal((await get("/api/history")).status, 401);
   assert.equal((await get("/api/apps")).status, 401);
@@ -224,7 +242,7 @@ test("signed in, /entrar?para= goes straight there, and / is the studio", async 
   assert.equal((await get("/entrar", session)).headers.get("location"), "/");
   const home = await get("/", session);
   assert.equal(home.status, 200);
-  assert.doesNotMatch(await home.text(), /¿Qué te trae por aquí hoy\?/);
+  assert.doesNotMatch(await home.text(), /SOMI XL: plantillas web, imágenes y video con IA/);
 });
 
 test("/cotizar prefills the template by its catalogue name, shows an unknown slug as it is, and refuses anything else", async () => {
@@ -345,7 +363,7 @@ test("locally, with no accounts, / is the studio as before and /cotizar works; o
   try {
     const home = await fetch(`${local.base}/`);
     assert.equal(home.status, 200);
-    assert.doesNotMatch(await home.text(), /¿Qué te trae por aquí hoy\?/);
+    assert.doesNotMatch(await home.text(), /SOMI XL: plantillas web, imágenes y video con IA/);
     assert.equal((await fetch(`${local.base}/cotizar`)).status, 200);
     const entrar = await fetch(`${local.base}/entrar?para=imagen`, { redirect: "manual" });
     assert.equal(entrar.status, 303);

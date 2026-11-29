@@ -29,7 +29,7 @@
 //   GET    /api/account/usage                everyone's runs today (admins only)
 //   POST   /api/account/checkout             JSON { plan }: buy a plan; 501 until a payment provider exists
 //   GET    /api/cotizaciones                 the quote requests from /cotizar, newest first (admins only; server/somi-puerta.ts)
-// SOMI XL's front door (server/somi-puerta.ts), public: GET / signed out (the chooser), GET /entrar[?para=imagen|video],
+// SOMI XL's front door (server/somi-puerta.ts), public: GET / signed out (the template gallery), GET /entrar[?para=imagen|video],
 //   GET /cotizar[?plantilla=<slug>] · POST /cotizar · GET /cotizar/gracias
 // Everything else is served from web/ when it exists (with byte ranges, so videos seek everywhere).
 // Hosted (server/guard.ts): FREEFIELD_PASSCODE closes every route behind a passcode, FREEFIELD_MAX_RUNS_PER_DAY and
@@ -436,7 +436,7 @@ const free = freeTools({
   secure: (req) => !plainHttpToIp(req),
 });
 
-// SOMI XL's front door (server/somi-puerta.ts): /entrar and /cotizar are public, and signed out / is the chooser.
+// SOMI XL's front door (server/somi-puerta.ts): /entrar and /cotizar are public, and signed out / is the template gallery.
 // With accounts, or locally with no guard; on a pod behind its passcode it stays out of the way.
 const puerta = puertaFor({ session: auth ? (req) => auth.session(req) : null, enabled: Boolean(auth) || !guard.hosted, outDir,
   trustForwarded: !origins.loopbackOnly, secure: isSecure });
@@ -458,7 +458,7 @@ const server = createServer(async (req, res) => {
       for (const c of session.cookies) res.appendHeader("set-cookie", c);
       if (!session.account) {
         if (parts[0] === "api") return send(res, 401, { error: "Tu sesión terminó. Vuelve a entrar." });
-        if (!parts.length) return puerta.chooser(res);   // signed out, / is "¿Qué te trae por aquí hoy?"; the door is /entrar
+        if (!parts.length) return puerta.chooser(res);   // signed out, / is the template gallery; the door is /entrar
         res.writeHead(401, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
         return res.end(authDoor());
       }
