@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Somi XL · Plantillas",
   description: "Plantillas de sitios web editables con bloques.",
   robots: { index: false, follow: false },
+  icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
