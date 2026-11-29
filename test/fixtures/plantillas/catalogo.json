@@ -1,0 +1,5 @@
+[
+  { "slug": "demo-estudio", "nombre": "Estudio de prueba", "linea": "Una plantilla de prueba para los tests del escaparate.", "tipo": "estatica" },
+  { "slug": "sin-vista", "nombre": "Sin vista", "linea": "Listada, pero todavía sin vista previa.", "tipo": "estatica" },
+  { "slug": "../fuera", "nombre": "Mal escrita", "linea": "Un slug inválido, que se descarta." }
+]
