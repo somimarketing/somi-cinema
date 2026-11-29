@@ -6,7 +6,7 @@ import { BRAND, brandLockup } from "./somi-xl-brand.js";
 import { themeButton } from "./somi-xl-theme.js";
 import { accountButton } from "./somi-xl-account.js";
 import { t, lang, LANGS, setLang } from "./i18n.js";
-import { byId } from "./catalog.js";
+import { byId, hosted } from "./catalog.js";
 import { attachMenus } from "./menu.js";
 import { models, openModels, gpuProblemText } from "./models.js";
 import { detect, noteDevice } from "./mygpu.js";
@@ -96,14 +96,16 @@ export function topbar({ onLang }) {
     nav.append(a);
   }
   nav.append(el("span", { class: "sx-soon" }, SOON, el("span", { class: "tag ghost" }, "Pronto")));
-  const vram = gpuChip();   // its panel links to the VRAM map
-  links.set("vram", vram);
+  // "My GPU" picks the card size for someone running the studio on their own machine. On the hosted site the GPU is
+  // Modal's, so the chip and the VRAM map mean nothing to a client, and on a phone the chip crowded the logo.
+  const vram = hosted ? null : gpuChip();   // its panel links to the VRAM map
+  if (vram) links.set("vram", vram);
   const langBtn = el("button", { class: "icon-btn", type: "button", title: t("nav.lang"), "aria-label": t("nav.lang") }, icon("globe"));
   langBtn.onclick = () => popover(langBtn, el("div", {}, ...LANGS.map(([code, name]) => el("button", { class: "opt", type: "button", "aria-selected": String(code === lang),
     onclick: () => { closePopover(); setLang(code); onLang(); } }, name, el("span", { class: "chk" }, icon("check"))))), { align: "end" });
   // phones: the same links in a menu
   const menuBtn = el("button", { class: "icon-btn menu-btn", type: "button", "aria-label": t("nav.menu") }, icon("menu"));
-  menuBtn.onclick = () => popover(menuBtn, el("div", {}, ...[...SECTIONS.map(([, hash, ic, label]) => [label, hash, ic]), [t("nav.vram"), "#/vram", "chip"]]
+  menuBtn.onclick = () => popover(menuBtn, el("div", {}, ...[...SECTIONS.map(([, hash, ic, label]) => [label, hash, ic]), ...(hosted ? [] : [[t("nav.vram"), "#/vram", "chip"]])]
     .map(([label, hash, ic]) => el("a", { class: "opt", href: hash, onclick: closePopover }, icon(ic), label))));
   const bar = el("header", { class: "topbar" },
     menuBtn,
