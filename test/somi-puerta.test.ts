@@ -178,7 +178,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /\.top\{grid-template-columns:auto minmax\(0,1fr\) auto;/, "on a phone the search stays in the bar, between the mark and the menu");
   assert.doesNotMatch(html, /\.g-search\{grid-column:1\/-1;grid-row:2\}/, "never on a row of its own under the bar");
   assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
-  assert.match(html, /class="g-pausa" aria-label="Pausar"/);
+  assert.match(html, /<button type="button" class="g-sig" aria-label="Siguiente plantilla"><svg/, "a next arrow, not a pause button");
+  assert.doesNotMatch(html, /g-pausa|Pausar/);
   assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");
   assert.match(html, /href="\/cotizar\?plantilla=torre"/);
   // the meta row boxes only the date; the site sits in its browser frame
