@@ -1,5 +1,9 @@
 """Freefield's web UI on Modal: a private link that anyone with the passcode can use (the judges' "live link").
 
+SOMI XL: the door is accounts on Supabase Auth instead of the passcode (server/somi-auth.ts, docs/somi/accounts.md).
+The Modal secret "somi-xl-auth" replaces "freefield-demo"; the limits below still cap the whole studio, and each
+account also gets XL_RUNS_PER_DAY runs a day. Upstream's passcode instructions below are kept as they were.
+
     python tools/setup_demo.py            # once: a passcode → Modal secret "freefield-demo" and .env
     modal deploy infra/modal_app.py       # the GPU backend, if it is not deployed yet
     modal deploy infra/web_app.py         # this: the web UI, CPU only, scales to zero
@@ -39,6 +43,10 @@ LIMITS = {
     # -lite packs are in it. Without it reaching the container, a volume filled with lite packs runs every app
     # in its full version and every run fails on a file that was never downloaded. Empty keeps the full versions.
     "FREEFIELD_LITE": os.environ.get("FREEFIELD_LITE", ""),
+    # SOMI XL accounts (server/somi-accounts.ts): runs a day for each account on the free plan, and the address the
+    # sign-in links come back to. Behind the Vercel rewrite the request's own host is the .modal.run one, so it is set.
+    "XL_RUNS_PER_DAY": os.environ.get("XL_RUNS_PER_DAY", "5"),
+    "XL_SITE_URL": os.environ.get("XL_SITE_URL", "https://xl.somi.city"),
 }
 BACKEND_URL = os.environ.get("FREEFIELD_BACKEND_URL", "")   # empty: look up the deployed "freefield" app
 
@@ -89,7 +97,9 @@ def keep_committing(every: float = 20.0) -> None:
 @app.function(
     image=image,
     secrets=[modal.Secret.from_name("freefield"),        # FREEFIELD_TOKEN, the gateway's bearer token
-             modal.Secret.from_name("freefield-demo"),   # FREEFIELD_PASSCODE, from tools/setup_demo.py
+             # SOMI XL: SUPABASE_URL and SUPABASE_ANON_KEY (and SUPABASE_JWT_SECRET on a legacy project), which put
+             # accounts at the door in place of the passcode of "freefield-demo" (docs/somi/accounts.md)
+             modal.Secret.from_name("somi-xl-auth"),
              modal.Secret.from_dict({**LIMITS, "BACKEND_URL": BACKEND_URL})],
     volumes={"/data": web_volume, "/models": models_volume},
     cpu=1.0,
@@ -101,8 +111,8 @@ def keep_committing(every: float = 20.0) -> None:
 @modal.concurrent(max_inputs=100)
 @modal.web_server(3000, startup_timeout=120, label="freefield-demo")
 def web():
-    if not os.environ.get("FREEFIELD_PASSCODE"):
-        raise RuntimeError('the Modal secret "freefield-demo" has no FREEFIELD_PASSCODE: run python tools/setup_demo.py')
+    if not (os.environ.get("SUPABASE_URL") and os.environ.get("SUPABASE_ANON_KEY")):
+        raise RuntimeError('the Modal secret "somi-xl-auth" needs SUPABASE_URL and SUPABASE_ANON_KEY: see docs/somi/accounts.md')
     backend = os.environ.get("BACKEND_URL") or modal.Function.from_name("freefield", "serve").get_web_url()
     env = {**os.environ, "COMFY_BASE_URL": backend, "FREEFIELD_OUT": "/data/out", "FREEFIELD_HOST": "0.0.0.0",
            "PORT": "3000", "FREEFIELD_MODELS_DIR": "/models"}

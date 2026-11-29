@@ -88,9 +88,10 @@ licence. Everything else can be run from this repository.
    `modal secret create huggingface HF_TOKEN=hf_...`
    Use a fine-grained read-only token. The FLUX licence is already accepted on the
    `somifx` account.
-3. Passcode for clients: `python tools/setup_demo.py`. It creates the Modal
-   secret `freefield-demo`. The link with the passcode in it comes from
-   `python tools/setup_demo.py --link`.
+3. Client accounts: the Modal secret `somi-xl-auth` with the Supabase project's
+   URL and publishable key, after the Supabase setup in
+   [`accounts.md`](accounts.md). This replaced the passcode secret
+   `freefield-demo`, which `infra/web_app.py` no longer reads.
 
 ### 3. Models into the Modal volume
 
@@ -120,7 +121,8 @@ the studio runs every app in its full version, and each run fails on a file that
 was never downloaded.
 
 The first is the GPU backend. The second is the studio's web page, CPU only, with
-the passcode, a daily run cap and a cap of 2 runs at once (`FREEFIELD_MAX_ACTIVE`).
+client accounts at the door, `XL_RUNS_PER_DAY` runs per account, a daily cap for
+the whole studio and a cap of 2 runs at once (`FREEFIELD_MAX_ACTIVE`).
 It prints the `https://<workspace>--freefield-demo.modal.run` address.
 
 ### 5. xl.somi.city
@@ -138,7 +140,8 @@ Details and the upload test in [`infra/somi-vercel/README.md`](../../infra/somi-
 ### 6. Test before a client sees it
 
 - A 100 MB upload through xl.somi.city.
-- Log in with the passcode, reload, and stay logged in.
+- Sign in with Google and with an email link (opened on a phone), reload, and
+  stay signed in.
 - One full video run, start to finish.
 - How long the first run after an idle period takes. That is the cold start; set
   `FREEFIELD_SCALEDOWN` from it.

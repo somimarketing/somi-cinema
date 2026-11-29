@@ -29,6 +29,7 @@ documents are in [`docs/somi/`](docs/somi/).
 | [`docs/somi/brand.md`](docs/somi/brand.md) | SOMI XL naming, the design system and the artwork |
 | [`docs/somi/measured-3060.md`](docs/somi/measured-3060.md) | What the real RTX 3060 does, run by run |
 | [`docs/somi/hosting.md`](docs/somi/hosting.md) | Going live at xl.somi.city: the decision, the cost, every step |
+| [`docs/somi/accounts.md`](docs/somi/accounts.md) | Client accounts on Supabase Auth: how they work, every setup step |
 
 ## What this is not
 
@@ -116,6 +117,30 @@ auto-shutdown. We build an idle watchdog for them only if they get used.
 Measured cloud cost is small: one run of all 40 cloud apps is 65.7 minutes of GPU
 time, about 2.14 US dollars at the L40S rate upstream quotes. A single LTX-2.5
 video clip is about 5 cents. Idle pod time, not GPU seconds, is the cost risk.
+
+### Accounts
+
+**xl.somi.city has accounts, not a passcode.** Each client signs in with Google
+or a magic link by email, through Supabase Auth, and has their own history and
+their own runs a day (`XL_RUNS_PER_DAY`, 5 if unset). Somi's account is the
+admin: no daily limit, every client's runs and the day's usage. The admin flag is
+`app_metadata.xl_admin`, inside the token Supabase signs, so only Supabase can
+grant it.
+
+The shared passcode had two problems. Anyone with the link was the same person,
+and the only thing a run could belong to was a browser cookie. Accounts fix both
+and are the base that payments will need.
+
+- No supabase-js and no build step: the server speaks to Supabase Auth over
+  plain HTTP and keeps the session in HttpOnly cookies.
+- Payments sit behind a two-method interface, `Billing`, with no provider yet.
+  Everyone is on the free plan. Choosing a provider is a separate decision.
+- The card at the door is the same design, in Spanish. Only its contents changed.
+- Upstream's passcode stays for a pod or a GPU of your own, and nothing changes
+  locally.
+
+Every setup step, and what has not been checked yet, is in
+[`docs/somi/accounts.md`](docs/somi/accounts.md).
 
 ### Hybrid mode
 
