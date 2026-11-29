@@ -5,7 +5,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { createServer, request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -75,8 +75,55 @@ after(() => {
 
 // ---- the catalog and the page ----
 test("catalogo.json: entries without a safe slug, a name or a line are left out; a missing file is an empty list", () => {
-  assert.deepEqual(readCatalog(FIXTURE).map((p) => p.slug), ["demo-estudio", "sin-vista"]);
+  assert.deepEqual(readCatalog(FIXTURE).map((p) => p.slug), ["demo-estudio", "sin-vista", "demo-medida"]);
   assert.deepEqual(readCatalog(join(FIXTURE, "no-existe")), []);
+});
+
+test("catalogo.json: grupo is kept only as \"medida\", etiqueta only as a short string, trimmed", () => {
+  const dir = mkdtempSync(join(tmpdir(), "xl-plantillas-grupo-"));
+  const e = (slug: string, extra: Record<string, unknown>) => ({ slug, nombre: slug, linea: "Una línea.", ...extra });
+  writeFileSync(join(dir, "catalogo.json"), JSON.stringify([
+    e("verda", { grupo: "medida", etiqueta: "  Ejemplo en inglés  " }),
+    e("otra-cosa", { grupo: "plantilla", etiqueta: 7 }),
+    e("mayusculas", { grupo: "MEDIDA", etiqueta: "   " }),
+    e("larga", { etiqueta: "x".repeat(41) }),
+    e("normal", {}),
+  ]));
+  const got = readCatalog(dir);
+  assert.deepEqual(got[0], { slug: "verda", nombre: "verda", linea: "Una línea.", grupo: "medida", etiqueta: "Ejemplo en inglés" });
+  for (const p of got.slice(1)) {
+    assert.equal(p.grupo, undefined, `${p.slug}: anything but "medida" is a template`);
+    assert.equal(p.etiqueta, undefined, `${p.slug}: no usable etiqueta`);
+  }
+  assert.equal(got.length, 5);
+});
+
+test("medida entries leave the wheel and the template list for their own group, with Cotizar algo así", () => {
+  const html = showcasePage(readCatalog(FIXTURE), (f) => f.endsWith("-escritorio.webp"));
+  const todasHtml = /<section class="todas"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+  const medida = /<section class="medida"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+  assert.match(medida, /<h2 id="medida-t">Hecho a la medida<\/h2>/);
+  assert.match(medida, /<h3 id="p-demo-medida">Medida de prueba<\/h3>/);
+  assert.match(medida, /<p class="etiqueta">Ejemplo en inglés<\/p>/);
+  assert.match(medida, /Un sitio hecho a la medida, de prueba\./);
+  assert.match(medida, /src="\/plantillas\/portadas\/demo-medida-escritorio\.webp"/);
+  assert.match(medida, /href="\/plantillas\/demo-medida\/" target="_blank" rel="noopener">Ver en vivo<span class="sr"> Medida de prueba \(se abre en otra pestaña\)/);
+  assert.match(medida, /href="\/cotizar\?plantilla=demo-medida">Cotizar algo así<span class="sr">, como Medida de prueba<\/span>/);
+  assert.doesNotMatch(medida, /Lo quiero/, "a made-to-order example is not for sale");
+  assert.doesNotMatch(todasHtml, /demo-medida/, "not in the template list");
+  const wheel = /<section class="rueda"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+  assert.doesNotMatch(wheel, /Medida de prueba|demo-medida/, "not on the wheel or its index");
+  const datos = JSON.parse(/<script type="application\/json" id="datos">([\s\S]*?)<\/script>/.exec(html)![1]);
+  assert.deepEqual(datos.map((p: { slug: string }) => p.slug), ["demo-estudio", "sin-vista"]);
+  assert.ok(html.indexOf('class="todas"') < html.indexOf('class="medida"'), "the group comes after the templates");
+  assert.match(todasHtml, /Lo quiero<span class="sr"> Estudio de prueba<\/span>/, "templates keep Lo quiero");
+  assert.doesNotMatch(html, /—/, "no em dashes");
+});
+
+test("with no medida entries there is no Hecho a la medida group", () => {
+  const html = showcasePage(readCatalog(FIXTURE).filter((p) => p.grupo !== "medida"), () => false);
+  assert.doesNotMatch(html, /Hecho a la medida|class="medida"|Cotizar algo así/);
+  assert.doesNotMatch(html, /class="etiqueta"/);
 });
 
 test("the page lists each template with its cover, its live link and the quote link, and no price", () => {
@@ -154,6 +201,12 @@ test("a template's preview is served from its vista/ folder, with the right type
   assert.equal(cover.status, 200);
   assert.equal(cover.headers["content-type"], "image/webp");
   assert.equal((await raw(base, "/plantillas/portadas/demo-estudio-escritorio.webp", "HEAD")).body, "");
+  const medida = await raw(base, "/plantillas/demo-medida/");
+  assert.equal(medida.status, 200, "a medida slug's preview is served like a template's");
+  assert.match(medida.body, /<h1>Medida de prueba<\/h1>/);
+  assert.equal((await raw(base, "/plantillas/portadas/demo-medida-escritorio.webp")).status, 200);
+  const page = await raw(base, "/plantillas");
+  assert.match(page.body, /Hecho a la medida/);
 });
 
 test("nothing outside vista/ is ever served: traversal, sources, unlisted slugs", async () => {

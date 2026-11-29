@@ -49,7 +49,10 @@ import { fileURLToPath } from "node:url";
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BRAND = join(REPO, "web", "brand");
 
-export type Plantilla = { slug: string; nombre: string; linea: string; tipo?: string };
+/** `grupo: "medida"` is a made-to-order example, not a template for sale; `etiqueta` is a short label on its card. */
+export type Plantilla = { slug: string; nombre: string; linea: string; tipo?: string; grupo?: "medida"; etiqueta?: string };
+
+const ETIQUETA_MAX = 40;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COVER = /^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
@@ -68,7 +71,8 @@ const PAGE_CACHE = "public, max-age=300";
 const ASSET_CACHE = "public, max-age=3600";
 const HASHED_CACHE = "public, max-age=31536000, immutable";
 
-/** catalogo.json, or [] when it is missing or unreadable. Entries without a valid slug, name and line are left out. */
+/** catalogo.json, or [] when it is missing or unreadable. Entries without a valid slug, name and line are left out.
+ *  `grupo` is kept only when it is "medida" (anything else is a template); `etiqueta` only when it is a short string. */
 export function readCatalog(root: string): Plantilla[] {
   let raw: unknown;
   try { raw = JSON.parse(readFileSync(join(root, "catalogo.json"), "utf-8")); } catch { return []; }
@@ -77,11 +81,14 @@ export function readCatalog(root: string): Plantilla[] {
   const out: Plantilla[] = [];
   for (const e of raw as Record<string, unknown>[]) {
     if (!e || typeof e !== "object") continue;
-    const { slug, nombre, linea, tipo } = e;
+    const { slug, nombre, linea, tipo, grupo, etiqueta } = e;
     if (typeof slug !== "string" || !SLUG.test(slug) || slug === "portadas" || seen.has(slug)) continue;
     if (typeof nombre !== "string" || !nombre.trim() || typeof linea !== "string") continue;
     seen.add(slug);
-    out.push({ slug, nombre: nombre.trim(), linea: linea.trim(), ...(typeof tipo === "string" ? { tipo } : {}) });
+    const label = typeof etiqueta === "string" ? etiqueta.trim() : "";
+    out.push({ slug, nombre: nombre.trim(), linea: linea.trim(), ...(typeof tipo === "string" ? { tipo } : {}),
+      ...(grupo === "medida" ? { grupo: "medida" as const } : {}),
+      ...(label && label.length <= ETIQUETA_MAX ? { etiqueta: label } : {}) });
   }
   return out;
 }
@@ -201,6 +208,13 @@ h1{margin:0;font-size:clamp(40px,9vw,56px);font-weight:300;line-height:1.05;lett
 .plantilla h3{margin:18px 0 0;font-size:22px;font-weight:300;letter-spacing:-.02em;line-height:1.2}
 .plantilla p{margin:6px 0 0;color:var(--muted);text-wrap:pretty}
 .botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.plantilla .etiqueta{justify-self:start;margin:10px 0 0;padding:4px 10px;border-radius:9999px;background:var(--quiet);
+  box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:12px;font-weight:600;line-height:1.4}
+
+/* Made to order: the same cards, in their own group under the templates. */
+.medida{padding:40px 20px 24px}
+.medida h2{margin:0;font-size:22px;font-weight:300;letter-spacing:-.02em}
+.medida .nota{margin:8px 0 20px;max-width:52ch;color:var(--muted);text-wrap:pretty}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:32px 20px 40px;color:var(--muted);font-size:13px}
 footer a{color:var(--text);font-weight:600;text-underline-offset:3px}
 
@@ -209,11 +223,11 @@ footer a{color:var(--text);font-weight:600;text-underline-offset:3px}
   .foto{aspect-ratio:16/10}
   .top{padding:28px 40px 0}
   .centro{padding:72px 40px 8px}
-  .todas{padding:56px 40px 24px}
+  .todas,.medida{padding:56px 40px 24px}
   .lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
   footer{padding:40px}
 }
-@media (min-width:1280px){.todas,.centro,footer{max-width:1360px;margin-inline:auto}}
+@media (min-width:1280px){.todas,.medida,.centro,footer{max-width:1360px;margin-inline:auto}}
 
 /* The wheel, from 1024px with a mouse and motion allowed. JS adds .rueda-on to <html>. */
 .rueda-on .top{position:absolute;inset:0 0 auto}
@@ -323,7 +337,7 @@ esc.addEventListener("pointercancel",function(){y0=null;esc.classList.remove("ar
 idx.forEach(function(b,k){b.addEventListener("click",function(){to(k+1)})});
 if(abrir)abrir.addEventListener("click",function(e){if(!on)return;e.preventDefault();to(1);if(idx[0])idx[0].focus({preventScroll:true})});
 d.addEventListener("keydown",function(e){if(!on||e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target;
-if(t&&t.closest&&(t.closest(".todas")||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+if(t&&t.closest&&(t.closest(".todas,.medida")||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
 if(window.scrollY>S.offsetHeight*.5)return;var k=e.key,done=false;
 if(k==="ArrowDown"||k==="ArrowRight")done=step(1);else if(k==="ArrowUp"||k==="ArrowLeft")done=step(-1);
 else if(k==="Home"&&target>=1){to(1);done=true}else if(k==="End"&&target>=1){to(count);done=true}
@@ -332,15 +346,20 @@ if(done)e.preventDefault()});
 addEventListener("resize",mode);if(wide.addEventListener){wide.addEventListener("change",mode);still.addEventListener("change",mode)}
 show(0);mode()})();`;
 
-/** The showcase. `covers` says which cover files exist, so a missing one is a plain card, not a broken image. */
-export function showcasePage(list: Plantilla[], covers: (file: string) => boolean): string {
+/** The showcase. `covers` says which cover files exist, so a missing one is a plain card, not a broken image.
+ *  Templates make the wheel and "Todas las plantillas"; made-to-order entries (grupo "medida") get their own group
+ *  below, "Hecho a la medida", with "Cotizar algo así" instead of "Lo quiero". No medida entries, no group. */
+export function showcasePage(catalog: Plantilla[], covers: (file: string) => boolean): string {
+  const list = catalog.filter((p) => p.grupo !== "medida");
+  const medida = catalog.filter((p) => p.grupo === "medida");
   const desk = (p: Plantilla) => `${p.slug}-escritorio.webp`;
   const phone = (p: Plantilla) => `${p.slug}-telefono.webp`;
   const vivo = (p: Plantilla) => `/plantillas/${p.slug}/`;
   const quiero = (p: Plantilla) => `/cotizar?plantilla=${encodeURIComponent(p.slug)}`;
   const links = (p: Plantilla) => `<div class="botones">
 <a class="chip" href="${vivo(p)}" target="_blank" rel="noopener">Ver en vivo<span class="sr"> ${esc(p.nombre)} (se abre en otra pestaña)</span>${OUT}</a>
-<a class="pill" href="${quiero(p)}">Lo quiero<span class="sr"> ${esc(p.nombre)}</span></a></div>`;
+<a class="pill" href="${quiero(p)}">${p.grupo === "medida" ? `Cotizar algo así<span class="sr">, como ${esc(p.nombre)}</span>`
+    : `Lo quiero<span class="sr"> ${esc(p.nombre)}</span>`}</a></div>`;
 
   // the ring wants enough cards to read as a closed loop: the real ones first, then decorative repeats
   const ring = list.length ? Array.from({ length: Math.max(list.length, Math.min(12, list.length * 3)) }, (_, k) => list[k % list.length]) : [];
@@ -355,13 +374,21 @@ export function showcasePage(list: Plantilla[], covers: (file: string) => boolea
     return `<li><article class="plantilla" aria-labelledby="p-${p.slug}">
 <a class="foto" href="${vivo(p)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pic}</a>
 <h3 id="p-${p.slug}">${esc(p.nombre)}</h3>
+${p.etiqueta ? `<p class="etiqueta">${esc(p.etiqueta)}</p>` : ""}
 ${p.linea ? `<p>${esc(p.linea)}</p>` : ""}
 ${links(p)}
 </article></li>`;
   };
 
+  const hecho = medida.length ? `
+<section class="medida" id="medida" aria-labelledby="medida-t">
+<h2 id="medida-t">Hecho a la medida</h2>
+<p class="nota">Ejemplos de sitios que Somi construye a la medida para cada marca.</p>
+<ul class="lista">${medida.map((p, i) => item(p, list.length ? 2 : i)).join("\n")}</ul>
+</section>` : "";
+
   const first = list[0];
-  const body = list.length ? `<section class="rueda" aria-labelledby="titulo">
+  const body = (list.length ? `<section class="rueda" aria-labelledby="titulo">
 <div class="escena" aria-hidden="true"><div class="giro">${ring.map(card).join("")}</div></div>
 <div class="centro"><h1 id="titulo">Plantillas web de Somi</h1>
 <p class="intro">Sitios web listos para adaptar a tu marca. Mira cada plantilla en vivo y pide la tuya.</p>
@@ -383,7 +410,7 @@ ${links(p)}
 <p class="pronto">Pronto</p>
 <h1 id="titulo">Plantillas web de Somi</h1>
 <p class="intro">Estamos preparando las plantillas. Muy pronto podrás verlas aquí, en vivo.</p>
-<a class="pill" href="/">Volver al inicio</a></div></section>`;
+<a class="pill" href="/">Volver al inicio</a></div></section>`) + hecho;
 
   return `<!doctype html><html lang="es" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
