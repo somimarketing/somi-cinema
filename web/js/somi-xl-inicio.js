@@ -11,6 +11,7 @@ import { exampleItem, entryItem, thumb, hoverPlay } from "./media.js";
 import { feed, hooks } from "./feed.js";
 import { recreate } from "./workspace.js";
 import { ESPACIOS, NOMBRES, PLANTILLAS, currentEspacio, setEspacio, onEspacio } from "./somi-xl-espacios.js";
+import { blurReveal } from "./somi-xl-reveal.js";
 
 /** The app the composer runs for each mode. */
 export const COMPOSER_APPS = { imagen: "create-image", video: "h3-video" };
@@ -19,6 +20,7 @@ const KIND = { image: "Imagen", video: "Video", audio: "Audio" };
 
 // the composer outlives a redraw (a new workspace, a language change), not a reload
 const draft = { prompt: "", modo: null, formato: null, espacio: null };
+let revealed = false;   // the heading's blur-in plays once per page load
 
 const nombre = (a) => NOMBRES[a.id] ?? a.name;
 const kindOf = (a) => KIND[a.outputs?.[0]?.type] ?? KIND[a.section] ?? "Imagen";
@@ -172,7 +174,9 @@ export function inicioView() {
   };
   const drawTop = () => {
     const esp = currentEspacio();
-    top.replaceChildren(el("h1", { class: "display" }, "¿Qué quieres crear?"), composer(esp, drawTop), pills(esp));
+    // the heading blurs in letter by letter the first time Inicio opens, not on every filter change
+    top.replaceChildren(blurReveal("h1", "¿Qué quieres crear?", "display", !revealed), composer(esp, drawTop), pills(esp));
+    revealed = true;
   };
   const drawRows = () => {
     const esp = currentEspacio();

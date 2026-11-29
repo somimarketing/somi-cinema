@@ -79,12 +79,15 @@
   --warn: oklch(0.8 0.15 75);
 
   /* --- geometry ----------------------------------------------------------
-     The scale, and nothing between it: 4 for the smallest controls, 5 for
-     buttons and inputs, 8 for anything that contains a control, 12 rarely. */
-  --r-sm: 4px;
-  --r: 5px;
-  --r-lg: 8px;
-  --r-xl: 12px;
+     The scale, and nothing between it. Rounder than the portal's 4/5/8/12 at
+     the owner's call (29 Nov 2026): 6 for the smallest controls, 10 for inputs,
+     14 for cards, 20 for large panels, and a full pill for every button, chip
+     and pill (web/css/somi-xl-round.css). */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 9999px;
 
   /* --- type --------------------------------------------------------------
      One family. Windows resolves Segoe UI locally, so the studio needs no

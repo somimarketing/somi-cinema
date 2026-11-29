@@ -15,6 +15,7 @@ import { el } from "./util.js";
 
 export const BRAND = {
   name: "SOMI XL",
+  longName: "Somi Extended Library",
   // The mark in the top bar, 26px tall: the icono, per the under-48px rule.
   lockup: {
     dark: "brand/xl-icono-blanco.svg",
@@ -29,14 +30,19 @@ export const BRAND = {
   },
 };
 
-/** The lockup, both files, the stage decides which shows. */
+/** The horizontal lockup: the mark, then "Somi Extended Library" in Segoe UI
+ *  Semilight on one line, as the brand defines it. The mark is the SVG file,
+ *  never redrawn; the words are live type because the official lockup ships as
+ *  a Midnight PNG only and the dark stage needs it white. Proportions follow
+ *  xl-horizontal-midnight.png. On narrow screens only the mark shows. */
 export function brandLockup(cls = "") {
   return el("span", { class: `somi-xl-lockup ${cls}`.trim() },
     el("img", { class: "on-dark", src: BRAND.lockup.dark, alt: BRAND.name,
                 width: "205", height: "110", decoding: "async" }),
     el("img", { class: "on-light", src: BRAND.lockup.light, alt: "",
                 "aria-hidden": "true", width: "205", height: "110",
-                decoding: "async" }));
+                decoding: "async" }),
+    el("span", { class: "somi-xl-words", "aria-hidden": "true" }, BRAND.longName));
 }
 
 /** The icono mark, square. */
