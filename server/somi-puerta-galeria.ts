@@ -239,10 +239,11 @@ const CSS = `
 .g-label{margin:0;font-size:13px;color:var(--dim)}
 .g-center{text-align:center}
 .g-big{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,20px);margin:12px 0 0;font-weight:700;
-  font-size:clamp(48px,9vw,136px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
-.g-acento{height:clamp(22px,2.6vw,40px)!important;width:auto;flex:none}
+  font-size:clamp(40px,6vw,88px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+.g-acento{height:clamp(18px,1.8vw,26px)!important;width:auto;flex:none}
 .g-sub{margin:18px auto 0;max-width:46ch;color:var(--dim);font-size:16px;text-wrap:balance}
-.g-two{margin:10px 0 0;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.04em}
+/* section headlines at about half their first size (owner, 29 Nov 2026: "much too big") */
+.g-two{margin:10px 0 0;font-weight:700;font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.035em}
 .g-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .g-head .g-sub{margin:0;text-align:right;max-width:36ch}
 .g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;margin-top:56px}
@@ -275,7 +276,7 @@ const CSS = `
 .g-ia .g-go .ic{width:18px;height:18px}
 /* closing band */
 .g-band{margin:140px 0 0;padding:110px 24px;background:var(--raised);text-align:center}
-.g-band h2{margin:0;font-weight:700;font-size:clamp(40px,7vw,104px);letter-spacing:-.05em;line-height:.95}
+.g-band h2{margin:0;font-weight:700;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.04em;line-height:1}
 .g-band p{margin:18px auto 0;color:var(--dim);max-width:44ch}
 .g-band .g-pill{margin-top:30px}
 footer{background:var(--raised);padding-top:0}
