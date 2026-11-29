@@ -27,7 +27,9 @@ The studio checks the Host header against an allow-list, and a rewrite sends
 Modal's own host name rather than xl.somi.city. That would normally be refused.
 It is not here because `infra/web_app.py` starts the studio with
 `FREEFIELD_HOST=0.0.0.0`, and `server/guard.ts` accepts any Host when the studio
-listens on a non-loopback address. The passcode still guards every page.
+listens on a non-loopback address. Client accounts (`docs/somi/accounts.md`)
+still guard every page. The sign-in links come back to `XL_SITE_URL`, which is
+xl.somi.city, because the Host the studio sees is Modal's.
 
 ## Live
 

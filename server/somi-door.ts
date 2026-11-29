@@ -1,12 +1,15 @@
-// The page a client sees before the passcode: the first thing SOMI XL shows anyone. Always light: the studio
+// The page a client sees before they are let in: the first thing SOMI XL shows anyone. Always light: the studio
 // opens light too, and a visitor can switch it to dark from the top bar once inside.
 //
 // Upstream's door is a lime form titled "Freefield" that calls the studio a demo. This is
-// Somi's: one small card on the dark stage, laid out after the passkey sign-in card the owner
-// chose as the reference. A tile with the XL mark, a title, one line, one field, one button,
-// and a quiet "Hecho por somi" at the foot. The reference's alternative sign-in and its
-// security claim are gone: the studio has one way in, the passcode, and a phishing claim
-// that belongs to passkeys would not be true of it.
+// Somi's: one small card, laid out after the passkey sign-in card the owner
+// chose as the reference. A tile with the XL mark, a title, one line, the way in,
+// and a quiet "Hecho por somi" at the foot. The reference's security claim is gone: a
+// phishing claim that belongs to passkeys would not be true of this studio.
+//
+// The card has two contents. authDoor() is the hosted studio with accounts (server/somi-auth.ts):
+// "Continuar con Google" as the outlined alternative, as in the reference, and the email field with
+// the one filled button. SOMI_DOOR_HTML is the passcode, for a pod or a GPU of your own.
 //
 // The reference was a React component on shadcn and Tailwind. This app has none of those and
 // no build step, and the door is a string the server sends before anyone is let in, so the
@@ -67,11 +70,7 @@ export const DOOR_HEADING = "<h1>Entra con tu código</h1>";
 export const DOOR_TEXT = "Este estudio es privado. Escribe el código que te dimos.";
 export const DOOR_BUTTON = ">Entrar</button>";
 
-export const SOMI_DOOR_HTML = `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2">
-<title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
-<style>
+const STYLE = `
 :root{color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#f7f6f2;color:#1c1c1c;
@@ -111,28 +110,31 @@ footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top
 .intro.out{opacity:0;pointer-events:none}
 .no-intro .intro{display:none}
 @media (prefers-reduced-motion:reduce){.go{transition:none}.go:active{transform:none}}
-</style>
-<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>
-</head>
-<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<main class="card">
-<header><div class="tile">${mark}</div>
-${DOOR_HEADING}<p class="sub">${DOOR_TEXT}</p></header>
-<form method="get" action="/">
-<div class="row"><label for="key">Código de acceso</label>
-<div class="field"><input id="key" name="key" type="password" autocomplete="current-password" placeholder="••••••••" required autofocus>
-<button class="eye" type="button" aria-pressed="false" aria-label="Mostrar código">${EYE}</button></div></div>
-<button class="go" type="submit">${LOGIN}Entrar</button>
-</form>
-<footer><span>Hecho por</span>${somi}</footer>
-</main>
-<script>document.querySelector(".eye").addEventListener("click",function(){var i=document.getElementById("key"),s=i.type==="password";i.type=s?"text":"password";this.setAttribute("aria-pressed",String(s));this.setAttribute("aria-label",s?"Ocultar código":"Mostrar código");i.focus();});</script>
-${intro ? `<script>
+.alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;border:1px solid #d9d6ce;
+  border-radius:8px;background:#ffffff;color:#1c1c1c;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:transform 90ms cubic-bezier(.23,1,.32,1),background 160ms cubic-bezier(.23,1,.32,1)}
+.alt:hover{background:#f7f6f2}
+.alt:active{transform:scale(.97)}
+.g{width:16px;height:16px}
+.ways{margin-top:24px}
+.or{display:flex;align-items:center;gap:10px;margin-top:16px;color:#8c8c8c;font-size:11px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#e3e1db}
+.or+form{margin-top:16px}
+.err{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:#f7f6f2;box-shadow:inset 0 0 0 1px #e3e1db;
+  color:#c8371f;font-size:12px;text-align:center}
+.sent{display:grid;gap:16px;justify-items:center;margin-top:20px;text-align:center}
+.sent b{font-weight:600;color:#1c1c1c;word-break:break-all}
+.link{color:#1c1c1c;font-size:12px;font-weight:600;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.alt{transition:none}.alt:active{transform:none}}
+`;
+const NO_INTRO = '<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>';
+const INTRO_SCRIPT = intro ? `<script>
 // Plays once per browser, then the card. Skipped for reduced motion, on a click or a key, if the
 // video cannot play, and after 6 s whatever happens, so the door can never be held shut by it.
-(function(){var d=document.documentElement,o=document.querySelector(".intro"),c=document.querySelector(".card"),k=document.getElementById("key");
+(function(){var d=document.documentElement,o=document.querySelector(".intro"),c=document.querySelector(".card");
 if(!o||d.classList.contains("no-intro"))return;
 var done=false;function finish(){if(done)return;done=true;try{localStorage.setItem("somi-xl-intro","1")}catch(e){}
-o.classList.add("out");c.removeAttribute("inert");setTimeout(function(){o.remove();k.focus()},420)}
+o.classList.add("out");c.removeAttribute("inert");setTimeout(function(){o.remove();var k=c.querySelector("input");if(k)k.focus()},420)}
 c.setAttribute("inert","");
 try{var b=atob("${intro}"),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
 var v=o.querySelector("video");v.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));
@@ -144,5 +146,69 @@ o.style.background="rgb("+p[0]+","+p[1]+","+p[2]+")"}catch(e){}});
 v.addEventListener("ended",finish);v.addEventListener("error",finish);
 var p=v.play();if(p&&p.catch)p.catch(finish)}catch(e){finish()}
 o.addEventListener("click",finish);document.addEventListener("keydown",finish,{once:true});setTimeout(finish,6000)})();
-</script>` : ""}
+</script>` : "";
+
+/** One card on the light stage: the tile with the mark, a heading, one line, then `body`, and the foot. */
+function page(heading: string, text: string, body: string, script = ""): string {
+  return `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2">
+<title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
+<style>${STYLE}</style>
+${NO_INTRO}
+</head>
+<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<main class="card">
+<header><div class="tile">${mark}</div>
+${heading}<p class="sub">${text}</p></header>
+${body}
+<footer><span>Hecho por</span>${somi}</footer>
+</main>
+${script}
+${INTRO_SCRIPT}
 </body></html>`;
+}
+
+/** The passcode door: a pod of your own, your own GPU, or a hosted studio started without accounts. */
+export const SOMI_DOOR_HTML = page(DOOR_HEADING, DOOR_TEXT, `<form method="get" action="/">
+<div class="row"><label for="key">Código de acceso</label>
+<div class="field"><input id="key" name="key" type="password" autocomplete="current-password" placeholder="••••••••" required autofocus>
+<button class="eye" type="button" aria-pressed="false" aria-label="Mostrar código">${EYE}</button></div></div>
+<button class="go" type="submit">${LOGIN}Entrar</button>
+</form>`, `<script>document.querySelector(".eye").addEventListener("click",function(){var i=document.getElementById("key"),s=i.type==="password";i.type=s?"text":"password";this.setAttribute("aria-pressed",String(s));this.setAttribute("aria-label",s?"Ocultar código":"Mostrar código");i.focus();});</script>`);
+
+// Google's "G" in its own colours, because Google's sign-in branding asks for the mark as it is. It is the one
+// coloured thing on the card, small, on the button that is not filled.
+const GOOGLE = '<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.11A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.29 14.28A7.2 7.2 0 0 1 4.91 12c0-.79.14-1.56.38-2.28V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.11Z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44A11.53 11.53 0 0 0 12 0 12 12 0 0 0 1.28 6.61l4.01 3.11C6.23 6.88 8.88 4.77 12 4.77Z"/></svg>';
+// Lucide: mail.
+const MAIL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+
+const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+export type DoorState = { sent?: string; error?: string; email?: string };
+
+/**
+ * The door of the hosted studio with accounts (server/somi-auth.ts): Google, or a magic link by email. The same card,
+ * so the first thing a client sees is unchanged; only what is inside it. `sent` says to check the inbox, `error` says
+ * what went wrong. Supabase can also send an expired link back with the error in the address's #fragment, which never
+ * reaches the server: the small script reads it there.
+ */
+export function authDoor(state: DoorState = {}): string {
+  if (state.sent) {
+    return page("<h1>Revisa tu correo</h1>", "Te mandamos un enlace para entrar. Vence en una hora.",
+      `<div class="sent"><p class="sub">Lo enviamos a <b>${esc(state.sent)}</b>. Ábrelo en este mismo navegador. Si no llega en un minuto, revisa el spam.</p>
+<a class="link" href="/">Usar otro correo</a></div>`);
+  }
+  const expired = "El enlace venció o ya se usó. Pide uno nuevo.";
+  const failed = "No pudimos completar la entrada. Intenta de nuevo.";
+  return page("<h1>Entra a SOMI XL</h1>", "Con tu cuenta de Google, o con un enlace que te mandamos al correo.",
+    `<p class="err" role="alert"${state.error ? "" : " hidden"}>${esc(state.error ?? "")}</p>
+<div class="ways"><a class="alt" href="/auth/google">${GOOGLE}Continuar con Google</a></div>
+<div class="or" role="presentation">o</div>
+<form method="post" action="/auth/email">
+<div class="row"><label for="email">Correo</label>
+<input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" value="${esc(state.email ?? "")}" required></div>
+<button class="go" type="submit">${MAIL}Mandarme el enlace</button>
+</form>`, `<script>(function(){var h=new URLSearchParams(location.hash.slice(1));if(!h.get("error"))return;
+var e=document.querySelector(".err");e.textContent=/expired|otp|invalid/i.test((h.get("error_code")||"")+" "+(h.get("error_description")||""))?${JSON.stringify(expired)}:${JSON.stringify(failed)};
+e.hidden=false;history.replaceState(null,"",location.pathname+location.search)})();</script>`);
+}
