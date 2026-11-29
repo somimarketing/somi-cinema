@@ -150,8 +150,9 @@ export class SupabaseAuth {
       }
       return door(res, 200, { sent: email }, [pkceCookie(verifier, secure)]);
     }
-    if (path === "/auth/callback" && method === "GET") {
-      const p = url.searchParams;
+    if (path === "/auth/callback" && (method === "GET" || method === "POST")) {
+      // GET is what the email link and Supabase's redirects open; POST is the tap on the page an email link shows
+      const p = method === "POST" ? await formFields(req) : url.searchParams;
       if (p.get("error")) {
         const why = p.get("error") === "access_denied" && !/otp|expired|link/i.test(p.get("error_code") ?? p.get("error_description") ?? "")
           ? SAY.denied : SAY.expired;
@@ -162,14 +163,22 @@ export class SupabaseAuth {
       if (p.get("token_hash")) {
         const type = p.get("type") ?? "email";
         if (!OTP_TYPES.has(type)) return door(res, 400, { error: SAY.expired }, done);
+        // opening the link only shows the button: a mail app's preview must not spend the one-use link
+        if (method === "GET") return door(res, 200, { confirm: { token_hash: p.get("token_hash")!, type } });
         const r = await this.call("/auth/v1/verify", { type, token_hash: p.get("token_hash") });
-        if (!r.ok) return door(res, 401, { error: SAY.expired }, done);
+        if (!r.ok) {
+          console.error(`[auth] email link (${type}) refused: Supabase answered ${r.status} ${r.text.slice(0, 200)}`);
+          return door(res, 401, { error: SAY.expired }, done);
+        }
         tokens = r.json as Tokens;
       } else if (p.get("code")) {
         const verifier = parseCookies(req.headers.cookie)[PKCE];
         if (!verifier) return door(res, 401, { error: SAY.otherBrowser }, done);
         const r = await this.call("/auth/v1/token?grant_type=pkce", { auth_code: p.get("code"), code_verifier: verifier });
-        if (!r.ok) return door(res, 401, { error: SAY.expired }, done);
+        if (!r.ok) {
+          console.error(`[auth] sign-in code refused: Supabase answered ${r.status} ${r.text.slice(0, 200)}`);
+          return door(res, 401, { error: SAY.expired }, done);
+        }
         tokens = r.json as Tokens;
       } else {
         return door(res, 400, { error: SAY.expired }, done);
@@ -351,6 +360,18 @@ function door(res: ServerResponse, status: number, state: Parameters<typeof auth
     ...(cookies.length ? { "set-cookie": cookies } : {}) });
   res.end(authDoor(state));
   return true;
+}
+
+/** Every field of a small urlencoded form. */
+async function formFields(req: IncomingMessage): Promise<URLSearchParams> {
+  let size = 0;
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    size += (chunk as Buffer).length;
+    if (size > 8192) break;
+    chunks.push(chunk as Buffer);
+  }
+  return new URLSearchParams(Buffer.concat(chunks).toString("utf-8"));
 }
 
 async function formField(req: IncomingMessage, name: string): Promise<string> {

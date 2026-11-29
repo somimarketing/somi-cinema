@@ -112,6 +112,9 @@ export class ApiError extends Error {
 /** fetch → JSON; a non-2xx answer throws with the server's message. */
 export async function api(path, opts = {}) {
   const res = await fetch(path, opts);
+  // signed out (a session that ended, or a page left open across a deploy): back to the door, once, instead of
+  // polling a closed API every few seconds
+  if (res.status === 401 && !api.leaving) { api.leaving = true; location.reload(); }
   let body = null;
   try { body = await res.json(); } catch { /* empty body */ }
   if (!res.ok) throw new ApiError(body?.error || `${res.status} ${res.statusText}`, res.status);

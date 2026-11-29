@@ -290,7 +290,8 @@ test("a link opened in another browser, an expired one, and a refused email each
   assert.equal(elsewhere.status, 401);
   assert.match(await elsewhere.text(), /mismo navegador/);
   assert.match(await (await get("/auth/callback?error=access_denied&error_code=otp_expired")).text(), /venció o ya se usó/);
-  assert.match(await (await get("/auth/callback?token_hash=wrong&type=email")).text(), /venció o ya se usó/);
+  assert.match(await (await get("/auth/callback", "", { method: "POST", body: new URLSearchParams({ token_hash: "wrong", type: "email" }),
+    headers: { "content-type": "application/x-www-form-urlencoded" } })).text(), /venció o ya se usó/);
   const many = await get("/auth/email", "", { method: "POST", body: new URLSearchParams({ email: "rate@example.com" }),
     headers: { "content-type": "application/x-www-form-urlencoded" } });
   assert.equal(many.status, 429);
@@ -301,7 +302,14 @@ test("a link opened in another browser, an expired one, and a refused email each
 });
 
 test("the email template's token_hash link works without the PKCE cookie, so on another device too", async () => {
-  const r = await get("/auth/callback?token_hash=good-hash&type=email");
+  // opening the link only shows a button, so a mail app's preview cannot spend it
+  const before = calls.filter((c) => c.path === "/auth/v1/verify").length;
+  const opened = await get("/auth/callback?token_hash=good-hash&type=email");
+  assert.equal(opened.status, 200);
+  assert.match(await opened.text(), /action="\/auth\/callback"[\s\S]*name="token_hash" value="good-hash"/);
+  assert.equal(calls.filter((c) => c.path === "/auth/v1/verify").length, before, "nothing is verified on GET");
+  const r = await get("/auth/callback", "", { method: "POST", body: new URLSearchParams({ token_hash: "good-hash", type: "email" }),
+    headers: { "content-type": "application/x-www-form-urlencoded" } });
   assert.equal(r.status, 303);
   const me = await (await get("/api/account", jar(setCookies(r)))).json();
   assert.equal(me.email, "otro@example.com");
