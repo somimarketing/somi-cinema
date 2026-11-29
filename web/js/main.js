@@ -19,6 +19,7 @@ import { desktopIconCard } from "./desktop.js";
 import { mygpu } from "./mygpu.js";
 import { generarView, modelosView, sitiosView, bibliotecaView } from "./somi-xl-sections.js";
 import { inicioView } from "./somi-xl-inicio.js";
+import { cotizacionesView } from "./somi-xl-cotizaciones.js";
 
 const main = el("main", { id: "main", class: "view" });
 let bar = null;
@@ -46,6 +47,7 @@ function route() {
   if (hash.startsWith("#/explore")) return exploreView();
   if (hash.startsWith("#/apps")) return appsView();
   if (hash.startsWith("#/library")) return libraryView();
+  if (hash.startsWith("#/cotizaciones")) return cotizacionesView();   // admins only (the server says 403 to anyone else)
   if (hash.startsWith("#/vram")) return vramView(gpuState.data?.device ? gpuState.data : null);
   return inicioView();   // SOMI XL opens on Inicio; upstream's Explore is still at #/explore
 }

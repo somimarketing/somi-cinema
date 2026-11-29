@@ -26,6 +26,7 @@
 // guard.ts imports the result and keeps its own logic. ownerDoor() there swaps the heading,
 // the sentence, the language and the button for a pod or a home GPU, using the anchors below.
 
+import { INTRO_CSS, INTRO_HEAD, INTRO_MARKUP, introScript } from "./somi-intro.ts";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,13 +41,7 @@ function asset(name: string, encoding: "utf8" | "base64" = "utf8"): string {
   }
 }
 
-// The intro: the horizontal lockup building itself, 3.8 s, about 40 KB, once per browser.
-// It is inlined for the same reason as the logos, and handed to the <video> as a Blob URL
-// rather than a data: URL, because Safari will not play an MP4 from a data: URL.
-// Its light Canvas background is baked into the frames; INTRO_GROUND is that colour as the
-// encoder left it, sampled from the frames, so the screen around the video shows no edge.
-const intro = asset("xl-horizontal-01-construccion.mp4", "base64");
-const INTRO_GROUND = "#f6f4f0";
+// The intro (the lockup building itself) is shared with the public home: server/somi-intro.ts.
 
 // The XL mark, Midnight on the light tile. 34px wide, so the icono: the brand puts it on anything under
 // 48px. It has no <title> of its own, so role and label name it.
@@ -112,12 +107,7 @@ input:focus-visible{border-color:#6b6b6b}
 :focus-visible{outline:2px solid #c8371f;outline-offset:2px}
 footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;color:#8c8c8c;font-size:11px}
 .somi{display:block;height:13px;width:auto;opacity:.7}
-.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:${INTRO_GROUND};cursor:pointer;
-  transition:opacity 400ms cubic-bezier(.77,0,.175,1)}
-.intro video{display:block;width:min(100%,1100px);height:auto}
-.intro.out{opacity:0;pointer-events:none}
-.no-intro .intro{display:none}
-@media (prefers-reduced-motion:reduce){.go{transition:none}.go:active{transform:none}}
+${INTRO_CSS}@media (prefers-reduced-motion:reduce){.go{transition:none}.go:active{transform:none}}
 .alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;border:1px solid #d9d6ce;
   border-radius:8px;background:#ffffff;color:#1c1c1c;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;
   transition:transform 90ms cubic-bezier(.23,1,.32,1),background 160ms cubic-bezier(.23,1,.32,1)}
@@ -219,26 +209,8 @@ body{display:block;padding:0;min-height:100svh}
 @keyframes w-frame{from{opacity:0;transform:translateY(14px) rotate(-9deg) skewX(3.5deg) scale(.72);filter:blur(8px)}}
 @keyframes w-action{from{opacity:0;transform:translateY(14px) rotate(6deg) scale(.72);filter:blur(8px)}}
 `;
-const NO_INTRO = '<script>try{if(localStorage.getItem("somi-xl-intro")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){document.documentElement.classList.add("no-intro")}</script>';
-const INTRO_SCRIPT = intro ? `<script>
-// Plays once per browser, then the card. Skipped for reduced motion, on a click or a key, if the
-// video cannot play, and after 6 s whatever happens, so the door can never be held shut by it.
-(function(){var d=document.documentElement,o=document.querySelector(".intro"),c=document.querySelector(".hero");
-if(!o||d.classList.contains("no-intro"))return;
-var done=false;function finish(){if(done)return;done=true;try{localStorage.setItem("somi-xl-intro","1")}catch(e){}
-o.classList.add("out");c.removeAttribute("inert");setTimeout(function(){o.remove();var k=c.querySelector(".pill");if(k)k.focus({preventScroll:true})},420)}
-c.setAttribute("inert","");
-try{var b=atob("${intro}"),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-var v=o.querySelector("video");v.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));
-// Each browser converts the video's colours a shade differently (Chrome draws the ground one or two
-// levels lighter than the encoded pixels), so the screen takes its colour from the decoded frame.
-v.addEventListener("loadeddata",function(){try{var x=document.createElement("canvas");x.width=x.height=1;
-var g=x.getContext("2d");g.drawImage(v,4,4,1,1,0,0,1,1);var p=g.getImageData(0,0,1,1).data;
-o.style.background="rgb("+p[0]+","+p[1]+","+p[2]+")"}catch(e){}});
-v.addEventListener("ended",finish);v.addEventListener("error",finish);
-var p=v.play();if(p&&p.catch)p.catch(finish)}catch(e){finish()}
-o.addEventListener("click",finish);document.addEventListener("keydown",finish,{once:true});setTimeout(finish,6000)})();
-</script>` : "";
+// Holds the whole door while it plays; afterwards focus goes to the way in, as before.
+const INTRO_SCRIPT = introScript(".door", ".pill");
 
 // Lucide: house, arrow-up-right and x.
 const HOME = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
@@ -323,9 +295,9 @@ function page(heading: string, text: string, body: string, script = "", open = f
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 <style>${STYLE}</style>
-${NO_INTRO}
+${INTRO_HEAD}
 </head>
-<body>${intro ? `<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline preload="auto"></video></div>` : ""}<div class="door${open ? " open" : ""}">
+<body>${INTRO_MARKUP}<div class="door${open ? " open" : ""}">
 <div class="top"><span class="lock">${markSmall}<span class="words" aria-hidden="true">Somi Extended Library</span></span>
 <a class="home" href="https://somi.city" aria-label="Ir a somi.city">${HOME}</a></div>
 <main class="hero"${open ? " inert" : ""}>
@@ -393,7 +365,7 @@ export function authDoor(state: DoorState = {}): string {
   if (state.sent) {
     return page("<h1>Revisa tu correo</h1>", "Te mandamos un enlace para entrar. Vence en una hora.",
       `<div class="sent"><p class="sub">Lo enviamos a <b>${esc(state.sent)}</b>. Ábrelo en este mismo navegador. Si no llega en un minuto, revisa el spam.</p>
-<a class="link" href="/">Usar otro correo</a></div>`, "", true);
+<a class="link" href="/entrar">Usar otro correo</a></div>`, "", true);
   }
   const expired = "El enlace venció o ya se usó. Pide uno nuevo.";
   const failed = "No pudimos completar la entrada. Intenta de nuevo.";

@@ -177,7 +177,8 @@ for (const [name, studio] of [["accounts on", () => accounts], ["passcode", () =
     assert.equal(headOnly.status, 200);
     assert.equal(headOnly.body, "");
     assert.equal((await raw(base, "/api/history")).status, 401);
-    assert.equal((await raw(base, "/")).status, 401);
+    // signed out, / is the front door's gallery with accounts on (server/somi-puerta.ts), the passcode door on a pod
+    assert.equal((await raw(base, "/")).status, name === "accounts on" ? 200 : 401);
   });
 }
 

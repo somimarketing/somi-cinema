@@ -316,6 +316,35 @@ Every app stays reachable: `#/app/<id>`, the full store at `#/apps` (linked from
 Generar and Modelos), and upstream's Explore at `#/explore`. The section copy is
 Spanish whatever the language picker says; the rest of the studio still follows it.
 
+### The front door
+
+**xl.somi.city leads with what Somi sells, not with the sign-in.** Decided by the
+owner on 29 Nov. A signed-out visitor at `/` sees the template gallery: a
+showcase where the featured templates take turns, each name in its own display
+face from the XL kit, then every template with a cover, Hecho a la medida,
+Crea con IA and Cotizar. The page is
+[`server/somi-puerta-galeria.ts`](server/somi-puerta-galeria.ts), served from
+[`server/somi-puerta.ts`](server/somi-puerta.ts). It replaced the first
+version, five cards on a turning ring.
+
+- **Plantillas** opens the public template showcase at `/plantillas`.
+- **Generar** opens the same sign-in card as before, now at `/entrar`. After
+  sign-in it lands on Create Image or H3 Video. Only those two destinations
+  exist, so nothing a visitor types can become a redirect.
+- **Cotizar** is a public form. Each request is one line in
+  `cotizaciones.jsonl` on the web volume, with no IP address. Admins read them
+  in the studio at `#/cotizaciones`.
+- **Contenido** goes to somi.city.
+
+Public routes all follow the pattern PR #4 set: one handler per module, called
+right after the cross-site check and before accounts. Signed in, `/` is still
+the studio. A pod behind its passcode is unchanged.
+
+The showcase drum on `/plantillas` is after CrafterUI's "Works Wheel" (MIT,
+notice kept where geometry was ported). The scroll strips the gallery plays are
+`plantillas/portadas/<slug>-recorrido.webp`, made by
+`node tools/plantillas_recorridos.mjs` against a local studio.
+
 ### Rules that do not bend
 
 - Never damage the existing ComfyUI installation on the workstation. SOMI XL

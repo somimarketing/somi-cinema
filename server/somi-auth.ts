@@ -21,6 +21,7 @@ import { createHash, createHmac, createPublicKey, randomBytes, timingSafeEqual, 
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { parseCookies } from "./guard.ts";
 import { authDoor } from "./somi-door.ts";
+import { clearLanding, landing } from "./somi-puerta.ts";
 
 export type Account = {
   /** Supabase's user id (a UUID): the owner of this person's runs in the history */
@@ -185,7 +186,9 @@ export class SupabaseAuth {
       }
       const checked = tokens?.access_token && tokens.refresh_token ? await this.verify(tokens.access_token) : null;
       if (!checked?.ok) return door(res, 401, { error: SAY.failed }, done);
-      res.writeHead(303, { location: "/", "set-cookie": [...sessionCookies(tokens!, secure), ...done], "cache-control": "no-store" });
+      // where /entrar?para= asked to land (server/somi-puerta.ts: an allowlisted studio route, else /), said once
+      res.writeHead(303, { location: landing(req.headers.cookie), "set-cookie": [...sessionCookies(tokens!, secure), ...done, clearLanding(secure)],
+        "cache-control": "no-store" });
       res.end();
       return true;
     }
@@ -329,7 +332,7 @@ function pkce(): { verifier: string; challenge: string } {
  * Cookies need Secure everywhere but plain http: localhost during development, where browsers would accept it anyway,
  * and nothing else, because Modal and Vercel end TLS in front of the container.
  */
-function isSecure(req: IncomingMessage): boolean {
+export function isSecure(req: IncomingMessage): boolean {
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   if ((req.socket as { encrypted?: boolean } | undefined)?.encrypted) return true;
   const proto = one(req.headers["x-forwarded-proto"]);

@@ -48,7 +48,7 @@ export function sectionOf(active) {
   if (SECTIONS.some(([key]) => key === active)) return active;
   if (active === "library") return "biblioteca";
   if (active === "vram") return "vram";
-  if (active === "explore") return null;
+  if (active === "explore" || active === "cotizaciones") return null;
   if (active === "inicio") return "inicio";
   return "generar";   // an app's workspace, a studio or the full store: all of it is generating
 }

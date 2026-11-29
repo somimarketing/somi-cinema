@@ -247,11 +247,18 @@ async function signInByEmail(email: string, user: User): Promise<string> {
 }
 
 test("without a session every page is the door and every API call is 401; the passcode no longer opens it", async () => {
-  const page = await get("/");
+  // / is the front door's template gallery for whoever is not signed in (server/somi-puerta.ts, test/somi-puerta.test.ts)
+  const home = await get("/");
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /SOMI XL: plantillas web, imágenes y video con IA/);
+  const page = await get("/index.html");
   assert.equal(page.status, 401);
   assert.match(await page.text(), /Continuar con Google/);
+  assert.match(await (await get("/entrar")).text(), /Continuar con Google/);
   assert.equal((await get("/api/apps")).status, 401);
-  assert.equal((await get("/?key=ignored-when-accounts-are-on")).status, 401);
+  const key = await get("/?key=ignored-when-accounts-are-on");
+  assert.ok(!key.headers.getSetCookie().some((c) => c.startsWith("ff_key=")), "the passcode sets nothing");
+  assert.match(await key.text(), /SOMI XL: plantillas web, imágenes y video con IA/);
   assert.equal((await get("/brand/xl-icono-midnight.svg")).status, 401);
 });
 
