@@ -58,6 +58,9 @@ image = (
     .add_local_dir(ROOT / "apps", "/freefield/apps")
     .add_local_dir(ROOT / "schema", "/freefield/schema")
     .add_local_file(ROOT / "docs" / "vram-map.json", "/freefield/docs/vram-map.json")
+    # which quantized copy stands in for which full file: without it server/variants.ts finds no lite version of any
+    # app, so FREEFIELD_LITE=1 offers nothing and a volume of -lite packs looks empty (upstream left it out)
+    .add_local_file(ROOT / "lite" / "variants.json", "/freefield/lite/variants.json")
 )
 if (ROOT / "lab" / "flags.json").exists():   # the lab's "mediocre" marks, shown read-only
     image = image.add_local_file(ROOT / "lab" / "flags.json", "/freefield/lab/flags.json")
