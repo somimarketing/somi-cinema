@@ -34,6 +34,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCookies } from "./guard.ts";
 import { authDoor } from "./somi-door.ts";
+import { INTRO_CSS, INTRO_HEAD, INTRO_MARKUP, introScript } from "./somi-intro.ts";
 import type { Account } from "./somi-auth.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -434,7 +435,8 @@ const BASE_CSS = `
 :root[data-theme="dark"]{color-scheme:dark;--bg:#1c1c1c;--raised:#252525;--quiet:#2c2c2c;--fg:#f7f6f2;--dim:#a3a3a3;--line:#343434;
   --field:#1c1c1c;--field-line:#3d3d3d;--primary:#f7f6f2;--on-primary:#1c1c1c;--focus:#f9753a;--shadow:0 0 0}
 *{box-sizing:border-box}
-html{overflow-x:clip}
+/* clip on body too: on a phone, html alone does not stop the ring's side cards from widening the page */
+html,body{overflow-x:clip}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);
   font:15px/1.5 "segoe-ui","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -458,7 +460,8 @@ footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:24
 @media (prefers-reduced-motion:reduce){.entrar{transition:none}.entrar:active{transform:none}}
 `;
 
-function shell(o: { title: string; description: string; css: string; body: string; top?: string; script?: string }): string {
+/** `intro` plays the SOMI XL intro (server/somi-intro.ts) over the page, once per visit: only the home asks for it. */
+function shell(o: { title: string; description: string; css: string; body: string; top?: string; script?: string; intro?: boolean }): string {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="strict-origin-when-cross-origin">
@@ -467,12 +470,14 @@ ${FAVICON ? `<link rel="icon" type="image/svg+xml" href="${FAVICON}">` : ""}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 ${THEME}
-<style>${BASE_CSS}${o.css}</style>
-</head><body>
+<style>${BASE_CSS}${o.css}${o.intro ? INTRO_CSS : ""}</style>
+${o.intro ? INTRO_HEAD : ""}
+</head><body>${o.intro ? INTRO_MARKUP : ""}
 <header class="top"><a class="lock" href="/" aria-label="SOMI XL, inicio">${MARK}<span class="words" aria-hidden="true">Somi Extended Library</span></a>${o.top ?? ""}</header>
 ${o.body}
 <footer><span>Hecho por</span>${SOMI}</footer>
 ${o.script ?? ""}
+${o.intro ? introScript("body > :not(.intro):not(script)") : ""}
 </body></html>`;
 }
 
@@ -612,6 +617,7 @@ export function chooserPage(): string {
   return shell({
     title: "SOMI XL", description: "Páginas web, imágenes y video con IA, y tu proyecto cotizado. Elige por dónde empezar.",
     css: CHOOSER_CSS,
+    intro: true,
     top: `<a class="entrar" href="/entrar">Entrar</a>`,
     body: `<main>
 <section class="hero"><h1>¿Qué te trae por aquí hoy?</h1><p>Elige por dónde empezar.</p></section>

@@ -179,6 +179,19 @@ test("signed out, / is the chooser: its five cards in order, each to its place; 
   assert.match(await other.text(), /Continuar con Google/);
 });
 
+test("the XL intro plays on the home and the door, once per visit (sessionStorage), and not on /cotizar", async () => {
+  const intro = /<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline/;
+  for (const path of ["/", "/entrar"]) {
+    const html = await (await get(path)).text();
+    assert.match(html, intro, path);
+    assert.match(html, /sessionStorage\.getItem\("somi-xl-intro"\)==="1"\|\|matchMedia\("\(prefers-reduced-motion: reduce\)"\)/, `${path}: once per visit, never under reduced motion`);
+    assert.match(html, /sessionStorage\.setItem\("somi-xl-intro","1"\)/, path);
+    assert.match(html, /setTimeout\(finish,6000\)/, `${path}: it can never hold the page shut`);
+    assert.doesNotMatch(html, /localStorage\.(get|set)Item\("somi-xl-intro"/, `${path}: not once per browser any more`);
+  }
+  assert.doesNotMatch(await (await get("/cotizar")).text(), intro, "only the home and the door");
+});
+
 test("/entrar is the door; ?para=video is remembered and the sign-in lands on H3 Video, once", async () => {
   const door = await get("/entrar?para=video");
   assert.equal(door.status, 200);
