@@ -7,18 +7,18 @@
 // system ships a dark-ink version and a white version and switches between them per
 // theme instead of filtering one. web/css/somi-xl.css shows the right one.
 //
-// "main" is the mark at reading size. "icono" is the same mark with wider cuts, so
-// the X and the L stay open when it is drawn a few pixels tall: that one is for the
-// favicon, built into somi-xl-icon.svg.
+// "main" is the mark at 48px and up. "icono" is the same mark with wider cuts, so the
+// X and the L stay open when it is drawn a few pixels tall: the brand rule puts it on
+// anything under 48px, which is the top bar (26px) and the favicon (somi-xl-icon.svg).
 
 import { el } from "./util.js";
 
 export const BRAND = {
   name: "SOMI XL",
-  // The mark at reading size.
+  // The mark in the top bar, 26px tall: the icono, per the under-48px rule.
   lockup: {
-    dark: "brand/xl-main-blanco.svg",
-    light: "brand/xl-main-midnight.svg",
+    dark: "brand/xl-icono-blanco.svg",
+    light: "brand/xl-icono-midnight.svg",
   },
   // The icono mark, squared up on Midnight for a favicon or an avatar.
   icon: "brand/somi-xl-icon.svg",

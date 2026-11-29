@@ -6,7 +6,7 @@ import { store } from "./util.js";
 const en = {
   "boot.error": "Is `npm run serve` running?", "status.ready": "Ready", "unit.gb": "GB", "unit.mb": "MB", "unit.s": "s",
   "nav.explore": "Explore", "nav.image": "Image", "nav.video": "Video", "nav.audio": "Audio", "nav.apps": "Apps", "nav.library": "Library",
-  "nav.vram": "VRAM map", "nav.create": "Create", "nav.lang": "Language", "nav.menu": "Menu",
+  "nav.vram": "VRAM map", "nav.create": "Create", "nav.lang": "Language", "nav.menu": "Menu", "nav.theme.dark": "Dark mode", "nav.theme.light": "Light mode",
   "theme.dark": "Dark", "theme.light": "Light",
   "menu.features": "Features", "menu.models": "Models", "menu.used": "{n} apps", "menu.used1": "1 app",
   "tag.featured": "Featured", "tag.new": "New", "tag.draft": "Draft", "tag.nopack": "Not on this GPU", "tag.top": "Top",
@@ -30,7 +30,7 @@ const en = {
   "tile.apps.t": "Apps", "tile.apps.d": "Every workflow as a one-click app.",
   "tile.library.t": "Library", "tile.library.d": "Your generations and the lab's examples, side by side.",
   "tile.vram.t": "VRAM map", "tile.vram.d": "What runs on your card: as it is, lite, or with RAM.",
-  "explore.made": "Made with Freefield", "explore.made.sub": "One example per app, straight from the lab run.", "explore.seeall": "See all apps",
+  "explore.made": "Examples", "explore.made.sub": "One example per app, straight from the lab run.", "explore.seeall": "See all apps",
   "explore.gallery.sub": "Pick one and try it with your own photo.",
   "explore.how": "How it works",
   "how.1.t": "A workflow is an app", "how.1.d": "Each folder in apps/ holds a ComfyUI API workflow and an app.json that turns its inputs into the form you fill in.",
@@ -140,13 +140,13 @@ const en = {
   "ver.noram": "Needs {ram} GB of RAM next to your {gb} GB card.", "ver.nolab": "A lab run on a {gb} GB card did not finish.",
   "ver.pick": "Pick your GPU", "ver.pick.d": "to see which version fits.", "ver.lite.d": "Lite runs quantized copies of its models ({formats}): smaller, a little less precise.",
   "ver.fp4": "nvfp4 and mxfp8 run fast on RTX 50 cards and newer; older cards keep the memory saving but run slower.", "ver.ran.lite": "Made with the lite version",
-  "how.total.lite": "lite: {gb} GB", "how.official": "official", "how.ours": "quantized by Freefield", "models.pack.lite": "lite version · {gb} GB",
+  "how.total.lite": "lite: {gb} GB", "how.official": "official", "how.ours": "quantized copy", "models.pack.lite": "lite version · {gb} GB",
 };
 
 const es = {
   "boot.error": "¿Está ejecutándose `npm run serve`?", "status.ready": "Listo", "unit.gb": "GB", "unit.mb": "MB", "unit.s": "s",
   "nav.explore": "Explorar", "nav.image": "Imagen", "nav.video": "Video", "nav.audio": "Audio", "nav.apps": "Apps", "nav.library": "Biblioteca",
-  "nav.vram": "Mapa de VRAM", "nav.create": "Crear", "nav.lang": "Idioma", "nav.menu": "Menú",
+  "nav.vram": "Mapa de VRAM", "nav.create": "Crear", "nav.lang": "Idioma", "nav.menu": "Menú", "nav.theme.dark": "Modo oscuro", "nav.theme.light": "Modo claro",
   "theme.dark": "Oscuro", "theme.light": "Claro",
   "menu.features": "Funciones", "menu.models": "Modelos", "menu.used": "{n} apps", "menu.used1": "1 app",
   "tag.featured": "Destacado", "tag.new": "Nuevo", "tag.draft": "Borrador", "tag.nopack": "No está en esta GPU", "tag.top": "Top",
@@ -170,7 +170,7 @@ const es = {
   "tile.apps.t": "Apps", "tile.apps.d": "Cada workflow como una app de un clic.",
   "tile.library.t": "Biblioteca", "tile.library.d": "Tus generaciones y los ejemplos del lab, lado a lado.",
   "tile.vram.t": "Mapa de VRAM", "tile.vram.d": "Qué corre en tu tarjeta: tal cual, ligera o con RAM.",
-  "explore.made": "Hecho con Freefield", "explore.made.sub": "Un ejemplo por app, directo de la corrida del lab.", "explore.seeall": "Ver todas las apps",
+  "explore.made": "Ejemplos", "explore.made.sub": "Un ejemplo por app, directo de la corrida del lab.", "explore.seeall": "Ver todas las apps",
   "explore.gallery.sub": "Elige uno y pruébalo con tu propia foto.",
   "explore.how": "Cómo funciona",
   "how.1.t": "Un workflow es una app", "how.1.d": "Cada carpeta en apps/ tiene un workflow de ComfyUI y un app.json que convierte sus entradas en el formulario que llenas.",
@@ -280,14 +280,14 @@ const es = {
   "ver.offload": "En tu tarjeta de {gb} GB una parte espera en la RAM: más lento, y necesita {ram} GB de RAM.", "ver.noram": "Necesita {ram} GB de RAM junto a tu tarjeta de {gb} GB.",
   "ver.nolab": "Una corrida del lab en una tarjeta de {gb} GB no terminó.", "ver.pick": "Elige tu GPU", "ver.pick.d": "para ver qué versión cabe.",
   "ver.lite.d": "La ligera usa copias cuantizadas de sus modelos ({formats}): pesan menos y pierden un poco de precisión.", "ver.fp4": "nvfp4 y mxfp8 corren rápido en tarjetas RTX 50 y más nuevas; en las anteriores ahorran la misma memoria pero van más lento.",
-  "ver.ran.lite": "Hecho con la versión ligera", "how.total.lite": "ligera: {gb} GB", "how.official": "oficial", "how.ours": "cuantizada por Freefield",
+  "ver.ran.lite": "Hecho con la versión ligera", "how.total.lite": "ligera: {gb} GB", "how.official": "oficial", "how.ours": "copia cuantizada",
   "models.pack.lite": "versión ligera · {gb} GB",
 };
 
 const ru = {
   "boot.error": "Запущен ли `npm run serve`?", "status.ready": "Готово", "unit.gb": "ГБ", "unit.mb": "МБ", "unit.s": "с",
   "nav.explore": "Обзор", "nav.image": "Изображения", "nav.video": "Видео", "nav.audio": "Аудио", "nav.apps": "Приложения", "nav.library": "Библиотека",
-  "nav.vram": "Карта видеопамяти", "nav.create": "Создать", "nav.lang": "Язык", "nav.menu": "Меню",
+  "nav.vram": "Карта видеопамяти", "nav.create": "Создать", "nav.lang": "Язык", "nav.menu": "Меню", "nav.theme.dark": "Тёмная тема", "nav.theme.light": "Светлая тема",
   "theme.dark": "Тёмная", "theme.light": "Светлая",
   "menu.features": "Возможности", "menu.models": "Модели", "menu.used": { one: "{n} приложение", few: "{n} приложения", many: "{n} приложений", other: "{n} приложения" }, "menu.used1": "1 приложение",
   "tag.featured": "Рекомендуем", "tag.new": "Новинка", "tag.draft": "Черновик", "tag.nopack": "Нет на этом GPU", "tag.top": "Лучшее",
@@ -311,7 +311,7 @@ const ru = {
   "tile.apps.t": "Приложения", "tile.apps.d": "Каждый рабочий процесс — приложение в один клик.",
   "tile.library.t": "Библиотека", "tile.library.d": "Ваши генерации и примеры лаборатории рядом.",
   "tile.vram.t": "Карта видеопамяти", "tile.vram.d": "Что запустится на вашей карте: как есть, в лёгкой версии или с ОЗУ.",
-  "explore.made": "Создано в Freefield", "explore.made.sub": "По одному примеру на приложение — прямо из лаборатории.", "explore.seeall": "Все приложения",
+  "explore.made": "Примеры", "explore.made.sub": "По одному примеру на приложение — прямо из лаборатории.", "explore.seeall": "Все приложения",
   "explore.gallery.sub": "Выберите пример и попробуйте со своим фото.",
   "explore.how": "Как это работает",
   "how.1.t": "Рабочий процесс — это приложение", "how.1.d": "В каждой папке apps/ находятся рабочий процесс ComfyUI API и app.json, который превращает его входы в поля формы.",
@@ -425,7 +425,7 @@ const ru = {
   "ver.offload": "На вашей карте на {gb} ГБ часть модели ждёт в ОЗУ: медленнее, и нужно {ram} ГБ ОЗУ.", "ver.noram": "Нужно {ram} ГБ ОЗУ вместе с вашей картой на {gb} ГБ.",
   "ver.nolab": "Прогон в лаборатории на карте на {gb} ГБ не завершился.", "ver.pick": "Выберите видеокарту", "ver.pick.d": "чтобы увидеть, какая версия поместится.",
   "ver.lite.d": "Лёгкая версия использует квантованные копии моделей ({formats}): они меньше и немного менее точны.", "ver.fp4": "nvfp4 и mxfp8 работают быстро на картах RTX 50 и новее; на более старых экономия памяти та же, но скорость ниже.",
-  "ver.ran.lite": "Сделано лёгкой версией", "how.total.lite": "лёгкая: {gb} ГБ", "how.official": "официальная", "how.ours": "квантована Freefield",
+  "ver.ran.lite": "Сделано лёгкой версией", "how.total.lite": "лёгкая: {gb} ГБ", "how.official": "официальная", "how.ours": "квантованная копия",
   "models.pack.lite": "лёгкая версия · {gb} ГБ",
 };
 

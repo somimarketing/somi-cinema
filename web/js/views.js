@@ -6,7 +6,7 @@ import { exampleItem, thumb, hoverPlay, optionTile } from "./media.js";
 import { feed, feedView, hooks } from "./feed.js";
 import { pickOption, recreate } from "./workspace.js";
 import { flags, flagButton } from "./flags.js";
-import { needTag } from "./models.js";
+import { needTag, needFor } from "./models.js";
 import { mygpu, fitOn, variantFor } from "./mygpu.js";
 import { sizeRows, countsRow, openMyGpu } from "./gpupicker.js";
 
@@ -78,7 +78,7 @@ export function exploreView() {
 
   // hosted demo: five apps one click away from a live run (their lab example goes into the form)
   // (on a pod, only those whose pack it downloaded)
-  const starters = hosted ? START_HERE.map((id) => byId.get(id)).filter((a) => a?.example?.full && !a.missing_pack) : [];
+  const starters = hosted ? START_HERE.map((id) => byId.get(id)).filter((a) => a?.example?.full && !needFor(a, variantFor(a))) : [];
   const start = starters.length ? [
     el("div", { class: "sec-head", style: { marginTop: "6px" } },
       el("div", {}, el("h2", { class: "display" }, t("start.title")), el("p", {}, t("start.sub")))),

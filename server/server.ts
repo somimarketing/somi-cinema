@@ -30,7 +30,7 @@
 // refused (guard.ts foreign()). FREEFIELD_OUT moves out/ (history, the run count), FREEFIELD_HOST the listening address.
 // web/examples/ holds one example per app, written by lab/publish.py; /api/apps carries it along.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { loadRegistry, repoRoot, isFileInput, type App } from "./registry.ts";
 import { explainSubmitError, InputError, resolveValues, Runner, type Values } from "./runner.ts";
@@ -143,11 +143,42 @@ function gateway(path: string, init: RequestInit = {}, timeoutMs = init.method &
 }
 
 // Only known for a backend that is always on (a pod, your own GPU), which downloads its own models: a pod with
-// FREEFIELD_PACKS=image,upscale cannot run Face Swap. Modal is never asked, since asking would wake a GPU, and it has
-// every pack. Kept 30 s, 3 s while a download runs (the bar in the studio moves).
+// FREEFIELD_PACKS=image,upscale cannot run Face Swap. Kept 30 s, 3 s while a download runs (the bar in the studio moves).
+//
+// Modal is never asked, since asking would wake a GPU. Upstream assumes its volume has every pack; SOMI XL's has only
+// the packs it chose, so infra/web_app.py mounts the models volume read-only into this CPU container and names it in
+// FREEFIELD_MODELS_DIR. Its file list is read here instead: an app whose files are not in it is left out of the
+// catalog, and an app that has only its lite copies runs lite (web/js/mygpu.js). Re-read every 10 minutes.
 type Backend = { at: number; files: Set<string> | null; downloads: Downloads | null };
 let backend: Backend = { at: 0, files: null, downloads: null };
+const volumeDir = alwaysOn ? "" : process.env.FREEFIELD_MODELS_DIR?.trim() || "";
+
+/** Every model file in the volume, as fileKey() writes it: the top folder and the file's own name. */
+function volumeFiles(dir: string): Set<string> | null {
+  const out = new Set<string>();
+  const walk = (path: string, top: string) => {
+    for (const e of readdirSync(path, { withFileTypes: true })) {
+      if (e.name.startsWith(".")) continue;   // .incoming: downloads still on their way
+      if (e.isDirectory()) walk(join(path, e.name), top);
+      else out.add(`${top}/${e.name}`);
+    }
+  };
+  try {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory() && !e.name.startsWith(".")) walk(join(dir, e.name), e.name);
+    }
+    return out;
+  } catch (err) {
+    console.error(`cannot read the models volume at ${dir}: ${(err as Error).message}`);
+    return null;   // nothing is hidden: better a failed run than an empty studio
+  }
+}
+
 async function backendState(fresh = false): Promise<Backend> {
+  if (volumeDir) {
+    if (fresh || Date.now() - backend.at > 10 * 60 * 1000) backend = { at: Date.now(), files: volumeFiles(volumeDir), downloads: null };
+    return backend;
+  }
   if (!alwaysOn || !process.env.COMFY_BASE_URL) return backend;
   const moving = backend.downloads?.job?.state === "running" || Boolean(backend.downloads?.queued?.length);
   if (!fresh && Date.now() - backend.at < (moving ? 3000 : 30_000)) return backend;
@@ -390,7 +421,11 @@ const server = createServer(async (req, res) => {
           || Number(b.status === "ready") - Number(a.status === "ready") || a.name.localeCompare(b.name));
         const examples = loadExamples();
         const { files, downloads } = await backendState();
-        return send(res, 200, { apps: sorted.map((a) => ({ ...publicApp(a, files, downloads), example: examples[a.id] ?? null })), drafts: draftsAllowed,
+        // on Modal, only what the volume can run in some version: a client never meets an app that cannot work
+        const shown = volumeDir && files
+          ? sorted.filter((a) => !needOf(a, files, downloads) || (liteHere && hasLite(a) && !needOf(a, files, downloads, "lite")))
+          : sorted;
+        return send(res, 200, { apps: shown.map((a) => ({ ...publicApp(a, files, downloads), example: examples[a.id] ?? null })), drafts: draftsAllowed,
           hosted: guard.hosted, models_panel: Boolean(downloads?.enabled), lite_here: liteHere });
       }
       if (req.method === "GET" && area === "apps" && sub === "workflow") {

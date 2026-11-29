@@ -125,9 +125,15 @@ export function countsOn(apps, pick = mygpu.pick) {
   return c;
 }
 
+/** Whether this backend has the files for a version. A Modal volume may hold only an app's lite copies (or only its
+ *  full ones): then that version is the only one, whatever the card. */
+export const hasVersion = (app, variant) => !(variant === "lite" ? app?.lite?.needs : app?.needs);
+
 /** The version that suits the chosen card: lite when only it fits, or when part of the weights go to RAM anyway. */
 export function recommendedVariant(app) {
   if (!app?.lite || !mygpu.liteHere) return "full";
+  const full = hasVersion(app, "full"), lite = hasVersion(app, "lite");
+  if (full !== lite) return lite ? "lite" : "full";
   const f = fitOn(app);
   return f && (f.level === "lite" || (f.level !== "full" && f.variant === "lite")) ? "lite" : "full";
 }
@@ -136,7 +142,7 @@ export function recommendedVariant(app) {
 export function variantFor(app) {
   if (!app?.lite || !mygpu.liteHere) return "full";
   const chosen = store.get(`variant.${app.id}`);
-  return chosen === "lite" || chosen === "full" ? chosen : recommendedVariant(app);
+  return (chosen === "lite" || chosen === "full") && hasVersion(app, chosen) ? chosen : recommendedVariant(app);
 }
 
 /** Choose a version in an app's form. The suited one is not stored, so a card picked later still decides. */

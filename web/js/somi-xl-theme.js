@@ -1,9 +1,9 @@
 // Dark and light. SOMI.md ships both; upstream shipped dark only.
 //
-// The choice is the operator's and nothing else's: the design system leaves
-// following the system theme up to each app, and the Client Portal does not, so
-// neither does the studio. Dark is the default, because a studio looks at
-// artwork all day and a bright page competes with it.
+// The choice is the visitor's, from the sun and moon button in the top bar, and
+// nothing else's: the design system leaves following the system theme up to each
+// app, and the Client Portal does not, so neither does the studio. Light is the
+// default (the owner's call, 2026-11-28), and the passcode page is always light.
 //
 // The theme is one attribute on <html>, which web/css/somi-xl.css keys its light
 // stage off. Applied before first paint from index.html's module, so the page
@@ -17,7 +17,7 @@ const LIGHT = "light";
 
 export function current() {
   const saved = localStorage.getItem(KEY);
-  return saved === LIGHT ? LIGHT : DARK;
+  return saved === DARK ? DARK : LIGHT;
 }
 
 export function apply(theme = current()) {

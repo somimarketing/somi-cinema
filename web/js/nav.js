@@ -3,6 +3,7 @@
 // wakes it on request; looking never starts it).
 import { el, icon, api, popover, closePopover, toast, live } from "./util.js";
 import { BRAND, brandLockup } from "./somi-xl-brand.js";
+import { themeButton } from "./somi-xl-theme.js";
 import { t, lang, LANGS, setLang } from "./i18n.js";
 import { byId, FEATURED } from "./catalog.js";
 import { attachMenus } from "./menu.js";
@@ -88,7 +89,7 @@ export function topbar({ onLang }) {
     ["apps", "#/apps", "layers"], ["library", "#/library", "film"],
   ];
   const links = new Map();
-  const nav = el("nav", { class: "nav-main", "aria-label": "Freefield" });
+  const nav = el("nav", { class: "nav-main", "aria-label": BRAND.name });
   for (const [key, hash] of items) {
     const a = el("a", { href: hash }, t(`nav.${key}`));
     links.set(key, a);
@@ -116,7 +117,7 @@ export function topbar({ onLang }) {
     menuBtn,
     el("a", { class: "logo", href: "#/", "aria-label": BRAND.name }, brandLockup()),
     nav,
-    el("div", { class: "nav-right" }, vram, langBtn, gpuPill(), el("a", { class: "btn lime small cta", href: "#/image" }, icon("spark"), t("nav.create"))));
+    el("div", { class: "nav-right" }, vram, langBtn, themeButton({ dark: t("nav.theme.dark"), light: t("nav.theme.light") }), gpuPill(), el("a", { class: "btn lime small cta", href: "#/image" }, icon("spark"), t("nav.create"))));
   attachMenus(bar, links);
   if (!pollTimer) pollGpu();
   return {

@@ -11,7 +11,7 @@ import { flags, flagButton } from "./flags.js";
 import { feed, feedView, hooks } from "./feed.js";
 import { openPainter, maskPreview } from "./paint.js";
 import { needNode, needText, needFor } from "./models.js";
-import { mygpu, variantFor, setVariant, recommendedVariant, versionFit } from "./mygpu.js";
+import { mygpu, variantFor, setVariant, recommendedVariant, versionFit, hasVersion } from "./mygpu.js";
 import { openMyGpu } from "./gpupicker.js";
 
 // ------------------------------------------------------------------ form state (per app, kept while the page is open)
@@ -397,6 +397,7 @@ function versionHelp(app, variant, anchor = null) {
 /** Full or lite, in the sidebar: an app with a lite version, on a backend that runs it (your GPU, a pod). */
 function versionField(app, rerender) {
   if (!app.lite || !mygpu.liteHere) return null;
+  if (!hasVersion(app, "full") || !hasVersion(app, "lite")) return null;   // only one version here: nothing to choose
   const now = variantFor(app);
   const suits = mygpu.pick ? recommendedVariant(app) : null;
   const seg = el("div", { class: "seg ver", role: "group", "aria-label": t("ver.title") }, ...["full", "lite"].map((v) =>
@@ -410,6 +411,7 @@ function versionField(app, rerender) {
 /** Full or lite, in the composer: a chip with a menu. */
 function versionChip(app, rerender) {
   if (!app.lite || !mygpu.liteHere) return null;
+  if (!hasVersion(app, "full") || !hasVersion(app, "lite")) return null;   // only one version here: nothing to choose
   const now = variantFor(app);
   const suits = mygpu.pick ? recommendedVariant(app) : null;
   const chip = el("button", { class: `chip${now === "lite" ? " on" : ""}`, type: "button", "aria-haspopup": "dialog" },

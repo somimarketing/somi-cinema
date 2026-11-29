@@ -1,4 +1,5 @@
-// The page a client sees before the passcode: the first thing SOMI XL shows anyone.
+// The page a client sees before the passcode: the first thing SOMI XL shows anyone. Always light: the studio
+// opens light too, and a visitor can switch it to dark from the top bar once inside.
 //
 // Upstream's door is a lime form titled "Freefield" that calls the studio a demo. This is
 // Somi's: one small card on the dark stage, laid out after the passkey sign-in card the owner
@@ -11,8 +12,8 @@
 // no build step, and the door is a string the server sends before anyone is let in, so the
 // same design is written here in plain HTML and CSS. The icons are Lucide's (ISC), inlined.
 //
-// Design system values throughout: Ink page, Midnight card, the white primary action on dark,
-// an Ember focus ring, Segoe UI, radii from the portal scale (20 card, 14 tile, 8 controls).
+// Design system values throughout: Canvas page, a white card, the Midnight primary action on light,
+// a Chiltepín focus ring, Segoe UI, radii from the portal scale (20 card, 14 tile, 8 controls).
 // Every word is Spanish, because the design system makes client-facing text Spanish.
 //
 // The artwork is read from web/brand at start-up and inlined. It has to be: the guard closes
@@ -44,12 +45,13 @@ function asset(name: string, encoding: "utf8" | "base64" = "utf8"): string {
 const intro = asset("xl-horizontal-01-construccion.mp4", "base64");
 const INTRO_GROUND = "#f6f4f0";
 
-// The XL mark, white for the dark tile. It has no <title> of its own, so role and label name it.
-const mark = asset("xl-main-blanco.svg")
+// The XL mark, Midnight on the light tile. 34px wide, so the icono: the brand puts it on anything under
+// 48px. It has no <title> of its own, so role and label name it.
+const mark = asset("xl-icono-midnight.svg")
   .replace(/^<svg\b/, '<svg class="mark" role="img" aria-label="SOMI XL"')
   .replace(/\swidth="\d+"\s+height="\d+"/, "");
-// The somi wordmark, white, for the credit line. Its own <title>somi</title> names it.
-const somi = asset("somi-semibold-blanco.svg")
+// The somi wordmark, in its dark ink, for the credit line. Its own <title>somi</title> names it.
+const somi = asset("somi-semibold-negro.svg")
   .replace(/^<svg\b/, '<svg class="somi" role="img" aria-label="somi"')
   .replace(/\swidth="\d+"\s+height="\d+"/, "");
 const icon = asset("somi-xl-icon.svg");
@@ -67,41 +69,41 @@ export const DOOR_BUTTON = ">Entrar</button>";
 
 export const SOMI_DOOR_HTML = `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2">
 <title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#111111;color:#ffffff;
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#f7f6f2;color:#1c1c1c;
   font:14px/1.5 "segoe-ui","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased}
-.card{width:min(320px,100%);padding:28px 24px 20px;background:#1c1c1c;border:1px solid #2c2c2c;border-radius:20px;
-  box-shadow:0 8px 24px 0 rgb(0 0 0 / .5)}
+.card{width:min(320px,100%);padding:28px 24px 20px;background:#ffffff;border:1px solid #e3e1db;border-radius:20px;
+  box-shadow:0 8px 24px 0 rgb(28 28 28 / .08)}
 header{display:grid;justify-items:center;text-align:center}
 .tile{display:grid;place-items:center;width:56px;height:56px;margin-bottom:16px;border-radius:14px;
-  background:linear-gradient(135deg,rgb(255 255 255 / .14),rgb(255 255 255 / .04));box-shadow:inset 0 0 0 1px rgb(255 255 255 / .10)}
+  background:#f7f6f2;box-shadow:inset 0 0 0 1px #e3e1db}
 .mark{display:block;width:34px;height:auto}
 h1{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
-.sub{margin:6px 0 0;max-width:32ch;color:#a3a3a3;font-size:12px;text-wrap:balance}
+.sub{margin:6px 0 0;max-width:32ch;color:#6b6b6b;font-size:12px;text-wrap:balance}
 form{display:grid;gap:16px;margin-top:24px}
 .row{display:grid;gap:6px}
 label{font-size:12px;font-weight:600}
 .field{position:relative}
-input{width:100%;height:40px;padding:0 42px 0 12px;font:inherit;font-size:16px;color:inherit;background:#111111;
-  border:1px solid #383838;border-radius:8px;outline:none}
-input::placeholder{color:#6b6b6b}
-input:focus-visible{border-color:#a3a3a3}
+input{width:100%;height:40px;padding:0 42px 0 12px;font:inherit;font-size:16px;color:inherit;background:#f7f6f2;
+  border:1px solid #d9d6ce;border-radius:8px;outline:none}
+input::placeholder{color:#a3a3a3}
+input:focus-visible{border-color:#6b6b6b}
 .eye{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;
-  border-radius:8px;background:transparent;color:#a3a3a3;cursor:pointer}
-.eye[aria-pressed="true"]{color:#ffffff}
+  border-radius:8px;background:transparent;color:#6b6b6b;cursor:pointer}
+.eye[aria-pressed="true"]{color:#1c1c1c}
 .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;border:0;border-radius:8px;
-  background:#ffffff;color:#1c1c1c;font:inherit;font-weight:600;cursor:pointer;
+  background:#1c1c1c;color:#ffffff;font:inherit;font-weight:600;cursor:pointer;
   transition:transform 90ms cubic-bezier(.23,1,.32,1),background 160ms cubic-bezier(.23,1,.32,1)}
-.go:hover{background:#e3e1db}
+.go:hover{background:#333333}
 .go:active{transform:scale(.97)}
-:focus-visible{outline:2px solid #f9753a;outline-offset:2px}
-footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;color:#6b6b6b;font-size:11px}
+:focus-visible{outline:2px solid #c8371f;outline-offset:2px}
+footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;color:#8c8c8c;font-size:11px}
 .somi{display:block;height:13px;width:auto;opacity:.7}
 .intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:${INTRO_GROUND};cursor:pointer;
   transition:opacity 400ms cubic-bezier(.77,0,.175,1)}

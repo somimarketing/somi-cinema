@@ -44,6 +44,9 @@ BACKEND_URL = os.environ.get("FREEFIELD_BACKEND_URL", "")   # empty: look up the
 
 app = modal.App("freefield-web")
 web_volume = modal.Volume.from_name("freefield-web", create_if_missing=True)
+# SOMI XL: the GPU app's models volume, read here (never written) so the studio knows which apps the cloud can run
+# without waking a GPU. server.ts hides the rest and runs lite where only the lite copies are in (FREEFIELD_MODELS_DIR).
+models_volume = modal.Volume.from_name("freefield-models").read_only()
 image = (
     modal.Image.from_registry("node:22.12.0-bookworm-slim", add_python="3.12")
     .add_local_file(ROOT / "package.json", "/freefield/package.json", copy=True)
@@ -58,6 +61,16 @@ image = (
 )
 if (ROOT / "lab" / "flags.json").exists():   # the lab's "mediocre" marks, shown read-only
     image = image.add_local_file(ROOT / "lab" / "flags.json", "/freefield/lab/flags.json")
+
+
+def keep_reloading_models(every: float = 300.0) -> None:
+    """A pack downloaded after this container started shows up without a redeploy."""
+    while True:
+        time.sleep(every)
+        try:
+            models_volume.reload()
+        except Exception as e:  # noqa: BLE001 - the old file list stays until the next try
+            print(f"models volume reload failed: {e}")
 
 
 def keep_committing(every: float = 20.0) -> None:
@@ -75,7 +88,7 @@ def keep_committing(every: float = 20.0) -> None:
     secrets=[modal.Secret.from_name("freefield"),        # FREEFIELD_TOKEN, the gateway's bearer token
              modal.Secret.from_name("freefield-demo"),   # FREEFIELD_PASSCODE, from tools/setup_demo.py
              modal.Secret.from_dict({**LIMITS, "BACKEND_URL": BACKEND_URL})],
-    volumes={"/data": web_volume},
+    volumes={"/data": web_volume, "/models": models_volume},
     cpu=1.0,
     memory=2048,               # uploads of up to 100 MB are buffered in memory more than once (#8)
     max_containers=1,          # one history and one run count
@@ -89,7 +102,8 @@ def web():
         raise RuntimeError('the Modal secret "freefield-demo" has no FREEFIELD_PASSCODE: run python tools/setup_demo.py')
     backend = os.environ.get("BACKEND_URL") or modal.Function.from_name("freefield", "serve").get_web_url()
     env = {**os.environ, "COMFY_BASE_URL": backend, "FREEFIELD_OUT": "/data/out", "FREEFIELD_HOST": "0.0.0.0",
-           "PORT": "3000"}
+           "PORT": "3000", "FREEFIELD_MODELS_DIR": "/models"}
     subprocess.Popen(["node", "--experimental-strip-types", "--disable-warning=ExperimentalWarning", "server/server.ts"],
                      cwd="/freefield", env=env)
     threading.Thread(target=keep_committing, daemon=True).start()
+    threading.Thread(target=keep_reloading_models, daemon=True).start()
