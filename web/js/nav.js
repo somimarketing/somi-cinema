@@ -11,7 +11,8 @@ import { attachMenus } from "./menu.js";
 import { models, openModels, gpuProblemText } from "./models.js";
 import { detect, noteDevice } from "./mygpu.js";
 import { gpuChip } from "./gpupicker.js";
-import { SECTIONS, sectionOf } from "./somi-xl-sections.js";
+import { SECTIONS, SOON, sectionOf } from "./somi-xl-sections.js";
+import { espacioPicker } from "./somi-xl-inicio.js";
 
 export const gpuState = { data: null, listeners: new Set() };
 let pollTimer = null;
@@ -94,6 +95,7 @@ export function topbar({ onLang }) {
     links.set(key, a);
     nav.append(a);
   }
+  nav.append(el("span", { class: "sx-soon" }, SOON, el("span", { class: "tag ghost" }, "Pronto")));
   const vram = gpuChip();   // its panel links to the VRAM map
   links.set("vram", vram);
   const langBtn = el("button", { class: "icon-btn", type: "button", title: t("nav.lang"), "aria-label": t("nav.lang") }, icon("globe"));
@@ -107,7 +109,8 @@ export function topbar({ onLang }) {
     menuBtn,
     el("a", { class: "logo", href: "#/", "aria-label": BRAND.name }, brandLockup()),
     nav,
-    el("div", { class: "nav-right" }, vram, langBtn, themeButton({ dark: t("nav.theme.dark"), light: t("nav.theme.light") }), gpuPill(), accountButton()));   // Generar is a section now, so the bar has no separate Create button
+    el("div", { class: "nav-right" }, espacioPicker(), vram, langBtn, themeButton({ dark: t("nav.theme.dark"), light: t("nav.theme.light") }), gpuPill(), accountButton()));   // Generar is a section now, so the bar has no separate Create button.
+    // The account button (somi-xl-account.js) shows only when someone is signed in. No credits pill: accounts count runs per day, not credits.
   attachMenus(bar, links);
   if (!pollTimer) pollGpu();
   return {
