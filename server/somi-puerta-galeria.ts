@@ -28,19 +28,19 @@ const CATEGORIA: Record<string, string> = {
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
 };
 
-// The hero showcase, in order: the one place to change it. Each template's name is set in a display face from the XL kit
+// The hero showcase, in order: the one place to change it. It always opens on Torre, then Paleta. Each template's name is set in a display face from the XL kit
 // (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's picks are Tangier, Nimbus Sans
 // Extended and Franklin Gothic Compressed; the rest are Neue Haas Grotesk Display or Helvetica Neue, never the same face
 // twice in a row. `peso` and `cursiva` must be a
 // style the kit serves (fonts.adobe.com, web project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or
 // swash face in its own case. A template missing from the catalogue (or without a cover yet) is skipped.
 const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; cursiva?: true; mayusculas?: false }[] = [
-  { slug: "torre", titulo: "Torre", fuente: "neue-haas-grotesk-display", peso: 700 },
+  { slug: "torre", titulo: "Torre", fuente: "franklin-gothic-compressed", peso: 600 },
   { slug: "paleta-mercado-arte", titulo: "Paleta", fuente: "tangier", peso: 700, mayusculas: false },
   { slug: "savia", titulo: "Savia", fuente: "nimbus-sans-extended", peso: 700 },
   { slug: "odonta", titulo: "Odonta", fuente: "helvetica-neue-lt-pro", peso: 700 },
-  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "franklin-gothic-compressed", peso: 600 },
-  { slug: "despacho-legal", titulo: "Despacho", fuente: "neue-haas-grotesk-display", peso: 700 },
+  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "neue-haas-grotesk-display", peso: 700 },
+  { slug: "despacho-legal", titulo: "Despacho", fuente: "helvetica-neue-lt-pro", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
 ];
 // How long each one stays, in seconds.
@@ -89,7 +89,9 @@ const fecha = (d: Date) => new Intl.DateTimeFormat("es-MX", { day: "numeric", mo
 // read when a page is built: server/somi-puerta.ts imports this module, so its exports are not ready at load time
 const marca = () => MARK.replace('class="mark"', 'class="mark g-acento"');
 const somi = () => SOMI.replace('class="somi"', 'class="somi g-somi"');
-const avatar = () => `<span class="g-av" aria-hidden="true">${MARK.replace('class="mark"', 'class="mark g-av-mark"')}</span>`;
+// the icono's drawing fills only the lower 87% of its viewBox, so the badge crops the box to the drawing to sit centred
+const avatar = () => `<span class="g-av" aria-hidden="true">${MARK.replace('class="mark"', 'class="mark g-av-mark"')
+  .replace('viewBox="0 0 205 110"', 'viewBox="0 14.74 205 95.26"')}</span>`;
 const svg = (d: string) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const BUSCAR = svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>');   // Lucide search (ISC)
 const ARRIBA = svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>');               // Lucide arrow-up (ISC)
@@ -197,7 +199,7 @@ const CSS = `
 .intro:not(.out) ~ main .g-dot i::after{animation-play-state:paused}
 .g-by{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--dim)}
 .g-av{display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--fg);color:#ffffff;flex:none}
-.g-av-mark{height:9px!important;width:auto}
+.g-av-mark{height:9px!important;width:auto;flex:none}
 .g-somi{height:12px;width:auto;display:block;opacity:.85;color:var(--fg)}
 /* the site in a browser frame, most of the page wide */
 .g-media{position:relative;width:min(1600px,100%);margin-top:56px}

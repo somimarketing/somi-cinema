@@ -170,10 +170,11 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   // the showcase: the featured templates in DESTACADAS order (torre before despacho-legal), each name in its own kit face
   const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
   assert.deepEqual(slides, ["1 de 2: Torre", "2 de 2: Despacho"]);
-  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'neue-haas-grotesk-display'/);
-  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'neue-haas-grotesk-display'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'franklin-gothic-compressed'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'helvetica-neue-lt-pro'/);
   assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");
   assert.match(html, /aria-roledescription="carrusel"/);
+  assert.match(html, /<span class="g-av" aria-hidden="true"><svg class="mark g-av-mark"[^>]*viewBox="0 14\.74 205 95\.26"/, "the badge's mark is cropped to its drawing, so it sits centred");
   assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
   assert.match(html, /class="g-pausa" aria-label="Pausar"/);
   assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");
@@ -203,12 +204,17 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(await other.text(), /Continuar con Google/);
 });
 
-test("the XL intro plays on the home and the door, once per visit (sessionStorage), and not on /cotizar", async () => {
+test("the XL intro plays on the home every time, on the door once per visit (sessionStorage), and not on /cotizar", async () => {
   const intro = /<div class="intro" aria-hidden="true" title="Saltar"><video muted playsinline/;
+  const home = await (await get("/")).text();
+  assert.match(home, /<script>try\{if\(matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\)document\.documentElement\.classList\.add\("no-intro"\)/,
+    "the home: every time it opens, never under reduced motion");
+  assert.doesNotMatch(home, /sessionStorage\.getItem\("somi-xl-intro"\)/, "the home does not skip it for having played already");
+  assert.match(await (await get("/entrar")).text(), /sessionStorage\.getItem\("somi-xl-intro"\)==="1"\|\|matchMedia\("\(prefers-reduced-motion: reduce\)"\)/,
+    "the door: once per visit, never under reduced motion");
   for (const path of ["/", "/entrar"]) {
     const html = await (await get(path)).text();
     assert.match(html, intro, path);
-    assert.match(html, /sessionStorage\.getItem\("somi-xl-intro"\)==="1"\|\|matchMedia\("\(prefers-reduced-motion: reduce\)"\)/, `${path}: once per visit, never under reduced motion`);
     assert.match(html, /sessionStorage\.setItem\("somi-xl-intro","1"\)/, path);
     assert.match(html, /setTimeout\(finish,6000\)/, `${path}: it can never hold the page shut`);
     assert.doesNotMatch(html, /localStorage\.(get|set)Item\("somi-xl-intro"/, `${path}: not once per browser any more`);
