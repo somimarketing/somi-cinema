@@ -49,6 +49,7 @@ import { DesktopIcon } from "./desktop.ts";
 import { SupabaseAuth, type Account } from "./somi-auth.ts";
 import { BillingUnavailable, NoBilling, Usage, type Billing } from "./somi-accounts.ts";
 import { freeTools } from "./somi-tools.ts";
+import { plantillas } from "./somi-plantillas.ts";
 
 const root = repoRoot();
 const { apps, problems } = loadRegistry(root);
@@ -438,6 +439,7 @@ const server = createServer(async (req, res) => {
     const refusedOrigin = foreign(req, origins);
     if (refusedOrigin) return send(res, 403, { error: refusedOrigin });
     if (await free(req, res, parts)) return;   // /herramientas is public: before accounts and the passcode
+    if (await plantillas(req, res, parts, url)) return;   // /plantillas is public: before accounts and the passcode
     // SOMI XL accounts: the /auth/* routes, then a session or the door. The passcode is not asked for then.
     let account: Account | null = null;
     if (auth) {
