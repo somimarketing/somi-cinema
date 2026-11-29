@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altiva · Plantilla corporativa</title>
+<meta name="description" content="Altiva acompaña a empresas de manufactura, tecnología, energía y ciencia a establecerse, iniciar operaciones y crecer en Sonora.">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..700&display=swap">
+<!-- Segoe UI via Adobe Fonts kit (loads on Somi domains; local Segoe UI covers Windows elsewhere) -->
+<link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css">
+<style>
+/*
+VOICE: institutional and precise, a regional development agency speaking to directors and founders.
+IDEA: blue hour in a business district, offices still lit; the brand mark is one of those light strips.
+PICTURE: full-bleed dusk facade with amber light, headline set low, the stepped mark drawn on as glowing light.
+COLOUR and TYPE: white and ink with window amber (from the photo) as the single light source; Mona Sans expanded light for display, Segoe UI for text.
+LAYOUT: floating pill nav, 1100px column, photo cards, alternating media rows, listings, amber light-panel CTA, ink footer.
+*/
+:root{
+  /* Palette: Tinta, Luz, Ámbar profundo, Ladrillo, Piedra, Blanco */
+  --ink:#121318; --light:#F5A80C; --amber:#A86F00; --brick:#B2361F; --stone:#F2F0EC; --white:#fff;
+  --muted:#5B5C63; --line:#E5E3DE;
+  --display:"Mona Sans","segoe-ui","Segoe UI",system-ui,sans-serif;
+  --text:"segoe-ui","Segoe UI",system-ui,-apple-system,sans-serif;
+  --wrap:1100px; --r:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:300;font-stretch:115%;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Buttons: pill + separate circle */
+.btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;font-size:15px}
+.btn span{display:inline-flex;align-items:center;height:44px;border-radius:999px;background:var(--b,var(--ink));color:var(--c,#fff);transition:background .2s}
+.btn .t{padding:0 22px;white-space:nowrap}
+.btn .i{width:44px;justify-content:center}
+.btn:hover span{background:var(--bh,#000)}
+.btn:focus-visible{outline-offset:4px;border-radius:999px}
+.btn.glow{--b:var(--light);--bh:#FFB927;--c:var(--ink)}
+.btn.soft{--b:var(--stone);--bh:#E6E3DC;--c:var(--ink)}
+.arrow{width:14px;height:14px}
+
+/* Nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 max(3vw,12px)}
+.nav-in{max-width:1040px;margin:0 auto;background:var(--white);border-radius:999px;display:flex;align-items:center;gap:20px;padding:8px 8px 8px 24px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:500 21px/1 var(--display);font-stretch:115%;letter-spacing:-.03em}
+.logo svg{width:26px;height:17px;color:var(--amber)}
+.links{display:flex;gap:22px;margin:0 auto;list-style:none;padding:0}
+.links a{text-decoration:none;font-size:15px;white-space:nowrap}
+.links a:hover{color:var(--brick)}
+.links .dd::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:7px}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{font-size:14px;padding:0 6px}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:var(--stone);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.round svg{width:16px;height:16px}
+.menu,.m-only{display:none}
+.nav .btn span{height:42px}
+
+/* Hero */
+.hero{position:relative;min-height:max(660px,100svh);display:flex;align-items:flex-end;color:#fff;background:#16131a}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 42%}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(14,12,20,.92) 0%,rgba(14,12,20,.7) 30%,rgba(14,12,20,.18) 62%,rgba(14,12,20,0) 80%),
+  linear-gradient(to right,rgba(14,12,20,.55) 0%,rgba(14,12,20,0) 62%)}
+.hero-in{position:relative;z-index:1;width:100%;padding:0 max(3vw,18px) clamp(28px,4vw,48px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.hero h1{font-size:clamp(48px,8.6vw,128px);line-height:.92;letter-spacing:-.035em}
+.hero p{max-width:440px;margin:28px 0 0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88)}
+.hero-side{display:grid;justify-items:end;gap:14px;text-align:right}
+.clock{font-size:13px;line-height:1.4;color:rgba(255,255,255,.75)}
+.clock b{font:500 15px/1 var(--display);font-stretch:110%;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Signature: the stepped mark drawn as a strip of light */
+.strip{display:inline-block;width:1.02em;height:.56em;margin-right:.16em;vertical-align:.04em;color:var(--light);overflow:visible;filter:drop-shadow(0 0 .07em rgba(245,168,12,.9)) drop-shadow(0 0 .22em rgba(245,168,12,.45))}
+.strip use{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Sections */
+.sec{padding:clamp(80px,9vw,128px) 0 0}
+.center{text-align:center}
+h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 20px;margin-bottom:28px}
+.head .btn{flex:none}
+
+/* Photo cards: progressive blur at the bottom, text on top of it */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+.card{position:relative;aspect-ratio:4/3.4;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:#222;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card .pb{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none}
+.card .pb i{position:absolute;inset:0}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
+.card .tx{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
+.card h3{font-size:clamp(24px,2.2vw,30px);font-weight:400;line-height:1.1;display:flex;align-items:center;gap:10px}
+.card h3 svg{width:0;height:16px;opacity:0;color:var(--light);transition:width .35s ease,opacity .35s}
+.card p{font-size:14px;line-height:1.45;margin:6px 0 0;color:rgba(255,255,255,.86);max-width:300px}
+.card:hover img,.card:focus-visible img{transform:scale(1.04)}
+.card:hover h3 svg,.card:focus-visible h3 svg{width:26px;opacity:1}
+.card:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+
+/* Media rows */
+.media{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.media+.media{margin-top:clamp(64px,8vw,110px)}
+.media h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:22px}
+.media p{font-size:15px;color:#2C2D33;max-width:470px}
+.media p a{text-underline-offset:3px}
+.media .btn{margin-top:14px}
+.pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.media.flip .pic{order:-1}
+
+/* Listings */
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.item{text-decoration:none;display:block}
+.item .ph{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:#ddd}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.item:hover .ph img{transform:scale(1.03)}
+.item h3{font:600 17px/1.3 var(--text);letter-spacing:-.005em;margin:12px 0 6px}
+.item:hover h3{text-decoration:underline;text-underline-offset:3px}
+.date{position:absolute;left:0;bottom:0;display:flex;background:rgba(18,19,24,.88);color:#fff;border-top-right-radius:8px}
+.date div{padding:8px 14px;text-align:center;line-height:1}
+.date b{display:block;font:300 30px/1 var(--display);font-stretch:110%;font-variant-numeric:tabular-nums}
+.date small{font-size:11px}
+.date div+div{border-left:1px solid rgba(255,255,255,.25)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:13px;height:13px;color:var(--brick);flex:none}
+.tag{display:inline-block;margin-top:12px;font-size:12px;border:1px solid var(--brick);color:var(--brick);border-radius:999px;padding:1px 9px}
+.tag+h3{margin-top:8px}
+
+/* CTA: amber light panel */
+.cta{display:grid;grid-template-columns:1fr 1.85fr;gap:12px}
+.cta .pic{aspect-ratio:auto;min-height:360px}
+.cta .pic img{object-position:78% 30%}
+.cta .box{background:var(--light);color:var(--ink);border-radius:var(--r);padding:clamp(28px,4.5vw,54px);display:flex;flex-direction:column}
+.cta h2{font-size:clamp(32px,3.8vw,50px);line-height:1.02}
+.cta p{margin:22px 0 32px;max-width:480px;font-size:15px;color:#2A2006}
+.cta .btn{margin-top:auto}
+
+/* Footer */
+footer{margin-top:clamp(80px,9vw,128px);background:var(--ink);color:#fff;padding:64px 0 28px}
+.f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:28px}
+footer h4{margin:0 0 14px;font:500 17px/1.2 var(--display);font-stretch:110%}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{text-decoration:none;font-size:14px;color:#D6D6DA}
+footer a:hover{color:#fff}
+.f-news p{font-size:14px;color:#D6D6DA;margin:0 0 18px;max-width:300px}
+.social{display:flex;gap:16px;margin-top:22px}
+.f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #2C2D33;margin-top:72px;padding-top:20px;font-size:12px;color:#A4A4AA}
+.f-bot div{display:flex;flex-wrap:wrap;gap:20px}
+.f-bot a{font-size:12px;color:#A4A4AA}
+
+/* Text effect: per-character fade (motion-primitives TextEffect per="char" preset="fade") */
+.te .ch{opacity:0;transition:opacity .5s ease}
+.te.in .ch{opacity:1}
+.te .w{white-space:nowrap}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,.te .ch{opacity:1;transform:none}.strip use{stroke-dashoffset:0}}
+
+/* Responsive */
+@media (max-width:1020px){
+  .links,.lang{display:none}
+  .menu{display:grid}
+  .nav-in.open{border-radius:24px;flex-wrap:wrap}
+  .nav-in.open .links{display:grid;order:5;width:100%;margin:6px 0 10px;gap:4px}
+  .nav-in.open .links a{display:block;padding:10px 0;font-size:17px}
+  .nav-in.open .m-only{display:block}
+  .tools{margin-left:auto}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-news{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .hero-in{flex-direction:column;align-items:flex-start}
+  .hero-side{justify-items:start;text-align:left}
+  .cards,.list{grid-template-columns:1fr;gap:28px}
+  .cards{gap:12px}
+  .card{aspect-ratio:4/3}
+  .card h3 svg{width:22px;opacity:1}
+  .media{grid-template-columns:1fr}
+  .media .pic,.media.flip .pic{order:-1}
+  .cta{grid-template-columns:1fr}
+  .cta .pic{min-height:280px}
+  .head .btn .t{padding:0 16px}
+}
+@media (max-width:520px){
+  .nav .tools .btn{display:none}
+  .f-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="-2 -2 52 34"><path pathLength="1" d="M3 27h12V17h12V7h18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></symbol>
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 16 16"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6.3" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="clk" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <nav class="nav-in" id="navIn" aria-label="Principal">
+    <a class="logo" href="#top" aria-label="Altiva, inicio"><svg aria-hidden="true"><use href="#mk"/></svg>altiva</a>
+    <ul class="links" id="links">
+      <li><a class="dd" href="#servicios">Servicios</a></li>
+      <li><a href="#sonora">Por qué Sonora</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#noticias">Noticias</a></li>
+      <li><a class="dd" href="#contacto">Nosotros</a></li>
+      <li class="m-only"><a href="#contacto">Agenda una consulta</a></li>
+    </ul>
+    <div class="tools">
+      <span class="lang">ES</span>
+      <button class="round" aria-label="Buscar"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <a class="btn" href="#contacto"><span class="t">Agenda una consulta</span></a>
+      <button class="round menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/hero.webp" alt="Fachada de vidrio de un edificio de oficinas iluminada al anochecer" fetchpriority="high">
+    <div class="hero-in">
+      <div>
+        <h1 class="te">Expande<br><svg class="strip" aria-hidden="true"><use href="#mk"/></svg>tu empresa<br>en Sonora</h1>
+        <p>Acompañamos a empresas de manufactura, tecnología, energía y ciencia a establecerse, iniciar operaciones y crecer en Sonora, con información local, conexiones clave y gestión de trámites.</p>
+      </div>
+      <div class="hero-side">
+        <a class="btn glow" href="#servicios"><span class="t">Conoce nuestros servicios</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        <div class="clock"><b id="clock">--:--</b> en Hermosillo<br>Misma hora que Arizona todo el año</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <h2 class="center te">Acompañamiento en cada etapa<br>de tu empresa</h2>
+      <div class="cards">
+        <a class="card rv" href="#ventaja"><img src="img/card-instalate.webp" alt="Tres profesionales caminando frente a un edificio de oficinas" loading="lazy"><div class="pb" aria-hidden="true"></div><div class="tx"><h3><svg aria-hidden="true"><use href="#mk"/></svg>Establecimiento</h3><p>Asesoría para empresas nacionales y extranjeras que llegan a Sonora.</p></div></a>
+        <a class="card rv" href="#ventaja"><img src="img/card-arranca.webp" alt="Equipo joven revisando un proyecto en una laptop" loading="lazy"><div class="pb" aria-hidden="true"></div><div class="tx"><h3><svg aria-hidden="true"><use href="#mk"/></svg>Aceleración</h3><p>Programas para startups, desde la validación del modelo hasta los primeros clientes.</p></div></a>
+        <a class="card rv" href="#ventaja"><img src="img/card-escala.webp" alt="Ingenieros con casco recorriendo una planta industrial" loading="lazy"><div class="pb" aria-hidden="true"></div><div class="tx"><h3><svg aria-hidden="true"><use href="#mk"/></svg>Expansión</h3><p>Estrategia, financiamiento y alianzas para pymes e industria en crecimiento.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ventaja">
+    <div class="wrap">
+      <div class="media rv">
+        <div>
+          <h2 class="te">Información local para decidir con certeza</h2>
+          <p>Trabajamos con startups, pymes y corporativos en expansión. Les damos información de mercado, acceso a financiamiento no dilutivo y acompañamiento puntual en cada etapa.</p>
+          <p>A través de <a href="#servicios">consultoría, mentoría y programas de aceleración</a>, además de eventos especializados, conectamos a cada empresa con la infraestructura, el talento y la red que necesita para operar en la región.</p>
+          <a class="btn" href="#servicios"><span class="t">Conoce nuestros servicios</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        </div>
+        <div class="pic"><img src="img/media-ventaja.webp" alt="Reunión de trabajo en una oficina moderna" loading="lazy">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M150 300V215h90v-90h90V40h70" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M240 300V215" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/></svg>
+        </div>
+      </div>
+
+      <div class="media flip rv" id="sonora">
+        <div class="pic"><img src="img/media-sonora.webp" alt="Costa de San Carlos con el cerro Tetakawi y el Mar de Cortés" loading="lazy">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250h70v-70h90v-80h90" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M160 100v200" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/></svg>
+        </div>
+        <div>
+          <h2 class="te">Sonora, un punto estratégico entre México y Estados Unidos</h2>
+          <p>Sonora comparte frontera con Arizona, cuenta con el puerto de altura de Guaymas y se conecta con el resto del país por carretera y ferrocarril.</p>
+          <p>Su base productiva incluye minería, manufactura automotriz y aeroespacial, energía solar y agroindustria, respaldada por universidades y una red consolidada de proveedores.</p>
+          <a class="btn" href="#sonora"><span class="t">Por qué Sonora</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="eventos">
+    <div class="wrap">
+      <div class="head rv"><h2 class="te">Próximos eventos</h2><a class="btn" href="#eventos"><span class="t">Ver calendario</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a></div>
+      <div class="list" id="evList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="noticias">
+    <div class="wrap">
+      <div class="head rv"><h2 class="te">Noticias y análisis</h2><a class="btn soft" href="#noticias"><span class="t">Ver todas</span><span class="i" aria-hidden="true" style="color:var(--brick)"><svg class="arrow"><use href="#ar"/></svg></span></a></div>
+      <div class="list" id="nwList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacto">
+    <div class="wrap">
+      <div class="cta rv">
+        <div class="pic"><img src="img/cta.webp" alt="Consultor sonriendo con los brazos cruzados en su oficina" loading="lazy"></div>
+        <div class="box">
+          <h2 class="te">Hablemos de tu próximo proyecto en Sonora</h2>
+          <p>Cuéntanos en qué etapa está tu empresa. Te proponemos una ruta de trabajo con tiempos, contactos y apoyos disponibles para tu sector.</p>
+          <a class="btn" href="#contacto"><span class="t">Agenda una consulta</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-news">
+        <h4>Recibe nuestro boletín</h4>
+        <p>Convocatorias, eventos y análisis del ecosistema empresarial de Sonora, una vez al mes.</p>
+        <a class="btn glow" href="#contacto"><span class="t">Suscríbete</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        <div class="social"><a href="#top">LinkedIn</a><a href="#top">Instagram</a><a href="#top">YouTube</a></div>
+      </div>
+      <div><h4>Servicios</h4><ul><li><a href="#servicios">Establecimiento</a></li><li><a href="#servicios">Aceleración</a></li><li><a href="#servicios">Expansión</a></li><li><a href="#servicios">Programas</a></li></ul></div>
+      <div><h4>Nosotros</h4><ul><li><a href="#sonora">Por qué Sonora</a></li><li><a href="#contacto">Quiénes somos</a></li><li><a href="#contacto">Equipo</a></li><li><a href="#contacto">Vacantes</a></li></ul></div>
+      <div><h4>Recursos</h4><ul><li><a href="#noticias">Noticias</a></li><li><a href="#noticias">Análisis</a></li><li><a href="#noticias">Guías</a></li><li><a href="#noticias">Prensa</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="#contacto">Agenda una consulta</a></li><li><a href="#eventos">Eventos</a></li><li><a href="#noticias">Medios</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Altiva. Plantilla de muestra con textos de ejemplo y fotografías de Pexels.</span>
+      <div><a href="#top">Aviso de privacidad</a><a href="#top">Términos y condiciones</a><a href="#top">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const events = [
+    {img:'evento-1', d:[['04','DIC 26']], t:'Foro de Manufactura Avanzada 2026', p:'Centro de Convenciones, Hermosillo', h:'9:00 a 14:00'},
+    {img:'evento-2', d:[['11','DIC 26']], t:'Sesión con inversionistas: cómo preparar tu primera ronda', p:'Híbrido: en línea y en Campus Norte, Hermosillo', h:'17:30 a 19:00'},
+    {img:'evento-3', d:[['20','ENE 27'],['24','ENE 27']], t:'Semana de Innovación del Mar de Cortés', p:'Malecón Turístico, Guaymas', h:'10:00 a 18:00'}
+  ];
+  const news = [
+    {img:'nota-1', tag:'Noticia', t:'Presentamos a la generación 2027 de nuestro programa de aceleración'},
+    {img:'nota-2', tag:'Noticia', t:'Cómo evalúa nuestro comité a las empresas postulantes'},
+    {img:'nota-3', tag:'Análisis', t:'Nueva ruta de apoyo para empresas de Arizona que buscan operar en Sonora'}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('evList').innerHTML = events.map(e => `
+    <a class="item rv" href="#eventos">
+      <div class="ph"><img src="img/${esc(e.img)}.webp" alt="" loading="lazy">
+        <div class="date">${e.d.map(([n,m]) => `<div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div></div>
+      <h3>${esc(e.t)}</h3>
+      <div class="meta"><span><svg aria-hidden="true"><use href="#pin"/></svg>${esc(e.p)}</span><span><svg aria-hidden="true"><use href="#clk"/></svg>${esc(e.h)}</span></div>
+    </a>`).join('');
+  document.getElementById('nwList').innerHTML = news.map(n => `
+    <a class="item rv" href="#noticias">
+      <div class="ph"><img src="img/${esc(n.img)}.webp" alt="" loading="lazy"></div>
+      <span class="tag">${esc(n.tag)}</span><h3>${esc(n.t)}</h3>
+    </a>`).join('');
+
+  // Live local time in Hermosillo (UTC-7 all year, same as Arizona)
+  const clock = document.getElementById('clock');
+  const fmt = new Intl.DateTimeFormat('es-MX', {timeZone:'America/Hermosillo', hour:'2-digit', minute:'2-digit', hour12:false});
+  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  tick(); setInterval(tick, 20000);
+
+  // Progressive blur: 8 stacked backdrop-blur layers, each masked to its own band, stronger toward the bottom
+  const layers = 8, seg = 1 / (layers + 1), k = 6;
+  const pbHTML = Array.from({length: layers}, (_, i) => {
+    const g = 'linear-gradient(180deg,' + [i, i + 1, i + 2, i + 3].map((p, j) => `rgba(0,0,0,${j === 1 || j === 2 ? 1 : 0}) ${(p * seg * 100).toFixed(2)}%`).join(',') + ')';
+    return `<i style="backdrop-filter:blur(${i * k}px);-webkit-backdrop-filter:blur(${i * k}px);mask-image:${g};-webkit-mask-image:${g}"></i>`;
+  }).join('');
+  document.querySelectorAll('.card .pb').forEach(pb => pb.innerHTML = pbHTML);
+
+  // Text effect: wrap each character in a span with a 30ms stagger; words stay unbreakable
+  const splitChars = el => {
+    el.setAttribute('aria-label', el.innerText.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            [...part].forEach(c => { const ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; ch.style.transitionDelay = (i++ * 30) + 'ms'; w.append(ch); });
+            frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'svg' && n.tagName !== 'BR') walk(n);
+      });
+    };
+    walk(el);
+  };
+  document.querySelectorAll('.te').forEach(splitChars);
+
+  const navIn = document.getElementById('navIn'), menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', () => {
+    const open = navIn.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => { navIn.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv, .te').forEach(el => io.observe(el));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero .te')?.classList.add('in')));
+}
+</script>
+</body>
+</html>
