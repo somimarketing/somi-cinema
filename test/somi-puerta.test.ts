@@ -178,9 +178,9 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /class="g-pausa" aria-label="Pausar"/);
   assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");
   assert.match(html, /href="\/cotizar\?plantilla=torre"/);
-  // the labels are an outlined row; the site is shown bare, with no browser window around it
-  assert.match(html, /<ul class="g-meta"><li>Plantilla destacada<\/li><li>[^<]+<\/li><li>Oficinas corporativas<\/li><\/ul>/);
-  assert.doesNotMatch(html, /class="g-bar"|class="g-url"|xl\.somi\.city\/plantillas/, "no browser frame, no address pill");
+  // the meta row boxes only the date; the site sits in its browser frame
+  assert.match(html, /<p class="g-meta"><span>Plantilla destacada<\/span><time class="g-fecha" datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time><span>Oficinas corporativas<\/span><\/p>/);
+  assert.match(html, /<span class="g-bar" aria-hidden="true"><i><\/i><i><\/i><i><\/i><span class="g-url">xl\.somi\.city\/plantillas\/torre<\/span><\/span>/);
   // the cart: one button on each slide's preview and on each template card, none on a made-to-order one; the bag and
   // its drawer; every piece hidden until the script shows it
   assert.match(html, /<div class="g-media"><a class="g-panel"[\s\S]*?<button type="button" class="k-add oscuro" data-carrito="torre" data-nombre="Torre" hidden>/);

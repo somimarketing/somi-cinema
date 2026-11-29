@@ -3,10 +3,10 @@
 // are Somi's.
 //   top bar     XL icono and name, a search field that filters the cards, quiet links (Plantillas, Generar, Cotizar,
 //               Contenido), the cart and "Entrar"; on a narrow screen the links go behind a round menu button
-//   hero        a showcase where the templates take turns (DESTACADAS below): a centred row of outlined labels, the name
-//               huge in its own display face from the XL kit, "por somi", the site's own scroll on a plain rounded panel
-//               with "Agregar al carrito" on its corner; dots and a counter to jump, a pause button. Under 760px the
-//               labels and the byline go, and the name, the panel and the controls share the screen evenly.
+//   hero        a showcase where the templates take turns (DESTACADAS below), in the proportions of an awards page's
+//               site of the day: a centred meta row with only the date boxed, the name huge in its own display face from
+//               the XL kit, "por somi", its site in a browser frame most of the page wide, with "Agregar al carrito" on
+//               the preview's corner; dots and a counter to jump, a pause button. A phone keeps every piece, closer.
 //   Plantillas  the templates with a cover each; hovering a cover plays a short scroll of the site. Each template can
 //               go in the cart (server/somi-carrito.ts), which a quote request takes in one go
 //   Hecho a la medida, Crea con IA, ¿Tienes un proyecto?
@@ -84,6 +84,7 @@ function destacadas(lista: Sitio[]): Destacada[] {
   return s ? [{ s, titulo: s.nombre.split(/[\s·,]/)[0] }] : [];
 }
 
+const dia = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "America/Hermosillo" });   // 2026-11-29
 const fecha = (d: Date) => new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Hermosillo" })
   .format(d).replace(".", "");
 // read when a page is built: server/somi-puerta.ts imports this module, so its exports are not ready at load time
@@ -158,12 +159,12 @@ const CSS = `
 .g-sheet .ic{width:18px;height:18px;color:var(--dim)}
 .g-nav summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:9999px}
 /* hero */
-.g-hero{display:grid;justify-items:center;text-align:center;padding:64px 24px 0}
-/* the labels above the name: small outlined boxes, centred */
-.g-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
-.g-meta li{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid #cfcbc2;border-radius:9999px;font-size:12px;line-height:1;color:var(--dim);white-space:nowrap}
-.g-meta li:first-child{border-color:var(--fg);color:var(--fg);font-weight:600}
-.g-titulo{margin:18px 0 0;font-weight:700;font-size:clamp(64px,13vw,196px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+.g-hero{display:grid;justify-items:center;text-align:center;padding:56px max(24px,8.5vw) 0}
+/* the meta row: plain words, only the date in a thin square-cornered box, all centred */
+.g-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0;font-size:14px;line-height:1;color:var(--fg)}
+.g-meta span{white-space:nowrap}
+.g-fecha{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #c4c0b7;border-radius:4px;white-space:nowrap}
+.g-titulo{margin:26px 0 0;font-weight:700;font-size:clamp(64px,13vw,196px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
 /* the showcase title: one line, sized by the script to fit the width (before it runs, a guess from the letter count) */
 .g-titulo{white-space:nowrap;font-size:clamp(40px,min(13vw,calc((100vw - 48px) / (var(--n,6) * .74))),196px);padding:0 .06em}
 /* the showcase: the turns sit on top of each other, the one on comes in out of a blur */
@@ -195,16 +196,19 @@ const CSS = `
 /* the turn waits while the pointer is on the showcase, while keyboard focus is in it, under the intro, and when paused */
 .g-carr:hover .g-dot i::after,.g-carr:has(:focus-visible) .g-dot i::after,.g-carr.paused .g-dot i::after,
 .intro:not(.out) ~ main .g-dot i::after{animation-play-state:paused}
-.g-by{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-size:14px;color:var(--dim)}
+.g-by{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--dim)}
 .g-av{display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--fg);color:#ffffff;flex:none}
 .g-av-mark{height:9px!important;width:auto}
 .g-somi{height:12px;width:auto;display:block;opacity:.85;color:var(--fg)}
-/* the site itself, no browser around it: a rounded panel, and the cart button on its bottom-right corner */
-.g-media{position:relative;width:min(1100px,100%);margin-top:40px}
-.g-panel{display:block;border-radius:18px;overflow:hidden;text-decoration:none;
-  box-shadow:0 1px 2px rgb(28 28 28 / .05),0 30px 60px -30px rgb(28 28 28 / .3)}
-.g-screen{display:block;aspect-ratio:16/9;background:var(--quiet) 0 0/100% auto no-repeat}
-.g-media .k-add{position:absolute;right:18px;bottom:18px;height:46px;padding:0 20px}
+/* the site in a browser frame, most of the page wide; the cart button sits on the preview's bottom-right corner */
+.g-media{position:relative;width:min(1600px,100%);margin-top:56px}
+.g-panel{display:block;padding:10px;border-radius:16px;background:var(--raised);text-decoration:none;
+  box-shadow:0 1px 2px rgb(28 28 28 / .04),0 30px 60px -30px rgb(28 28 28 / .25)}
+.g-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px}
+.g-bar i{width:9px;height:9px;border-radius:9999px;background:#dcd9d1}
+.g-url{margin:0 auto;padding:3px 14px;border-radius:9999px;background:var(--quiet);font-size:11.5px;color:var(--dim)}
+.g-screen{display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--quiet) 0 0/100% auto no-repeat}
+.g-media .k-add{position:absolute;right:28px;bottom:28px;height:46px;padding:0 20px}
 .g-screen.run{animation:g-hero 32s cubic-bezier(.45,0,.55,1) infinite alternate}
 /* the hero's site waits under the XL intro and starts once it has gone */
 .intro:not(.out) ~ main .g-screen.run{animation-play-state:paused}
@@ -277,15 +281,18 @@ footer{background:var(--raised);padding-top:0}
 .g-up.on{opacity:1;pointer-events:auto}
 @media (max-width:1100px){.top{position:relative}.g-links{display:none}.g-menu{display:block}.g-nav{gap:10px}}
 @media (max-width:1000px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* a phone: no labels, no byline; the name, the panel with its button, the two links, then the controls, evenly apart */
+/* a phone: every piece stays, closer together; the name fills the width, the frame goes slimmer */
 @media (max-width:759px){
   .g-hero{padding:36px 16px 0}
-  .g-meta,.g-by{display:none}
-  .g-titulo{margin-top:0}
-  .g-media{margin-top:24px}
-  .g-panel{border-radius:14px}
-  .g-screen{aspect-ratio:4/3}
-  .g-media .k-add{right:10px;bottom:10px;height:40px;padding:0 14px;font-size:13px}
+  .g-meta{font-size:13px;gap:6px 10px}
+  .g-fecha{height:26px}
+  .g-titulo{margin-top:20px}
+  .g-by{margin-top:12px}
+  .g-media{margin-top:28px}
+  .g-panel{padding:6px;border-radius:12px}
+  .g-bar{height:22px;gap:5px;padding:0 6px}.g-bar i{width:7px;height:7px}.g-url{font-size:10px;padding:2px 10px}
+  .g-screen{aspect-ratio:4/3;border-radius:7px}
+  .g-media .k-add{right:14px;bottom:14px;height:40px;padding:0 14px;font-size:13px}
   .g-actions{margin-top:24px}
   .g-actions .g-pill{flex:1;justify-content:center;max-width:200px}
   .g-ctl{gap:8px;margin-top:20px}.g-dot{padding:0 4px}.g-dot[aria-current] i{width:26px}
@@ -330,7 +337,7 @@ var titulos=[].slice.call(document.querySelectorAll(".g-titulo"));
 var ajusta=function(){titulos.forEach(function(h){
   var t=h.firstElementChild,ancho=h.parentNode.clientWidth;h.style.fontSize="";if(!t||!ancho)return;
   var movil=innerWidth<760,base=parseFloat(getComputedStyle(h).fontSize),w=t.getBoundingClientRect().width,
-    tope=movil?Math.min(innerWidth*.34,150):Math.max(56,Math.min(innerWidth*.13,196));
+    tope=movil?Math.min(innerWidth*.34,150):Math.max(56,Math.min(innerWidth*.105,196));
   if(w)h.style.fontSize=Math.min(tope,base*ancho*(movil?.92:.96)/w)+"px"})};
 var cola=0,pide=function(){cancelAnimationFrame(cola);cola=requestAnimationFrame(ajusta)};
 ajusta();addEventListener("resize",pide);addEventListener("load",pide);
@@ -367,10 +374,11 @@ export function galeriaPage(hoy = new Date()): string {
   const lista2 = destacadas(lista), varias = lista2.length > 1;
   const diapo = ({ s: t, titulo, estilo }: Destacada, i: number) => `<div class="g-slide${i === 0 ? " is-on" : ""}" id="g-d${i}"${
     varias ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista2.length}: ${esc(titulo)}"` : ""}${i ? " inert" : ""}>
-<ul class="g-meta"><li>Plantilla destacada</li><li>${fecha(hoy)}</li><li>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</li></ul>
+<p class="g-meta"><span>Plantilla destacada</span><time class="g-fecha" datetime="${dia(hoy)}">${fecha(hoy)}</time><span>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span></p>
 <h2 class="g-titulo" id="g-t${i}" style="--n:${[...titulo].length}${estilo ? `;${estilo}` : ""}"><span>${esc(titulo)}</span></h2>
 <p class="g-by">${avatar()}<span>por</span>${somi()}</p>
 <div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
+<span class="g-bar" aria-hidden="true"><i></i><i></i><i></i><span class="g-url">xl.somi.city/plantillas/${esc(t.slug)}</span></span>
 <span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>
 <span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a>
 ${carritoBoton(t.slug, t.nombre, "oscuro")}</div>
