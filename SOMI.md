@@ -264,13 +264,20 @@ Upstream merges must stay cheap. So:
 
 ### Navigation
 
-The top bar is **Modelos, Generar, Sitios and Biblioteca**, in Spanish, replacing
+The top bar is **Inicio, Modelos, Generar, Sitios and Biblioteca**, plus "Herramientas Somi" marked Pronto, in Spanish, replacing
 upstream's Explore, Image, Video, Audio, Apps, Library and featured apps. It is a
 presentation layer in [`web/js/somi-xl-sections.js`](web/js/somi-xl-sections.js),
 with no manifest change:
 
+- **Inicio** (`#/`) asks "¿Qué quieres crear?": one composer that runs Create Image
+  or H3 Video, then rows for the chosen workspace. The workspace is in the URL
+  (`?espacio=arquitectura`), so each industry has its own link. Workspaces map to
+  app ids in [`web/js/somi-xl-espacios.js`](web/js/somi-xl-espacios.js), not in any
+  manifest. Credits and the avatar wait for accounts, and site templates wait for
+  `sitios/`: until then they are not shown at all. Screenshots in
+  [`docs/somi/inicio/`](docs/somi/inicio/).
 - **Generar** groups apps by the result a client asks for (Foto de producto, Quitar
-  fondo, Video corto), never by model name. `#/` opens it.
+  fondo, Video corto), never by model name.
 - **Modelos** lists each open model with the apps built on it.
 - **Sitios** is a reserved placeholder with nothing behind it yet.
 - **Biblioteca** is upstream's Library.

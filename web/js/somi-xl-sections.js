@@ -1,4 +1,4 @@
-// SOMI XL's top-level sections: Modelos, Generar, Sitios and Biblioteca. They replace upstream's navigation (Explore,
+// SOMI XL's top-level sections: Inicio, Modelos, Generar, Sitios and Biblioteca (Inicio lives in somi-xl-inicio.js). They replace upstream's navigation (Explore,
 // Image, Video, Audio, Apps, Library and the featured apps) as a presentation layer over the same catalogue: nothing
 // here changes an app.json, and every app stays reachable at #/app/<id>, at #/apps (the full store) and from Modelos.
 //
@@ -17,11 +17,14 @@ import { gpuTag, libraryView } from "./views.js";
 
 /** The top bar, in order: [key, hash, icon, label]. */
 export const SECTIONS = [
+  ["inicio", "#/", "compass", "Inicio"],
   ["modelos", "#/modelos", "layers", "Modelos"],
   ["generar", "#/generar", "spark", "Generar"],
   ["sitios", "#/sitios", "grid", "Sitios"],
   ["biblioteca", "#/biblioteca", "film", "Biblioteca"],
 ];
+/** Shown in the bar after the sections, not a link yet. */
+export const SOON = "Herramientas Somi";
 
 /** Generar: what the client wants back, and the apps that make it, best first. */
 export const RESULTS = [
@@ -46,6 +49,7 @@ export function sectionOf(active) {
   if (active === "library") return "biblioteca";
   if (active === "vram") return "vram";
   if (active === "explore") return null;
+  if (active === "inicio") return "inicio";
   return "generar";   // an app's workspace, a studio or the full store: all of it is generating
 }
 
