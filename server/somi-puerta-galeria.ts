@@ -99,8 +99,6 @@ const FLECHA = svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>');            
 const MENU = svg('<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>');    // Lucide menu (ISC)
 const CERRAR = svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');                 // Lucide x (ISC)
 const ABAJO = svg('<path d="m6 9 6 6 6-6"/>');                                      // Lucide chevron-down (ISC)
-const PAUSA = svg('<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>'); // Lucide pause (ISC)
-const SEGUIR = svg('<polygon points="6 3 20 12 6 21 6 3"/>');                        // Lucide play (ISC)
 
 function tarjeta(s: Sitio): string {
   const cat = CATEGORIA[s.slug] ?? "Sitio web";
@@ -188,14 +186,14 @@ const CSS = `
 @keyframes g-llena{to{transform:scaleX(1)}}
 .g-cuenta{min-width:5.2em;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
 .g-cuenta b{font-weight:600;color:var(--fg)}
-.g-pausa{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9999px;background:var(--raised);color:var(--fg);
+.g-sig{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9999px;background:var(--raised);color:var(--fg);
   cursor:pointer;box-shadow:0 1px 2px rgb(28 28 28 / .05)}
-.g-pausa .ic{width:15px;height:15px;display:block}
-.g-pausa .g-seguir,.g-carr.paused .g-pausa .g-parar{display:none}
-.g-carr.paused .g-pausa .g-seguir{display:block}
-.g-dot:focus-visible,.g-pausa:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-radius:9999px}
-/* the turn waits while the pointer is on the showcase, while keyboard focus is in it, under the intro, and when paused */
-.g-carr:hover .g-dot i::after,.g-carr:has(:focus-visible) .g-dot i::after,.g-carr.paused .g-dot i::after,
+.g-sig .ic{width:17px;height:17px;display:block;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.g-sig:hover .ic{transform:translateX(2px)}}
+.g-sig:active{transform:scale(.96)}
+.g-dot:focus-visible,.g-sig:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-radius:9999px}
+/* the turn waits while the pointer is on the showcase, while keyboard focus is in it, and under the intro */
+.g-carr:hover .g-dot i::after,.g-carr:has(:focus-visible) .g-dot i::after,
 .intro:not(.out) ~ main .g-dot i::after{animation-play-state:paused}
 .g-by{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--dim)}
 .g-av{display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--fg);color:#ffffff;flex:none}
@@ -308,7 +306,7 @@ footer{background:var(--raised);padding-top:0}
 @media (prefers-reduced-motion:reduce){
   .g-screen.run,.g-cover:hover .g-run,.g-cover:focus-visible .g-run{animation:none}
   .g-carr .is-on .g-screen.run,.g-carr .is-leaving .g-screen.run,.g-dot[aria-current] i::after{animation:none}
-  .g-dot[aria-current] i::after{transform:none}.g-pausa{display:none}.g-dot i{transition:none}
+  .g-dot[aria-current] i::after{transform:none}.g-dot i,.g-sig .ic{transition:none}.g-sig:hover .ic{transform:none}
   .g-carr .g-slide,.g-carr .g-slide.is-on{transition:none;filter:none}
   .g-run{display:none}.g-ia a,.g-pill,.g-gen summary .ic{transition:none}.g-ia a:hover{transform:none}
 }
@@ -342,11 +340,11 @@ var ajusta=function(){titulos.forEach(function(h){
 var cola=0,pide=function(){cancelAnimationFrame(cola);cola=requestAnimationFrame(ajusta)};
 ajusta();addEventListener("resize",pide);addEventListener("load",pide);
 if(document.fonts){document.fonts.ready.then(pide);document.fonts.addEventListener("loadingdone",pide)}
-// a dot's bar filling up ends the turn; the dots jump, the button pauses
+// a dot's bar filling up ends the turn; the dots jump, the arrow goes to the next one
 var carr=document.querySelector(".g-carr");
 if(carr){
   var slides=[].slice.call(carr.querySelectorAll(".g-slide")),dots=[].slice.call(carr.querySelectorAll(".g-dot")),
-    vivo=carr.querySelector(".g-slides"),pausa=carr.querySelector(".g-pausa"),cuenta=carr.querySelector(".g-cuenta b"),actual=0,salida;
+    vivo=carr.querySelector(".g-slides"),sig=carr.querySelector(".g-sig"),cuenta=carr.querySelector(".g-cuenta b"),actual=0,salida;
   var dos=function(n){return(n<10?"0":"")+n};
   carr.querySelector(".g-ctl").hidden=false;
   var ir=function(n,aMano){
@@ -360,7 +358,7 @@ if(carr){
   };
   dots.forEach(function(d,i){d.addEventListener("click",function(){ir(i,true)})});
   carr.addEventListener("animationend",function(e){if(e.animationName==="g-llena"&&e.target===dots[actual].firstElementChild)ir((actual+1)%slides.length,false)});
-  pausa.addEventListener("click",function(){var p=carr.classList.toggle("paused");pausa.setAttribute("aria-label",p?"Reanudar":"Pausar")});
+  sig.addEventListener("click",function(){ir((actual+1)%slides.length,true)});
 }
 // back to top, once the hero is behind you
 var up=document.querySelector(".g-up");
@@ -390,7 +388,7 @@ export function galeriaPage(hoy = new Date()): string {
 ${varias ? `<div class="g-ctl" hidden><p class="g-cuenta" aria-hidden="true"><b>01</b> / ${String(lista2.length).padStart(2, "0")}</p>`
       + `<div class="g-dots">${lista2.map((d, i) =>
         `<button type="button" class="g-dot" aria-controls="g-d${i}" aria-label="${esc(d.titulo)}"${i === 0 ? ' aria-current="true"' : ""}><i></i></button>`).join("")}</div>`
-      + `<button type="button" class="g-pausa" aria-label="Pausar"><span class="g-parar">${PAUSA}</span><span class="g-seguir">${SEGUIR}</span></button></div>` : ""}
+      + `<button type="button" class="g-sig" aria-label="Siguiente plantilla">${FLECHA}</button></div>` : ""}
 </section>` : "";
   const body = `<script>document.documentElement.removeAttribute("data-theme")</script>
 <main>
