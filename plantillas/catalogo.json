@@ -72,5 +72,11 @@
     "nombre": "Nácar · clínica estética",
     "linea": "Sitio para clínicas de odontología estética y cuidado facial, con tratamientos, primera visita, equipo, preguntas y citas por WhatsApp.",
     "tipo": "Next.js"
+  },
+  {
+    "slug": "ladera",
+    "nombre": "Ladera · casas modulares",
+    "linea": "Sitio para constructoras de casas modulares y cabañas de inversión, con recorrido animado de la casa, rentabilidad, modelos con calculadora de renta, garantías y visita por WhatsApp.",
+    "tipo": "Vite"
   }
 ]
