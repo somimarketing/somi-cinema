@@ -219,11 +219,14 @@ const site = {
       sun: "#E08A52", // punto del atardecer (solo en el widget de sol)
     },
     fonts: {
-      // Kit de Adobe Fonts (Bookmania + Neue Haas Grotesk). Respaldo: Inter vía next/font.
-      adobeKitCss: "https://use.typekit.net/yxy1zur.css",
-      display: '"bookmania"',
-      text: '"neue-haas-grotesk-text"',
-      label: '"neue-haas-grotesk-display"',
+      // Kit de Adobe Fonts mwl5cya: Helvetica Neue LT Pro y P22 Cezanne Pro. Es de Somi y no viene con la venta:
+      // usa el tuyo. Respaldo: Inter vía next/font.
+      adobeKitCss: ["https://use.typekit.net/mwl5cya.css"],
+      // Titulares en Helvetica Neue ligera; las palabras en <em> cambian a P22 Cezanne, letra manuscrita.
+      display: '"helvetica-neue-lt-pro"',
+      accent: '"p22-cezanne-pro"',
+      text: '"helvetica-neue-lt-pro"',
+      label: '"helvetica-neue-lt-pro"',
     },
   },
 
@@ -257,6 +260,9 @@ const site = {
 
   hero: {
     image: img.desiertoMar,
+    // Video de la portada: 5 s en bucle, sin sonido. El primer cuadro es la foto de arriba, que sirve de póster
+    // y es lo único que se ve con "reducir movimiento". Lo dio Santy (Somi), generado con IA (Seedance).
+    video: { src: `${base}/video/orilla-portada.mp4`, mobileSrc: `${base}/video/orilla-portada-movil.mp4` },
     titleTop: "Donde el desierto",
     titleBottom: "toca el mar",
     label: "Casas, departamentos y terrenos en el mar de Cortés",

@@ -20,13 +20,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const vars = {
     "--c-salt": c.salt, "--c-dune": c.dune, "--c-ink": c.ink, "--c-muted": c.muted, "--c-line": c.line,
     "--c-sea": c.sea, "--c-sea-deep": c.seaDeep, "--c-foam": c.foam, "--c-accent": c.accent, "--c-sun": c.sun,
-    "--f-display": f.display, "--f-text": f.text, "--f-label": f.label,
+    "--f-display": f.display, "--f-accent": f.accent, "--f-text": f.text, "--f-label": f.label,
   } as React.CSSProperties;
   return (
     <html lang="es-MX" className={`${fallback.variable} antialiased`} style={vars}>
       <head>
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={f.adobeKitCss} />
+        {f.adobeKitCss.map((href) => <link key={href} rel="stylesheet" href={href} />)}
       </head>
       <body className="min-h-screen">{children}</body>
     </html>
