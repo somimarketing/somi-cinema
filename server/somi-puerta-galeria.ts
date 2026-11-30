@@ -27,15 +27,19 @@ const CATEGORIA: Record<string, string> = {
   "arquitectura-studio": "Arquitectura e interiores", "despacho-legal": "Despacho legal", "altiva-corporativa": "Corporativo",
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
   orilla: "Bienes raíces", salitre: "Restaurante", "agente-ia": "Agente de IA", nacar: "Dental y estética",
-  ladera: "Casas modulares",
+  ladera: "Casas modulares", "grupo-vejar": "Logística portuaria",
 };
 
-// The hero showcase, in order: the one place to change it. It always opens on Torre, then Paleta. Each template's name is set in a display face from the XL kit
-// (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's picks are Tangier, Nimbus Sans
-// Extended and Franklin Gothic Compressed; the rest are Neue Haas Grotesk Display or Helvetica Neue, never the same face
-// twice in a row. `peso` and `cursiva` must be a
-// style the kit serves (fonts.adobe.com, web project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or
-// swash face in its own case. A template missing from the catalogue (or without a cover yet) is skipped.
+// The hero showcase, in order: the one place to change it. It always opens on Torre, then Paleta. Each site's name is set
+// in a display face from the XL kit (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's
+// picks are Tangier, Nimbus Sans Extended and Franklin Gothic Compressed, and P22 Cezanne for Bienes raíces (orilla),
+// the handwritten face of that site. The rest echo their site or its trade: Neue Haas Grotesk Display (Altiva; Ladera at
+// 500, the face Ladera's own headings use), Helvetica Neue, Franklin Gothic (Grupo Vejar, a trucking and port group) and
+// New Kansas italic (Verda, whose page sets its accents in a serif italic). Never the same face twice in a row, the
+// wrap from the last back to Torre included. `peso` and `cursiva` must be a style the kit serves (fonts.adobe.com, web
+// project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or swash face in its own case. Made-to-order sites
+// ("Hecho a la medida") may take a turn too: their slide says so, keeps its tag (Verda's "Ejemplo en inglés") and offers
+// "Cotizar algo así" instead of "Comprar". A site missing from the catalogue (or without a cover yet) is skipped.
 const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; cursiva?: true; mayusculas?: false }[] = [
   { slug: "torre", titulo: "Torre", fuente: "franklin-gothic-compressed", peso: 600 },
   { slug: "paleta-mercado-arte", titulo: "Paleta", fuente: "tangier", peso: 700, mayusculas: false },
@@ -44,6 +48,10 @@ const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; 
   { slug: "altiva-corporativa", titulo: "Altiva", fuente: "neue-haas-grotesk-display", peso: 700 },
   { slug: "despacho-legal", titulo: "Despacho", fuente: "helvetica-neue-lt-pro", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
+  { slug: "orilla", titulo: "Bienes raíces", fuente: "p22-cezanne-pro", peso: 400, mayusculas: false },
+  { slug: "ladera", titulo: "Ladera", fuente: "neue-haas-grotesk-display", peso: 500 },
+  { slug: "grupo-vejar", titulo: "Grupo Vejar", fuente: "franklin-gothic", peso: 700 },
+  { slug: "verda", titulo: "Verda", fuente: "new-kansas", peso: 400, cursiva: true },
 ];
 // How long each one stays, in seconds.
 const TURNO = 5.5;
@@ -74,7 +82,7 @@ type Destacada = { s: Sitio; titulo: string; estilo?: string };
 function destacadas(lista: Sitio[]): Destacada[] {
   const plantillas = lista.filter((s) => !s.medida);
   const out = DESTACADAS.flatMap((d) => {
-    const s = plantillas.find((p) => p.slug === d.slug);
+    const s = lista.find((p) => p.slug === d.slug);
     if (!s) return [];
     const estilo = `font-family:'${d.fuente}','segoe-ui','Segoe UI',system-ui,sans-serif;font-weight:${d.peso}`
       + (d.cursiva ? ";font-style:italic" : "") + (d.mayusculas === false ? ";text-transform:none;letter-spacing:0;line-height:1.12" : "");
@@ -383,7 +391,8 @@ export function galeriaPage(hoy = new Date()): string {
   const lista2 = destacadas(lista), varias = lista2.length > 1;
   const diapo = ({ s: t, titulo, estilo }: Destacada, i: number) => `<div class="g-slide${i === 0 ? " is-on" : ""}" id="g-d${i}"${
     varias ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista2.length}: ${esc(titulo)}"` : ""}${i ? " inert" : ""}>
-<p class="g-meta"><span>Plantilla destacada</span><time class="g-fecha" datetime="${dia(hoy)}">${fecha(hoy)}</time><span>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span></p>
+<p class="g-meta"><span>${t.medida ? "Hecho a la medida" : "Plantilla destacada"}</span><time class="g-fecha" datetime="${dia(hoy)}">${fecha(hoy)}</time><span>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span>${
+  t.etiqueta ? `<span class="g-chip">${esc(t.etiqueta)}</span>` : ""}</p>
 <h2 class="g-titulo" id="g-t${i}" style="--n:${[...titulo].length}${estilo ? `;${estilo}` : ""}"><span>${esc(titulo)}</span></h2>
 <p class="g-by">${avatar()}<span>por</span>${somi()}</p>
 <div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
@@ -391,7 +400,7 @@ export function galeriaPage(hoy = new Date()): string {
 <span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>
 <span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a></div>
 <div class="g-actions"><a class="g-pill" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">Ver en vivo${IC.ir}<span class="sr"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a>
-<a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">Comprar<span class="sr"> ${esc(t.nombre)}</span></a></div>
+<a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">${t.medida ? "Cotizar algo así" : "Comprar"}<span class="sr">${t.medida ? ", como" : ""} ${esc(t.nombre)}</span></a></div>
 </div>`;
   const hero = lista2.length ? `<section class="g-hero${varias ? " g-carr" : ""}" ${
     varias ? 'aria-roledescription="carrusel" aria-label="Plantillas destacadas"' : 'aria-labelledby="g-t0"'}>

@@ -78,5 +78,13 @@
     "nombre": "Ladera · casas modulares",
     "linea": "Sitio para constructoras de casas modulares y cabañas de inversión, con recorrido animado de la casa, rentabilidad, modelos con calculadora de renta, garantías y visita por WhatsApp.",
     "tipo": "Vite"
+  },
+  {
+    "slug": "grupo-vejar",
+    "nombre": "Grupo Vejar · logística portuaria",
+    "linea": "Sitio de un grupo de logística del Puerto de Guaymas, con un tractocamión al atardecer que avanza con el scroll, sus siete empresas, cobertura en el noroeste y cotización por WhatsApp.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "etiqueta": "Proyecto de cliente"
   }
 ]

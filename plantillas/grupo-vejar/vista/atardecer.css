@@ -1,0 +1,67 @@
+/* =====================================================================
+   Grupo Vejar · Capa "Atardecer"
+   Lleva el tono de la intro al resto del sitio sin oscurecerlo:
+   neutros cálidos (hueso, tinta cálida), titulares con la voz del héroe,
+   grano de película en las fotos y entradas palabra por palabra.
+   Va después de site.css (y de intro/intro.css en la página de inicio).
+   ===================================================================== */
+
+:root{
+  --bg:#FCFAF7; --paper:#F5F1EB; --tile:#EDE7DF; --line:#E6DED4;
+  --ink:#16120F; --ink-2:#5E5650; --ink-3:#8E857C;
+  --night:#120E0B; --on-night:#F4EFE9; --on-night-2:#B3A99F;
+}
+body{background:var(--bg)}
+::selection{background:#F1D8C6;color:var(--ink)}
+
+/* Navegación y menú sobre hueso */
+.nav{background:rgba(252,250,247,.9);border-color:rgba(22,18,15,.07);box-shadow:0 8px 32px rgba(30,20,10,.09),0 1px 2px rgba(30,20,10,.05)}
+.megamenu{background:var(--bg);border-color:rgba(22,18,15,.07)}
+.pill-dark:hover{background:#2B2520}
+
+/* Titulares con la voz del héroe: Inter, segunda frase en itálica */
+main h2,.foot-claim{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:-.032em}
+main h2 em,.foot-claim em{font-style:italic;font-weight:400}
+.band h2{font-weight:400}
+
+/* Bienvenida: el mismo AZX de la intro, ahora a plena luz */
+.welcome{background:var(--bg)}
+.welcome .wel-truck{width:min(1040px,86%);margin-left:auto;margin-right:-3%;-webkit-mask-image:none;mask-image:none;filter:none;mix-blend-mode:normal}
+.welcome .wel-grid{margin-top:clamp(12px,2vw,28px)}
+.vi + .welcome{background:var(--bg)}
+.vi + .welcome .wel-truck{filter:none;mix-blend-mode:normal}
+@media (max-width:860px){.welcome .wel-truck{width:112%;margin:0 0 0 -2%;max-width:none}}
+
+/* Fotos: grano de película y sombras cálidas */
+.tile::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(intro/grain.webp) repeat;background-size:112px 112px;opacity:.32}
+.tile-cap{z-index:2}
+.tile::after{background:linear-gradient(0deg,rgba(20,14,9,.8),rgba(20,14,9,0))}
+.tile-red::before{display:none}
+.band::before{background:linear-gradient(90deg,rgba(18,13,9,.86) 0%,rgba(18,13,9,.55) 55%,rgba(18,13,9,.22) 100%),linear-gradient(0deg,rgba(18,13,9,.85) 0%,rgba(18,13,9,0) 45%)}
+.band::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(intro/grain.webp) repeat;background-size:112px 112px;opacity:.3}
+.pcard img{background:var(--tile)}
+
+/* Los renders (fondo gris horneado) conservan su suelo gris en las páginas de empresa */
+.meet,.next-b{background:#EBEBE9}
+.cstrip{background:var(--bg)}
+
+/* Mapa y sucursales en tonos de atardecer */
+.grat{stroke:#E4DACE}
+.sea{fill:#8C849E}
+.branches li.on{background:var(--bg)}
+
+/* Formulario */
+form{background:#FFFDFB}
+input:focus,select:focus,textarea:focus{background:#FFFDFB}
+
+/* Entradas al hacer scroll (solo con JS y sin movimiento reducido) */
+.rv .bw{display:inline-block;white-space:pre;opacity:0;filter:blur(10px);transform:translate3d(0,-24px,0)}
+.rv.in .bw{animation:rvIn .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--k) * 70ms)}
+@keyframes rvIn{0%{opacity:0;filter:blur(10px);transform:translate3d(0,-24px,0)}100%{opacity:1;filter:blur(0);transform:none}}
+.rvb{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.rvb.in{opacity:1;transform:none}
+.rvt{opacity:0;transform:translate3d(9%,0,0);transition:opacity 1s ease,transform 1.7s cubic-bezier(.16,1,.3,1)}
+.rvt.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv .bw,.rvb,.rvt{opacity:1!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important}
+}
