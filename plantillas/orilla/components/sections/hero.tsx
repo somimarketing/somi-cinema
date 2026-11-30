@@ -5,8 +5,9 @@ import site from "@/content/site.config";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * Portada: la foto aérea donde el desierto toca el mar se parte justo en la línea de costa.
- * El mar se va a la izquierda, el desierto a la derecha, y aparece la casa con su alberca.
+ * Portada: un video corto (la caleta entre dos acantilados) se parte en dos por el centro.
+ * Cada mitad se va a su lado al desplazarte y aparece la casa con su alberca. Las dos mitades son el mismo
+ * video, sincronizado; con "reducir movimiento" queda quieto en su primer cuadro, que es la foto.
  */
 function Words({ text, italic }: { text: string; italic?: boolean }) {
 return (
@@ -28,6 +29,31 @@ export default function Hero() {
   const h = site.hero;
   const w = site.waterline;
 
+  // Las dos mitades muestran el mismo video: la derecha sigue a la izquierda para que la costura no se note.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const [a, b] = Array.from(el.querySelectorAll<HTMLVideoElement>("[data-media]"));
+    if (!a || !b) return;
+    if (prefersReducedMotion()) {
+      a.pause(); b.pause();
+      return;
+    }
+    const sync = () => { if (Math.abs(b.currentTime - a.currentTime) > 0.06) b.currentTime = a.currentTime; };
+    const start = () => { b.currentTime = a.currentTime; a.play().catch(() => {}); b.play().catch(() => {}); };
+    a.addEventListener("timeupdate", sync);
+    a.addEventListener("seeked", sync);
+    if (a.readyState >= 2 && b.readyState >= 2) start();
+    else { a.addEventListener("canplay", start, { once: true }); }
+    const vis = () => { if (document.hidden) { a.pause(); b.pause(); } else start(); };
+    document.addEventListener("visibilitychange", vis);
+    return () => {
+      a.removeEventListener("timeupdate", sync);
+      a.removeEventListener("seeked", sync);
+      document.removeEventListener("visibilitychange", vis);
+    };
+  }, []);
+
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -47,7 +73,7 @@ export default function Hero() {
         .fromTo(q("[data-seam]"), { scaleY: 0 }, { scaleY: 1, duration: 1.1, transformOrigin: "50% 0%" })
         .fromTo(q("[data-half='l']"), { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.7 }, 0.55)
         .fromTo(q("[data-half='r']"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.7 }, 0.55)
-        .fromTo(q("[data-half] img"), { scale: 1.22 }, { scale: 1, duration: 2.6, ease: "expo.out" }, 0.55)
+        .fromTo(q("[data-half] [data-media]"), { scale: 1.22 }, { scale: 1, duration: 2.6, ease: "expo.out" }, 0.55)
         .to(q("[data-title] .w-mask > span"), { yPercent: 0, duration: 1.3, ease: "expo.out", stagger: 0.07 }, 1.45)
         .fromTo(q("[data-chrome]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08 }, 1.7)
         .to(q("[data-seam]"), { autoAlpha: 0.35, duration: 0.8, ease: "power2.out" }, 2.2)
@@ -98,7 +124,20 @@ export default function Hero() {
           className={`absolute inset-y-0 w-1/2 overflow-hidden ${side === "l" ? "left-0" : "right-0"}`}
         >
           <div className={`absolute inset-y-0 w-[100vw] ${side === "l" ? "left-0" : "right-0"}`}>
-            <Image src={h.image.src} alt={side === "l" ? h.image.alt : ""} fill priority sizes="100vw" quality={82} className="object-cover" style={{ objectPosition: "48% 50%" }} />
+            <video
+              data-media
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={h.image.src}
+              {...(side === "l" ? { role: "img", "aria-label": h.image.alt } : { "aria-hidden": true })}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: "48% 50%" }}
+            >
+              <source media="(max-width: 767px)" src={h.video.mobileSrc} type="video/mp4" />
+              <source src={h.video.src} type="video/mp4" />
+            </video>
             <div className="absolute inset-0 bg-gradient-to-b from-sea-deep/35 via-transparent to-sea-deep/45" />
           </div>
         </div>
