@@ -1,6 +1,5 @@
-:HL["/plantillas/orilla/_next/static/chunks/0slx3_5io368c.css","style"]
-:HL["https://use.typekit.net/yxy1zur.css","style"]
+:HL["/plantillas/orilla/_next/static/chunks/1rmpmz5g61io8.css","style"]
 :HL["https://use.typekit.net/mwl5cya.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"3yUwBxB5zDgmySyEB3bfs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"-Dyqx-pIjMC4hf2muXcY2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -219,14 +219,14 @@ const site = {
       sun: "#E08A52", // punto del atardecer (solo en el widget de sol)
     },
     fonts: {
-      // Kits de Adobe Fonts: Neue Haas Grotesk (yxy1zur) y Tangier (mwl5cya). Son de Somi y no vienen con la
-      // venta: usa los tuyos. Respaldo: Inter vía next/font.
-      adobeKitCss: ["https://use.typekit.net/yxy1zur.css", "https://use.typekit.net/mwl5cya.css"],
-      // Titulares en Neue Haas Grotesk Display ligera; las palabras en <em> cambian a Tangier.
-      display: '"neue-haas-grotesk-display"',
-      accent: '"tangier"',
-      text: '"neue-haas-grotesk-text"',
-      label: '"neue-haas-grotesk-display"',
+      // Kit de Adobe Fonts mwl5cya: Helvetica Neue LT Pro y P22 Cezanne Pro. Es de Somi y no viene con la venta:
+      // usa el tuyo. Respaldo: Inter vía next/font.
+      adobeKitCss: ["https://use.typekit.net/mwl5cya.css"],
+      // Titulares en Helvetica Neue ligera; las palabras en <em> cambian a P22 Cezanne, letra manuscrita.
+      display: '"helvetica-neue-lt-pro"',
+      accent: '"p22-cezanne-pro"',
+      text: '"helvetica-neue-lt-pro"',
+      label: '"helvetica-neue-lt-pro"',
     },
   },
 

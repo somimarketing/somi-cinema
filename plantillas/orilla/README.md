@@ -21,7 +21,7 @@ Todo vive en **`content/site.config.ts`**: marca, colores, tipografías, contact
 - **Propiedades** (`listings.items`): título, tipo (`casa`, `departamento`, `terreno`), operación (`venta`, `renta`), zona, precio, recámaras, baños, m², resumen, características, foto de portada, foto al pasar el cursor y galería. Los filtros y los contadores salen solos de estos datos. En terrenos deja `bedrooms` y `bathrooms` vacíos.
 - **WhatsApp** (`contact.whatsapp`): número con lada, solo dígitos. Mientras sea [DATO], los botones abren WhatsApp para elegir contacto. Cada ficha, el desarrollo y el formulario arman su propio mensaje.
 - **Sol de hoy** (`geo`): latitud, longitud y zona horaria. Amanecer, atardecer y hora local se calculan en el navegador.
-- **Tipografía**: Neue Haas Grotesk (titulares ligeros y texto, kit de Adobe Fonts `yxy1zur`) con Tangier en las palabras destacadas de cada titular (las que van en `<em>`, kit `mwl5cya`). Si cambias de dominio, agrégalo a los kits. Respaldo: Inter.
+- **Tipografía**: Helvetica Neue LT Pro (titulares ligeros y texto) con P22 Cezanne Pro, letra manuscrita, en las palabras destacadas de cada titular (las que van en `<em>`). Las dos del kit de Adobe Fonts `mwl5cya`; si cambias de dominio, agrégalo al kit. Respaldo: Inter.
 - **Portada en video**: `public/video/orilla-portada.mp4` (1920 px, 2.6 MB) y `orilla-portada-movil.mp4` (1080 px, 1 MB), 5 s en bucle y sin sonido; la foto `acantilados-playa-atardecer.webp` es su póster y su primer cuadro. Cámbialos en `content/site.config.ts > hero.video`.
 
 Todo lo marcado **[DATO]** es información real del cliente que falta: precios, metros, recámaras, nombre del desarrollo y del asesor, teléfono, correo, dirección, Instagram, distancias y aviso de privacidad. No se inventa.
@@ -50,7 +50,7 @@ Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.c
 
 ## Fuente de la vista
 
-La vista de muestra usa los kits de Adobe Fonts `yxy1zur` y `mwl5cya`. Esos kits están a nombre de la cuenta de Santy y su licencia cubre solo sus dominios autorizados: no vienen con la compra. Antes de publicar, pon tus propios kits en `content/site.config.ts > theme.fonts.adobeKitCss`, o quita el kit y deja que entren los respaldos libres (Inter, con `next/font`).
+La vista de muestra usa el kit de Adobe Fonts `mwl5cya`. Ese kit está a nombre de la cuenta de Santy y su licencia cubre solo sus dominios autorizados: no viene con la compra. Antes de publicar, pon tu propio kit en `content/site.config.ts > theme.fonts.adobeKitCss`, o quita el kit y deja que entren los respaldos libres (Inter, con `next/font`).
 
 ## Vista estática
 

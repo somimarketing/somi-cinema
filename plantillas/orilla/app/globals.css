@@ -45,17 +45,17 @@ body { font-size: 16px; line-height: 1.5; font-feature-settings: "kern", "liga";
 .filter-bar { transition: top 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
 html[data-nav-hidden="1"] .filter-bar { top: 0; }
 
-/* Titulares en Neue Haas Grotesk Display ligera, con las palabras en <em> en Tangier: tracking negativo, leading apretado. */
+/* Titulares en Helvetica Neue ligera, con las palabras en <em> en P22 Cezanne (manuscrita): tracking negativo, leading apretado. */
 .display {
   font-family: var(--font-display);
   font-weight: 300;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   line-height: 0.95;
   font-feature-settings: "kern", "liga";
 }
-/* Tangier no tiene cursiva: las palabras en <em> cambian de familia, no de inclinación. */
-/* Tangier es más chica y delgada que Neue Haas al mismo tamaño: va en su peso 700 y un 25% más grande. */
-.display em, .display i { font-family: var(--font-accent); font-style: normal; font-synthesis: none; font-weight: 700; font-size: 1.25em; line-height: 0.8; letter-spacing: -0.02em; }
+/* Las palabras en <em> cambian de familia, no de inclinación: P22 Cezanne ya es manuscrita (y no tiene cursiva).
+   Es más chica que Helvetica al mismo tamaño, así que va un 15% más grande. */
+.display em, .display i { font-family: var(--font-accent); font-style: normal; font-synthesis: none; font-weight: 400; font-size: 1.15em; line-height: 0.9; letter-spacing: 0; }
 
 /* Etiquetas pequeñas: las únicas en mayúsculas, y solo por CSS. */
 .label {
