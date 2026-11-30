@@ -167,9 +167,15 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   const html = await r.text();
   assert.match(html, /<h1 class="sr">SOMI XL: plantillas web, imágenes y video con IA<\/h1>/);
   assert.doesNotMatch(html, /Continuar con Google/, "not the door");
-  // the showcase: the featured templates in DESTACADAS order (torre before despacho-legal), each name in its own kit face
+  // the showcase: the featured sites in DESTACADAS order (torre before despacho-legal, the made-to-order verda last), each
+  // name in its own kit face
   const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
-  assert.deepEqual(slides, ["1 de 2: Torre", "2 de 2: Despacho"]);
+  assert.deepEqual(slides, ["1 de 3: Torre", "2 de 3: Despacho", "3 de 3: Verda"]);
+  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:5;font-family:'new-kansas'[^"]*;font-weight:400;font-style:italic"/);
+  // a made-to-order site says so on its slide, keeps its tag and is quoted, not bought
+  assert.match(html, /<p class="g-meta"><span>Hecho a la medida<\/span><time class="g-fecha"[^>]*>[^<]+<\/time><span>Farmacia<\/span><span class="g-chip">Ejemplo en inglés<\/span><\/p>/);
+  assert.match(html, /<a class="g-pill dark" href="\/cotizar\?plantilla=verda">Cotizar algo así<span class="sr">, como Verda<\/span><\/a>/);
+  assert.doesNotMatch(html, /href="\/cotizar\?plantilla=verda">Comprar/, "never for sale");
   assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'franklin-gothic-compressed'/);
   assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'helvetica-neue-lt-pro'/);
   assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");

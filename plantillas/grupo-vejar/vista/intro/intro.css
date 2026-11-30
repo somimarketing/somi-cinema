@@ -1,0 +1,116 @@
+/* =====================================================================
+   Grupo Vejar · Intro "Atardecer"
+   Secuencia de video dirigida por el scroll (cuadros en canvas).
+   Va en el lugar de section.sx#inicio. Usa los tokens de site.css.
+   ===================================================================== */
+
+.vi{
+  --pw:min(100vw,211.6svh);               /* ancho del cuadro al inicio */
+  --ph:calc(var(--pw) * .5625);           /* 16:9 */
+  --hz:66svh;                             /* horizonte en pantalla al inicio */
+  --pt:calc(var(--hz) - var(--ph) * .76); /* borde superior del cuadro */
+  position:relative;height:460vh;height:460svh;margin:0;padding:0!important;
+  background:#030100;color:#fff
+}
+.vi-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.vi-scene{position:absolute;inset:0;transform:scale(calc(1 - var(--q,0) * .06));transform-origin:50% 0;will-change:transform}
+
+/* Escenario: póster mientras cargan los cuadros, luego el canvas */
+.vi-settle{position:absolute;inset:0;transform:scale(1.05);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
+.vi.is-in .vi-settle{transform:none}
+.vi-stage{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#90818f 0,#b4a1b3 var(--pt),#b4a1b3 calc(var(--pt) + var(--ph) * .5),#030100 calc(var(--pt) + var(--ph) * .5),#030100 100%)
+}
+.vi-poster{
+  position:absolute;left:50%;top:var(--pt);width:var(--pw);height:var(--ph);max-width:none;
+  transform:translateX(-50%);object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 92%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 92%,transparent 100%)
+}
+.vi-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}
+.vi.cv-on .vi-cv{opacity:1}
+
+/* Sombra inferior para leer el texto sobre la toma aérea */
+.vi-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,1,0,.72) 0,rgba(3,1,0,.35) 26%,rgba(3,1,0,0) 52%);opacity:var(--sh,0);pointer-events:none}
+/* Grano de película */
+.vi-grain{position:absolute;inset:0;background:url(grain.webp) repeat;background-size:112px 112px;opacity:.38;pointer-events:none}
+/* Encendido: de negro a atardecer */
+.vi-night{position:absolute;inset:0;background:#030100;opacity:1;transition:opacity 1.9s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.vi.is-in .vi-night{opacity:0}
+/* Se oscurece cuando la siguiente sección sube encima */
+.vi-dim{position:absolute;inset:0;background:#030100;opacity:calc(var(--q,0) * .62);pointer-events:none;z-index:4}
+
+/* Texto */
+.vi-copy{position:absolute;left:0;right:0;bottom:clamp(76px,10svh,132px);z-index:3}
+.vi-wrap{max-width:var(--wrap,1280px);margin:0 auto;padding-inline:var(--gut,24px);display:grid}
+.vi-wrap>*{grid-area:1/1;align-self:end;margin:0}
+.vi-h,.vi-l2{
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:300;
+  font-size:clamp(2.1rem,4.4vw,4.3rem);line-height:1.04;letter-spacing:-.032em;
+  color:#fff;text-wrap:balance;text-shadow:0 2px 30px rgba(3,1,0,.35)
+}
+.vi-h strong,.vi-l2 strong{font-weight:600}
+.vi-h em,.vi-l2 em{font-style:italic;font-weight:300}
+.vi-h{opacity:var(--h-o,1);transform:translate3d(0,var(--h-y,0px),0);filter:blur(var(--h-b,0px));will-change:transform,opacity,filter}
+.vi-l2{pointer-events:none}
+
+/* Palabra por palabra (mismo efecto BlurText del sitio) */
+.vi .bw{display:inline-block;white-space:pre;will-change:transform,filter,opacity}
+.vi:not(.is-in) [data-bw] .bw{opacity:0}
+.vi.is-in [data-bw] .bw{animation:viWord .95s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--k) * 110ms + 650ms)}
+.vi [data-bw-scroll] .bw{opacity:var(--w,0);filter:blur(calc((1 - var(--w,0)) * 12px));transform:translate3d(0,calc((1 - var(--w,0)) * -30px),0)}
+@keyframes viWord{0%{opacity:0;filter:blur(12px);transform:translate3d(0,-38px,0)}100%{opacity:1;filter:blur(0);transform:none}}
+
+/* Indicador y salto, igual que el héroe actual */
+.vi-ui{position:absolute;inset:auto 0 0 0;height:120px;z-index:3;opacity:0;transition:opacity .9s ease 1.7s;pointer-events:none}
+.vi.is-in .vi-ui{opacity:1}
+.vi-cue{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78);opacity:var(--c-o,1)}
+.vi-cue i{width:1px;height:42px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));transform-origin:top;animation:viCue 1.8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes viCue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.vi-skip{position:absolute;right:var(--gut,24px);bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:.8rem;color:rgba(255,255,255,.72);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:var(--c-o,1);pointer-events:auto}
+.vi-skip:hover{color:#fff}
+.vi-skip:focus-visible{outline:2px solid var(--red,#D63358);outline-offset:4px;border-radius:2px}
+
+/* La sección de bienvenida sube como una hoja sobre la escena */
+.vi + .welcome{
+  margin-top:-100vh;margin-top:-100svh;position:relative;z-index:3;background:var(--bg,#fff);
+  border-radius:var(--r-lg,28px) var(--r-lg,28px) 0 0;box-shadow:0 -28px 70px rgba(0,0,0,.32);
+  min-height:100vh;min-height:100svh
+}
+
+/* Vertical: horizonte más alto, más suelo para el texto */
+@media (max-aspect-ratio:1/1){
+  .vi{--hz:58svh}
+  .vi-copy{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:860px){
+  .vi-h,.vi-l2{font-size:clamp(2rem,9vw,2.6rem)}
+}
+/* Teléfono acostado */
+@media (max-height:520px) and (min-aspect-ratio:3/2){
+  .vi{--hz:62svh}
+  .vi-copy{bottom:18px}
+  .vi-h,.vi-l2{font-size:clamp(1.4rem,4.2vw,1.9rem)}
+  .vi-cue{display:none}
+}
+/* Ultra ancho: los lados del póster se funden */
+@media (min-aspect-ratio:21/10){
+  .vi-poster{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 92%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+    -webkit-mask-composite:source-in;
+            mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 92%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+            mask-composite:intersect
+  }
+}
+
+/* Movimiento reducido: póster fijo, sin secuencia ni hoja superpuesta */
+@media (prefers-reduced-motion:reduce){
+  .vi{height:auto}
+  .vi-pin{position:relative}
+  .vi-settle,.vi-scene{transform:none!important;transition:none}
+  .vi-cv,.vi-night,.vi-dim,.vi-l2,.vi-cue,.vi-shade{display:none}
+  .vi [data-bw] .bw{opacity:1!important;animation:none!important;filter:none;transform:none}
+  .vi-ui{opacity:1;transition:none}
+  .vi + .welcome{margin-top:0;border-radius:0;box-shadow:none;min-height:0}
+}
