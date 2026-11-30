@@ -2,7 +2,8 @@
 // (server/somi-puerta-galeria.ts), and <slug>-video.webp, its first frame at 1600 wide, the poster. Each video is what a
 // visitor sees in the site's first 10 seconds on a desktop: the page loads, its opening animation plays for about 3 s,
 // then it scrolls slowly down about a screen and a half. 1920x1080 (a 1440x810 page at a device scale of 4/3), 30 fps,
-// H.264 High, yuv420p, CRF 20, no audio, faststart, so it starts on a phone before it has all come in.
+// H.264 High at level 4.0 (what every iPhone since the 4S decodes), yuv420p, BT.709, CRF 20, no audio, faststart, so it
+// starts on a phone before it has all come in.
 //
 //   node tools/plantillas_videos.mjs [base] [slug ...]
 //     base   where the previews are served (default http://127.0.0.1:3000): a studio running locally, which answers
@@ -15,6 +16,8 @@
 //            to 23, and the line it prints says which CRF it kept.
 //   CUADROS  a folder: keep every frame there as <slug>/0000.jpg, to check the take by eye (otherwise they go to a
 //            temporary folder and are deleted)
+//   SOLO_CODIFICA=1  with CUADROS: record nothing, only encode the MP4 and the poster again from the frames kept there
+//            (to try another CRF without a new take)
 //
 // The take is deterministic, not a screen recording. Headless Chrome drops frames in real time on a heavy WebGL page,
 // so the page runs on virtual time instead (Emulation.setVirtualTimePolicy): the clock that drives its timers,
@@ -47,6 +50,8 @@ const BAJA = 1.5 * H;      // how far it scrolls, in CSS pixels
 const CRF = Number(process.env.CRF ?? 20), CRF_TOPE = 23, TOPE = 5 * 1048576;
 const FFMPEG = process.env.FFMPEG ?? "ffmpeg";
 const CUADROS = process.env.CUADROS;
+const SOLO_CODIFICA = process.env.SOLO_CODIFICA === "1";
+if (SOLO_CODIFICA && !CUADROS) { console.error("SOLO_CODIFICA needs CUADROS, the folder with the frames."); process.exit(1); }
 
 const chrome = process.env.CHROME ?? [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -95,15 +100,15 @@ function contraste(png) {
 }
 const port = 9500 + Math.floor(Math.random() * 400);
 const perfil = mkdtempSync(join(tmpdir(), "videos-"));
-const proc = spawn(chrome, ["--headless=new", "--hide-scrollbars", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+const proc = SOLO_CODIFICA ? null : spawn(chrome, ["--headless=new", "--hide-scrollbars", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
   "--ignore-gpu-blocklist", "--disable-smooth-scrolling", "--autoplay-policy=no-user-gesture-required", "--mute-audio",
   `--window-size=${W},${H}`, `--remote-debugging-port=${port}`, `--user-data-dir=${perfil}`, "about:blank"], { stdio: "ignore" });
 
-let listo = false;
+let listo = SOLO_CODIFICA;
 for (let i = 0; i < 80 && !listo; i++) {
   try { listo = (await fetch(`http://127.0.0.1:${port}/json/version`)).ok; } catch { await sleep(150); }
 }
-if (!listo) { console.error("Chrome did not start."); proc.kill(); process.exit(1); }
+if (!listo) { console.error("Chrome did not start."); proc?.kill(); process.exit(1); }
 
 /** A fresh tab, so no site inherits another's clock, storage or scroll. */
 async function pestana() {
@@ -179,6 +184,7 @@ const EN_PAGINA = `(() => {
 })();`;
 
 async function graba(slug) {
+  if (SOLO_CODIFICA) return codificaDesde(join(CUADROS, slug), slug, "");
   const url = `${base.replace(/\/$/, "")}/plantillas/${slug}/`;
   const r = await fetch(url).catch(() => null);
   if (!r?.ok) { console.error(`${slug}: ${url} answered ${r?.status ?? "nothing"}, skipped`); return false; }
@@ -240,7 +246,6 @@ async function graba(slug) {
   if (!algo) console.error(`${slug}: the screen still showed one flat colour after 6.4 s of the page's time; the take starts anyway`);
   deuda = 0;
 
-  const salida = join(RAIZ, "portadas", `${slug}-video.mp4`);
   const carpeta = CUADROS ? join(CUADROS, slug) : mkdtempSync(join(tmpdir(), `cuadros-${slug}-`));
   mkdirSync(carpeta, { recursive: true });
 
@@ -250,7 +255,7 @@ async function graba(slug) {
   let suma = 0;
   for (let k = 0; k < total; k++) suma += mueve(k);
   const posiciones = [];
-  let primero = null, videos = 0;
+  let videos = 0;
   for (let k = 0; k < total; k++) {
     if (k > 0) {
       const d = BAJA * mueve(k) / suma;
@@ -266,35 +271,41 @@ async function graba(slug) {
     videos = Math.max(videos, await p.ev(`window.__mueveVideos ? window.__mueveVideos(${k * PASO}) : 0`));
     for (let i = 0; videos && i < 2000 && !(await p.ev("window.__videosListos()")); i++) { await avanza(0.01); deuda += 0.01; }
     const s = await conReloj(p.send("Page.captureScreenshot", { format: "jpeg", quality: 95, captureBeyondViewport: false }));
-    const jpg = Buffer.from(s.data, "base64");
-    if (!primero) primero = s.data;
-    writeFileSync(join(carpeta, `${String(k).padStart(4, "0")}.jpg`), jpg);
+    writeFileSync(join(carpeta, `${String(k).padStart(4, "0")}.jpg`), Buffer.from(s.data, "base64"));
     posiciones.push(Math.round(await p.ev("scrollY")));
   }
   await p.cerrar();
 
-  // H.264 High, yuv420p, faststart, no audio; a step higher on the CRF while it is over 5 MB
+  const pasos = posiciones.slice(1).map((y, i) => y - posiciones[i]);
+  const ok = await codificaDesde(carpeta, slug, `${videos ? `, ${videos} video(s) followed` : ""}${
+    prestado ? `, ${Math.round(prestado)} ms of clock lent to stalled frames` : ""}, scrolled ${posiciones.at(-1)} px, steps ${pasos.slice(inicio - 1).join(" ")}`);
+  if (!CUADROS) rmSync(carpeta, { recursive: true, force: true });
+  return ok;
+}
+
+/** The MP4 and its poster from a folder of frames (0000.jpg on). */
+async function codificaDesde(carpeta, slug, nota) {
+  const salida = join(RAIZ, "portadas", `${slug}-video.mp4`);
+  if (!existsSync(join(carpeta, "0000.jpg"))) { console.error(`${slug}: no frames in ${carpeta}`); return false; }
+  // H.264 High at level 4.0, yuv420p, faststart, no audio; a step higher on the CRF while it is over 5 MB
   const codifica = (crf) => new Promise((r) => spawn(FFMPEG, ["-y", "-loglevel", "error", "-framerate", String(FPS),
     "-i", join(carpeta, "%04d.jpg"),
     // the screenshots are full-range JPEG; the video is TV range BT.709, as every player expects of HD
-    "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
-    "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", String(crf),
+    "-vf", "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,"
+      + "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+    "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.0", "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", String(crf),
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
     "-r", String(FPS), "-movflags", "+faststart", "-an", salida], { stdio: "inherit" }).on("close", r));
   let crf = CRF, codigo = await codifica(crf);
   while (codigo === 0 && statSync(salida).size > TOPE && crf < CRF_TOPE) codigo = await codifica(++crf);
+  if (codigo !== 0) { console.error(`${slug}: ffmpeg failed (${codigo})`); return false; }
 
   // the poster: the first frame at 1600 wide
-  const poster = spawn(FFMPEG, ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-i", "-",
-    "-vf", "scale=1600:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "86", "-frames:v", "1", join(RAIZ, "portadas", `${slug}-video.webp`)],
-    { stdio: ["pipe", "inherit", "inherit"] });
-  poster.stdin.end(Buffer.from(primero, "base64"));
-  await new Promise((r) => poster.on("close", r));
-  if (!CUADROS) rmSync(carpeta, { recursive: true, force: true });
-  if (codigo !== 0) { console.error(`${slug}: ffmpeg failed (${codigo})`); return false; }
-  const pasos = posiciones.slice(1).map((y, i) => y - posiciones[i]);
-  console.log(`${slug}: ${(statSync(salida).size / 1048576).toFixed(2)} MB at CRF ${crf}${videos ? `, ${videos} video(s) followed` : ""}${
-    prestado ? `, ${Math.round(prestado)} ms of clock lent to stalled frames` : ""}, scrolled ${posiciones.at(-1)} px, steps ${pasos.slice(inicio - 1).join(" ")}`);
+  const poster = await new Promise((r) => spawn(FFMPEG, ["-y", "-loglevel", "error", "-i", join(carpeta, "0000.jpg"),
+    "-vf", "scale=1600:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "86", "-frames:v", "1",
+    join(RAIZ, "portadas", `${slug}-video.webp`)], { stdio: "inherit" }).on("close", r));
+  if (poster !== 0) { console.error(`${slug}: the poster failed (${poster})`); return false; }
+  console.log(`${slug}: ${(statSync(salida).size / 1048576).toFixed(2)} MB at CRF ${crf}${nota}`);
   return true;
 }
 
@@ -302,7 +313,7 @@ let fallos = 0;
 for (const slug of slugs) {
   try { if (!(await graba(slug))) fallos++; } catch (e) { console.error(`${slug}: ${e.message}`); fallos++; }
 }
-proc.kill();
+proc?.kill();
 await sleep(300);
 try { rmSync(perfil, { recursive: true, force: true }); } catch { /* Chrome may still hold it */ }
 process.exit(fallos ? 1 : 0);
