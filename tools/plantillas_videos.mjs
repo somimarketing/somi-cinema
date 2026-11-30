@@ -35,6 +35,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, wri
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { inflateSync } from "node:zlib";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RAIZ = join(REPO, "plantillas");
@@ -62,6 +63,36 @@ const slugs = pedidos.length ? pedidos : destacadas.filter((s) => existsSync(joi
 if (!slugs.length) { console.error("No templates to record."); process.exit(1); }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** How far apart the darkest and the lightest pixel of a PNG are (0 to 255, on luma): 0 is a flat screen. Only what
+ *  Chrome's screenshots use: 8 bits a channel, RGB or RGBA, not interlaced. */
+function contraste(png) {
+  let p = 8, w = 0, h = 0, tipo = 6;
+  const datos = [];
+  while (p < png.length) {
+    const largo = png.readUInt32BE(p), nombre = png.toString("latin1", p + 4, p + 8), d = png.subarray(p + 8, p + 8 + largo);
+    if (nombre === "IHDR") { w = d.readUInt32BE(0); h = d.readUInt32BE(4); tipo = d[9]; }
+    else if (nombre === "IDAT") datos.push(d);
+    p += 12 + largo;
+  }
+  const bpp = tipo === 2 ? 3 : 4, fila = w * bpp, crudo = inflateSync(Buffer.concat(datos)), px = Buffer.alloc(fila * h);
+  for (let y = 0; y < h; y++) {
+    const f = crudo[y * (fila + 1)], de = y * (fila + 1) + 1;
+    for (let x = 0; x < fila; x++) {
+      const a = x >= bpp ? px[y * fila + x - bpp] : 0, b = y ? px[(y - 1) * fila + x] : 0, c = x >= bpp && y ? px[(y - 1) * fila + x - bpp] : 0;
+      const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+      const pred = [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f];
+      px[y * fila + x] = (crudo[de + x] + pred) & 255;
+    }
+  }
+  let min = 255, max = 0;
+  for (let i = 0; i < px.length; i += bpp) {
+    const l = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000;
+    if (l < min) min = l;
+    if (l > max) max = l;
+  }
+  return max - min;
+}
 const port = 9500 + Math.floor(Math.random() * 400);
 const perfil = mkdtempSync(join(tmpdir(), "videos-"));
 const proc = spawn(chrome, ["--headless=new", "--hide-scrollbars", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
@@ -196,8 +227,18 @@ async function graba(slug) {
   // the document and what it asks for first come in before the first frame (a visitor's blank tab is not the site)
   for (let i = 0; i < 200 && (await p.ev("document.readyState")) !== "complete"; i++) await avanza(1);
   await Promise.race([p.ev("document.fonts ? document.fonts.ready.then(() => 1) : 1"), sleep(10000)]);
-  // the take starts at the page's first contentful paint: before it a visitor sees an empty tab, not the site
-  for (let i = 0; i < 400 && !(await p.ev("performance.getEntriesByName('first-contentful-paint').length")); i++) await avanza(16);
+  // The take starts once the screen shows something, so it never opens on an empty tab. Not on the page's paint
+  // timing: on virtual time Chrome reports first paint seconds after the page is on screen (Orilla's curtain, Grupo
+  // Vejar's intro and Ruta Sonora's loader would be half over), so a tiny screenshot is looked at instead, every
+  // 16 ms of the page's time, until it is not one flat colour.
+  let algo = false;
+  for (let i = 0; i < 400; i++) {
+    const mini = await conReloj(p.send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: W, height: H, scale: 0.1 } }));
+    if ((algo = contraste(Buffer.from(mini.data, "base64")) > 8)) break;
+    await avanza(16);
+  }
+  if (!algo) console.error(`${slug}: the screen still showed one flat colour after 6.4 s of the page's time; the take starts anyway`);
+  deuda = 0;
 
   const salida = join(RAIZ, "portadas", `${slug}-video.mp4`);
   const carpeta = CUADROS ? join(CUADROS, slug) : mkdtempSync(join(tmpdir(), `cuadros-${slug}-`));
