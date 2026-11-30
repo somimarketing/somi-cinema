@@ -79,8 +79,9 @@ image = (
 if (ROOT / "lab" / "flags.json").exists():   # the lab's "mediocre" marks, shown read-only
     image = image.add_local_file(ROOT / "lab" / "flags.json", "/freefield/lab/flags.json")
 # SOMI XL: the site templates' showcase (server/somi-plantillas.ts). Only what is served goes in, in the repo's
-# layout: the catalogue, the covers and each template's static preview. The sources stay out of the image. A
-# preview that is not built yet is skipped rather than failing the deploy.
+# layout: the catalogue, the covers (the home's showcase videos, portadas/*-video.mp4, with them) and each template's
+# static preview. The sources stay out of the image. A preview that is not built yet is skipped rather than failing
+# the deploy.
 PLANTILLAS = ROOT / "plantillas"
 if (PLANTILLAS / "catalogo.json").exists():
     image = image.add_local_file(PLANTILLAS / "catalogo.json", "/freefield/plantillas/catalogo.json")

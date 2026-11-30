@@ -6,13 +6,16 @@
 //   hero        a showcase where the templates take turns (DESTACADAS below), in the proportions of an awards page's
 //               site of the day: a centred meta row with only the date boxed, the name in its own display face from
 //               the XL kit, "por somi", its site in a browser frame most of the page wide, "Ver en vivo" and "Comprar";
-//               dots and a counter to jump, a pause button. A phone keeps every piece, closer.
+//               dots and a counter to jump, a next arrow. A phone keeps every piece, closer. In the frame plays the
+//               site's first 10 seconds (plantillas/portadas/<slug>-video.mp4, tools/plantillas_videos.mjs), and its
+//               turn lasts as long; only the slide on show loads and plays, the next one loads a little ahead.
 //   Plantillas  the templates with a cover each; hovering a cover plays a short scroll of the site
 //   Hecho a la medida, Crea con IA, ¿Tienes un proyecto?
 // Every template comes from plantillas/catalogo.json and shows only once its desktop cover exists. The scroll strips
-// are plantillas/portadas/<slug>-recorrido.webp (six screens, stitched); without one a card keeps its still cover.
-// Light only, by the owner's brief. Reduced motion: nothing scrolls or turns by itself, covers stay still; the dots still
-// switch the showcase by hand.
+// are plantillas/portadas/<slug>-recorrido.webp (six screens, stitched); without one a card keeps its still cover, and
+// a hero slide without its video plays the strip instead.
+// Light only, by the owner's brief. Reduced motion: nothing scrolls, plays or turns by itself, covers stay still and the
+// hero shows each video's first frame; the dots still switch the showcase by hand.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -59,10 +62,13 @@ const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; 
   { slug: "despacho-legal", titulo: "Despacho", fuente: "helvetica-neue-lt-pro", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
 ];
-// How long each one stays, in seconds.
+// How long each one stays, in seconds: a slide with its video as long as the video (VIDEO), one without it plays its
+// scroll strip for TURNO.
 const TURNO = 5.5;
+const VIDEO = 10;
 
-type Sitio = { slug: string; nombre: string; linea: string; medida: boolean; exclusivo?: true; etiqueta?: string; portada: string; recorrido?: string };
+type Sitio = { slug: string; nombre: string; linea: string; medida: boolean; exclusivo?: true; etiqueta?: string; portada: string; recorrido?: string;
+  video?: { mp4: string; poster: string } };
 
 function sitios(): Sitio[] {
   let raw: unknown;
@@ -80,6 +86,9 @@ function sitios(): Sitio[] {
       ...(typeof e.etiqueta === "string" && e.etiqueta.trim() ? { etiqueta: e.etiqueta.trim() } : {}),
       portada: `/plantillas/portadas/${slug}-escritorio.webp`,
       ...(existsSync(join(RAIZ, "portadas", `${slug}-recorrido.webp`)) ? { recorrido: `/plantillas/portadas/${slug}-recorrido.webp` } : {}),
+      // the hero's video and its first frame, which only count together
+      ...(existsSync(join(RAIZ, "portadas", `${slug}-video.mp4`)) && existsSync(join(RAIZ, "portadas", `${slug}-video.webp`))
+        ? { video: { mp4: `/plantillas/portadas/${slug}-video.mp4`, poster: `/plantillas/portadas/${slug}-video.webp` } } : {}),
     });
   }
   return out;
@@ -207,7 +216,7 @@ const CSS = `
 .g-dot:hover i{background:#bdb9b0}
 .g-dot[aria-current] i{width:34px}
 .g-dot i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fg);transform:scaleX(0);transform-origin:left}
-.g-dot[aria-current] i::after{animation:g-llena ${TURNO}s linear forwards}
+.g-dot[aria-current] i::after{animation:g-llena var(--turno,${TURNO}s) linear forwards}
 @keyframes g-llena{to{transform:scaleX(1)}}
 .g-cuenta{min-width:5.2em;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
 .g-cuenta b{font-weight:600;color:var(--fg)}
@@ -221,6 +230,9 @@ const CSS = `
 /* the turn waits while the pointer is on the showcase, while keyboard focus is in it, and under the intro */
 .g-carr:hover .g-dot i::after,.g-carr:has(:focus-visible) .g-dot i::after,
 .intro:not(.out) ~ main .g-dot i::after{animation-play-state:paused}
+/* and while its video is still coming in, in a hidden tab and with the showcase scrolled out of view, so the bar and
+   the video keep together */
+.g-carr.g-espera .g-dot i::after,.g-carr.g-quieto .g-dot i::after{animation-play-state:paused}
 .g-by{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--dim)}
 .g-av{display:grid;place-items:center;width:30px;height:30px;border-radius:9999px;background:var(--fg);color:#ffffff;flex:none}
 .g-av-mark{height:9px!important;width:auto;flex:none}
@@ -233,6 +245,9 @@ const CSS = `
 .g-bar i{width:9px;height:9px;border-radius:9999px;background:#dcd9d1}
 .g-url{margin:0 auto;padding:3px 14px;border-radius:9999px;background:var(--quiet);font-size:11.5px;color:var(--dim)}
 .g-screen{display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--quiet) 0 0/100% auto no-repeat}
+/* the site's first 10 seconds, filling the frame; the phone's 4:3 frame crops the sides of the 16:9 video */
+.g-screen video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.g-screen video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .g-screen.run{animation:g-hero 32s cubic-bezier(.45,0,.55,1) infinite alternate}
 /* the hero's site waits under the XL intro and starts once it has gone */
 .intro:not(.out) ~ main .g-screen.run{animation-play-state:paused}
@@ -377,6 +392,28 @@ if(carr){
     vivo=carr.querySelector(".g-slides"),sig=carr.querySelector(".g-sig"),cuenta=carr.querySelector(".g-cuenta b"),actual=0,salida;
   var dos=function(n){return(n<10?"0":"")+n};
   carr.querySelector(".g-ctl").hidden=false;
+  // the videos: only the slide on show has its file and plays, from the start each time it comes on; the next one
+  // loads once this one is playing. Nothing plays under the intro, in a hidden tab, with the showcase out of view, under
+  // reduced motion or with the browser saving data (there each slide shows its first frame only).
+  var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches||!!(navigator.connection&&navigator.connection.saveData),
+    vids=slides.map(function(s){return s.querySelector(".g-vid video")}),oculto=document.hidden,fuera=false,espera=0;
+  var intro=function(){return !!document.querySelector(".intro:not(.out)")&&!document.documentElement.classList.contains("no-intro")};
+  var carga=function(i){var v=vids[i];if(!v)return;if(!v.getAttribute("poster")&&v.dataset.poster)v.setAttribute("poster",v.dataset.poster);
+    if(!quieto&&!v.getAttribute("src")){v.preload="auto";v.src=v.dataset.src}};
+  var esperando=function(si){clearTimeout(espera);carr.classList.toggle("g-espera",si);
+    if(si)espera=setTimeout(function(){carr.classList.remove("g-espera")},8000)};
+  var toca=function(){
+    var para=oculto||fuera;carr.classList.toggle("g-quieto",para);
+    vids.forEach(function(v,i){if(v&&i!==actual&&!v.paused)v.pause()});
+    var v=vids[actual];if(!v){esperando(false);return}
+    carga(actual);if(quieto){carga((actual+1)%slides.length);return}
+    if(para||intro()){v.pause();return}
+    var p=v.play();if(p&&p.catch)p.catch(function(){esperando(false)});
+  };
+  vids.forEach(function(v,i){if(!v)return;
+    v.addEventListener("waiting",function(){if(i===actual&&!v.paused)esperando(true)});
+    v.addEventListener("playing",function(){if(i!==actual)return;esperando(false);carga((actual+1)%slides.length)});
+    v.addEventListener("error",function(){if(i===actual)esperando(false)})});
   var ir=function(n,aMano){
     if(n===actual)return;
     var antes=slides[actual];antes.classList.remove("is-on");antes.classList.add("is-leaving");antes.inert=true;
@@ -385,7 +422,14 @@ if(carr){
     actual=n;slides[n].classList.remove("is-leaving");slides[n].classList.add("is-on");slides[n].inert=false;
     dots[n].setAttribute("aria-current","true");cuenta.textContent=dos(n+1);
     vivo.setAttribute("aria-live",aMano?"polite":"off");
+    esperando(false);if(vids[n]&&vids[n].readyState)vids[n].currentTime=0;toca();
   };
+  document.addEventListener("visibilitychange",function(){oculto=document.hidden;toca()});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){fuera=!e[0].isIntersecting;toca()}).observe(carr.querySelector(".g-slides"));
+  var o=document.querySelector(".intro");
+  if(o&&intro()){var mira=new MutationObserver(function(){if(!intro()){mira.disconnect();toca()}});
+    mira.observe(o,{attributes:true});mira.observe(o.parentNode,{childList:true})}
+  toca();
   dots.forEach(function(d,i){d.addEventListener("click",function(){ir(i,true)})});
   carr.addEventListener("animationend",function(e){if(e.animationName==="g-llena"&&e.target===dots[actual].firstElementChild)ir((actual+1)%slides.length,false)});
   sig.addEventListener("click",function(){ir((actual+1)%slides.length,true)});
@@ -408,7 +452,9 @@ export function galeriaPage(hoy = new Date()): string {
 <p class="g-by">${avatar()}<span>por</span>${somi()}</p>
 <div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
 <span class="g-bar" aria-hidden="true"><i></i><i></i><i></i><span class="g-url">xl.somi.city/plantillas/${esc(t.slug)}</span></span>
-<span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>
+${t.video ? `<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback ${
+  i === 0 ? "poster" : "data-poster"}="${t.video.poster}" data-src="${t.video.mp4}"></video></span>`
+  : `<span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>`}
 <span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a></div>
 <div class="g-actions"><a class="g-pill" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">Ver en vivo${IC.ir}<span class="sr"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a>
 ${t.exclusivo ? `<span class="g-pill g-nope" aria-disabled="true">No está a la venta</span>`
@@ -419,7 +465,8 @@ ${t.exclusivo ? `<span class="g-pill g-nope" aria-disabled="true">No está a la 
 <div class="g-slides" aria-live="off">${lista2.map(diapo).join("")}</div>
 ${varias ? `<div class="g-ctl" hidden><p class="g-cuenta" aria-hidden="true"><b>01</b> / ${String(lista2.length).padStart(2, "0")}</p>`
       + `<div class="g-dots">${lista2.map((d, i) =>
-        `<button type="button" class="g-dot" aria-controls="g-d${i}" aria-label="${esc(d.titulo)}"${i === 0 ? ' aria-current="true"' : ""}><i></i></button>`).join("")}</div>`
+        `<button type="button" class="g-dot" aria-controls="g-d${i}" aria-label="${esc(d.titulo)}"${i === 0 ? ' aria-current="true"' : ""}${
+          d.s.video ? ` style="--turno:${VIDEO}s"` : ""}><i></i></button>`).join("")}</div>`
       + `<button type="button" class="g-sig" aria-label="Siguiente plantilla">${FLECHA}</button></div>` : ""}
 </section>` : "";
   const body = `<script>document.documentElement.removeAttribute("data-theme")</script>

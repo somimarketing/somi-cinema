@@ -2,7 +2,7 @@
 //
 //   GET /plantillas                    the showcase page, built here from plantillas/catalogo.json
 //   GET /plantillas/<slug>/...         the template's static preview, from plantillas/<slug>/vista/ and nowhere else
-//   GET /plantillas/portadas/<f>.webp  the covers
+//   GET /plantillas/portadas/<f>.webp  the covers, and the home's showcase videos (<f>.mp4, in byte ranges for Safari)
 //
 // server.ts asks this module first, right after the foreign() check and before accounts and the passcode, the same
 // way PR #4 hooks /herramientas: `if (await plantillas(req, res, parts, url)) return;`. Anything that is not under
@@ -55,7 +55,7 @@ export type Plantilla = { slug: string; nombre: string; linea: string; tipo?: st
 const ETIQUETA_MAX = 40;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const COVER = /^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+const COVER = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|mp4)$/;
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",

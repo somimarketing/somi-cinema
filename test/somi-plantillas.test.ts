@@ -25,10 +25,10 @@ async function freePort(): Promise<number> {
 }
 
 /** One request with the path exactly as written: nothing resolves its dot segments on the way. */
-function raw(base: string, path: string, method = "GET"): Promise<{ status: number; headers: Record<string, unknown>; body: string }> {
+function raw(base: string, path: string, method = "GET", headers: Record<string, string> = {}): Promise<{ status: number; headers: Record<string, unknown>; body: string }> {
   const { hostname, port } = new URL(base);
   return new Promise((ok, fail) => {
-    const req = request({ hostname, port, path, method }, (res) => {
+    const req = request({ hostname, port, path, method, headers }, (res) => {
       let body = "";
       res.setEncoding("utf8");
       res.on("data", (c) => { body += c; });
@@ -202,6 +202,16 @@ test("a template's preview is served from its vista/ folder, with the right type
   assert.equal(cover.status, 200);
   assert.equal(cover.headers["content-type"], "image/webp");
   assert.equal((await raw(base, "/plantillas/portadas/demo-estudio-escritorio.webp", "HEAD")).body, "");
+  // the home's showcase video: video/mp4, and in byte ranges, which Safari on an iPhone asks for before it plays
+  const video = await raw(base, "/plantillas/portadas/demo-estudio-video.mp4");
+  assert.equal(video.status, 200);
+  assert.equal(video.headers["content-type"], "video/mp4");
+  assert.equal(video.headers["accept-ranges"], "bytes");
+  const trozo = await raw(base, "/plantillas/portadas/demo-estudio-video.mp4", "GET", { range: "bytes=0-1" });
+  assert.equal(trozo.status, 206);
+  assert.equal(trozo.headers["content-type"], "video/mp4");
+  assert.equal(trozo.headers["content-range"], `bytes 0-1/${video.body.length}`);
+  assert.equal(trozo.body, video.body.slice(0, 2));
   const medida = await raw(base, "/plantillas/demo-medida/");
   assert.equal(medida.status, 200, "a medida slug's preview is served like a template's");
   assert.match(medida.body, /<h1>Medida de prueba<\/h1>/);
@@ -234,6 +244,8 @@ test("nothing outside vista/ is ever served: traversal, sources, unlisted slugs"
     "/plantillas/portadas/../catalogo.json",
     "/plantillas/portadas/%2e%2e%2fcatalogo.json",
     "/plantillas/portadas/no-existe.webp",
+    "/plantillas/portadas/no-existe.mp4",
+    "/plantillas/portadas/demo-estudio-video.mov",
     "/plantillas/portadas/",
     "/plantillas/%2e%2e/package.json",
     "//plantillas/demo-estudio/",
