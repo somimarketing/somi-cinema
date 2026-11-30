@@ -171,7 +171,7 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   // name in its own kit face
   const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
   assert.deepEqual(slides, ["1 de 3: Torre", "2 de 3: Despacho", "3 de 3: Verda"]);
-  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:5;font-family:'new-kansas'[^"]*;font-weight:400;font-style:italic"/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:5;font-family:'nimbus-sans-extended'[^"]*;font-weight:700"/);
   // a made-to-order site says so on its slide, keeps its tag and is quoted, not bought
   assert.match(html, /<p class="g-meta"><span>Hecho a la medida<\/span><time class="g-fecha"[^>]*>[^<]+<\/time><span>Farmacia<\/span><span class="g-chip">Ejemplo en inglés<\/span><\/p>/);
   assert.match(html, /<a class="g-pill dark" href="\/cotizar\?plantilla=verda">Cotizar algo así<span class="sr">, como Verda<\/span><\/a>/);

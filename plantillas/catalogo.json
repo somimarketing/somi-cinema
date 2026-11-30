@@ -85,6 +85,7 @@
     "linea": "Sitio de un grupo de logística del Puerto de Guaymas, con un tractocamión al atardecer que avanza con el scroll, sus siete empresas, cobertura en el noroeste y cotización por WhatsApp.",
     "tipo": "HTML",
     "grupo": "medida",
-    "etiqueta": "Proyecto de cliente"
+    "exclusivo": true,
+    "etiqueta": "Proyecto exclusivo"
   }
 ]

@@ -32,14 +32,15 @@ const CATEGORIA: Record<string, string> = {
 
 // The hero showcase, in order: the one place to change it. It always opens on Torre, then Paleta. Each site's name is set
 // in a display face from the XL kit (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's
-// picks are Tangier, Nimbus Sans Extended and Franklin Gothic Compressed, and P22 Cezanne for Bienes raíces (orilla),
-// the handwritten face of that site. The rest echo their site or its trade: Neue Haas Grotesk Display (Altiva; Ladera at
-// 500, the face Ladera's own headings use), Helvetica Neue, Franklin Gothic (Grupo Vejar, a trucking and port group) and
-// New Kansas italic (Verda, whose page sets its accents in a serif italic). Never the same face twice in a row, the
+// picks are Tangier, Nimbus Sans Extended and Franklin Gothic Compressed; the rest are Neue Haas Grotesk Display 700
+// (Altiva), Helvetica Neue and Franklin Gothic (Grupo Vejar and Ladera). No handwriting, light grotesk or serif italic
+// here (the owner, 29 Nov 2026). Never the same face twice in a row, the
 // wrap from the last back to Torre included. `peso` and `cursiva` must be a style the kit serves (fonts.adobe.com, web
 // project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or swash face in its own case. Made-to-order sites
 // ("Hecho a la medida") may take a turn too: their slide says so, keeps its tag (Verda's "Ejemplo en inglés") and offers
-// "Cotizar algo así" instead of "Comprar". A site missing from the catalogue (or without a cover yet) is skipped.
+// "Cotizar algo así" instead of "Comprar". A client's own site (`"exclusivo": true` in the catalogue, Grupo Vejar) says
+// "Proyecto exclusivo" and shows a greyed "No está a la venta" in place of the button. A site missing from the
+// catalogue (or without a cover yet) is skipped.
 const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; cursiva?: true; mayusculas?: false }[] = [
   { slug: "torre", titulo: "Torre", fuente: "franklin-gothic-compressed", peso: 600 },
   { slug: "paleta-mercado-arte", titulo: "Paleta", fuente: "tangier", peso: 700, mayusculas: false },
@@ -48,15 +49,17 @@ const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; 
   { slug: "altiva-corporativa", titulo: "Altiva", fuente: "neue-haas-grotesk-display", peso: 700 },
   { slug: "despacho-legal", titulo: "Despacho", fuente: "helvetica-neue-lt-pro", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
-  { slug: "orilla", titulo: "Bienes raíces", fuente: "p22-cezanne-pro", peso: 400, mayusculas: false },
-  { slug: "ladera", titulo: "Ladera", fuente: "neue-haas-grotesk-display", peso: 500 },
+  // 29 Nov 2026, the owner: no handwriting, light grotesk or serif italic in these titles, only the faces above;
+  // Ladera in Grupo Vejar's face, so Bienes raíces sits between them.
+  { slug: "ladera", titulo: "Ladera", fuente: "franklin-gothic", peso: 700 },
+  { slug: "orilla", titulo: "Bienes raíces", fuente: "tangier", peso: 700, mayusculas: false },
   { slug: "grupo-vejar", titulo: "Grupo Vejar", fuente: "franklin-gothic", peso: 700 },
-  { slug: "verda", titulo: "Verda", fuente: "new-kansas", peso: 400, cursiva: true },
+  { slug: "verda", titulo: "Verda", fuente: "nimbus-sans-extended", peso: 700 },
 ];
 // How long each one stays, in seconds.
 const TURNO = 5.5;
 
-type Sitio = { slug: string; nombre: string; linea: string; medida: boolean; etiqueta?: string; portada: string; recorrido?: string };
+type Sitio = { slug: string; nombre: string; linea: string; medida: boolean; exclusivo?: true; etiqueta?: string; portada: string; recorrido?: string };
 
 function sitios(): Sitio[] {
   let raw: unknown;
@@ -69,6 +72,8 @@ function sitios(): Sitio[] {
     if (!existsSync(join(RAIZ, "portadas", `${slug}-escritorio.webp`))) continue;
     out.push({
       slug, nombre, linea, medida: e.grupo === "medida",
+      // `exclusivo`: a client's own site, shown but not for sale (Grupo Vejar)
+      ...(e.exclusivo === true ? { exclusivo: true as const } : {}),
       ...(typeof e.etiqueta === "string" && e.etiqueta.trim() ? { etiqueta: e.etiqueta.trim() } : {}),
       portada: `/plantillas/portadas/${slug}-escritorio.webp`,
       ...(existsSync(join(RAIZ, "portadas", `${slug}-recorrido.webp`)) ? { recorrido: `/plantillas/portadas/${slug}-recorrido.webp` } : {}),
@@ -243,6 +248,9 @@ const CSS = `
 .g-pill.dark{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .g-pill.dark:hover{background:#333333}
 .g-pill .ic{width:16px;height:16px}
+/* a client's exclusive project: the buy button greyed out and saying so */
+.g-pill.g-nope{background:#e2e0da;border-color:#e2e0da;color:#8a877f;cursor:not-allowed}
+.g-pill.g-nope:hover{background:#e2e0da}.g-pill.g-nope:active{transform:none}
 /* sections */
 .g-sec{width:min(1280px,100% - 48px);margin:140px auto 0}
 .g-label{margin:0;font-size:13px;color:var(--dim)}
@@ -391,8 +399,8 @@ export function galeriaPage(hoy = new Date()): string {
   const lista2 = destacadas(lista), varias = lista2.length > 1;
   const diapo = ({ s: t, titulo, estilo }: Destacada, i: number) => `<div class="g-slide${i === 0 ? " is-on" : ""}" id="g-d${i}"${
     varias ? ` role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${lista2.length}: ${esc(titulo)}"` : ""}${i ? " inert" : ""}>
-<p class="g-meta"><span>${t.medida ? "Hecho a la medida" : "Plantilla destacada"}</span><time class="g-fecha" datetime="${dia(hoy)}">${fecha(hoy)}</time><span>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span>${
-  t.etiqueta ? `<span class="g-chip">${esc(t.etiqueta)}</span>` : ""}</p>
+<p class="g-meta"><span>${t.exclusivo ? "Proyecto exclusivo" : t.medida ? "Hecho a la medida" : "Plantilla destacada"}</span><time class="g-fecha" datetime="${dia(hoy)}">${fecha(hoy)}</time><span>${esc(CATEGORIA[t.slug] ?? "Sitio web")}</span>${
+  t.etiqueta && !t.exclusivo ? `<span class="g-chip">${esc(t.etiqueta)}</span>` : ""}</p>
 <h2 class="g-titulo" id="g-t${i}" style="--n:${[...titulo].length}${estilo ? `;${estilo}` : ""}"><span>${esc(titulo)}</span></h2>
 <p class="g-by">${avatar()}<span>por</span>${somi()}</p>
 <div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
@@ -400,7 +408,8 @@ export function galeriaPage(hoy = new Date()): string {
 <span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>
 <span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a></div>
 <div class="g-actions"><a class="g-pill" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">Ver en vivo${IC.ir}<span class="sr"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a>
-<a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">${t.medida ? "Cotizar algo así" : "Comprar"}<span class="sr">${t.medida ? ", como" : ""} ${esc(t.nombre)}</span></a></div>
+${t.exclusivo ? `<span class="g-pill g-nope" aria-disabled="true">No está a la venta</span>`
+  : `<a class="g-pill dark" href="/cotizar?plantilla=${encodeURIComponent(t.slug)}">${t.medida ? "Cotizar algo así" : "Comprar"}<span class="sr">${t.medida ? ", como" : ""} ${esc(t.nombre)}</span></a>`}</div>
 </div>`;
   const hero = lista2.length ? `<section class="g-hero${varias ? " g-carr" : ""}" ${
     varias ? 'aria-roledescription="carrusel" aria-label="Plantillas destacadas"' : 'aria-labelledby="g-t0"'}>
