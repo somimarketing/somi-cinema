@@ -85,7 +85,7 @@ export default function PropertyDrawer({ property, onClose }: { property: Proper
               <button ref={closeBtn} type="button" onClick={onClose} className="label u-link py-2">{L.close}</button>
             </div>
 
-            <div className="relative aspect-[4/3] shrink-0 overflow-hidden bg-dune md:aspect-[16/10]">
+            <div className="grade relative aspect-[4/3] shrink-0 overflow-hidden bg-dune md:aspect-[16/10]">
               {p.gallery.map((g, i) => (
                 <Image
                   key={g.src + i}
@@ -96,11 +96,11 @@ export default function PropertyDrawer({ property, onClose }: { property: Proper
                   className={`object-cover transition-[opacity,transform] duration-[1.1s] ease-[cubic-bezier(0.16,1,0.3,1)] ${i === idx ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
                 />
               ))}
-              <div className="absolute bottom-3 right-3 flex gap-1.5">
+              <div className="absolute bottom-3 right-3 z-[2] flex gap-1.5">
                 <button type="button" aria-label="Foto anterior" onClick={() => setIdx((idx - 1 + p.gallery.length) % p.gallery.length)} className="grid h-10 w-10 place-items-center rounded-[2px] bg-salt/90 text-ink backdrop-blur hover:bg-salt">←</button>
                 <button type="button" aria-label="Foto siguiente" onClick={() => setIdx((idx + 1) % p.gallery.length)} className="grid h-10 w-10 place-items-center rounded-[2px] bg-salt/90 text-ink backdrop-blur hover:bg-salt">→</button>
               </div>
-              <p className="label tabular absolute bottom-4 left-4 text-foam mix-blend-difference">{idx + 1} / {p.gallery.length}</p>
+              <p className="label tabular absolute bottom-4 left-4 z-[2] text-foam mix-blend-difference">{idx + 1} / {p.gallery.length}</p>
             </div>
             <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto px-6 pt-3 md:px-10">
               {p.gallery.map((g, i) => (

@@ -1,5 +1,5 @@
 /**
- * Orilla · plantilla de bienes raíces frente al mar (Somi XL · Sitios)
+ * Somi Extended Library · plantilla de bienes raíces frente al mar (Somi XL · Sitios)
  * ---------------------------------------------------------------
  * TODO el contenido del sitio vive en este archivo: textos, imágenes, colores,
  * tipografías, enlaces y propiedades. Edita aquí y el sitio se actualiza.
@@ -7,7 +7,8 @@
  * Reglas de copy: es-MX, sin guiones largos, mayúsculas solo en etiquetas pequeñas (por CSS).
  * Todo lo marcado [DATO] es información real del cliente que falta confirmar:
  * precios, metros, recámaras, nombres, teléfonos, direcciones. Nunca lo inventes.
- * "Orilla" es un nombre de ejemplo para la plantilla.
+ * La vista de muestra va con la marca Somi Extended Library (el ícono XL de Somi): cámbiala por la del cliente
+ * en brand y en public/brand/.
  *
  * En la vista de muestra cada [DATO] lleva un valor de ejemplo, marcado con el
  * comentario "// [DATO] ejemplo". Todo es ficticio: cámbialo por los datos del cliente.
@@ -35,7 +36,6 @@ export const img = {
   casaArenisca: photo("casa-arenisca.webp", "Construcción de muros curvos color arenisca entre plantas silvestres", 1200, 1600, "Pexels · pexels.com/photo/13652487"),
   villaMarMontana: photo("villa-mar-montana.webp", "Casa moderna junto al mar con un cerro al fondo", 1066, 1600, "Ira en Pexels · pexels.com/photo/38574067"),
   casaBlancaDesierto: photo("casa-blanca-desierto.webp", "Casa blanca de muros bajos en un paisaje árido", 1600, 1072, "Cátia Matos en Pexels · pexels.com/photo/980755"),
-  casaCactus: photo("casa-cactus-muro-azul.webp", "Edificio de muros lisos con cactus altos bajo un cielo azul", 1066, 1600, "Pexels · pexels.com/photo/13278598"),
   casaAdobe: photo("casa-adobe-puerta.webp", "Casa de adobe blanca con puerta verde y plantas del desierto", 1066, 1600, "Pexels · pexels.com/photo/31748148"),
   casaAcantilado: photo("casa-acantilado.webp", "Pequeña casa blanca sobre un acantilado frente al mar", 1142, 1600, "Pexels · pexels.com/photo/14452725"),
   interiorArcos: photo("interior-arcos-mar.webp", "Sala con arcos abiertos que miran a un mar en calma", 1066, 1600, "Benni Fish en Pexels · pexels.com/photo/40192986"),
@@ -46,12 +46,11 @@ export const img = {
   cocinaMarmol: photo("cocina-marmol.webp", "Cocina minimalista con isla de mármol", 1600, 898, "Pexels · pexels.com/photo/15220867"),
   camaLino: photo("cama-lino.webp", "Cama tendida con sábanas de lino en tonos crudos", 1132, 1600, "Pexels · pexels.com/photo/8325261"),
   playaCardon: photo("playa-cardon.webp", "Playa de arena clara con cactus y agua color turquesa", 1600, 900, "Pexels · pexels.com/photo/30296740"),
-  vestidoOrilla: photo("vestido-orilla.webp", "Pies descalzos y un vestido claro caminando en la orilla", 1066, 1600, "Pexels · pexels.com/photo/26903022"),
+  vestidoPlaya: photo("vestido-orilla.webp", "Pies descalzos y un vestido claro caminando junto al agua", 1066, 1600, "Pexels · pexels.com/photo/26903022"),
   caminataLino: photo("caminata-lino.webp", "Persona con pantalón de lino caminando por la playa con un sombrero en la mano", 1600, 1066, "Pexels · pexels.com/photo/8759815"),
   costaAerea: photo("costa-baja-aerea.webp", "Vista aérea de una costa desértica con agua turquesa", 1600, 1200, "Liliana Dawson en Pexels · pexels.com/photo/12334210"),
   marina: photo("marina-san-carlos.webp", "Marina con yates y palmeras al atardecer", 1600, 1066, "Jules Clark en Pexels · pexels.com/photo/32085834"),
   acantilados: photo("acantilados-costa.webp", "Acantilados de roca que caen al mar visto desde el aire", 1600, 1198, "Josh Withers en Pexels · pexels.com/photo/15975075"),
-  islasAtardecer: photo("islas-atardecer.webp", "Siluetas de islas sobre el mar en un atardecer naranja", 1318, 1600, "Pexels · pexels.com/photo/12319812"),
   costaRocosa: photo("costa-rocosa-san-carlos.webp", "Vista aérea de una costa rocosa con agua transparente", 1200, 1600, "Lu Pareyón en Pexels · pexels.com/photo/12136952"),
   bahiaAtardecer: photo("bahia-atardecer.webp", "Bahía en calma al atardecer con montañas al fondo", 1600, 1066, "Pexels · pexels.com/photo/22643843"),
   asesor: photo("asesor-retrato.webp", "Retrato del asesor inmobiliario", 1066, 1600, "Pexels · pexels.com/photo/30004313"),
@@ -117,7 +116,7 @@ const properties: Property[] = [
     title: "Departamento con arcos al mar",
     type: "departamento",
     operation: "renta",
-    zone: "Zona de la marina", // [DATO] ejemplo
+    zone: "Cerca de la marina", // [DATO] ejemplo
     price: "$38,000 MXN al mes", // [DATO] ejemplo
     bedrooms: "2", // [DATO] ejemplo
     bathrooms: "2", // [DATO] ejemplo
@@ -188,35 +187,47 @@ const properties: Property[] = [
     area: "850", // [DATO] ejemplo
     summary: "Un lote en pendiente, entre cactus y roca, que mira la bahía de frente.",
     features: ["Pendiente moderada", "Vista a la bahía", "Luz en la calle"], // [DATO] ejemplo
-    cover: img.casaCactus,
-    hover: img.playaCardon,
-    gallery: [img.casaCactus, img.playaCardon, img.bahiaAtardecer],
+    cover: img.playaCardon,
+    hover: img.bahiaAtardecer,
+    gallery: [img.playaCardon, img.bahiaAtardecer, img.costaAerea],
   },
 ];
 
 /* ───────────── Sitio ───────────── */
 const site = {
   brand: {
-    name: "Orilla", // nombre de ejemplo de la plantilla
+    name: "Somi Extended Library", // marca de la vista de muestra: pon aquí la del cliente
+    // Logotipo en dos versiones: blanca sobre fondo oscuro (onDark) y oscura sobre fondo claro (onLight). Nunca lo recolorees.
+    // El ícono va por debajo de 48 px de alto; la marca completa, de 48 px para arriba.
+    logo: {
+      icon: { onDark: `${base}/brand/xl-icono-blanco.svg`, onLight: `${base}/brand/xl-icono-midnight.svg` },
+      main: { onDark: `${base}/brand/xl-main-blanco.svg`, onLight: `${base}/brand/xl-main-midnight.svg` },
+      ratio: 205 / 110, // ancho entre alto de los archivos
+    },
     descriptor: "Residencias frente al mar",
     description:
       "Casas, departamentos y terrenos frente al mar, donde el desierto toca el agua. Recorre las propiedades y escríbenos por WhatsApp.",
-    url: "https://orilla.example", // [DATO] ejemplo: dirección final del sitio
+    url: "https://somi-xl.example", // [DATO] ejemplo: dirección final del sitio
     locale: "es-MX",
   },
 
   theme: {
+    // Paleta sacada del video de la portada: arenisca dorada, crema al sol, agua verde azulada,
+    // cielo gris azul al atardecer y la bruma con rayos de luz.
     colors: {
-      salt: "#F2EDE4", // fondo principal, sal
-      dune: "#E7DDCC", // paneles, duna
-      ink: "#14201F", // texto principal
-      muted: "#7A7166", // texto secundario, arcilla
-      line: "#D6CBB8", // filetes
-      sea: "#0F2A2C", // secciones oscuras, mar de noche
-      seaDeep: "#0A1E20", // footer
-      foam: "#EAF0EC", // texto sobre oscuro
-      accent: "#2E6A65", // acento: agua de la caleta (filtros activos, enlaces)
-      sun: "#E08A52", // punto del atardecer (solo en el widget de sol)
+      salt: "#F4EAD8", // fondo principal, crema al sol
+      dune: "#E9D6B4", // paneles, arena tibia
+      sandstone: "#B98443", // arenisca dorada de los acantilados (filetes, números, puntos)
+      ink: "#221E17", // texto principal, sombra de la roca
+      muted: "#665741", // texto secundario, roca en penumbra
+      line: "#DCC8A5", // filetes
+      sky: "#A7B3AF", // cielo gris azul del atardecer
+      haze: "#EFD9B0", // bruma dorada
+      sea: "#1E4A45", // secciones oscuras, agua verde azulada
+      seaDeep: "#12302D", // pie y fondos profundos
+      foam: "#F5EBD7", // texto sobre oscuro, crema
+      accent: "#2C6961", // acento: el agua de la caleta (filtros activos, enlaces)
+      sun: "#E3A04A", // el sol y los rayos
     },
     fonts: {
       // Kit de Adobe Fonts mwl5cya: Helvetica Neue LT Pro y P22 Cezanne Pro. Es de Somi y no viene con la venta:
@@ -242,9 +253,9 @@ const site = {
     whatsapp: "", // [DATO] ejemplo: número con lada, solo dígitos. Vacío, los botones abren WhatsApp para elegir contacto
     whatsappGreeting: "Hola, vi su sitio y me interesa una propiedad.",
     phone: "55 0000 0000", // [DATO] ejemplo
-    email: "hola@orilla.example", // [DATO] ejemplo
+    email: "hola@somi-xl.example", // [DATO] ejemplo
     address: "Calle de ejemplo 100, ciudad de ejemplo, Sonora", // [DATO] ejemplo
-    instagram: "@orilla.ejemplo", // [DATO] ejemplo
+    instagram: "@somi.xl.ejemplo", // [DATO] ejemplo
     hours: "Lunes a sábado, de 9:00 a 18:00", // [DATO] ejemplo
   },
 
@@ -273,8 +284,8 @@ const site = {
   manifesto: {
     label: "La casa",
     // Las palabras entre {llaves} llevan una imagen pequeña al lado.
-    text: "Una casa frente al mar se elige por la luz de la tarde {playa}, por el silencio del desierto {muros} y por cómo el agua cambia de color cada hora {vestido}. Te acompañamos a encontrar la tuya, sin prisa y con toda la información sobre la mesa.",
-    inline: { playa: img.playaCardon, muros: img.villaMuros, vestido: img.vestidoOrilla },
+    text: "Una casa frente al mar se elige por la luz de la tarde {luz}, por el silencio del desierto {muros} y por cómo el agua cambia de color cada hora {agua}. Te acompañamos a encontrar la tuya, sin prisa y con toda la información sobre la mesa.",
+    inline: { luz: img.desiertoMar, muros: img.casaArenisca, agua: img.costaRocosa },
   },
 
   listings: {
@@ -341,9 +352,9 @@ const site = {
   life: {
     label: "La vida aquí",
     title: "Un día frente al mar",
-    intro: "De la primera luz a la última. Así se vive una casa en la orilla.",
+    intro: "De la primera luz a la última. Así se vive una casa junto al agua.",
     moments: [
-      { photo: img.vestidoOrilla, time: "06:40", text: "Caminar la orilla antes de que salga el sol." },
+      { photo: img.vestidoPlaya, time: "06:40", text: "Caminar por la playa antes de que salga el sol." },
       { photo: img.costaAerea, time: "09:15", text: "El agua toma su color más claro." },
       { photo: img.camaLino, time: "13:30", text: "La siesta a la sombra de muros gruesos." },
       { photo: img.marina, time: "17:20", text: "Volver a la marina con la luz de la tarde." },
@@ -401,8 +412,9 @@ const site = {
   },
 
   footer: {
-    image: img.islasAtardecer,
-    line: "Te esperamos en la orilla.",
+    // El pie cierra con la misma caleta de la portada.
+    image: img.desiertoMar,
+    line: "Te esperamos frente al mar.",
     legal: "Aviso de privacidad",
     legalHref: "#pie", // [DATO] ejemplo: enlace al aviso de privacidad
     credit: "Fotos: Pexels",

@@ -9,6 +9,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
  *  data-rise           los hijos directos suben escalonados al entrar
  *  data-fade           aparece con desplazamiento corto
  *  data-draw           una línea que se dibuja de izquierda a derecha al entrar
+ *  data-rays           la bruma y los rayos de luz se encienden y giran poco a poco al pasar (como el sol de la portada)
  */
 export default function MotionDirector() {
   useEffect(() => {
@@ -50,6 +51,13 @@ export default function MotionDirector() {
           gsap.fromTo(el, { y: 24, opacity: 0 }, {
             y: 0, opacity: 1, duration: 1.1, ease: "expo.out", delay: parseFloat(el.dataset.fade || "0"),
             scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>("[data-rays]").forEach((el) => {
+          gsap.fromTo(el, { opacity: 0.45, yPercent: -4 }, {
+            opacity: 1, yPercent: 4, ease: "none",
+            scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
           });
         });
 

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import site from "@/content/site.config";
 import { waLink } from "@/lib/whatsapp";
+import BrandMark from "@/components/brand-mark";
 
 /** Barra superior. Cambia de color según la sección que tiene debajo (data-nav="dark" | "light"). */
 export default function Nav() {
@@ -53,9 +54,10 @@ export default function Nav() {
       <header
         className={`px-gutter fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-20 ${tone} ${hidden && !open ? "-translate-y-full" : ""}`}
       >
-        <a href="#inicio" className="flex items-baseline gap-3" aria-label={`${site.brand.name}, inicio`}>
-          <span className="display text-[28px] leading-none tracking-[-0.03em] md:text-[32px]">{site.brand.name}</span>
-          <span className="label hidden opacity-70 lg:inline">{site.brand.descriptor}</span>
+        <a href="#inicio" className="flex items-center gap-3 md:gap-4" aria-label={`${site.brand.name}, inicio`}>
+          <BrandMark height={26} on="both" dark={dark || open} />
+          <span className="display text-[18px] leading-none tracking-[-0.02em] md:text-[21px]">{site.brand.name}</span>
+          <span className="label hidden pl-1 opacity-70 xl:inline">{site.brand.descriptor}</span>
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-9 md:flex">
           {site.nav.links.map((l) => (

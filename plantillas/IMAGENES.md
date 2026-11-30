@@ -12,7 +12,7 @@ Todas las fotos de las plantillas son de Pexels, libres para uso comercial y sin
 | savia | `img/` | 13 (la pera del encabezado se extendió a los lados; la silueta se viró a ámbar) |
 | verda | `assets/img/` | 3, generadas (no son de Pexels) |
 | torre | `public/images/` | 14 (`torre-niebla.webp` es foto de Santy; las otras 13 de Pexels, con su ID en `credit` de `content/site.config.ts`) |
-| orilla | `public/images/` | 27: 26 de Pexels, con su ID en `credit` de `content/site.config.ts` (el retrato del asesor también es de Pexels); la del encabezado (`acantilados-playa-atardecer.webp`) la dio Santy. La portada es además un video de 5 s que también dio Santy, generado con IA (Seedance), en `public/video/` |
+| orilla | `public/images/` | 25: 24 de Pexels, con su ID en `credit` de `content/site.config.ts` (el retrato del asesor también es de Pexels), graduadas a la luz de la portada; la del encabezado (`acantilados-playa-atardecer.webp`) la dio Santy y también cierra el pie. El logotipo XL de `public/brand/` es de Somi. La portada es además un video de 5 s que también dio Santy, generado con IA (Seedance), en `public/video/` |
 | salitre | `public/images/` | 20 de Pexels, con su ID en `credit` de `content/site.config.ts` (`lanchas-puerto.jpg` venía en el zip sin crédito y sin usarse; no se subió) |
 | agente-ia | `public/images/` | 5 de Pexels, con su ID en `credit` de `content/site.config.ts` |
 | nacar | `public/images/` | 25 de Pexels, con su ID en `credit` de `content/site.config.ts`, graduadas en cálido; las personas son de referencia, no el equipo ni pacientes reales |
