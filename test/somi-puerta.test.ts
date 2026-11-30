@@ -167,17 +167,17 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   const html = await r.text();
   assert.match(html, /<h1 class="sr">SOMI XL: plantillas web, imágenes y video con IA<\/h1>/);
   assert.doesNotMatch(html, /Continuar con Google/, "not the door");
-  // the showcase: the featured sites in DESTACADAS order (torre before despacho-legal, the made-to-order verda last), each
+  // the showcase: the featured sites in DESTACADAS order (the made-to-order verda first, then torre and despacho-legal), each
   // name in its own kit face
   const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
-  assert.deepEqual(slides, ["1 de 3: Torre", "2 de 3: Despacho", "3 de 3: Verda"]);
-  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:5;font-family:'nimbus-sans-extended'[^"]*;font-weight:700"/);
+  assert.deepEqual(slides, ["1 de 3: Verda", "2 de 3: Torre", "3 de 3: Despacho"]);
+  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'nimbus-sans-extended'[^"]*;font-weight:700"/);
   // a made-to-order site says so on its slide, keeps its tag and is quoted, not bought
   assert.match(html, /<p class="g-meta"><span>Hecho a la medida<\/span><time class="g-fecha"[^>]*>[^<]+<\/time><span>Farmacia<\/span><span class="g-chip">Ejemplo en inglés<\/span><\/p>/);
   assert.match(html, /<a class="g-pill dark" href="\/cotizar\?plantilla=verda">Cotizar algo así<span class="sr">, como Verda<\/span><\/a>/);
   assert.doesNotMatch(html, /href="\/cotizar\?plantilla=verda">Comprar/, "never for sale");
-  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'franklin-gothic-compressed'/);
-  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:8;font-family:'helvetica-neue-lt-pro'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:5;font-family:'franklin-gothic-compressed'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:8;font-family:'helvetica-neue-lt-pro'/);
   assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");
   assert.match(html, /aria-roledescription="carrusel"/);
   assert.match(html, /<span class="g-av" aria-hidden="true"><svg class="mark g-av-mark"[^>]*viewBox="0 14\.74 205 95\.26"/, "the badge's mark is cropped to its drawing, so it sits centred");
@@ -185,7 +185,7 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.doesNotMatch(html, /\.g-search\{grid-column:1\/-1;grid-row:2\}/, "never on a row of its own under the bar");
   assert.match(html, /\.g-search input\{[^}]*background:#e2e0da;/, "the search is a flat fill a step darker than the page, like Awwwards");
   assert.match(html, /\.g-search input::placeholder\{color:var\(--fg\);opacity:1\}/, "its placeholder in the text colour");
-  assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Torre" aria-current="true"/);
+  assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Verda" aria-current="true"/);
   assert.match(html, /<button type="button" class="g-sig" aria-label="Siguiente plantilla"><svg/, "a next arrow, not a pause button");
   assert.doesNotMatch(html, /g-pausa|Pausar/);
   assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");

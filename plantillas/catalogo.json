@@ -80,6 +80,12 @@
     "tipo": "Vite"
   },
   {
+    "slug": "ruta-sonora",
+    "nombre": "Ruta Sonora · road trip",
+    "linea": "Sitio para oficinas de turismo y operadores de viaje, con un mapa de Sonora que se traza con el scroll, cinco paradas con sus tramos, itinerarios y un plan de viaje por WhatsApp o correo.",
+    "tipo": "Next.js"
+  },
+  {
     "slug": "grupo-vejar",
     "nombre": "Grupo Vejar · logística portuaria",
     "linea": "Sitio de un grupo de logística del Puerto de Guaymas, con un tractocamión al atardecer que avanza con el scroll, sus siete empresas, cobertura en el noroeste y cotización por WhatsApp.",
