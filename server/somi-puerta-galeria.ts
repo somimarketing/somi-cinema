@@ -27,6 +27,7 @@ const CATEGORIA: Record<string, string> = {
   "arquitectura-studio": "Arquitectura e interiores", "despacho-legal": "Despacho legal", "altiva-corporativa": "Corporativo",
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
   orilla: "Bienes raíces", salitre: "Restaurante", "agente-ia": "Agente de IA", nacar: "Dental y estética",
+  ladera: "Casas modulares",
 };
 
 // The hero showcase, in order: the one place to change it. It always opens on Torre, then Paleta. Each template's name is set in a display face from the XL kit

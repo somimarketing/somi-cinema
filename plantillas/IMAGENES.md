@@ -16,5 +16,6 @@ Todas las fotos de las plantillas son de Pexels, libres para uso comercial y sin
 | salitre | `public/images/` | 20 de Pexels, con su ID en `credit` de `content/site.config.ts` (`lanchas-puerto.jpg` venía en el zip sin crédito y sin usarse; no se subió) |
 | agente-ia | `public/images/` | 5 de Pexels, con su ID en `credit` de `content/site.config.ts` |
 | nacar | `public/images/` | 25 de Pexels, con su ID en `credit` de `content/site.config.ts`, graduadas en cálido; las personas son de referencia, no el equipo ni pacientes reales |
+| ladera | `public/img/`, `public/frames/` | 16 imágenes (7 escenas en 2 o 3 tamaños), `og.webp` y 182 cuadros del recorrido de la portada (121 de escritorio, 61 de teléfono). Fuente desconocida: el zip no trae créditos ni metadatos. Parecen renders generados de casas ficticias, no fotos de Pexels. Licencia desconocida: confirmar con Santy antes de vender. Los tamaños de 1800 y 2400 px se bajaron a 1600 px |
 
 Antes de publicar el sitio de un cliente, cambia las fotos por las del cliente cuando las tenga.
