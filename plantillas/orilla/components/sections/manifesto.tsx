@@ -32,8 +32,9 @@ export default function Manifesto() {
 
   return (
     <section ref={ref} data-nav="light" className="px-gutter relative grid grid-cols-12 gap-x-6 py-[clamp(6rem,16vw,14rem)]">
-      <p className="label col-span-12 mb-8 text-muted md:col-span-3 md:mb-0 md:pt-4">{m.label}</p>
-      <p data-text className="display col-span-12 text-[clamp(2rem,4.35vw,4.6rem)] leading-[1.06] md:col-span-9">
+      <div aria-hidden data-rays className="rays" />
+      <p className="label relative col-span-12 mb-8 text-muted md:col-span-3 md:mb-0 md:pt-4">{m.label}</p>
+      <p data-text className="display relative col-span-12 text-[clamp(2rem,4.35vw,4.6rem)] leading-[1.06] md:col-span-9">
         <span className="sr-only">{plain}</span>
         <span aria-hidden="true">
           {tokens.map((t, i) => {

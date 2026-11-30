@@ -18,8 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const c = site.theme.colors;
   const f = site.theme.fonts;
   const vars = {
-    "--c-salt": c.salt, "--c-dune": c.dune, "--c-ink": c.ink, "--c-muted": c.muted, "--c-line": c.line,
-    "--c-sea": c.sea, "--c-sea-deep": c.seaDeep, "--c-foam": c.foam, "--c-accent": c.accent, "--c-sun": c.sun,
+    "--c-salt": c.salt, "--c-dune": c.dune, "--c-sandstone": c.sandstone, "--c-ink": c.ink, "--c-muted": c.muted, "--c-line": c.line,
+    "--c-sky": c.sky, "--c-haze": c.haze, "--c-sea": c.sea, "--c-sea-deep": c.seaDeep, "--c-foam": c.foam, "--c-accent": c.accent, "--c-sun": c.sun,
     "--f-display": f.display, "--f-accent": f.accent, "--f-text": f.text, "--f-label": f.label,
   } as React.CSSProperties;
   return (

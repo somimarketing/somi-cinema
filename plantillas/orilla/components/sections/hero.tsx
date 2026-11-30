@@ -105,11 +105,11 @@ export default function Hero() {
   return (
     <section ref={root} id="inicio" data-nav="dark" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-sea-deep text-foam">
       {/* Detrás: la casa con la alberca infinita */}
-      <div data-villa className="absolute inset-0">
+      <div data-villa className="grade absolute inset-0">
         <Image src={w.image.src} alt={w.image.alt} fill priority sizes="100vw" quality={82} className="object-cover" style={{ objectPosition: "40% 60%" }} />
-        <div data-villa-shade className="absolute inset-0 bg-sea-deep" style={{ opacity: 0.2 }} />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-sea-deep/80 via-sea-deep/25 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-sea-deep/50 to-transparent" />
+        <div data-villa-shade className="absolute inset-0 z-[2] bg-sea-deep" style={{ opacity: 0.2 }} />
+        <div className="absolute inset-x-0 bottom-0 z-[2] h-2/3 bg-gradient-to-t from-sea-deep/80 via-sea-deep/25 to-transparent" />
+        <div className="absolute inset-x-0 top-0 z-[2] h-48 bg-gradient-to-b from-sea-deep/50 to-transparent" />
       </div>
       <div data-caption className="px-gutter absolute inset-x-0 bottom-0 grid gap-6 pb-[max(2.5rem,6vh)] md:grid-cols-12 md:items-end">
         <p className="label text-foam/75 md:col-span-3">{w.caption}</p>

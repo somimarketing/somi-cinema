@@ -16,7 +16,7 @@ type Props = {
 /** Imagen a sangre dentro de su marco. El marco define proporción y recorte. */
 export default function Media({ photo, sizes, className = "", imgClassName = "", priority, position = "50% 50%", overscan, parallax }: Props) {
   return (
-    <div className={`relative overflow-hidden bg-dune ${className}`}>
+    <div className={`grade relative overflow-hidden bg-dune ${className}`}>
       <div
         className={`absolute inset-x-0 ${overscan ? "-top-[9%] h-[118%]" : "inset-y-0"}`}
         {...(parallax ? { "data-parallax": String(parallax) } : {})}

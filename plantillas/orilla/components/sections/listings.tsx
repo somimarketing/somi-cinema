@@ -27,10 +27,10 @@ function Card({ p, onOpen }: { p: Property; onOpen: (p: Property, el: HTMLElemen
         className="block w-full text-left"
         aria-label={`${L.labels.view}: ${p.title}`}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-dune">
+        <div className="grade relative aspect-[4/5] overflow-hidden rounded-[2px] bg-dune">
           <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width: 768px) 32vw, 92vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
           <Image src={p.hover.src} alt="" fill sizes="(min-width: 768px) 32vw, 92vw" className="object-cover opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100" />
-          <span className="label absolute left-3 top-3 rounded-[2px] bg-salt/90 px-2.5 py-1.5 text-ink backdrop-blur-sm">
+          <span className="label absolute left-3 top-3 z-[2] rounded-[2px] bg-salt/90 px-2.5 py-1.5 text-ink backdrop-blur-sm">
             {L.labels[p.operation]}
           </span>
         </div>
