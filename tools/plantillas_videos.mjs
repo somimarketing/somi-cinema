@@ -190,6 +190,11 @@ async function graba(slug) {
   if (!r?.ok) { console.error(`${slug}: ${url} answered ${r?.status ?? "nothing"}, skipped`); return false; }
 
   const p = await pestana();
+  try { return await toma(slug, url, p); } catch (e) { await p.cerrar(); throw e; }
+}
+
+/** One take of a site in the tab `p`, then its encoding. */
+async function toma(slug, url, p) {
   await p.send("Page.enable");
   await p.send("Runtime.enable");
   await p.send("Network.enable");
@@ -217,7 +222,8 @@ async function graba(slug) {
   // page handles on its next frame), after 20 s the clock is let go a frame (16 ms) at a time until it comes, and that
   // time is taken off the next steps. With the heartbeat (EN_PAGINA) this should not happen, and the wait is long
   // because a busy machine can take seconds to draw a frame in software; the line printed for the site says how much
-  // clock it lent when it does.
+  // clock it lent when it does. A tab that still does not answer has stopped drawing for good (seen once, on a busy
+  // machine): the take is dropped and the site recorded again in a new tab.
   let deuda = 0, prestado = 0;
   const conReloj = async (promesa) => {
     let hecho = false;
@@ -228,6 +234,7 @@ async function graba(slug) {
       deuda += 16; prestado += 16;
       await Promise.race([promesa, sleep(20)]);
     }
+    if (!hecho) throw new Error("the tab stopped drawing");
     return promesa;
   };
   // the document and what it asks for first come in before the first frame (a visitor's blank tab is not the site)
@@ -311,7 +318,12 @@ async function codificaDesde(carpeta, slug, nota) {
 
 let fallos = 0;
 for (const slug of slugs) {
-  try { if (!(await graba(slug))) fallos++; } catch (e) { console.error(`${slug}: ${e.message}`); fallos++; }
+  let hecho = false;
+  for (let intento = 1; intento <= 3 && !hecho; intento++) {
+    try { hecho = await graba(slug); if (!hecho) break; }
+    catch (e) { console.error(`${slug}: ${e.message}${intento < 3 && !SOLO_CODIFICA ? ", recording it again" : ""}`); if (SOLO_CODIFICA) break; }
+  }
+  if (!hecho) fallos++;
 }
 proc?.kill();
 await sleep(300);
