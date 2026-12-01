@@ -16,12 +16,12 @@
 VOICE: institutional and precise, a regional development agency speaking to directors and founders.
 IDEA: blue hour in a business district, offices still lit; the brand mark is one of those light strips.
 PICTURE: a building corner against blue sky with an orange ceiling; an orange ribbon flies out of the sky and into its open floor as you scroll. Headline set low and bold, the stepped mark drawn on as glowing light.
-COLOUR and TYPE: white and ink with window amber (from the photo) as the single light source; Mona Sans expanded light for display, Segoe UI for text.
-LAYOUT: floating pill nav, 1100px column, photo cards, alternating media rows, listings, amber light-panel CTA, ink footer.
+COLOUR and TYPE: white and ink with orange (the ribbon and the building's ceiling) as the single accent; Mona Sans expanded light for display, Segoe UI for text.
+LAYOUT: floating pill nav, 1100px column, photo cards, alternating media rows, listings, orange light-panel CTA, ink footer.
 */
 :root{
-  /* Palette: Tinta, Luz, Ámbar profundo, Ladrillo, Piedra, Blanco */
-  --ink:#121318; --light:#F5A80C; --amber:#A86F00; --brick:#B2361F; --stone:#F2F0EC; --white:#fff;
+  /* Palette: Tinta, Naranja (the ribbon's), Naranja profundo, Ladrillo, Piedra, Blanco */
+  --ink:#121318; --light:#F7801F; --amber:#C4541A; --brick:#B2361F; --stone:#F2F0EC; --white:#fff;
   --muted:#5B5C63; --line:#E5E3DE;
   --display:"Mona Sans","segoe-ui","Segoe UI",system-ui,sans-serif;
   --text:"segoe-ui","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -45,7 +45,7 @@ p{margin:0 0 1em}
 .btn .i{width:44px;justify-content:center}
 .btn:hover span{background:var(--bh,#000)}
 .btn:focus-visible{outline-offset:4px;border-radius:999px}
-.btn.glow{--b:var(--light);--bh:#FFB927;--c:var(--ink)}
+.btn.glow{--b:var(--light);--bh:#FF9A48;--c:var(--ink)}
 .btn.soft{--b:var(--stone);--bh:#E6E3DC;--c:var(--ink)}
 .arrow{width:14px;height:14px}
 
@@ -91,7 +91,7 @@ html.lock{overflow:hidden}
 .hero{position:relative;height:190vh;color:#fff;background:#0d1a2a}
 .stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
 .scene{position:absolute;inset:0;width:100%;height:100%}
-.ribbon{fill:none;stroke:#F7801F;stroke-width:38;stroke-linecap:round;stroke-linejoin:round}
+.ribbon{fill:none;stroke:var(--light);stroke-width:48;stroke-linecap:round;stroke-linejoin:round}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(to top,rgba(6,10,18,.78) 0%,rgba(6,10,18,.42) 34%,rgba(6,10,18,0) 62%),
   linear-gradient(to right,rgba(6,10,18,.4) 0%,rgba(6,10,18,0) 55%)}
@@ -103,7 +103,7 @@ html.lock{overflow:hidden}
 .clock b{font:500 15px/1 var(--display);font-stretch:110%;color:#fff;font-variant-numeric:tabular-nums}
 
 /* Signature: the stepped mark drawn as a strip of light */
-.strip{display:inline-block;width:1.02em;height:.56em;margin-right:.16em;vertical-align:.04em;color:var(--light);overflow:visible;filter:drop-shadow(0 0 .07em rgba(245,168,12,.9)) drop-shadow(0 0 .22em rgba(245,168,12,.45))}
+.strip{display:inline-block;width:1.02em;height:.56em;margin-right:.16em;vertical-align:.04em;color:var(--light);overflow:visible;filter:drop-shadow(0 0 .07em rgba(247,128,31,.9)) drop-shadow(0 0 .22em rgba(247,128,31,.45))}
 .strip use{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) .35s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 
@@ -160,7 +160,7 @@ h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
 .tag{display:inline-block;margin-top:12px;font-size:12px;border:1px solid var(--brick);color:var(--brick);border-radius:999px;padding:1px 9px}
 .tag+h3{margin-top:8px}
 
-/* CTA: amber light panel */
+/* CTA: orange light panel */
 .cta{display:grid;grid-template-columns:1fr 1.85fr;gap:12px}
 .cta .pic{aspect-ratio:auto;min-height:360px}
 .cta .pic img{object-position:78% 30%}
