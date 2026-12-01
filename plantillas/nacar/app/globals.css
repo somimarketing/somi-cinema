@@ -46,11 +46,12 @@ body {
 @layer components {
   .gx { padding-left: var(--gx); padding-right: var(--gx); }
 
-  /* Tipografía: Newsreader para titulares (con óptica de display), Inter para texto */
+  /* Tipografía: Neue Haas Grotesk Display para titulares (la portada en negrita), Inter para texto */
   .t-hero {
-    font-family: var(--font-display); font-weight: 300;
-    letter-spacing: -0.035em; line-height: 0.9; font-size: clamp(58px, 11.4vw, 196px);
+    font-family: var(--font-display); font-weight: 700;
+    letter-spacing: -0.02em; line-height: 0.92; font-size: clamp(54px, 10.4vw, 180px);
   }
+  .t-hero .it { font-weight: 700; letter-spacing: -0.02em; }
   .t-display {
     font-family: var(--font-display); font-weight: 300;
     letter-spacing: -0.03em; line-height: 0.96; font-size: clamp(44px, 7vw, 116px);
