@@ -6,7 +6,7 @@ Todas las fotos de las plantillas son de Pexels, libres para uso comercial y sin
 | --- | --- | --- |
 | arquitectura-studio | `public/images/` | 25 (`monolito.webp` no se usa en el contenido) |
 | despacho-legal | `public/images/` | 11 |
-| altiva-corporativa | `img/` | 13 (con su ID de Pexels en el README) |
+| altiva-corporativa | `img/` | 13: 12 de Pexels con su ID en el README; la portada (`hero.webp`) la mandó el dueño el 1 dic 2026, fuente y licencia por confirmar |
 | paleta-mercado-arte | `img/` | 65 |
 | odonta | `img/` | 21 (incluye avatares de 160 px) |
 | savia | `img/` | 13 (la pera del encabezado se extendió a los lados; la silueta se viró a ámbar) |

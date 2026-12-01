@@ -18,18 +18,19 @@ Static site: one `index.html` plus an `img/` folder. No build step, no libraries
    - `--ink`: text, dark buttons, footer
    - `--display`: headline font. `--text`: body font.
    - Swap the Google Fonts `<link>` in `<head>` for the client's font, or their Adobe Fonts kit.
-3. **Logo.** Replace the word `altiva` in the nav (`.logo`) and the `#mk` symbol (the stepped line) with the client's SVG. `#mk` also appears in the hero headline and on the service cards.
-4. **Copy.** All text is in the HTML, in page order. Events and news are the two lists at the top of `<script>` (`events`, `news`).
-5. **Hero clock.** Shows Hermosillo time. Change `timeZone` in the script and the text under it, or delete the `.clock` block.
-6. **Photos.** Replace the files in `img/` (table below). Keep the names. Use similar proportions.
-7. **Footer.** Delete the "Plantilla de muestra" line.
-8. **Before delivery.** No em dashes. Run the Somi no-go scan.
+3. **Hero ribbon.** The orange line in the hero is `#ribbon` in the hero's SVG, drawn in the photo's own pixels (viewBox 2000×1668). A new photo needs a new path, plus the `#railing` and `#inside` shapes that let it pass behind the railing and fade into the open floor. Phones use the shorter `phone` path in the script.
+4. **Logo.** Replace the word `altiva` in the nav (`.logo`) and the `#mk` symbol (the stepped line) with the client's SVG. `#mk` also appears in the hero headline and on the service cards.
+5. **Copy.** All text is in the HTML, in page order. Events and news are the two lists at the top of `<script>` (`events`, `news`).
+6. **Hero clock.** Shows Hermosillo time. Change `timeZone` in the script and the text under it, or delete the `.clock` block.
+7. **Photos.** Replace the files in `img/` (table below). Keep the names. Use similar proportions.
+8. **Footer.** Delete the "Plantilla de muestra" line.
+9. **Before delivery.** No em dashes. Run the Somi no-go scan.
 
 ## Image map
 
 | File | Section | Size | Pexels ID |
 |---|---|---|---|
-| hero.webp | Hero | 1600×1022 | 303328 |
+| hero.webp | Hero (a 2000×1668 picture: the ribbon's path and the railing cut-out are drawn on its pixels) | 2000×1668 | owner's photo, licence to confirm |
 | card-instalate.webp | Card 1 | 1000×563 | 36712901 |
 | card-arranca.webp | Card 2 | 1000×667 | 3153207 |
 | card-escala.webp | Card 3 | 1000×665 | 32845683 |
