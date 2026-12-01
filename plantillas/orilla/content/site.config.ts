@@ -53,6 +53,7 @@ export const img = {
   acantilados: photo("acantilados-costa.webp", "Acantilados de roca que caen al mar visto desde el aire", 1600, 1198, "Josh Withers en Pexels · pexels.com/photo/15975075"),
   costaRocosa: photo("costa-rocosa-san-carlos.webp", "Vista aérea de una costa rocosa con agua transparente", 1200, 1600, "Lu Pareyón en Pexels · pexels.com/photo/12136952"),
   bahiaAtardecer: photo("bahia-atardecer.webp", "Bahía en calma al atardecer con montañas al fondo", 1600, 1066, "Pexels · pexels.com/photo/22643843"),
+  amigosAlberca: photo("amigos-alberca.webp", "Amigos platicando al sol junto a la alberca de una casa blanca", 2000, 1125, "Foto proporcionada por Santy (Somi), 1 dic 2026; licencia por confirmar"),
   asesor: photo("asesor-retrato.webp", "Retrato del asesor inmobiliario", 1066, 1600, "Pexels · pexels.com/photo/30004313"),
 };
 
@@ -323,7 +324,7 @@ const site = {
   },
 
   waterline: {
-    image: img.villaAlberca,
+    image: img.amigosAlberca,
     caption: "La línea del agua",
     text: "El borde de la alberca, el borde del mar, el borde del cerro. Aquí todo se ordena con el horizonte.",
   },
