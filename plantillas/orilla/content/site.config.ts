@@ -53,9 +53,7 @@ export const img = {
   acantilados: photo("acantilados-costa.webp", "Acantilados de roca que caen al mar visto desde el aire", 1600, 1198, "Josh Withers en Pexels · pexels.com/photo/15975075"),
   costaRocosa: photo("costa-rocosa-san-carlos.webp", "Vista aérea de una costa rocosa con agua transparente", 1200, 1600, "Lu Pareyón en Pexels · pexels.com/photo/12136952"),
   bahiaAtardecer: photo("bahia-atardecer.webp", "Bahía en calma al atardecer con montañas al fondo", 1600, 1066, "Pexels · pexels.com/photo/22643843"),
-  amigosAlberca: photo("amigos-alberca.webp", "Amigos platicando al sol junto a la alberca de una casa blanca", 800, 450, "Foto proporcionada por Santy (Somi), 1 dic 2026; licencia por confirmar"),
-  fiestaTerraza: photo("fiesta-terraza.webp", "Pareja bailando en una fiesta en la terraza al atardecer", 800, 450, "Foto proporcionada por Santy (Somi), 1 dic 2026; licencia por confirmar"),
-  parejaPlaya: photo("pareja-playa.webp", "Pareja caminando en la playa frente a un acantilado, con lanchas en el agua", 800, 450, "Foto proporcionada por Santy (Somi), 1 dic 2026; licencia por confirmar"),
+  amigosAlberca: photo("amigos-alberca.webp", "Amigos platicando al sol junto a la alberca de una casa blanca", 2000, 1125, "Foto proporcionada por Santy (Somi), 1 dic 2026; licencia por confirmar"),
   asesor: photo("asesor-retrato.webp", "Retrato del asesor inmobiliario", 1066, 1600, "Pexels · pexels.com/photo/30004313"),
 };
 
@@ -288,7 +286,7 @@ const site = {
     label: "La casa",
     // Las palabras entre {llaves} llevan una imagen pequeña al lado.
     text: "Una casa frente al mar se elige por la luz de la tarde {luz}, por el silencio del desierto {muros} y por cómo el agua cambia de color cada hora {agua}. Te acompañamos a encontrar la tuya, sin prisa y con toda la información sobre la mesa.",
-    inline: { luz: img.amigosAlberca, muros: img.fiestaTerraza, agua: img.parejaPlaya },
+    inline: { luz: img.desiertoMar, muros: img.casaArenisca, agua: img.costaRocosa },
   },
 
   listings: {
@@ -326,7 +324,7 @@ const site = {
   },
 
   waterline: {
-    image: img.villaAlberca,
+    image: img.amigosAlberca,
     caption: "La línea del agua",
     text: "El borde de la alberca, el borde del mar, el borde del cerro. Aquí todo se ordena con el horizonte.",
   },
