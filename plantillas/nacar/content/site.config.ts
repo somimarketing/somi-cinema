@@ -36,7 +36,7 @@ const photo = (file: string, alt: string, width: number, height: number, credit:
    cámbialas por fotos reales de la clínica y su equipo, manteniendo el
    ancho y alto reales del archivo. */
 export const images = {
-  heroSmile: photo("sonrisa-mano.webp", "Mujer sonriendo con los ojos cerrados y la mano en la mejilla", 1068, 1600, "Pexels · pexels.com/photo/3762408", "50% 62%"),
+  heroSmile: photo("doctora-espejo.webp", "Especialista con cubrebocas y guantes, vista desde el sillón dental", 2000, 1335, "Foto del cliente · licencia por confirmar", "48% 32%"),
   smileLips: photo("sonrisa-labios.webp", "Primer plano de una sonrisa natural", 1600, 1068, "Pexels · pexels.com/photo/3762453", "50% 50%"),
   smileWind: photo("sonrisa-viento.webp", "Mujer sonriendo con el cabello movido por el viento", 1066, 1600, "Pexels · pexels.com/photo/18392646", "50% 45%"),
   shadeGuide: photo("guia-color.webp", "Guía de tonos dentales sostenida con guantes", 1600, 1066, "Pexels · pexels.com/photo/5355899", "50% 50%"),
@@ -95,9 +95,9 @@ const site = {
       accent: "#B4664B", // arcilla: detalles mínimos
       pearl: "#FBFAF7",
     },
-    /* Tipografías de Google Fonts cargadas con next/font en app/layout.tsx.
+    /* Títulos: Neue Haas Grotesk Display del kit de Adobe Fonts; texto: Inter con next/font. Ambas en app/layout.tsx.
        Para cambiarlas, edita ese archivo; aquí solo quedan como referencia. */
-    fonts: { display: "Newsreader", text: "Inter" },
+    fonts: { display: "neue-haas-grotesk-display (Adobe Fonts, kit mwl5cya)", text: "Inter" },
   },
 
   whatsapp,

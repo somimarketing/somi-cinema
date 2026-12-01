@@ -11,7 +11,8 @@ import { Arrow, Dato, WhatsAppGlyph } from "@/components/ui";
 /**
  * Portada: un arco (el motivo de la clínica) se levanta desde el borde
  * inferior con la foto dentro. Al hacer scroll el arco se abre hasta
- * llenar la pantalla. Escritorio: escena fija con scrub. Móvil: arco en flujo.
+ * llenar la pantalla; la foto es clara, así que el texto encima va en tinta.
+ * Escritorio: escena fija con scrub. Móvil: arco en flujo.
  */
 export default function Hero() {
   const h = site.hero;
@@ -95,7 +96,7 @@ export default function Hero() {
           <div ref={archImg} className="absolute inset-0 origin-[50%_100%]">
             <NextImage src={h.image.src} alt={h.image.alt} fill priority sizes="100vw" className="object-cover" style={imgStyle} />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,22,18,0)_45%,rgba(20,22,18,0.55)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,241,235,0)_40%,rgba(244,241,235,0.78)_100%)]" />
         </div>
 
         <div ref={textLayer} className="gx pointer-events-none absolute inset-0 pt-[calc(var(--header-h)+5vh)]">
@@ -117,13 +118,13 @@ export default function Hero() {
           </div>
         </div>
 
-        <div ref={overlay} className="gx absolute inset-x-0 bottom-0 flex items-end justify-between gap-10 pb-[7vh] text-pearl opacity-0">
+        <div ref={overlay} className="gx absolute inset-x-0 bottom-0 flex items-end justify-between gap-10 pb-[7vh] text-ink opacity-0">
           <p className="t-display max-w-[13ch]">
             {h.overlayTitle} <span className="it">{h.overlayAccent}</span>
           </p>
           <div className="flex shrink-0 flex-col items-end gap-5">
-            <p className="t-label text-pearl/80"><Dato text={h.overlayNote} /></p>
-            <a href={waLink()} target="_blank" rel="noopener" className="btn btn-pearl"><WhatsAppGlyph />{h.cta}<Arrow /></a>
+            <p className="t-label text-ink/80"><Dato text={h.overlayNote} /></p>
+            <a href={waLink()} target="_blank" rel="noopener" className="btn btn-ink"><WhatsAppGlyph />{h.cta}<Arrow /></a>
           </div>
         </div>
       </div>

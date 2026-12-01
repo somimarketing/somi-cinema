@@ -1,17 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import site from "@/content/site.config";
 import SmoothScroll from "@/components/smooth-scroll";
 import MotionDirector from "@/components/motion/motion-director";
 
-const display = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  display: "swap",
-});
 const text = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 const hasUrl = !site.brand.url.includes("[DATO]");
@@ -36,8 +29,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "--c-line": c.line, "--c-olive": c.olive, "--c-olive-soft": c.oliveSoft, "--c-accent": c.accent, "--c-pearl": c.pearl,
   } as React.CSSProperties;
   return (
-    <html lang="es-MX" className={`${display.variable} ${text.variable}`} style={vars} suppressHydrationWarning>
+    <html lang="es-MX" className={text.variable} style={vars} suppressHydrationWarning>
       <head>
+        {/* Neue Haas Grotesk Display, del kit de Adobe Fonts de Somi XL (no se aloja aquí). */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
+        <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" />
         <script dangerouslySetInnerHTML={{ __html: motionBoot }} />
       </head>
       <body className="min-h-screen">
