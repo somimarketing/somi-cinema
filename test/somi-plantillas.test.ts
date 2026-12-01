@@ -212,6 +212,10 @@ test("a template's preview is served from its vista/ folder, with the right type
   assert.equal(trozo.headers["content-type"], "video/mp4");
   assert.equal(trozo.headers["content-range"], `bytes 0-1/${video.body.length}`);
   assert.equal(trozo.body, video.body.slice(0, 2));
+  // and never kept by the edge in front of the site, which would hand one range to every later request
+  assert.equal(trozo.headers["vercel-cdn-cache-control"], "no-store");
+  assert.equal(trozo.headers["cdn-cache-control"], "no-store");
+  assert.equal(cover.headers["vercel-cdn-cache-control"], undefined, "pictures stay cacheable at the edge");
   const medida = await raw(base, "/plantillas/demo-medida/");
   assert.equal(medida.status, 200, "a medida slug's preview is served like a template's");
   assert.match(medida.body, /<h1>Medida de prueba<\/h1>/);
