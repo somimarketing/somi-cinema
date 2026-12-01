@@ -192,8 +192,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /\.g-dot\[aria-current\] i::after\{animation:g-llena var\(--turno,5\.5s\) linear forwards\}/);
   // the hero's video: muted, inline, looping, nothing loaded until the script asks; only the first slide's poster
   // comes in with the page, the others' when their turn is near
-  assert.match(html, /id="g-d0"[\s\S]*?<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback poster="\/plantillas\/portadas\/verda-video\.webp" data-src="\/plantillas\/portadas\/verda-video\.mp4"><\/video><\/span>/);
-  assert.match(html, /<video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-poster="\/plantillas\/portadas\/despacho-legal-video\.webp" data-src="\/plantillas\/portadas\/despacho-legal-video\.mp4"><\/video>/);
+  assert.match(html, /id="g-d0"[\s\S]*?<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback poster="\/plantillas\/portadas\/verda-video\.webp\?v=0" data-src="\/plantillas\/portadas\/verda-video\.mp4\?v=0"><\/video><\/span>/);
+  assert.match(html, /<video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-poster="\/plantillas\/portadas\/despacho-legal-video\.webp\?v=0" data-src="\/plantillas\/portadas\/despacho-legal-video\.mp4\?v=0"><\/video>/);
   assert.doesNotMatch(html, /<video[^>]* src=/, "no video file is asked for before the script picks one");
   assert.doesNotMatch(html, /torre-video/);
   assert.match(html, /\.g-screen video\{display:block;width:100%;height:100%;object-fit:cover;/, "it fills the frame, the phone's 4:3 cropping it");

@@ -17,7 +17,7 @@
 // Light only, by the owner's brief. Reduced motion: nothing scrolls, plays or turns by itself, covers stay still and the
 // hero shows each video's first frame; the dots still switch the showcase by hand.
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { IC, MARK, SOMI, shell } from "./somi-puerta.ts";
@@ -70,6 +70,9 @@ const VIDEO = 10;
 type Sitio = { slug: string; nombre: string; linea: string; medida: boolean; exclusivo?: true; etiqueta?: string; portada: string; recorrido?: string;
   video?: { mp4: string; poster: string } };
 
+// A re-recorded video gets a new address, so no cache anywhere keeps showing the old one: its size, in base 36.
+const version = (file: string) => statSync(join(RAIZ, "portadas", file)).size.toString(36);
+
 function sitios(): Sitio[] {
   let raw: unknown;
   try { raw = JSON.parse(readFileSync(join(RAIZ, "catalogo.json"), "utf-8").replace(/^﻿/, "")); } catch { return []; }
@@ -88,7 +91,8 @@ function sitios(): Sitio[] {
       ...(existsSync(join(RAIZ, "portadas", `${slug}-recorrido.webp`)) ? { recorrido: `/plantillas/portadas/${slug}-recorrido.webp` } : {}),
       // the hero's video and its first frame, which only count together
       ...(existsSync(join(RAIZ, "portadas", `${slug}-video.mp4`)) && existsSync(join(RAIZ, "portadas", `${slug}-video.webp`))
-        ? { video: { mp4: `/plantillas/portadas/${slug}-video.mp4`, poster: `/plantillas/portadas/${slug}-video.webp` } } : {}),
+        ? { video: { mp4: `/plantillas/portadas/${slug}-video.mp4?v=${version(`${slug}-video.mp4`)}`,
+          poster: `/plantillas/portadas/${slug}-video.webp?v=${version(`${slug}-video.webp`)}` } } : {}),
     });
   }
   return out;

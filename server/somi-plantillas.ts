@@ -475,7 +475,10 @@ export function plantillasPublicas(root = process.env.FREEFIELD_PLANTILLAS?.trim
   const file = (req: IncomingMessage, res: ServerResponse, path: string, cache: string) => {
     const size = statSync(path).size;
     const type = TYPES[extname(path).toLowerCase()] ?? "application/octet-stream";
-    const base = { "content-type": type, "cache-control": cache, "accept-ranges": "bytes" };
+    // A video comes in byte ranges, and Vercel's edge (in front of xl.somi.city) would keep the first range it saw
+    // and hand that piece to every later request for the URL. Browsers may keep it; the edge may not.
+    const base = { "content-type": type, "cache-control": cache, "accept-ranges": "bytes",
+      ...(type === "video/mp4" ? { "cdn-cache-control": "no-store", "vercel-cdn-cache-control": "no-store" } : {}) };
     const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ""));
     if (range && (range[1] || range[2])) {
       const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
