@@ -132,14 +132,16 @@ before(async () => {
   mkdirSync(plantillas);
   writeFileSync(join(plantillas, "catalogo.json"), JSON.stringify([
     { slug: "despacho-legal", nombre: "Despacho Legal", linea: "Para un despacho.", tipo: "next" },
+    { slug: "altiva-corporativa", nombre: "Altiva Corporativa", linea: "Para una firma corporativa.", tipo: "html" },
     { slug: "verda", nombre: "Verda", linea: "Un ejemplo hecho a la medida.", grupo: "medida", etiqueta: "Ejemplo en inglés" },
     { slug: "torre", nombre: "Torre", linea: "Para una torre de oficinas.", tipo: "next" },
     { slug: "sin-portada", nombre: "Sin Portada", linea: "Todavía sin portada.", tipo: "next" }]));
   // the home shows a template only once its desktop cover exists; torre also has its scroll strip
   mkdirSync(join(plantillas, "portadas"));
-  for (const f of ["despacho-legal-escritorio", "verda-escritorio", "torre-escritorio", "torre-recorrido"]) writeFileSync(join(plantillas, "portadas", `${f}.webp`), "");
-  // verda and despacho-legal have their hero video (the MP4 and its first frame); torre has only its strip
-  for (const f of ["verda-video.mp4", "verda-video.webp", "despacho-legal-video.mp4", "despacho-legal-video.webp"]) writeFileSync(join(plantillas, "portadas", f), "");
+  for (const f of ["despacho-legal-escritorio", "altiva-corporativa-escritorio", "verda-escritorio", "torre-escritorio", "torre-recorrido"]) writeFileSync(join(plantillas, "portadas", `${f}.webp`), "");
+  // altiva, verda and despacho-legal have their hero video (the MP4 and its first frame); torre has only its strip
+  for (const f of ["altiva-corporativa-video.mp4", "altiva-corporativa-video.webp", "verda-video.mp4", "verda-video.webp",
+    "despacho-legal-video.mp4", "despacho-legal-video.webp"]) writeFileSync(join(plantillas, "portadas", f), "");
   ({ proc: studio, base: BASE } = await start({ FREEFIELD_OUT: OUT, SUPABASE_URL: SB, SUPABASE_ANON_KEY: "anon-key",
     FREEFIELD_PLANTILLAS: plantillas, XL_COTIZAR_PER_IP: "3" }));
 });
@@ -169,17 +171,17 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   const html = await r.text();
   assert.match(html, /<h1 class="sr">SOMI XL: plantillas web, imágenes y video con IA<\/h1>/);
   assert.doesNotMatch(html, /Continuar con Google/, "not the door");
-  // the showcase: the featured sites in DESTACADAS order (the made-to-order verda first, then torre and despacho-legal), each
-  // name in its own kit face
+  // the showcase: the featured sites in DESTACADAS order (altiva first, then the made-to-order verda and torre), each
+  // name in its own kit face; despacho-legal, in the catalogue but not featured, gets no slide
   const slides = [...html.matchAll(/<div class="g-slide[^"]*" id="g-d(\d)"[^>]*aria-label="([^"]+)"/g)].map((m) => m[2]);
-  assert.deepEqual(slides, ["1 de 3: Verda", "2 de 3: Torre", "3 de 3: Despacho"]);
-  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:5;font-family:'nimbus-sans-extended'[^"]*;font-weight:700"/);
+  assert.deepEqual(slides, ["1 de 3: Altiva", "2 de 3: Verda", "3 de 3: Torre"]);
+  assert.match(html, /<h2 class="g-titulo" id="g-t0" style="--n:6;font-family:'neue-haas-grotesk-display'[^"]*;font-weight:700"/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:5;font-family:'nimbus-sans-extended'[^"]*;font-weight:700"/);
   // a made-to-order site says so on its slide, keeps its tag and is quoted, not bought
   assert.match(html, /<p class="g-meta"><span>Hecho a la medida<\/span><time class="g-fecha"[^>]*>[^<]+<\/time><span>Farmacia<\/span><span class="g-chip">Ejemplo en inglés<\/span><\/p>/);
   assert.match(html, /<a class="g-pill dark" href="\/cotizar\?plantilla=verda">Cotizar algo así<span class="sr">, como Verda<\/span><\/a>/);
   assert.doesNotMatch(html, /href="\/cotizar\?plantilla=verda">Comprar/, "never for sale");
-  assert.match(html, /<h2 class="g-titulo" id="g-t1" style="--n:5;font-family:'franklin-gothic-compressed'/);
-  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:8;font-family:'helvetica-neue-lt-pro'/);
+  assert.match(html, /<h2 class="g-titulo" id="g-t2" style="--n:5;font-family:'franklin-gothic-compressed'/);
   assert.match(html, /id="g-d1"[^>]*inert/, "only the slide on show can be reached");
   assert.match(html, /aria-roledescription="carrusel"/);
   assert.match(html, /<span class="g-av" aria-hidden="true"><svg class="mark g-av-mark"[^>]*viewBox="0 14\.74 205 95\.26"/, "the badge's mark is cropped to its drawing, so it sits centred");
@@ -187,13 +189,14 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.doesNotMatch(html, /\.g-search\{grid-column:1\/-1;grid-row:2\}/, "never on a row of its own under the bar");
   assert.match(html, /\.g-search input\{[^}]*background:#e2e0da;/, "the search is a flat fill a step darker than the page, like Awwwards");
   assert.match(html, /\.g-search input::placeholder\{color:var\(--fg\);opacity:1\}/, "its placeholder in the text colour");
-  assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Verda" aria-current="true" style="--turno:10s"/, "a slide with its video turns after the video's 10 s");
+  assert.match(html, /class="g-dot" aria-controls="g-d0" aria-label="Altiva" aria-current="true" style="--turno:10s"/, "a slide with its video turns after the video's 10 s");
   assert.match(html, /aria-label="Torre"><i><\/i><\/button>/, "one without keeps the strip's turn");
   assert.match(html, /\.g-dot\[aria-current\] i::after\{animation:g-llena var\(--turno,5\.5s\) linear forwards\}/);
   // the hero's video: muted, inline, looping, nothing loaded until the script asks; only the first slide's poster
   // comes in with the page, the others' when their turn is near
-  assert.match(html, /id="g-d0"[\s\S]*?<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback poster="\/plantillas\/portadas\/verda-video\.webp\?v=0" data-src="\/plantillas\/portadas\/verda-video\.mp4\?v=0"><\/video><\/span>/);
-  assert.match(html, /<video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-poster="\/plantillas\/portadas\/despacho-legal-video\.webp\?v=0" data-src="\/plantillas\/portadas\/despacho-legal-video\.mp4\?v=0"><\/video>/);
+  assert.match(html, /id="g-d0"[\s\S]*?<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback poster="\/plantillas\/portadas\/altiva-corporativa-video\.webp\?v=0" data-src="\/plantillas\/portadas\/altiva-corporativa-video\.mp4\?v=0"><\/video><\/span>/);
+  assert.match(html, /<video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-poster="\/plantillas\/portadas\/verda-video\.webp\?v=0" data-src="\/plantillas\/portadas\/verda-video\.mp4\?v=0"><\/video>/);
+  assert.doesNotMatch(html, /despacho-legal-video/, "a site that is not featured has no video in the showcase");
   assert.doesNotMatch(html, /<video[^>]* src=/, "no video file is asked for before the script picks one");
   assert.doesNotMatch(html, /torre-video/);
   assert.match(html, /\.g-screen video\{display:block;width:100%;height:100%;object-fit:cover;/, "it fills the frame, the phone's 4:3 cropping it");

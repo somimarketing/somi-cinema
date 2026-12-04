@@ -1,21 +1,15 @@
 [
   {
-    "slug": "arquitectura-studio",
-    "nombre": "Estudio de arquitectura",
-    "linea": "Sitio editorial para estudios de arquitectura e interiores, con obra, estudio, proceso y contacto.",
-    "tipo": "Next.js"
-  },
-  {
-    "slug": "despacho-legal",
-    "nombre": "Despacho legal",
-    "linea": "Sitio para despachos de abogados, con áreas de práctica, equipo y formulario de contacto.",
-    "tipo": "Next.js"
-  },
-  {
     "slug": "altiva-corporativa",
     "nombre": "Altiva Corporativa",
     "linea": "Sitio corporativo para firmas que acompañan a empresas a establecerse y crecer, con servicios, eventos y noticias.",
     "tipo": "HTML"
+  },
+  {
+    "slug": "arquitectura-studio",
+    "nombre": "Estudio de arquitectura",
+    "linea": "Sitio editorial para estudios de arquitectura e interiores, con obra, estudio, proceso y contacto.",
+    "tipo": "Next.js"
   },
   {
     "slug": "paleta-mercado-arte",

@@ -27,26 +27,29 @@ const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 // One short category per site, for the chip and the hero's meta row.
 const CATEGORIA: Record<string, string> = {
-  "arquitectura-studio": "Arquitectura e interiores", "despacho-legal": "Despacho legal", "altiva-corporativa": "Corporativo",
+  "arquitectura-studio": "Arquitectura e interiores", "altiva-corporativa": "Corporativo",
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
   orilla: "Bienes raíces", salitre: "Restaurante", "agente-ia": "Agente de IA", nacar: "Dental y estética",
   ladera: "Casas modulares", "grupo-vejar": "Logística portuaria", "ruta-sonora": "Turismo",
 };
 
-// The hero showcase, in order: the one place to change it. It opens on Ladera, then Verda, Grupo Vejar, Bienes raíces
-// and Ruta Sonora (the owner set that order on 29 Nov 2026); the other seven follow. Each site's name is set
-// in a display face from the XL kit (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's
+// The hero showcase, in order: the one place to change it. It opens on Altiva (the owner, 3 Dec 2026), then Ladera,
+// Verda, Grupo Vejar, Bienes raíces and Ruta Sonora (the owner set that order on 29 Nov 2026); the other five follow.
+// Each site's name is set in a display face from the XL kit (mwl5cya), only in that heading; the rest of the page stays in Segoe UI. The owner's
 // picks are Tangier, Nimbus Sans Extended and Franklin Gothic Compressed; the rest are Neue Haas Grotesk Display 700
 // (Altiva and Ruta Sonora), Helvetica Neue and Franklin Gothic (Grupo Vejar and Ladera). No handwriting, light grotesk or serif italic
 // here (the owner, 29 Nov 2026). Never the same face twice in a row, the
-// wrap from the last back to Ladera included. `peso` and `cursiva` must be a style the kit serves (fonts.adobe.com, web
+// wrap from the last back to Altiva included. `peso` and `cursiva` must be a style the kit serves (fonts.adobe.com, web
 // project "Somi City · Segoe UI"). `mayusculas: false` keeps a script or swash face in its own case. Made-to-order sites
 // ("Hecho a la medida") may take a turn too: their slide says so, keeps its tag (Verda's "Ejemplo en inglés") and offers
 // "Cotizar algo así" instead of "Comprar". A client's own site (`"exclusivo": true` in the catalogue, Grupo Vejar) says
 // "Proyecto exclusivo" and shows a greyed "No está a la venta" in place of the button. A site missing from the
 // catalogue (or without a cover yet) is skipped.
 const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; cursiva?: true; mayusculas?: false }[] = [
-  // 29 Nov 2026, the owner: these five open the showcase, in this order. No handwriting, light grotesk or serif italic
+  // 3 Dec 2026, the owner: Altiva opens the showcase and leads the Plantillas grid (first in catalogo.json); Despacho
+  // legal is off the site (out of the catalogue, its folder kept in the repo).
+  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "neue-haas-grotesk-display", peso: 700 },
+  // 29 Nov 2026, the owner: these five follow, in this order. No handwriting, light grotesk or serif italic
   // in these titles, only the faces listed here. Ruta Sonora takes Neue Haas Grotesk Display, its own site's face.
   { slug: "ladera", titulo: "Ladera", fuente: "franklin-gothic", peso: 700 },
   { slug: "verda", titulo: "Verda", fuente: "nimbus-sans-extended", peso: 700 },
@@ -58,8 +61,6 @@ const DESTACADAS: { slug: string; titulo: string; fuente: string; peso: number; 
   { slug: "paleta-mercado-arte", titulo: "Paleta", fuente: "tangier", peso: 700, mayusculas: false },
   { slug: "savia", titulo: "Savia", fuente: "nimbus-sans-extended", peso: 700 },
   { slug: "odonta", titulo: "Odonta", fuente: "helvetica-neue-lt-pro", peso: 700 },
-  { slug: "altiva-corporativa", titulo: "Altiva", fuente: "neue-haas-grotesk-display", peso: 700 },
-  { slug: "despacho-legal", titulo: "Despacho", fuente: "helvetica-neue-lt-pro", peso: 700 },
   { slug: "arquitectura-studio", titulo: "Arquitectura", fuente: "franklin-gothic-compressed", peso: 600 },
 ];
 // How long each one stays, in seconds: a slide with its video as long as the video (VIDEO), one without it plays its
