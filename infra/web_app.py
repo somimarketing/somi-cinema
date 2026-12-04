@@ -87,7 +87,7 @@ if (PLANTILLAS / "catalogo.json").exists():
     image = image.add_local_file(PLANTILLAS / "catalogo.json", "/freefield/plantillas/catalogo.json")
 if (PLANTILLAS / "portadas").is_dir():
     image = image.add_local_dir(PLANTILLAS / "portadas", "/freefield/plantillas/portadas")
-for slug in ("arquitectura-studio", "despacho-legal", "altiva-corporativa", "paleta-mercado-arte", "odonta", "savia",
+for slug in ("altiva-corporativa", "arquitectura-studio", "paleta-mercado-arte", "odonta", "savia",
              "verda", "torre", "orilla", "salitre", "agente-ia", "nacar", "ladera", "grupo-vejar", "ruta-sonora"):
     if (PLANTILLAS / slug / "vista").is_dir():
         image = image.add_local_dir(PLANTILLAS / slug / "vista", f"/freefield/plantillas/{slug}/vista")
