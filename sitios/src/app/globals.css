@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Somi XL token layer.
+  Every block reads shadcn's CSS variables. A template's root sets them,
+  so one block library restyles completely per template.
+*/
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-art-1: var(--art-1);
+  --color-art-2: var(--art-2);
+  --color-art-3: var(--art-3);
+  --color-art-4: var(--art-4);
+
+  --radius-sm: max(0px, calc(var(--radius) - 6px));
+  --radius-md: max(0px, calc(var(--radius) - 3px));
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+
+  --font-display: var(--xl-font-display);
+  --font-body: var(--xl-font-body);
+  --font-app: "segoe-ui", "Segoe UI", system-ui, sans-serif;
+
+  --animate-accordion-down: accordion-down 0.22s cubic-bezier(0.2, 0, 0, 1);
+  --animate-accordion-up: accordion-up 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* Somi XL app chrome: neutral canvas, Segoe UI */
+:root {
+  --background: #f7f6f2;
+  --foreground: #1c1c1c;
+  --card: #ffffff;
+  --card-foreground: #1c1c1c;
+  --primary: #1c1c1c;
+  --primary-foreground: #ffffff;
+  --secondary: #efeee9;
+  --secondary-foreground: #1c1c1c;
+  --muted: #efeee9;
+  --muted-foreground: #6b6a66;
+  --accent: #efeee9;
+  --accent-foreground: #1c1c1c;
+  --destructive: #c8371f;
+  --border: #e4e2dc;
+  --input: #e4e2dc;
+  --ring: #1c1c1c;
+  --radius: 0.75rem;
+  --art-1: #d9eae3;
+  --art-2: #8ddac7;
+  --art-3: #f7b8d9;
+  --art-4: #efeee9;
+  --xl-font-display: var(--font-app);
+  --xl-font-body: var(--font-app);
+
+  /* Puck editor chrome, matched to Somi neutrals */
+  --puck-font-family: "segoe-ui", "Segoe UI", system-ui, sans-serif;
+  --puck-color-interactive: #1c1c1c;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+* {
+  border-color: var(--border);
+}
+
+/* Published template surface */
+.xl-site {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--xl-font-body);
+  font-feature-settings: "kern", "liga";
+  min-height: 100%;
+}
+
+.xl-site h1,
+.xl-site h2,
+.xl-site h3 {
+  text-wrap: balance;
+}
+
+.xl-site p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
