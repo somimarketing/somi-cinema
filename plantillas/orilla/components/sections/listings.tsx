@@ -9,10 +9,13 @@ import PropertyDrawer from "./property-drawer";
 const L = site.listings;
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+// "1 baño", no "1 baños": con 1 la etiqueta va en singular (Recámaras y Baños pierden la s final).
+const withUnit = (n: string, label: string) => `${n} ${(n.trim() === "1" ? label.replace(/s$/, "") : label).toLowerCase()}`;
+
 export function specLine(p: Property) {
   const parts: string[] = [];
-  if (p.bedrooms) parts.push(`${p.bedrooms} ${L.labels.bedrooms.toLowerCase()}`);
-  if (p.bathrooms) parts.push(`${p.bathrooms} ${L.labels.bathrooms.toLowerCase()}`);
+  if (p.bedrooms) parts.push(withUnit(p.bedrooms, L.labels.bedrooms));
+  if (p.bathrooms) parts.push(withUnit(p.bathrooms, L.labels.bathrooms));
   parts.push(`${p.area} ${L.labels.area}`);
   return parts.join(" · ");
 }
@@ -25,8 +28,9 @@ function Card({ p, onOpen }: { p: Property; onOpen: (p: Property, el: HTMLElemen
         onClick={(e) => onOpen(p, e.currentTarget)}
         data-cursor={L.labels.view}
         className="block w-full text-left"
-        aria-label={`${L.labels.view}: ${p.title}`}
       >
+        {/* El nombre accesible incluye todo el texto visible de la tarjeta (WCAG 2.5.3), con "Ver ficha" al inicio. */}
+        <span className="sr-only">{L.labels.view}: </span>
         <div className="grade relative aspect-[4/5] overflow-hidden rounded-[2px] bg-dune">
           <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width: 768px) 32vw, 92vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
           <Image src={p.hover.src} alt="" fill sizes="(min-width: 768px) 32vw, 92vw" className="object-cover opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100" />
@@ -37,7 +41,7 @@ function Card({ p, onOpen }: { p: Property; onOpen: (p: Property, el: HTMLElemen
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>
             <h3 className="display text-[clamp(1.5rem,1.9vw,2rem)] leading-[1.05]">{p.title}</h3>
-            <p className="mt-2 text-[14px] text-muted">{L.labels.zone} {p.zone}</p>
+            <p className="mt-2 text-[14px] text-muted">{L.labels.zone}: {p.zone}</p>
           </div>
           <p className="shrink-0 pt-1 text-right text-[14px]">
             <span className="label block text-muted">{L.labels.price}</span>

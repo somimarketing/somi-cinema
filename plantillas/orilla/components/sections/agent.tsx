@@ -55,6 +55,7 @@ export default function Agent() {
             <p className="display text-[28px] leading-none">{a.name}</p>
             <p className="label text-muted">{a.role}</p>
           </div>
+          <p className="mt-3 text-[13px] text-muted">{a.photoNote}</p>
         </div>
 
         <div className="col-span-12 md:col-span-6 md:col-start-7">
@@ -88,8 +89,10 @@ export default function Agent() {
                 <WaIcon className="h-[18px] w-[18px]" />
                 <span className="roll"><span>{f.submit}</span><span aria-hidden>{f.submit}</span></span>
               </button>
-              <p className="text-[13px] leading-[1.5] text-muted" aria-live="polite">
-                {sent ? "Listo. Abrimos WhatsApp en otra pestaña con tu mensaje." : f.note}
+              <p className="text-[13px] leading-[1.5] text-muted">
+                <span aria-live="polite">{sent ? "Listo. Abrimos WhatsApp en otra pestaña con tu mensaje." : f.note}</span>{" "}
+                {/* LFPDPPP: quien deja sus datos ve el enlace al aviso de privacidad (el mismo del pie). */}
+                <a href={site.footer.legalHref} className="text-ink underline underline-offset-[3px]">{site.footer.legal}</a>
               </p>
             </div>
           </form>

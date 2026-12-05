@@ -54,10 +54,10 @@ export default function Nav() {
       <header
         className={`px-gutter fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-20 ${tone} ${hidden && !open ? "-translate-y-full" : ""}`}
       >
-        <a href="#inicio" className="flex items-center gap-3 md:gap-4" aria-label={`${site.brand.name}, inicio`}>
+        <a href="#inicio" className="flex items-center gap-3 md:gap-4">
           <BrandMark height={26} on="both" dark={dark || open} />
           <span className="display text-[18px] leading-none tracking-[-0.02em] md:text-[21px]">{site.brand.name}</span>
-          <span className="label hidden pl-1 opacity-70 xl:inline">{site.brand.descriptor}</span>
+          <span className="label hidden pl-1 opacity-90 xl:inline">{site.brand.descriptor}</span>
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-9 md:flex">
           {site.nav.links.map((l) => (
@@ -67,7 +67,7 @@ export default function Nav() {
             href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className={`label flex h-10 items-center rounded-[2px] border px-4 transition-colors duration-500 ${dark ? "border-foam/40 hover:bg-foam hover:text-ink" : "border-ink/25 hover:bg-ink hover:text-salt"}`}
+            className={`label no-halo-hover flex h-10 items-center rounded-[2px] border px-4 transition-colors duration-500 ${dark ? "border-foam/40 hover:bg-foam hover:text-ink" : "border-ink/25 hover:bg-ink hover:text-salt"}`}
           >
             <span className="roll"><span>{site.nav.cta}</span><span aria-hidden>{site.nav.cta}</span></span>
           </a>

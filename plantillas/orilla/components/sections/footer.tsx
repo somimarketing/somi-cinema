@@ -6,7 +6,8 @@ import { waLink } from "@/lib/whatsapp";
 export default function Footer() {
   const f = site.footer;
   const c = site.contact;
-  const ig = /\[DATO\]|ejemplo/.test(c.instagram) ? "#" : `https://instagram.com/${c.instagram.replace("@", "")}`;
+  // Mientras la cuenta sea de ejemplo se muestra como texto: un enlace a "#" no lleva a ningún lado.
+  const ig = /\[DATO\]|ejemplo/.test(c.instagram) ? "" : `https://instagram.com/${c.instagram.replace("@", "")}`;
   return (
     <footer id="pie" data-nav="dark" className="relative h-[100svh] min-h-[620px]" style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}>
       <div className="fixed bottom-0 left-0 flex h-[100svh] min-h-[620px] w-full flex-col overflow-hidden bg-sea-deep text-foam">
@@ -19,7 +20,7 @@ export default function Footer() {
           <div className="col-span-6 space-y-2 text-[15px] md:col-span-3 md:col-start-8">
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="u-link block w-fit">WhatsApp</a>
             <a href={c.email.includes("[DATO]") ? "#" : `mailto:${c.email}`} className="u-link block w-fit">{c.email.includes("[DATO]") ? "Correo [DATO]" : c.email}</a>
-            <a href={ig} className="u-link block w-fit">Instagram {c.instagram}</a>
+            {ig ? <a href={ig} target="_blank" rel="noopener noreferrer" className="u-link block w-fit">Instagram {c.instagram}</a> : <p className="w-fit">Instagram {c.instagram}</p>}
           </div>
           <div className="col-span-6 space-y-2 text-[15px] text-foam/75 md:col-span-2">
             {site.nav.links.map((l) => <a key={l.href} href={l.href} className="u-link block w-fit">{l.label}</a>)}
@@ -35,9 +36,9 @@ export default function Footer() {
               {site.brand.name}
             </p>
           </div>
-          <div className="px-gutter flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-foam/15 py-5 text-[12px] text-foam/60">
+          <div className="px-gutter flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-foam/15 py-5 text-[12px] text-foam/80">
             <span>© {new Date().getFullYear()} {site.brand.name}. {c.address}</span>
-            <a href={f.legalHref.includes("[DATO]") ? "#" : f.legalHref} className="u-link">{f.legal}</a>
+            <a href={f.legalHref} className="u-link">{f.legal}</a>
             <span>{f.credit}</span>
             <span>{f.madeWith}</span>
           </div>

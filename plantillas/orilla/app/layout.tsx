@@ -6,7 +6,9 @@ import site from "@/content/site.config";
 const fallback = Inter({ variable: "--font-fallback", subsets: ["latin"], weight: ["300", "400", "500"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.brand.url.includes("[DATO]") ? "http://localhost:3000" : site.brand.url),
+  // En la vista de Somi la base es xl.somi.city (next.config.ts), para que la imagen para redes sea una URL completa que sí carga;
+  // en tu sitio, brand.url.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SOMI_ORIGIN ?? (site.brand.url.includes("[DATO]") ? "http://localhost:3000" : site.brand.url)),
   title: `${site.brand.name} | ${site.brand.descriptor}`,
   description: site.brand.description,
   openGraph: { images: [site.waterline.image.src], locale: "es_MX", type: "website" },

@@ -43,8 +43,15 @@ body { font-size: 16px; line-height: 1.5; font-feature-settings: "kern", "liga";
 ::selection { background: var(--c-accent); color: var(--c-salt); }
 
 :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 2px; }
+/* Sobre fondo oscuro el anillo va en crema: el acento verde casi no se distingue del agua (1.6:1). */
+[data-nav="dark"] :focus-visible, header.text-foam :focus-visible, #menu-movil :focus-visible { outline-color: var(--c-foam); }
 
 .px-gutter { padding-inline: var(--gutter); }
+
+/* Texto claro sobre el video de la portada: un halo oscuro y suave lo separa del cielo claro (contraste AA, WCAG 1.4.3).
+   Sobre el agua oscura casi no se nota. La barra lo lleva mientras va en crema; el botón lo suelta al invertirse. */
+.halo, header.text-foam .label, header.text-foam .display { text-shadow: 0 0 2px rgb(18 48 45 / 0.6), 0 1px 12px rgb(18 48 45 / 0.5); }
+header.text-foam .no-halo-hover:hover { text-shadow: none; }
 .filter-bar { transition: top 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
 html[data-nav-hidden="1"] .filter-bar { top: 0; }
 

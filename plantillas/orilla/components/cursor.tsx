@@ -37,7 +37,8 @@ export default function Cursor() {
     };
   }, []);
   return (
-    <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[60] hidden h-[88px] w-[88px] items-center justify-center rounded-full bg-salt/90 text-ink backdrop-blur-sm md:flex">
+    // Invisible hasta que GSAP lo muestra: sin puntero fino (tabletas, pantallas táctiles) nunca aparece en la esquina.
+    <div ref={ref} aria-hidden className="pointer-events-none invisible fixed left-0 top-0 z-[60] hidden h-[88px] w-[88px] items-center justify-center rounded-full bg-salt/90 text-ink opacity-0 backdrop-blur-sm md:flex">
       <span className="label" />
     </div>
   );
