@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/plantillas/nacar/_next/static/chunks/09biuk1qtljjx.js"
+3:"/plantillas/nacar/_next/static/chunks/03o29tuxy_v_l.js"
+4:I[7482,["$2","$3"],"default"]
+5:I[31950,["$2","$3"],"default"]
+6:I[39756,["$2","$3"],"default"]
+7:I[37457,["$2","$3"],"default"]
+8:"/plantillas/nacar/_next/static/chunks/3zt_16xndew4w.js"
+9:I[22016,["$2","$3","$8"],""]
+10:I[97367,["$2","$3"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2","$3"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2","$3"],"$16"]
+18:I[27201,["$2","$3"],"IconMark"]
+:HL["/plantillas/nacar/_next/static/chunks/0hjsx32ccko0f.css","style"]
+:HL["https://use.typekit.net/mwl5cya.css","style"]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"gx mx-auto max-w-[900px] pb-32 pt-28 md:pt-40","children":[["$","$L9",null,{"href":"/","className":"t-small u-link","children":"Volver al inicio"}],["$","h1",null,{"className":"t-display mt-10","children":"No encontramos esta página"}],["$","p",null,{"className":"t-body mt-8 text-ink/85","children":"Puede que el enlace esté mal escrito o que la página ya no exista."}]]}],[["$","script","script-0",{"src":"/plantillas/nacar/_next/static/chunks/3zt_16xndew4w.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$b"}}]]
+c:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/plantillas/nacar/_next/static/chunks/0hjsx32ccko0f.css","precedence":"next"}],["$","script","script-0",{"src":"/plantillas/nacar/_next/static/chunks/09biuk1qtljjx.js","async":true}],["$","script","script-1",{"src":"/plantillas/nacar/_next/static/chunks/03o29tuxy_v_l.js","async":true}]],["$","html",null,{"lang":"es-MX","className":"ag8dRa_variable","style":{"--c-porcelain":"#F4F1EB","--c-shell":"#EAE4D9","--c-ink":"#1C1E1A","--c-muted":"#68635A","--c-line":"rgba(28, 30, 26, 0.14)","--c-olive":"#272B23","--c-olive-soft":"#3A3F34","--c-accent":"#B4664B","--c-pearl":"#FBFAF7","--c-accent-text":"#98503A","--c-accent-text-dark":"#D08A70"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://use.typekit.net","crossOrigin":""}],["$","link",null,{"rel":"stylesheet","href":"https://use.typekit.net/mwl5cya.css"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');setTimeout(function(){document.documentElement.classList.add('motion-safe-timeout')},4000)}}catch(e){}"}}]]}],["$","body",null,{"className":"min-h-screen","children":[["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","main",null,{"className":"gx mx-auto max-w-[900px] pb-32 pt-28 md:pt-40","children":[["$","$L9",null,{"href":"/","className":"t-small u-link","children":"Volver al inicio"}],["$","h1",null,{"className":"t-display mt-10","children":"No encontramos esta página"}],["$","p",null,{"className":"t-body mt-8 text-ink/85","children":"Puede que el enlace esté mal escrito o que la página ya no exista."}]]}],[]]}]]}]]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F4F1EB"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"No encontramos esta página · Nácar"}],["$","meta","1",{"name":"description","content":"Clínica de odontología estética y cuidado facial en ciudad de ejemplo. Valoración sin prisa, opciones explicadas con claridad y citas por WhatsApp."}],["$","meta","2",{"property":"og:title","content":"No encontramos esta página · Nácar"}],["$","meta","3",{"property":"og:description","content":"Clínica de odontología estética y cuidado facial en ciudad de ejemplo. Valoración sin prisa, opciones explicadas con claridad y citas por WhatsApp."}],["$","meta","4",{"property":"og:locale","content":"es_MX"}],["$","meta","5",{"property":"og:image","content":"https://xl.somi.city/plantillas/nacar/images/doctora-espejo.webp"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"No encontramos esta página · Nácar"}],["$","meta","9",{"name":"twitter:description","content":"Clínica de odontología estética y cuidado facial en ciudad de ejemplo. Valoración sin prisa, opciones explicadas con claridad y citas por WhatsApp."}],["$","meta","10",{"name":"twitter:image","content":"https://xl.somi.city/plantillas/nacar/images/doctora-espejo.webp"}],["$","link","11",{"rel":"icon","href":"/plantillas/nacar/icon.svg?icon.19ap_e817i92t.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$b"}},"a":"$@1a","u":"$@1b","b":"L4mqKq485sWH67IRLhgXi"}
+12:null
+b:300
+1b:true
+b:C
+1a:0
+d:"$undefined"
+a:"$undefined"
+19:"$undefined"
+13:"$undefined"

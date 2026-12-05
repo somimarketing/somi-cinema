@@ -11,6 +11,9 @@ const MESSAGES: Record<FieldName, string> = {
 
 const SUBMIT_DELAY_MS = 700;
 
+// En la vista de Somi (SOMI_VISTA=1) el formulario no está conectado: el mensaje final no promete una respuesta.
+const DEMO = import.meta.env.VITE_SOMI_VISTA === "1";
+
 export function showPlan(summary: string, modelId: string): void {
 	const plan = one<HTMLElement>("[data-plan]");
 	const model = one<HTMLSelectElement>("#f-model");
@@ -85,7 +88,9 @@ export function setupForm(): void {
 		submit?.removeAttribute("aria-busy");
 		const name = one<HTMLInputElement>('[name="name"]', form)?.value.trim().split(/\s+/)[0] ?? "";
 		if (doneText) {
-			doneText.textContent = `Listo, ${name}. Te escribimos por WhatsApp en menos de 24 horas hábiles para elegir fecha.`;
+			doneText.textContent = DEMO
+				? `Listo, ${name}. Esta es una vista de muestra: el formulario no envía tus datos a nadie.`
+				: `Listo, ${name}. Te escribimos por WhatsApp en menos de 24 horas hábiles para elegir fecha.`;
 		}
 		if (done) {
 			done.hidden = false;

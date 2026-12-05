@@ -3,16 +3,18 @@ import type { CSSProperties } from "react";
 import "./globals.css";
 import { site } from "@/content/site.config";
 import SmoothScroll from "@/components/smooth-scroll";
-import Nav from "@/components/nav";
-import Passport from "@/components/passport";
+
+// En la vista de Somi (SOMI_VISTA=1) la base es xl.somi.city (next.config.ts); en tu sitio, meta.url.
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.meta.url.includes("[DATO]") ? "http://localhost:3000" : site.meta.url),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SOMI_ORIGIN ?? (site.meta.url.includes("[DATO]") ? "http://localhost:3000" : site.meta.url)),
   title: site.meta.title,
   description: site.meta.description,
   openGraph: {
     title: site.meta.title,
     description: site.meta.description,
+    url: `${base}/`,
     locale: site.meta.locale,
     type: "website",
     images: [{ url: site.hero.image.src }],
@@ -53,8 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="grain">
         <SmoothScroll />
-        <Nav />
-        <Passport />
+        {/* La navegación y los sellos de ruta viven en app/page.tsx: sus enlaces son anclas de la portada. */}
         {children}
       </body>
     </html>

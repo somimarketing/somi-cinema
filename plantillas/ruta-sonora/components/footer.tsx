@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { site, images } from "@/content/site.config";
+import { site, images, pageUrl } from "@/content/site.config";
 import { map, stopPts } from "@/lib/map";
 import { MapBase } from "@/components/map-svg";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
@@ -18,7 +18,9 @@ export default function Footer() {
       if (prefersReducedMotion()) return;
       const tl = gsap.timeline({ scrollTrigger: { trigger: "[data-route]", start: "top 75%", end: "bottom 70%", scrub: 0.6 } });
       paths.forEach((p) => tl.to(p, { strokeDashoffset: 0, ease: "none" }));
-      tl.fromTo("[data-pin]", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.3, transformOrigin: "center" }, 0);
+      // El origen va en los dos estados y sin smoothOrigin: si no, GSAP compensa el cambio de origen con una
+      // traslación que se queda al terminar y los puntos acaban fuera de la ruta (Kino sobre la Isla Tiburón).
+      tl.fromTo("[data-pin]", { opacity: 0, scale: 0, transformOrigin: "center" }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.3, transformOrigin: "center", smoothOrigin: false }, 0);
     }, el);
     return () => ctx.revert();
   }, []);
@@ -34,12 +36,18 @@ export default function Footer() {
           {map.legs.map((l, i) => (
             <path key={i} data-leg d={l.d} fill="none" stroke="var(--ocotillo)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
           ))}
-          {site.stops.map((s, i) => (
-            <g key={s.id} data-pin>
-              <circle cx={stopPts[i][0]} cy={stopPts[i][1]} r="4" fill="var(--ink)" stroke="var(--caliche)" strokeWidth="1.6" />
-              <text x={stopPts[i][0] + (s.labelSide === "left" ? -8 : 8)} y={stopPts[i][1] + 4} textAnchor={s.labelSide === "left" ? "end" : "start"} fontSize="12" fill={s.labelSide === "left" ? "var(--caliche)" : "var(--ink)"} style={{ fontFamily: "var(--font-display)", wordSpacing: "0.1em" }}>{s.name}</text>
-            </g>
-          ))}
+          {site.stops.map((s, i) => {
+            // Las etiquetas claras van sobre el mar; un contorno oscuro las deja leer si cruzan tierra (Kino pasa sobre la Isla Tiburón).
+            const light = s.labelSide === "left";
+            // La tarjeta de la ruta tapa la esquina inferior derecha: la última parada lleva su etiqueta a la izquierda.
+            const left = light || i === site.stops.length - 1;
+            return (
+              <g key={s.id} data-pin>
+                <circle cx={stopPts[i][0]} cy={stopPts[i][1]} r="4" fill="var(--ink)" stroke="var(--caliche)" strokeWidth="1.6" />
+                <text x={stopPts[i][0] + (left ? -8 : 8)} y={stopPts[i][1] + 4} textAnchor={left ? "end" : "start"} fontSize="12" fill={light ? "var(--caliche)" : "var(--ink)"} {...(light ? { stroke: "var(--cortes-deep)", strokeWidth: 3, strokeLinejoin: "round" as const, paintOrder: "stroke" } : {})} style={{ fontFamily: "var(--font-display)", wordSpacing: "0.1em" }}>{s.name}</text>
+              </g>
+            );
+          })}
         </svg>
         <div className="absolute right-0 bottom-0 px-5 py-4 md:px-7 md:py-5" style={{ background: "rgba(28, 28, 26, 0.96)" }}>
           <div className="label text-caliche/70">{site.brand.name}</div>
@@ -55,8 +63,13 @@ export default function Footer() {
           </div>
           <div className="md:col-span-3 flex flex-col gap-1.5">
             <a className="link-u self-start" href={`mailto:${b.email}`}>{b.email}</a>
-            <a className="link-u self-start" href={b.instagram.includes("ejemplo") ? "#" : `https://instagram.com/${b.instagram}`}>Instagram @{b.instagram}</a>
-            <a className="link-u self-start" href={b.privacyUrl}>Aviso de privacidad</a>
+            {/* Una cuenta de ejemplo no enlaza a ningún lado: se muestra como texto, sin "#". */}
+            {b.instagram.includes("ejemplo") ? (
+              <span className="self-start">Instagram @{b.instagram}</span>
+            ) : (
+              <a className="link-u self-start" href={`https://instagram.com/${b.instagram}`}>Instagram @{b.instagram}</a>
+            )}
+            <a className="link-u self-start" href={pageUrl(b.privacyUrl)}>Aviso de privacidad</a>
           </div>
           <details className="md:col-span-5">
             <summary className="cursor-pointer select-none">Créditos de fotos y mapa</summary>

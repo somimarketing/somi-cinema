@@ -64,6 +64,10 @@ export default function Life() {
 
       <div
         ref={track}
+        // En móvil es un carrusel que se recorre de lado: con foco de teclado también se puede mover con las flechas.
+        tabIndex={0}
+        role="region"
+        aria-label={l.title}
         className="no-scrollbar relative mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] pb-16 md:absolute md:bottom-[7vh] md:mt-0 md:items-end md:gap-[4vw] md:overflow-visible md:pb-0 md:pl-[var(--gutter)] md:pr-[10vw]"
       >
         <p className="display hidden w-[26vw] shrink-0 self-end pb-12 text-[clamp(1.6rem,2.3vw,2.4rem)] leading-[1.1] text-ink/80 md:block">{l.intro}</p>

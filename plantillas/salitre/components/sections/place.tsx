@@ -45,14 +45,20 @@ export default function Place() {
           </div>
           <div className="place-shade absolute inset-0 bg-[linear-gradient(180deg,rgba(14,20,18,0.25),rgba(14,20,18,0.05)_40%,rgba(14,20,18,0.7))]" />
         </div>
-        <p className="label absolute left-[var(--gutter)] top-28 text-tide">{place.label}</p>
+        {/* Sal con halo oscuro: la etiqueta queda sobre el cielo de la foto y en verde marea no se leía (contraste). */}
+        <p className="label absolute left-[var(--gutter)] top-28 text-salt [text-shadow:0_0_1px_#0E1412,0_0_2px_#0E1412,0_0_3px_#0E1412,0_0_8px_rgba(14,20,18,0.8)]">{place.label}</p>
         <h2 id="lugar-title" className="display pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center justify-center whitespace-nowrap text-[17vw] leading-[0.92] tracking-[-0.05em] md:flex-row md:gap-[0.22em] md:text-[clamp(56px,11vw,190px)] md:leading-none" aria-label={place.title.replace(/\*/g, "")}>
           <span aria-hidden="true" className="place-a inline-block">{titleA}</span>
           <span aria-hidden="true" className="place-b inline-block italic">{titleB}</span>
         </h2>
         <div className="place-caption wrap absolute inset-x-0 bottom-8 flex items-end justify-between gap-6 text-[13px] text-salt/80">
           <span className="label">{place.caption}</span>
-          <a href={site.contact.mapsUrl} {...(site.contact.mapsUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="link-draw">Cómo llegar ↗</a>
+          {/* Con enlace a mapas lo abre; sin él baja a la dirección, en Reservar. */}
+          {site.contact.mapsUrl ? (
+            <a href={site.contact.mapsUrl} target="_blank" rel="noreferrer" className="link-draw">Cómo llegar ↗</a>
+          ) : (
+            <a href="#direccion" className="link-draw">Cómo llegar ↓</a>
+          )}
         </div>
       </div>
 

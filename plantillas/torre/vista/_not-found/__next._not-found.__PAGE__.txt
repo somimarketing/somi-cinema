@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/plantillas/torre/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/plantillas/torre/_next/static/chunks/3zt_16xndew4w.js"
+6:I[22016,["$2","$5"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:I[27201,["$2"],"IconMark"]
+:HL["/plantillas/torre/_next/static/chunks/1f_s4rh5avzqa.css","style"]
+:HL["https://use.typekit.net/yxy1zur.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"flex min-h-[100svh] flex-col justify-center px-[var(--gutter)] pb-[12vh] pt-[calc(var(--nav-h)+var(--gutter))]","children":[["$","p",null,{"className":"label text-ink","children":"Error 404"}],["$","h1",null,{"className":"display split-xl mt-6 max-w-[14ch]","children":"Esta página no existe."}],["$","p",null,{"className":"lead mt-8 max-w-[40ch]","children":"Puede que el enlace esté mal escrito o que la página ya no esté aquí."}],["$","$L6",null,{"href":"/","className":"label mt-10 inline-flex h-[26px] w-max items-center rounded-[3px] bg-ink px-3 text-paper transition-opacity hover:opacity-80","children":"Volver al inicio"}]]}],[["$","script","script-0",{"src":"/plantillas/torre/_next/static/chunks/3zt_16xndew4w.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/plantillas/torre/_next/static/chunks/1f_s4rh5avzqa.css","precedence":"next"}],["$","script","script-0",{"src":"/plantillas/torre/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"es-MX","className":"U6YThq_variable antialiased","style":{"--c-paper":"#FFFFFF","--c-ink":"#0A0A0A","--c-fog":"#F5F5F5","--c-muted":"#6F6F6F","--c-night":"#000000","--c-panel":"#161616","--f-display":"\"neue-haas-grotesk-display\"","--f-text":"\"neue-haas-grotesk-text\""},"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://use.typekit.net","crossOrigin":"anonymous"}],["$","link",null,{"rel":"stylesheet","href":"https://use.typekit.net/yxy1zur.css"}]]}],["$","body",null,{"className":"min-h-screen","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"flex min-h-[100svh] flex-col justify-center px-[var(--gutter)] pb-[12vh] pt-[calc(var(--nav-h)+var(--gutter))]","children":[["$","p",null,{"className":"label text-ink","children":"Error 404"}],["$","h1",null,{"className":"display split-xl mt-6 max-w-[14ch]","children":"Esta página no existe."}],["$","p",null,{"className":"lead mt-8 max-w-[40ch]","children":"Puede que el enlace esté mal escrito o que la página ya no esté aquí."}],["$","$L6",null,{"href":"/","className":"label mt-10 inline-flex h-[26px] w-max items-center rounded-[3px] bg-ink px-3 text-paper transition-opacity hover:opacity-80","children":"Volver al inicio"}]]}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ALZA Centro de negocios | La arquitectura de tu próximo éxito"}],["$","meta","1",{"name":"description","content":"Centro de negocios clase A en el corredor de negocios de la ciudad. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y una ubicación bien comunicada."}],["$","meta","2",{"property":"og:title","content":"ALZA Centro de negocios | La arquitectura de tu próximo éxito"}],["$","meta","3",{"property":"og:description","content":"Centro de negocios clase A en el corredor de negocios de la ciudad. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y una ubicación bien comunicada."}],["$","meta","4",{"property":"og:locale","content":"es_MX"}],["$","meta","5",{"property":"og:image","content":"https://xl.somi.city/plantillas/torre/images/torre-niebla.webp"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"ALZA Centro de negocios | La arquitectura de tu próximo éxito"}],["$","meta","9",{"name":"twitter:description","content":"Centro de negocios clase A en el corredor de negocios de la ciudad. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y una ubicación bien comunicada."}],["$","meta","10",{"name":"twitter:image","content":"https://xl.somi.city/plantillas/torre/images/torre-niebla.webp"}],["$","link","11",{"rel":"icon","href":"/plantillas/torre/icon.svg?icon.2zahouorri0c3.svg","sizes":"any","type":"image/svg+xml"}],["$","$L15","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$8"}},"a":"$@17","u":"$@18","b":"9wLXqv81Isp2fHxVGs-cM"}
+f:null
+8:300
+18:true
+8:C
+17:0
+a:"$undefined"
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"

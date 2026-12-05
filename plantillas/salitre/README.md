@@ -13,6 +13,8 @@ Todo el contenido vive en `content/site.config.ts`: textos, carta, fotos, colore
 ## Secciones
 Portada con intro de horizonte · La casa (texto que se entinta) · Del agua a la mesa (recorrido horizontal) · La carta (vista previa al cursor) · El lugar (foto que se expande) · La cocina · Reservar (frase con WhatsApp) · Pie.
 
+Páginas aparte: `/aviso-de-privacidad` y la página 404 en español (`app/not-found.tsx`, textos en `notFound`).
+
 ## Comandos
 ```
 npm install
@@ -23,7 +25,11 @@ Capturas de QA: `python3 scripts/shoot.py http://localhost:3410 previews/final`
 
 ## Datos de ejemplo
 
-Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: los precios de la carta, el horario, la dirección, el teléfono (55 0000 0000), el correo, Instagram, el enlace a mapas, el número de WhatsApp (vacío: el botón abre WhatsApp para elegir contacto), la capacidad, la terraza, el estacionamiento, la historia y el nombre del chef, los grupos y los enlaces a la carta en PDF y al aviso de privacidad. Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: los precios de la carta, el horario, la dirección, el teléfono (55 0000 0000), el correo, Instagram, el enlace a mapas, el número de WhatsApp (vacío: el botón abre WhatsApp para elegir contacto), la capacidad, la terraza, el estacionamiento, la historia y el nombre del chef (Tomás Arce es inventado), los grupos y el texto del aviso de privacidad (`privacy`). Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+
+Enlaces vacíos en la muestra: Instagram (`contact.instagram.href`), mapas (`contact.mapsUrl`) y la carta en PDF (`menu.pdf.href`). Vacíos se muestran como texto o no aparecen: "Cómo llegar" baja a la dirección y "Abrir en mapas" se oculta. Al llenarlos se vuelven enlaces.
+
+El aviso de privacidad es una página propia (`/aviso-de-privacidad`, texto en `privacy`). Su letra chica lista los `[DATO: ...]` legales que el cliente debe completar: responsable, domicilio y correo para derechos ARCO.
 
 ## Fuente de la vista
 

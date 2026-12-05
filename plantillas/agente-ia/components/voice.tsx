@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionHydrated } from "@/lib/use-reduced-motion-hydrated";
 import site from "@/content/site.config";
 import AgentOrb from "./agent-orb";
 import RiseHeading from "./rise-heading";
@@ -12,7 +13,7 @@ const WPS = 3.6; // palabras por segundo
 export default function Voice() {
   const v = site.voice;
   const col = site.theme.colors;
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionHydrated();
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [lineState, setLine] = useState(0);
@@ -75,12 +76,13 @@ export default function Voice() {
                 const idx = v.transcript.indexOf(l);
                 const ws = l.text.split(" ");
                 const done = idx < line;
+                // La línea anterior se atenúa solo en el texto (55 %), no en la etiqueta, para conservar contraste AA.
                 return (
-                  <motion.div key={idx + "-" + l.text.slice(0, 8)} layout="position" initial={{ opacity: 0, y: 18 }} animate={{ opacity: done ? 0.38 : 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-                    <p className={`mb-2 font-mono text-[11px] ${l.from === "agente" ? "text-signal" : "text-bone/45"}`}>{l.from === "agente" ? v.agentLabel : v.callerLabel}</p>
+                  <motion.div key={idx + "-" + l.text.slice(0, 8)} layout="position" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
+                    <p className={`mb-2 font-mono text-[11px] ${l.from === "agente" ? "text-signal" : "text-bone/55"}`}>{l.from === "agente" ? v.agentLabel : v.callerLabel}</p>
                     <p className="font-display text-[clamp(22px,2vw,30px)] font-medium leading-[1.2] tracking-[-0.025em]">
                       {ws.map((w, i) => (
-                        <span key={i} className="transition-colors duration-300" style={{ color: done || i < word ? "var(--c-bone)" : "rgba(236,232,222,.18)" }}>
+                        <span key={i} className="transition-colors duration-300" style={{ color: done ? "rgba(236,232,222,.55)" : i < word ? "var(--c-bone)" : "rgba(236,232,222,.18)" }}>
                           {w}{i < ws.length - 1 ? " " : ""}
                         </span>
                       ))}

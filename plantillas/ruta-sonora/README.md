@@ -19,14 +19,15 @@ Para que la vista de muestra no enseñe huecos, cada `[DATO]` visible de `conten
 - la URL del sitio (`rutasonora.example`)
 - el operador ("Viajes Caliche, operador de ejemplo")
 - el correo (`hola@rutasonora.example`)
-- Instagram (`rutasonora.ejemplo`; mientras lleve "ejemplo" no enlaza fuera)
+- Instagram (`rutasonora.ejemplo`; mientras lleve "ejemplo" se muestra como texto, sin enlace)
 - la distancia al Cañón del Nacapule ("Cerca de San Carlos")
 - las fechas del Festival Alfonso Ortiz Tirado ("Cada enero, consulta las fechas del año")
 - la mejor temporada ("de octubre a abril")
 - los aliados de hospedaje y experiencias ("Casa Portales y Remo Bahía")
 - el aviso legal ("© 2026 Viajes Caliche", razón social de ejemplo)
+- el aviso de privacidad (`privacy`): fecha de actualización, correo `privacidad@rutasonora.example` y el texto completo, que es de ejemplo. El domicilio queda como `[DATO: domicilio completo del responsable]` dentro del texto legal.
 
-Quedan dos `[DATO]` sin valor que no se ven en la página: el número de WhatsApp (vacío: el botón de "Planea tu ruta" abre un correo) y el enlace al aviso de privacidad (`#`). Ningún valor de ejemplo es real: ni operador, ni aliados, ni correo, ni razón social.
+Queda un `[DATO]` sin valor que no se ve en la página: el número de WhatsApp (vacío: el botón de "Planea tu ruta" abre un correo). El enlace al aviso de privacidad del formulario y del pie lleva a la página propia `/aviso-de-privacidad/` (`app/aviso-de-privacidad`); si el cliente ya tiene su aviso en otra URL, cámbiala en `brand.privacyUrl`. Ningún valor de ejemplo es real: ni operador, ni aliados, ni correo, ni razón social.
 
 ## Fuente de la vista
 
@@ -34,9 +35,9 @@ La vista de muestra usa el kit de Adobe Fonts `yxy1zur` (Neue Haas Grotesk Displ
 
 ## Imágenes y mapa
 
-- Fotos: 17 de Pexels en `public/images/`, con autor e ID en `credit` de `content/site.config.ts` (también salen en el pie, en "Créditos de fotos y mapa"). Varias son genéricas a propósito, y tres de ellas no son de Sonora (Baja California Sur y Arizona); su texto alternativo no dice un lugar que no son. Cámbialas por fotos del cliente.
+- Fotos: 17 de Pexels en `public/images/`, con autor e ID en `credit` de `content/site.config.ts` (también salen en el pie, en "Créditos de fotos y mapa"). Varias son genéricas a propósito, y tres de ellas no son de Sonora (Baja California Sur y Arizona); su texto alternativo no dice un lugar que no son. La del hero (Baja California Sur) lleva la nota "Imagen ilustrativa" (`hero.photoNote`); bórrala cuando pongas una foto propia de Sonora. Cámbialas por fotos del cliente.
 - Relieve del mapa (`relieve-sonora.webp`): hillshade de `scripts/geo/hillshade.py` sobre el DEM Terrarium de AWS Open Data (elevation-tiles-prod; fuentes SRTM, GMTED y ETOPO).
-- Textura de piedra de los portales de Álamos (`relieve.webp`): fuente desconocida, el zip no trae crédito.
+- Textura de piedra de los portales de Álamos (`relieve.webp`): generada en código con `scripts/textura-piedra.py` (ruido con NumPy, sin fotos ni descargas).
 - Contornos: Natural Earth (dominio público). Trazo y distancias: OSRM con datos de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).
 
 Todas en WebP, con el lado mayor de hasta 1600 px.
@@ -49,4 +50,4 @@ Para exportar una vista estática servida bajo `/plantillas/ruta-sonora/`:
 SOMI_VISTA=1 npm run build   # deja el sitio en out/
 ```
 
-Con `SOMI_VISTA=1` la app usa `output: "export"`, `basePath`, `trailingSlash` e imágenes sin optimizar. Sin la variable sigue siendo una app Next normal en `/`.
+Con `SOMI_VISTA=1` la app usa `output: "export"`, `basePath`, `trailingSlash` e imágenes sin optimizar, y las vistas previas al compartir (`og:image`, `og:url`) apuntan a `https://xl.somi.city/plantillas/ruta-sonora/` (`NEXT_PUBLIC_SOMI_ORIGIN`). Sin la variable sigue siendo una app Next normal en `/`, con `meta.url` como base.

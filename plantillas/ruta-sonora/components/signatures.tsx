@@ -225,7 +225,9 @@ function Arcade({ sig }: { sig: Extract<Signature, { kind: "arcade" }> }) {
   useEffect(() => {
     const el = root.current!;
     const ctx = gsap.context(() => {
-      if (prefersReducedMotion()) { gsap.set("[data-wall]", { opacity: 0 }); return; }
+      // Con movimiento reducido se queda el primer cuadro: el muro con los arcos y el texto sobre la cantera.
+      // (Antes se ocultaba el muro y la etiqueta quedaba sobre la foto, a 3.3:1.)
+      if (prefersReducedMotion()) return;
       gsap.timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 } })
         .fromTo("[data-wall]", { scale: 1 }, { scale: 16, ease: "power2.in", transformOrigin: "50% 58%" }, 0)
         .fromTo("[data-copy]", { opacity: 1, y: 0 }, { opacity: 0, y: -30, ease: "none", duration: 0.25 }, 0)

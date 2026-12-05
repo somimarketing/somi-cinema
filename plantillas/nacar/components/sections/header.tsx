@@ -42,9 +42,11 @@ export default function Header() {
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-out-soft)] ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled && !open ? "bg-porcelain/88 shadow-[0_1px_0_var(--c-line)] backdrop-blur-md" : ""}`}
       >
         <div className="gx flex h-[var(--header-h)] items-center justify-between gap-6">
-          <a href="#top" onClick={go("#top")} className="group flex items-baseline gap-3" aria-label={`${site.brand.name}, inicio`}>
+          <a href="#top" onClick={go("#top")} className="group flex items-baseline gap-3">
             <span className="font-display text-[30px] font-[350] leading-none tracking-[-0.03em] md:text-[34px]">{site.brand.name}</span>
             <span className="t-label hidden text-muted lg:inline">{site.brand.descriptor}</span>
+            {/* El nombre accesible es el texto que se lee en pantalla más ", inicio" (WCAG 2.5.3). */}
+            <span className="sr-only">, inicio</span>
           </a>
           <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
             {site.nav.links.map((l) => (

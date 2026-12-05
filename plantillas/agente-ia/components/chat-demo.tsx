@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotionHydrated } from "@/lib/use-reduced-motion-hydrated";
 import site, { type ChatLine } from "@/content/site.config";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -24,7 +25,7 @@ export function Bubble({ line, compact = false }: { line: ChatLine; compact?: bo
         }`}
       >
         {line.text}
-        <span className={`ml-2 inline-flex translate-y-[2px] items-center gap-1 align-baseline font-mono text-[10px] ${mine ? "text-ink/45" : "text-bone/40"}`}>
+        <span className={`ml-2 inline-flex translate-y-[2px] items-center gap-1 align-baseline font-mono text-[10px] ${mine ? "text-ink/60" : "text-bone/55"}`}>
           {line.time}
           {mine && <Ticks />}
         </span>
@@ -52,7 +53,7 @@ function TypingBubble() {
  */
 export default function ChatDemo({ onSpeaking, className = "" }: { onSpeaking?: (v: boolean) => void; className?: string }) {
   const chat = site.hero.chat;
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionHydrated();
   const [scene, setScene] = useState(0);
   const [count, setCount] = useState(0);
   const [typing, setTyping] = useState(false);
@@ -102,7 +103,7 @@ export default function ChatDemo({ onSpeaking, className = "" }: { onSpeaking?: 
             <span className="relative h-9 w-9 shrink-0 rounded-full" style={{ background: "radial-gradient(circle at 35% 30%, #FFD3B5, var(--c-signal) 45%, var(--c-ember) 90%)" }} aria-hidden />
             <div className="min-w-0 leading-tight">
               <p className="truncate text-[15px] font-medium tracking-[-0.01em] text-bone">{chat.contact}</p>
-              <p className="h-4 text-[12px] text-bone/50">
+              <p className="h-4 text-[12px] text-bone/55">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span key={typing ? "t" : "o"} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.25 }} className={`inline-block ${typing ? "text-signal" : ""}`}>
                     {typing ? chat.typing : chat.online}
@@ -138,7 +139,7 @@ export default function ChatDemo({ onSpeaking, className = "" }: { onSpeaking?: 
 
           {/* Barra de escritura */}
           <div className="flex items-center gap-2 px-3 pb-4">
-            <div className="flex h-11 flex-1 items-center rounded-full bg-[#1E1E1B] px-4 text-[14px] text-bone/35">{chat.placeholder}</div>
+            <div className="flex h-11 flex-1 items-center rounded-full bg-[#1E1E1B] px-4 text-[14px] text-bone/55">{chat.placeholder}</div>
             <span className="grid h-11 w-11 place-items-center rounded-full bg-signal text-night" aria-hidden>
               <svg width="14" height="18" viewBox="0 0 14 18" fill="none"><rect x="4" y="1" width="6" height="10" rx="3" fill="currentColor" /><path d="M1.5 8.5a5.5 5.5 0 0 0 11 0M7 14v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </span>
@@ -154,7 +155,7 @@ export default function ChatDemo({ onSpeaking, className = "" }: { onSpeaking?: 
             role="tab"
             aria-selected={scene === i}
             onClick={() => pick(i)}
-            className={`relative h-9 rounded-[8px] px-3.5 text-[13px] transition-colors duration-300 ${scene === i ? "text-bone" : "text-bone/45 hover:text-bone/80"}`}
+            className={`relative h-9 rounded-[8px] px-3.5 text-[13px] transition-colors duration-300 ${scene === i ? "text-bone" : "text-bone/55 hover:text-bone/80"}`}
           >
             {scene === i && <motion.span layoutId="scene-pill" className="absolute inset-0 rounded-[8px] bg-bone/[0.08]" transition={{ duration: 0.5, ease: EASE }} />}
             <span className="relative">{s.label}</span>

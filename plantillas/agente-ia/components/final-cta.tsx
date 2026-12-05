@@ -38,9 +38,14 @@ export default function FinalCta() {
           <a href="#inicio" className="flex items-center gap-2 text-[15px] font-medium text-bone"><Mark size={14} />{site.brand.name}</a>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href={`mailto:${site.brand.email}`} className="hover:text-bone">{site.brand.email}</a>
-            {site.footer.links.map((l) => (
-              <a key={l.label} href={href(l.href)} className="hover:text-bone">{l.label}</a>
-            ))}
+            {/* Sin URL (por ejemplo, Instagram vacío) el enlace se muestra como texto. */}
+            {site.footer.links.map((l) =>
+              href(l.href) ? (
+                <a key={l.label} href={href(l.href)} className="hover:text-bone">{l.label}</a>
+              ) : (
+                <span key={l.label}>{l.label}</span>
+              ),
+            )}
           </div>
           <p>© {new Date().getFullYear()} {site.brand.legal} · {site.footer.note}</p>
         </div>

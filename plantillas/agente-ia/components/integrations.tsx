@@ -109,7 +109,7 @@ export default function Integrations() {
             ))}
           </ul>
         </div>
-        <p className="mt-10 text-[13px] text-bone/40">{g.lead}</p>
+        <p className="mt-10 text-[13px] text-bone/55">{g.lead}</p>
       </div>
     </section>
   );

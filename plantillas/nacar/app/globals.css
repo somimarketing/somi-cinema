@@ -9,6 +9,8 @@
   --color-olive: var(--c-olive);
   --color-olive-soft: var(--c-olive-soft);
   --color-accent: var(--c-accent);
+  --color-accent-text: var(--c-accent-text);
+  --color-accent-text-dark: var(--c-accent-text-dark);
   --color-pearl: var(--c-pearl);
   --font-display: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

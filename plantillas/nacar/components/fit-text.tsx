@@ -21,7 +21,9 @@ export default function FitText({ text, className = "" }: { text: string; classN
   }, [text]);
   return (
     <div ref={box} className={`w-full ${className}`} aria-hidden>
-      <span ref={span} className="inline-block whitespace-nowrap" style={{ fontSize: "34vw" }}>{text}</span>
+      {/* Sin transición: con movimiento reducido la regla global activa transiciones de 0.01 ms en todo,
+          la medida se leía a medio cambio y la palabra crecía hasta 10000px. */}
+      <span ref={span} className="inline-block whitespace-nowrap" style={{ fontSize: "34vw", transition: "none" }}>{text}</span>
     </div>
   );
 }

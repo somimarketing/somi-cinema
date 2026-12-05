@@ -53,6 +53,7 @@ export const img = {
   acantilados: photo("acantilados-costa.webp", "Acantilados de roca que caen al mar visto desde el aire", 1600, 1198, "Josh Withers en Pexels · pexels.com/photo/15975075"),
   costaRocosa: photo("costa-rocosa-san-carlos.webp", "Vista aérea de una costa rocosa con agua transparente", 1200, 1600, "Lu Pareyón en Pexels · pexels.com/photo/12136952"),
   bahiaAtardecer: photo("bahia-atardecer.webp", "Bahía en calma al atardecer con montañas al fondo", 1600, 1066, "Pexels · pexels.com/photo/22643843"),
+  // Retirada el 4 dic 2026: el archivo está en retirada/ (fuera de public/, la vista ya no la sirve). Ver waterline.
   amigosAlberca: photo("amigos-alberca.webp", "Amigos platicando al sol junto a la alberca de una casa blanca", 2000, 1125, "Foto proporcionada por Santy (Somi), 1 dic 2026; licencia por confirmar"),
   asesor: photo("asesor-retrato.webp", "Retrato del asesor inmobiliario", 1066, 1600, "Pexels · pexels.com/photo/30004313"),
 };
@@ -324,7 +325,10 @@ const site = {
   },
 
   waterline: {
-    image: img.amigosAlberca,
+    // Foto que aparece detrás de la portada al bajar (y la imagen para redes). Hasta el 4 dic 2026 era img.amigosAlberca,
+    // la foto de la alberca que dio Santy (fuente y licencia por confirmar). Para volver a ella: regresa
+    // retirada/amigos-alberca.webp a public/images/ y cambia esta línea a img.amigosAlberca (ver README, "Imágenes").
+    image: img.villaAlberca,
     caption: "La línea del agua",
     text: "El borde de la alberca, el borde del mar, el borde del cerro. Aquí todo se ordena con el horizonte.",
   },
@@ -399,6 +403,8 @@ const site = {
     name: "Daniel Ferrer", // [DATO] ejemplo
     role: "Asesor inmobiliario",
     photo: img.asesor,
+    // El retrato es de Pexels y el nombre es de ejemplo: la nota evita que parezca una persona real del equipo.
+    photoNote: "Imagen de referencia. Nombre de ejemplo.", // [DATO] ejemplo: quítala cuando pongas la foto y el nombre reales
     text: "Escríbeme por WhatsApp y te respondo con fotos, planos y disponibilidad. Si prefieres, armamos una visita.",
     form: {
       name: "Tu nombre",
@@ -417,12 +423,33 @@ const site = {
     image: img.desiertoMar,
     line: "Te esperamos frente al mar.",
     legal: "Aviso de privacidad",
-    legalHref: "#pie", // [DATO] ejemplo: enlace al aviso de privacidad
-    credit: "Fotos: Pexels",
+    // Página del aviso (su texto está en privacyPage, al final de este archivo). En la vista lleva la barra final.
+    legalHref: `${base}/aviso-de-privacidad${base ? "/" : ""}`,
+    // La portada, su video y la foto del pie son de Somi; las demás fotos, de Pexels.
+    credit: "Fotos: Pexels y Somi",
     madeWith: "Hecho con Somi XL",
   },
 
   floatingWhatsapp: "WhatsApp",
+
+  /* ───────────── Aviso de privacidad (página /aviso-de-privacidad) ───────────── */
+  // Aviso integral (LFPDPPP 2025, art. 15). Cada párrafo es un ejemplo ficticio: confirma con el cliente su nombre o razón
+  // social, domicilio, finalidades, transferencias y el medio para ejercer derechos. Si agregas herramientas de medición
+  // o de publicidad, descríbelas aquí y permite rechazarlas.
+  privacyPage: {
+    title: "Aviso de privacidad",
+    updated: "Última actualización: 4 de diciembre de 2026", // [DATO] ejemplo
+    body: [
+      "Inmobiliaria de ejemplo, con domicilio en Calle de ejemplo 100, ciudad de ejemplo, Sonora, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
+      "Usamos tu nombre, tu teléfono, tu correo y lo que nos escribas por WhatsApp para responder tus preguntas sobre propiedades, agendar visitas y darte seguimiento. No pedimos datos sensibles.", // [DATO] ejemplo
+      "Si nos lo autorizas, también los usamos para avisarte de propiedades nuevas. Puedes negarte en cualquier momento y eso no cambia la atención que recibes.", // [DATO] ejemplo
+      "Este sitio no guarda los datos del formulario: el mensaje se arma en tu navegador y se abre en WhatsApp. No usa cookies de medición ni de publicidad.",
+      "Solo compartimos tus datos con el notario o la contraparte de una operación cuando tú lo pides para avanzar con ella, o en los casos que permite la ley.", // [DATO] ejemplo
+      "Para limitar el uso de tus datos, revocar tu consentimiento o ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición), escríbenos a privacidad@somi-xl.example.", // [DATO] ejemplo
+      "Si este aviso cambia, publicamos la versión nueva en esta página con su fecha.",
+    ],
+    back: "Volver al inicio",
+  },
 };
 
 export default site;

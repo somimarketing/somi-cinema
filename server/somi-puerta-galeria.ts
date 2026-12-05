@@ -15,7 +15,8 @@
 // are plantillas/portadas/<slug>-recorrido.webp (six screens, stitched); without one a card keeps its still cover, and
 // a hero slide without its video plays the strip instead.
 // Light only, by the owner's brief. Reduced motion: nothing scrolls, plays or turns by itself, covers stay still and the
-// hero shows each video's first frame; the dots still switch the showcase by hand.
+// hero shows each site's cover (the same with the browser saving data); the dots still switch the showcase by hand.
+// The hover strips load only where a mouse can show them.
 
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -137,7 +138,7 @@ function tarjeta(s: Sitio): string {
   const q = `${s.nombre} ${s.linea} ${cat} ${s.etiqueta ?? ""}`.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   return `<article class="g-card" data-q="${esc(q)}">
 <a class="g-cover" href="/plantillas/${s.slug}/" target="_blank" rel="noopener">
-<span class="g-still" style="background-image:url(${s.portada})"></span>${s.recorrido ? `<span class="g-run" style="background-image:url(${s.recorrido})"></span>` : ""}
+<span class="g-still" style="background-image:url(${s.portada})"></span>${s.recorrido ? `<span class="g-run" style="--run:url(${s.recorrido})"></span>` : ""}
 <span class="sr">Ver ${esc(s.nombre)} en vivo (se abre en otra pestaña)</span></a>
 <div class="g-info"><p class="g-name">${avatar()}<span><b>${esc(s.nombre)}</b> <span class="g-por">por somi</span></span></p>
 <span class="g-chip">${esc(s.etiqueta ?? cat)}</span></div>
@@ -292,6 +293,9 @@ const CSS = `
   box-shadow:0 1px 2px rgb(28 28 28 / .05)}
 .g-still,.g-run{position:absolute;inset:0;background:0 0/100% auto no-repeat}
 .g-run{opacity:0;transition:opacity 300ms ease}
+/* the strip only plays under a mouse, so only there is it downloaded: a phone never showed it and fetched all of them
+   anyway (about 1.7 MB), and neither does a browser saving data (.g-ahorro, set before the cards) or reduced motion */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){:root:not(.g-ahorro) .g-run{background-image:var(--run)}}
 .g-cover:hover .g-run,.g-cover:focus-visible .g-run{opacity:1;animation:g-scroll 9s cubic-bezier(.45,0,.55,1) 200ms infinite alternate}
 .g-info{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .g-name{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;min-width:0}
@@ -403,7 +407,11 @@ if(carr){
   var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches||!!(navigator.connection&&navigator.connection.saveData),
     vids=slides.map(function(s){return s.querySelector(".g-vid video")}),oculto=document.hidden,fuera=false,espera=0;
   var intro=function(){return !!document.querySelector(".intro:not(.out)")&&!document.documentElement.classList.contains("no-intro")};
-  var carga=function(i){var v=vids[i];if(!v)return;if(!v.getAttribute("poster")&&v.dataset.poster)v.setAttribute("poster",v.dataset.poster);
+  // standing still, a slide shows its cover: some videos open on the site's loader or an empty first frame (Ladera,
+  // Ruta Sonora, Bienes raíces), which is all a still slide would otherwise show
+  var carga=function(i){var v=vids[i];if(!v)return;
+    if(quieto){if(v.dataset.portada&&v.getAttribute("poster")!==v.dataset.portada)v.setAttribute("poster",v.dataset.portada)}
+    else if(!v.getAttribute("poster")&&v.dataset.poster)v.setAttribute("poster",v.dataset.poster);
     if(!quieto&&!v.getAttribute("src")){v.preload="auto";v.src=v.dataset.src}};
   var esperando=function(si){clearTimeout(espera);carr.classList.toggle("g-espera",si);
     if(si)espera=setTimeout(function(){carr.classList.remove("g-espera")},8000)};
@@ -458,7 +466,7 @@ export function galeriaPage(hoy = new Date()): string {
 <div class="g-media"><a class="g-panel" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">
 <span class="g-bar" aria-hidden="true"><i></i><i></i><i></i><span class="g-url">xl.somi.city/plantillas/${esc(t.slug)}</span></span>
 ${t.video ? `<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback ${
-  i === 0 ? "poster" : "data-poster"}="${t.video.poster}" data-src="${t.video.mp4}"></video></span>`
+  i === 0 ? "poster" : "data-poster"}="${t.video.poster}" data-src="${t.video.mp4}" data-portada="${t.portada}"></video></span>`
   : `<span class="g-screen${t.recorrido ? " run" : ""}" style="background-image:url(${t.recorrido ?? t.portada})"></span>`}
 <span class="sr">Ver ${esc(t.nombre)} en vivo (se abre en otra pestaña)</span></a></div>
 <div class="g-actions"><a class="g-pill" href="/plantillas/${t.slug}/" target="_blank" rel="noopener">Ver en vivo${IC.ir}<span class="sr"> ${esc(t.nombre)} (se abre en otra pestaña)</span></a>
@@ -474,7 +482,7 @@ ${varias ? `<div class="g-ctl" hidden><p class="g-cuenta" aria-hidden="true"><b>
           d.s.video ? ` style="--turno:${VIDEO}s"` : ""}><i></i></button>`).join("")}</div>`
       + `<button type="button" class="g-sig" aria-label="Siguiente plantilla">${FLECHA}</button></div>` : ""}
 </section>` : "";
-  const body = `<script>document.documentElement.removeAttribute("data-theme")</script>
+  const body = `<script>document.documentElement.removeAttribute("data-theme");if(navigator.connection&&navigator.connection.saveData)document.documentElement.classList.add("g-ahorro")</script>
 <main>
 <h1 class="sr">SOMI XL: plantillas web, imágenes y video con IA</h1>
 ${hero}
@@ -506,7 +514,7 @@ ${medida.length ? `<section class="g-sec g-medida" data-grupo aria-labelledby="g
 </main>
 <button class="g-up" type="button" aria-label="Volver arriba">${ARRIBA}</button>`;
   return shell({
-    intro: true,
+    intro: true, path: "/",
     title: "SOMI XL", description: "Plantillas web, imágenes y video con IA, y cotizaciones a la medida. Elige por dónde empezar.",
     css: CSS,
     top: `<form class="g-search" role="search" action="/plantillas"><label class="sr" for="g-q">Busca una plantilla</label>${BUSCAR}`

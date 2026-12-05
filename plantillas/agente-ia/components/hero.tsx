@@ -53,7 +53,7 @@ export default function Hero() {
             </a>
             <a href={h.secondary.href} className="btn btn-line">{h.secondary.label}</a>
           </div>
-          <ul data-h="channels" className="mt-12 hidden flex-wrap sm:flex gap-x-6 gap-y-2 border-t hairline pt-5 text-[13px] text-bone/45 md:mt-16" aria-label="Canales">
+          <ul data-h="channels" className="mt-12 hidden flex-wrap sm:flex gap-x-6 gap-y-2 border-t hairline pt-5 text-[13px] text-bone/55 md:mt-16" aria-label="Canales">
             {h.channels.map((ch) => (
               <li key={ch} className="flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-signal" />{ch}</li>
             ))}

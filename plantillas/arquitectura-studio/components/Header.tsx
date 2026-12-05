@@ -39,8 +39,10 @@ export default function Header() {
         }`}
       >
         <div className="wrap flex items-center justify-between py-5 md:py-7">
-          <Link href="/" aria-label={`${site.brand.name} ${site.brand.suffix}, inicio`} className="text-[19px] md:text-[21px]">
+          {/* El nombre accesible es el texto del logotipo más ", inicio" (WCAG 2.5.3). */}
+          <Link href="/" className="text-[19px] md:text-[21px]">
             <Wordmark />
+            <span className="sr-only">, inicio</span>
           </Link>
           <nav aria-label="Principal" className="hidden md:block">
             <ul className="flex items-center gap-10 text-[15px]">

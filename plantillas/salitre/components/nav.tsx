@@ -1,9 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/content/site.config";
 import LocalClock from "@/components/motion/local-clock";
 
+// En la vista de Somi el sitio vive bajo un subdirectorio; en tu sitio queda vacío.
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Nav() {
+  // Fuera de la portada (aviso de privacidad, 404) las anclas apuntan a las secciones de la portada.
+  const home = usePathname() === "/";
+  const to = (hash: string) => (home ? hash : `${base}/${hash === "#top" ? "" : hash}`);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -34,17 +41,17 @@ export default function Nav() {
         className={`wrap fixed inset-x-0 top-0 z-50 text-salt mix-blend-difference transition-transform duration-700 [transition-timing-function:var(--ease-out)] ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="flex items-center justify-between py-5 md:py-6">
-          <a href="#top" className="display text-[24px] leading-none tracking-[-0.04em] md:text-[27px]" aria-label={`${site.brand.name}, inicio`}>
+          <a href={to("#top")} className="display text-[24px] leading-none tracking-[-0.04em] md:text-[27px]" aria-label={`${site.brand.name}, inicio`}>
             {site.brand.name}
           </a>
           <nav aria-label="Principal" className="hidden items-center gap-9 md:flex">
             {site.nav.slice(0, -1).map((l) => (
-              <a key={l.href} href={l.href} className="link-draw text-[14px]">{l.label}</a>
+              <a key={l.href} href={to(l.href)} className="link-draw text-[14px]">{l.label}</a>
             ))}
           </nav>
           <div className="hidden items-center gap-8 md:flex">
             <span className="label opacity-70">Hora local <LocalClock timeZone={site.contact.timeZone} /></span>
-            <a href="#reservar" className="link-draw text-[14px]">Reservar mesa</a>
+            <a href={to("#reservar")} className="link-draw text-[14px]">Reservar mesa</a>
           </div>
           <button
             type="button"
@@ -67,7 +74,7 @@ export default function Nav() {
           {site.nav.map((l, i) => (
             <a
               key={l.href}
-              href={l.href}
+              href={to(l.href)}
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
               className="display text-[15vw] leading-[0.98] tracking-[-0.045em] transition-[opacity,transform] duration-700 [transition-timing-function:var(--ease-out)]"
@@ -79,7 +86,11 @@ export default function Nav() {
         </nav>
         <div className="flex items-end justify-between text-[13px] text-tide">
           <span>Hora local <LocalClock timeZone={site.contact.timeZone} /></span>
-          <a href={site.contact.instagram.href} tabIndex={open ? 0 : -1}>{site.contact.instagram.label}</a>
+          {site.contact.instagram.href ? (
+            <a href={site.contact.instagram.href} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>{site.contact.instagram.label}</a>
+          ) : (
+            <span>{site.contact.instagram.label}</span>
+          )}
         </div>
       </div>
     </>

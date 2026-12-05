@@ -24,10 +24,13 @@ const nextConfig: NextConfig = {
         basePath: base,
         trailingSlash: true,
         productionBrowserSourceMaps: false,
-        env: { NEXT_PUBLIC_SOMI_VISTA: "1", NEXT_PUBLIC_BASE_PATH: base },
+        // NEXT_PUBLIC_SOMI_ORIGIN: dominio de la vista, para que la imagen para redes sea una URL completa que sí carga.
+        env: { NEXT_PUBLIC_SOMI_VISTA: "1", NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_SOMI_ORIGIN: "https://xl.somi.city" },
       }
     : {}),
   turbopack: {
+    // En la vista la raíz es esta carpeta, para que no se cuelen rutas locales en el JS.
+    ...(vista ? { root: process.cwd() } : {}),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

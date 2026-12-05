@@ -35,6 +35,7 @@ Todo vive en **`content/site.config.ts`**:
 | `status` | imagen de planta baja + titular |
 | `floors` | niveles: número, imagen y texto. El número gigante rueda de uno a otro |
 | `offices`, `footer` | titular final, botones de filtro, textos entre letras del logotipo, enlaces y aviso legal |
+| `privacy` | texto del aviso de privacidad, en la página `/aviso-de-privacidad` (enlazada desde el pie y el aviso de cookies) |
 
 Reglas de copy: es-MX, sin guiones largos. Titulares y párrafos en minúscula de oración; las mayúsculas solo salen por CSS en etiquetas pequeñas, botones y navegación. **Todo dato marcado con [DATO] (nombre, torres, m², niveles, distancias, ubicación, precios) debe confirmarse con el desarrollador antes de publicar.**
 
@@ -64,6 +65,15 @@ El trazo del mapa es arte genérico en `lib/map-art.ts` (calles, anillo, manzana
 ### Animaciones por atributo
 
 `components/motion-director.tsx` aplica: `data-pin-over` (la sección queda fija y la siguiente sube encima), `data-parallax`, `data-speed`, `data-slide-up`, `data-blur-in`, `data-split-in`, `data-rise`. Las escenas fijas propias (portada, imágenes apiladas, torres, mapa, niveles, galería) están en cada componente de `components/sections/`.
+
+## Datos de ejemplo
+
+Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del desarrollador: el nombre ("ALZA" es inventado), la URL, el teléfono (55 0000 0000), el correo (`.example`), la dirección, la nota lateral de la portada, superficies, niveles, fecha de entrega, distancias, etiquetas del mapa, metros de plaza, altura de vestíbulos y elevadores, el número de oficinas disponibles, el precio por m², el aviso legal del pie y el aviso de privacidad. Ningún valor de ejemplo es real.
+
+- Los dos botones de cierre ("oficinas disponibles" y "Buscar por superficie y nivel") abren WhatsApp con el mensaje listo y sin número; pon el número de ventas en `offices.filters` (`https://wa.me/52XXXXXXXXXX?text=...`).
+- Instagram y LinkedIn van sin enlace (`href: ""`) y se ven como texto; pon la URL de cada red para que sean enlaces.
+- El aviso legal del pie dice que ALZA es una marca de ejemplo; en un sitio real cámbialo por "Imágenes ilustrativas. Precios vigentes al [fecha]." Los precios anunciados se respetan (LFPC art. 7).
+- El aviso de cookies dice que el sitio no usa cookies de medición ni de publicidad, que es lo que hace la plantilla. Si agregas analítica o píxeles, cambia el texto y permite rechazarlas.
 
 ## Accesibilidad y rendimiento
 

@@ -9,7 +9,7 @@ export default function Clinic() {
   return (
     <section id="clinica" className="relative scroll-mt-0 bg-olive pb-28 pt-24 text-pearl md:pb-40 md:pt-36" aria-label={c.label}>
       <div className="gx grid grid-cols-12 gap-x-5 gap-y-8">
-        <div className="col-span-12 md:col-span-3"><Label index="04" className="text-pearl/70">{c.label}</Label></div>
+        <div className="col-span-12 md:col-span-3"><Label index="04" className="text-pearl/70" dark>{c.label}</Label></div>
         <div className="col-span-12 md:col-span-9">
           <Split className="t-display" parts={[{ t: c.title, br: true }, { t: c.titleAccent, it: true }]} />
         </div>
@@ -48,6 +48,8 @@ export default function Clinic() {
             </div>
           ))}
         </dl>
+        {/* Sin enlace (mapUrl vacío) no se muestra: un botón que no lleva a ningún lado confunde. */}
+        {c.mapUrl ? (
         <div className="col-span-12 mt-8 md:col-span-9 md:col-start-4">
           <a
             href={isDato(c.mapUrl) ? "#clinica" : c.mapUrl}
@@ -60,6 +62,7 @@ export default function Clinic() {
             {isDato(c.mapUrl) ? <span className="text-pearl/50">· [DATO] enlace</span> : null}
           </a>
         </div>
+        ) : null}
       </div>
     </section>
   );

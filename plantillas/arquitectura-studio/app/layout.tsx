@@ -6,6 +6,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
+  // En la vista de Somi la base es xl.somi.city (next.config.ts); en tu sitio, meta.url.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SOMI_ORIGIN ?? (site.meta.url.includes("[DATO]") ? "http://localhost:3000" : site.meta.url)),
   title: site.meta.title,
   description: site.meta.description,
   openGraph: {

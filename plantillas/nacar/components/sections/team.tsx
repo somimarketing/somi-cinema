@@ -14,7 +14,8 @@ export default function Team() {
         </div>
       </div>
 
-      <ul className="no-scrollbar -mx-[var(--gx)] mt-16 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gx)] md:mx-0 md:mt-24 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+      {/* En teléfono la lista se desplaza de lado: tabIndex permite moverla con el teclado. */}
+      <ul tabIndex={0} aria-label={t.label} className="no-scrollbar -mx-[var(--gx)] mt-16 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gx)] md:mx-0 md:mt-24 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {t.members.map((m, i) => (
           <li key={i} className="group w-[78vw] shrink-0 snap-start md:w-auto" data-rise data-delay={String(i * 0.08)}>
             <div className={`overflow-hidden ${i === 1 ? "md:mt-20" : ""}`}>

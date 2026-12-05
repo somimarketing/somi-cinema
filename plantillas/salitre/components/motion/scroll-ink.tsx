@@ -30,7 +30,9 @@ export default function ScrollInk({ text, images, className = "" }: { text: stri
   }, []);
 
   return (
-    <p ref={ref} className={className} aria-label={plain}>
+    <p ref={ref} className={className}>
+      {/* Texto completo para lectores de pantalla: aria-label no está permitido en un <p>. */}
+      <span className="sr-only">{plain}</span>
       {tokens.map((t, i) => {
         const m = t.match(/^\{img:(\d+)\}$/);
         if (m) {

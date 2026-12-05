@@ -14,7 +14,7 @@
   --ink-3:      #121510;
   --bone:       #f4f1e9;
   --bone-dim:   rgba(244,241,233,.62);
-  --bone-faint: rgba(244,241,233,.34);
+  --bone-faint: rgba(244,241,233,.52); /* was .34: small text now reads at 5:1 or more on the darkest grounds */
   --sage:       #9aa883;
   --moss:       #6f7f4e;
   --lime:       #cfe08a;
@@ -219,7 +219,7 @@ canvas{ display:block; }
 
 .hero__inner{ width:100%; max-width:var(--maxw); display:grid; justify-items:center; gap:22px; }
 .hero .display{ max-width:16ch; }
-.hero .eyebrow{ color:rgba(244,241,233,.5); }
+.hero .eyebrow{ color:rgba(244,241,233,.68); } /* was .5 (3.5:1 over the photo) */
 
 /* floating console ------------------------------------------- */
 .console{
@@ -465,11 +465,11 @@ canvas{ display:block; }
 .float--b{ right:12px; top:72px; z-index:2; width:168px; }
 .float__ic{ font-size:11px; color:var(--moss); }
 .float__num{ font-size:19px; font-weight:600; letter-spacing:-.03em; line-height:1.1; }
-.float__cap{ font-family:var(--serif); font-style:italic; font-size:11px; opacity:.66; }
-.float__kicker{ font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.55; }
+.float__cap{ font-family:var(--serif); font-style:italic; font-size:11px; opacity:.76; }
+.float__kicker{ font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.74; }
 .float__big{ font-family:var(--serif); font-style:italic; font-size:27px; line-height:1.1; }
 .float__foot{
-  font-size:8.5px; line-height:1.45; opacity:.6; margin-top:8px;
+  font-size:8.5px; line-height:1.45; opacity:.74; margin-top:8px;
   border-top:1px solid rgba(7,8,6,.12); padding-top:7px;
 }
 .wave{ width:100%; height:48px; margin-top:4px; }

@@ -52,9 +52,14 @@ export default function Contact() {
             <ul className="mt-2">
               {site.social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} className="link-line" target="_blank" rel="noreferrer">
-                    {s.label}
-                  </a>
+                  {/* Sin URL (href vacío) la red se muestra como texto, no como un enlace que no lleva a ningún lado. */}
+                  {s.href ? (
+                    <a href={s.href} className="link-line" target="_blank" rel="noreferrer">
+                      {s.label}
+                    </a>
+                  ) : (
+                    <span>{s.label}</span>
+                  )}
                 </li>
               ))}
             </ul>

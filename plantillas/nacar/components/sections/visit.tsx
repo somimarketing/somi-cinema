@@ -71,7 +71,7 @@ export default function Visit() {
                 </div>
               </div>
               <div className="col-span-12 mt-6 flex items-baseline gap-5 lg:mt-7">
-                <span className="t-num text-[22px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="t-num text-[22px] text-accent-text">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="t-h3">{s.title}</h3>
                   <p className="t-small mt-3 max-w-[40ch] text-muted">{s.text}</p>

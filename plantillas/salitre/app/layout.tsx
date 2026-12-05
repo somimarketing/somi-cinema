@@ -6,6 +6,9 @@ import SmoothScroll from "@/components/smooth-scroll";
 import Nav from "@/components/nav";
 
 export const metadata: Metadata = {
+  // Sin metadataBase la imagen para compartir salía como http://localhost:3000/...
+  // En la vista de Somi la base es xl.somi.city (next.config.ts); en tu sitio, meta.url.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SOMI_ORIGIN ?? (site.meta.url.includes("[DATO]") ? "http://localhost:3000" : site.meta.url)),
   title: site.meta.title,
   description: site.meta.description,
   openGraph: {
@@ -13,6 +16,7 @@ export const metadata: Metadata = {
     description: site.meta.description,
     locale: site.meta.locale,
     type: "website",
+    url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`,
     images: [{ url: site.hero.image.src }],
   },
 };

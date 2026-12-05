@@ -44,7 +44,7 @@ export default function Location() {
           <Media photo={l.image} className="h-[60svh] md:col-span-8 md:h-[78svh]" parallax={0.1} sizes="(min-width: 768px) 66vw, 100vw" />
           <div className="flex flex-col justify-between gap-8 md:col-span-4 md:pl-4">
             <p data-blur-in className="lead max-w-[28ch] text-white/85">{l.text}</p>
-            <p className="label text-white/45">{l.label}</p>
+            <p className="label text-white/55">{l.label}</p>
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@ export default function Location() {
         </svg>
 
         {l.map.labels.map((lb) => (
-          <span key={lb.text} data-map-label className="label absolute -translate-x-1/2 text-white/45" style={{ left: `${lb.x}%`, top: `${lb.y}%` }}>
+          <span key={lb.text} data-map-label className="label absolute -translate-x-1/2 text-white/55" style={{ left: `${lb.x}%`, top: `${lb.y}%` }}>
             {lb.text}
           </span>
         ))}

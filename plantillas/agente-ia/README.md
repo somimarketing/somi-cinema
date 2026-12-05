@@ -31,7 +31,12 @@ Kit de Adobe `yxy1zur` (Neue Haas Grotesk, Bookmania). Autoriza el dominio final
 
 ## Datos de ejemplo
 
-Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: el nombre de la marca ("Velador" es inventado), la URL, el correo, Instagram, el enlace de WhatsApp para probar el agente, la razón social, los precios y límites de cada plan, las condiciones, el tiempo de puesta en marcha, las horas de los guiones y cuatro respuestas de las preguntas frecuentes. Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+Para que la vista de muestra no enseñe huecos, cada `[DATO]` de `content/site.config.ts` lleva un valor de ejemplo ficticio, marcado en el código con el comentario `// [DATO] ejemplo`. Antes de publicar, busca `[DATO] ejemplo` y cambia cada valor por el dato real del cliente: el nombre de la marca ("Velador" es inventado), la URL, el correo, Instagram, el enlace de WhatsApp para probar el agente, la razón social, los precios y límites de cada plan, las condiciones, el tiempo de puesta en marcha, las horas de los guiones, cuatro respuestas de las preguntas frecuentes y el aviso de privacidad (`privacyPage`, que se ve en `/aviso-de-privacidad`). Ningún valor de ejemplo es real: ni nombres, ni precios, ni direcciones, ni teléfonos.
+
+- **Agendar demo** (`brand.booking`) abre WhatsApp con el mensaje "Hola, quiero agendar una demo de Velador." y sin número. Pon tu enlace de agenda (Calendly, Cal.com) o tu número (`https://wa.me/52XXXXXXXXXX?text=...`).
+- **Instagram** va vacío (`brand.instagram: ""`) y en el pie se ve como texto; pon la URL para que sea enlace.
+- **El agente dice que es IA:** en cada guion su primer mensaje lo presenta como "asistente con IA" del negocio, y en la llamada avisa además que se graba. Mantén eso en el agente real y en los guiones que escribas.
+- **Datos de salud:** en el guion de citas el agente comparte el aviso de privacidad del consultorio antes de pedir el nombre. Un consultorio real necesita su aviso y el consentimiento expreso para datos de salud (LFPDPPP art. 8).
 
 ## Fuente de la vista
 

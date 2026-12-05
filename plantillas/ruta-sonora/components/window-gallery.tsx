@@ -38,7 +38,8 @@ export default function WindowGallery() {
       </div>
       {/* Marco de la ventana */}
       <div className="relative flex-1 mx-[var(--gutter)] mb-[var(--gutter)]">
-        <div data-window className="absolute inset-0 overflow-hidden bg-ink-soft" style={{ borderRadius: "28px 120px 18px 18px", boxShadow: "inset 0 0 0 10px #0d0b09, inset 0 0 60px rgba(0,0,0,0.6)" }}>
+        {/* Con movimiento reducido la tira no se fija ni se desplaza sola: se recorre de lado, como un carrusel. */}
+        <div data-window className="absolute inset-0 overflow-hidden motion-reduce:overflow-x-auto bg-ink-soft" style={{ borderRadius: "28px 120px 18px 18px", boxShadow: "inset 0 0 0 10px #0d0b09, inset 0 0 60px rgba(0,0,0,0.6)" }}>
           <div data-far className="absolute inset-y-[10px] left-[10px] flex gap-[10px] w-max">
             {w.items.map((it, i) => (
               <div key={i} className="relative h-full w-[86vw] md:w-[46vw] shrink-0 overflow-hidden">

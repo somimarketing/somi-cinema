@@ -24,6 +24,7 @@ Static site: one `index.html` plus an `img/` folder. No build step, no libraries
 6. **Hero clock.** Shows Hermosillo time. Change `timeZone` in the script and the text under it, or delete the `.clock` block.
 7. **Photos.** Replace the files in `img/` (table below). Keep the names. Use similar proportions.
 8. **Footer.** Delete the "Plantilla de muestra" line.
+   **Head.** The favicon is the `#mk` mark inline in `<head>`; swap it for the client's. Point `og:url` and `og:image` at the client's domain (they point at the xl.somi.city preview).
 9. **Before delivery.** No em dashes. Run the Somi no-go scan.
 
 ## Image map
@@ -52,4 +53,11 @@ Photo page: `https://www.pexels.com/photo/<ID>/`. Pexels license: free for comme
 
 - Segoe UI loads from Adobe kit `mwl5cya` only on domains the kit allows. Elsewhere it falls back to local Segoe UI on Windows, or the system font on other devices.
 - The text effect (per-character fade) and the progressive blur on the cards are plain JS at the bottom of the file.
-- There's no contact form. "Agenda una consulta" links to `#contacto`. Connect it to WhatsApp or somi-forms per client.
+- There's no contact form. The closing "Agenda una consulta", the footer "Suscríbete" and each event card open WhatsApp with a prefilled message (events use the event's name). The number is empty on purpose, so WhatsApp opens without a recipient: add the client's number after `wa.me/` (52 + 10 digits), or point the buttons at somi-forms.
+- The search icon was removed (a one-page site has nothing to search). The events and news headers no longer have "Ver calendario" / "Ver todas" buttons, and news cards are not links: add them back only with real pages behind them.
+- Once the page scrolls past the hero, the floating bar sits on a light band so its text stays readable over cards and photos.
+- The service cards' bottom gradient is a little darker and their text is full white, so it reads at 4.5:1 or more over the lighter photos.
+
+## Datos de ejemplo
+
+Everything the preview shows is fictional sample data, marked in the code with `[DATO] ejemplo`: the event names, dates (Feb to Apr 2027), venues and hours, the three news items, the empty WhatsApp number and `privacidad@altiva.example`. The closing portrait carries an "Imagen de referencia" note because it is a stock model, not a member of the client's team. The footer's simplified privacy notice keeps three legal fields the buyer must fill (`[DATO: nombre o razón social]`, `[DATO: domicilio]`, `[DATO: enlace]` to the full notice). LinkedIn, Instagram and YouTube are plain text until the client has real profiles. Replace all of it before publishing.

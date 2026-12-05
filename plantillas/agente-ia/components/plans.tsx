@@ -45,12 +45,12 @@ export default function Plans() {
                   <h3 className="font-display text-[22px] font-medium tracking-[-0.02em]">{it.name}</h3>
                   {"badge" in it && it.badge && <span className="rounded-[6px] bg-signal px-2 py-1 text-[12px] font-medium text-night">{it.badge}</span>}
                 </div>
-                <p className={`mt-2 min-h-[3em] text-[15px] leading-[1.5] ${dark ? "text-bone/55" : "text-ink/55"}`}>{it.for}</p>
+                <p className={`mt-2 min-h-[3em] text-[15px] leading-[1.5] ${dark ? "text-bone/60" : "text-ink/65"}`}>{it.for}</p>
                 <div className="mt-10 flex items-baseline gap-2">
                   <span className={`font-display font-medium tracking-[-0.05em] ${isDato(it.price) ? "text-[44px]" : "text-[64px]"} leading-none`}>
                     {isDato(it.price) ? it.price : `$${it.price}`}
                   </span>
-                  <span className={`text-[14px] ${dark ? "text-bone/45" : "text-ink/45"}`}>{p.currency} {p.period}</span>
+                  <span className={`text-[14px] ${dark ? "text-bone/60" : "text-ink/65"}`}>{p.currency} {p.period}</span>
                 </div>
                 <ul className={`mt-8 flex flex-1 flex-col gap-3 border-t pt-7 text-[15px] ${dark ? "border-bone/10" : "border-ink/10"}`}>
                   {it.features.map((f) => (
@@ -62,7 +62,7 @@ export default function Plans() {
             );
           })}
         </div>
-        <p className="mt-6 text-[13px] text-ink/45">{p.footnote}</p>
+        <p className="mt-6 text-[13px] text-ink/60">{p.footnote}</p>
       </div>
     </section>
   );

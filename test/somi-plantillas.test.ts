@@ -172,6 +172,19 @@ for (const [name, studio] of [["accounts on", () => accounts], ["passcode", () =
     assert.match(String(page.headers["content-type"]), /^text\/html/);
     assert.equal(page.headers["cache-control"], "public, max-age=300");
     assert.match(page.body, /Plantillas web de Somi/);
+    // a shared link gets a preview, as /herramientas does
+    assert.match(page.body, /<meta property="og:title" content="Plantillas web de Somi">/);
+    assert.match(page.body, /<meta property="og:url" content="https:\/\/xl\.somi\.city\/plantillas">/);
+    assert.match(page.body, /<meta property="og:locale" content="es_MX">/);
+    // with the share picture (server/somi-marca.ts) as a large card, its canonical, and the favicon as a file too
+    assert.match(page.body, /<meta property="og:image" content="https:\/\/xl\.somi\.city\/brand\/xl-compartir\.png\?v=[0-9a-f]{10}">/);
+    assert.match(page.body, /<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">/);
+    assert.match(page.body, /<meta name="twitter:image" content="https:\/\/xl\.somi\.city\/brand\/xl-compartir\.png\?v=[0-9a-f]{10}">/);
+    assert.match(page.body, /<meta name="twitter:card" content="summary_large_image">/);
+    assert.match(page.body, /<link rel="canonical" href="https:\/\/xl\.somi\.city\/plantillas">/);
+    assert.match(page.body, /<link rel="icon" href="\/favicon\.ico" sizes="48x48">/);
+    assert.match(page.body, /<a href="https:\/\/somi\.city\/privacy">Aviso de privacidad<\/a>/);
+    assert.equal(page.headers["x-robots-tag"], undefined, "the showcase itself may be listed");
     assert.equal((await raw(base, "/plantillas/")).status, 200);
     const headOnly = await raw(base, "/plantillas", "HEAD");
     assert.equal(headOnly.status, 200);
@@ -179,6 +192,21 @@ for (const [name, studio] of [["accounts on", () => accounts], ["passcode", () =
     assert.equal((await raw(base, "/api/history")).status, 401);
     // signed out, / is the front door's gallery with accounts on (server/somi-puerta.ts), the passcode door on a pod
     assert.equal((await raw(base, "/")).status, name === "accounts on" ? 200 : 401);
+  });
+
+  test(`${name}: the favicon is public, so a preview without its own icon gets the XL icono, not the door`, async () => {
+    const { base } = studio();
+    const ico = await raw(base, "/favicon.ico");
+    assert.equal(ico.status, 200);
+    assert.equal(ico.headers["content-type"], "image/x-icon");
+    assert.match(String(ico.headers["cache-control"]), /^public, max-age=86400/);
+    assert.equal((await raw(base, "/apple-touch-icon.png")).headers["content-type"], "image/png");
+    assert.equal((await raw(base, "/brand/xl-compartir.png")).status, 200);
+    assert.equal((await raw(base, "/brand/xl-icono-midnight.svg")).status, 401, "the rest of /brand stays behind the gate");
+    // robots.txt: the front door's pages only where there is a front door; a pod behind its passcode keeps /herramientas
+    const robots = (await raw(base, "/robots.txt")).body;
+    if (name === "accounts on") assert.match(robots, /Allow: \/\$\nAllow: \/plantillas\nAllow: \/cotizar\nAllow: \/herramientas\n/);
+    else assert.match(robots, /^User-agent: \*\nAllow: \/herramientas\nDisallow: \/\n/);
   });
 }
 
@@ -195,12 +223,15 @@ test("a template's preview is served from its vista/ folder, with the right type
   assert.equal(css.status, 200);
   assert.match(String(css.headers["content-type"]), /^text\/css/);
   assert.equal(css.headers["x-content-type-options"], "nosniff");
+  // a preview shows a fictional business: crawlable, never listed, its files and its redirects included
+  for (const r of [index, css, bare]) assert.equal(r.headers["x-robots-tag"], "noindex");
   const dir = await raw(base, "/plantillas/demo-estudio/css");
   assert.equal(dir.status, 301);
   assert.equal(dir.headers.location, "/plantillas/demo-estudio/css/");
   const cover = await raw(base, "/plantillas/portadas/demo-estudio-escritorio.webp");
   assert.equal(cover.status, 200);
   assert.equal(cover.headers["content-type"], "image/webp");
+  assert.equal(cover.headers["x-robots-tag"], undefined, "a cover belongs to the showcase, not to a preview");
   assert.equal((await raw(base, "/plantillas/portadas/demo-estudio-escritorio.webp", "HEAD")).body, "");
   // the home's showcase video: video/mp4, and in byte ranges, which Safari on an iPhone asks for before it plays
   const video = await raw(base, "/plantillas/portadas/demo-estudio-video.mp4");
@@ -250,6 +281,12 @@ test("nothing outside vista/ is ever served: traversal, sources, unlisted slugs"
     "/plantillas/portadas/no-existe.webp",
     "/plantillas/portadas/no-existe.mp4",
     "/plantillas/portadas/demo-estudio-video.mov",
+    // a site off the catalogue takes its covers and its video with it, though the files stay in portadas/
+    "/plantillas/portadas/oculta-escritorio.webp",
+    "/plantillas/portadas/oculta-video.mp4",
+    // and portadas/ holds covers only: a slug, then what the file is
+    "/plantillas/portadas/demo-estudio.webp",
+    "/plantillas/portadas/demo-estudio-otra.webp",
     "/plantillas/portadas/",
     "/plantillas/%2e%2e/package.json",
     "//plantillas/demo-estudio/",

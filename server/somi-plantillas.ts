@@ -1,16 +1,20 @@
 // SOMI XL: /plantillas, the public showcase of Somi's web templates. Nobody signs in to see it.
 //
 //   GET /plantillas                    the showcase page, built here from plantillas/catalogo.json
-//   GET /plantillas/<slug>/...         the template's static preview, from plantillas/<slug>/vista/ and nowhere else
-//   GET /plantillas/portadas/<f>.webp  the covers, and the home's showcase videos (<f>.mp4, in byte ranges for Safari)
+//   GET /plantillas/<slug>/...         the template's static preview, from plantillas/<slug>/vista/ and nowhere else.
+//                                      Every answer under it says X-Robots-Tag: noindex: the previews show fictional
+//                                      businesses, so search engines may crawl them (robots.txt) but never list them
+//   GET /plantillas/portadas/<f>.webp  the covers, and the home's showcase videos (<f>.mp4, in byte ranges for Safari):
+//                                      <slug>-escritorio|telefono|recorrido|video, and only for a slug in catalogo.json
 //
 // server.ts asks this module first, right after the foreign() check and before accounts and the passcode, the same
 // way PR #4 hooks /herramientas: `if (await plantillas(req, res, parts, url)) return;`. Anything that is not under
 // /plantillas is left to the studio (false).
 //
-// What is public is exactly three things: the page, each listed template's vista/ folder, and the covers. A template's
-// source (plantillas/<slug>/ outside vista/, its README, its package.json) is never served, a slug that is not in
-// catalogo.json is a 404 even when its folder exists, and a path that tries to leave vista/ (dot segments, encoded or
+// What is public is exactly three things: the page, each listed template's vista/ folder, and the listed templates'
+// covers. A template's source (plantillas/<slug>/ outside vista/, its README, its package.json) is never served, a slug
+// that is not in catalogo.json is a 404 even when its folder or its covers exist (a site taken off the catalogue takes
+// its covers and its video with it, as Despacho legal did), and a path that tries to leave vista/ (dot segments, encoded or
 // not, encoded slashes, backslashes, hidden files, a symlink pointing out) is a 404. The checks work on the raw request
 // path, because Node's URL parser resolves ".." and "%2e%2e" before anyone sees them.
 //
@@ -45,9 +49,12 @@ import { createReadStream, readFileSync, realpathSync, statSync } from "node:fs"
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { FAVICON_LINK, shareImageTags } from "./somi-marca.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BRAND = join(REPO, "web", "brand");
+/** The public address, for og:url (the same setting and default as server/somi-tools.ts). */
+const SITE = (process.env.FREEFIELD_PUBLIC_URL || "https://xl.somi.city").replace(/\/$/, "");
 
 /** `grupo: "medida"` is a made-to-order example, not a template for sale; `etiqueta` is a short label on its card. */
 export type Plantilla = { slug: string; nombre: string; linea: string; tipo?: string; grupo?: "medida"; etiqueta?: string };
@@ -55,7 +62,8 @@ export type Plantilla = { slug: string; nombre: string; linea: string; tipo?: st
 const ETIQUETA_MAX = 40;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const COVER = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|mp4)$/;
+/** A cover's file name: the slug it belongs to, then what it is (tools/plantillas_recorridos.mjs, plantillas_videos.mjs). */
+const COVER = /^([a-z0-9]+(?:-[a-z0-9]+)*)-(?:escritorio|telefono|recorrido|video)\.(?:webp|mp4)$/;
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".htm": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -68,6 +76,8 @@ const TYPES: Record<string, string> = {
 };
 
 const PAGE_CACHE = "public, max-age=300";
+/** On everything a preview serves, its redirects included: a fictional business must never turn up in a search. */
+const NOINDEX = { "x-robots-tag": "noindex" } as const;
 const ASSET_CACHE = "public, max-age=3600";
 const HASHED_CACHE = "public, max-age=31536000, immutable";
 
@@ -217,6 +227,7 @@ h1{margin:0;font-size:clamp(40px,9vw,56px);font-weight:300;line-height:1.05;lett
 .medida .nota{margin:8px 0 20px;max-width:52ch;color:var(--muted);text-wrap:pretty}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:32px 20px 40px;color:var(--muted);font-size:13px}
 footer a{color:var(--text);font-weight:600;text-underline-offset:3px}
+.pie{display:flex;flex-wrap:wrap;gap:12px 24px}
 
 @media (max-width:419px){.words{display:none}}
 @media (min-width:640px){
@@ -417,7 +428,12 @@ ${links(p)}
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f6f2">
 <title>Plantillas web de Somi</title>
 <meta name="description" content="Plantillas web de Somi: míralas en vivo y pide la tuya.">
-${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="SOMI XL">
+<meta property="og:title" content="Plantillas web de Somi"><meta property="og:description" content="Plantillas web de Somi: míralas en vivo y pide la tuya.">
+<meta property="og:url" content="${esc(SITE)}/plantillas">${shareImageTags()}
+<meta name="twitter:card" content="${shareImageTags() ? "summary_large_image" : "summary"}">
+<link rel="canonical" href="${esc(SITE)}/plantillas">
+${FAVICON_LINK}${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 <script>try{if(localStorage.getItem("somi-xl-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
@@ -430,7 +446,7 @@ ${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <main>
 ${body}
 </main>
-<footer><span>Hecho por Somi</span><a href="/">Volver al inicio</a></footer>
+<footer><span>Hecho por Somi</span><span class="pie"><a href="https://somi.city/privacy">Aviso de privacidad</a><a href="/">Volver al inicio</a></span></footer>
 <script>${SCRIPT}</script>
 </body></html>`;
 }
@@ -467,17 +483,17 @@ export function plantillasPublicas(root = process.env.FREEFIELD_PLANTILLAS?.trim
     res.end(req.method === "HEAD" ? undefined : NOT_FOUND);
     return true;
   };
-  const redirect = (res: ServerResponse, to: string) => {
-    head(res, 301, { location: to, "cache-control": PAGE_CACHE });
+  const redirect = (res: ServerResponse, to: string, extra: Record<string, string> = {}) => {
+    head(res, 301, { location: to, "cache-control": PAGE_CACHE, ...extra });
     res.end();
     return true;
   };
-  const file = (req: IncomingMessage, res: ServerResponse, path: string, cache: string) => {
+  const file = (req: IncomingMessage, res: ServerResponse, path: string, cache: string, extra: Record<string, string> = {}) => {
     const size = statSync(path).size;
     const type = TYPES[extname(path).toLowerCase()] ?? "application/octet-stream";
     // A video comes in byte ranges, and Vercel's edge (in front of xl.somi.city) would keep the first range it saw
     // and hand that piece to every later request for the URL. Browsers may keep it; the edge may not.
-    const base = { "content-type": type, "cache-control": cache, "accept-ranges": "bytes",
+    const base = { "content-type": type, "cache-control": cache, "accept-ranges": "bytes", ...extra,
       ...(type === "video/mp4" ? { "cdn-cache-control": "no-store", "vercel-cdn-cache-control": "no-store" } : {}) };
     const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ""));
     if (range && (range[1] || range[2])) {
@@ -526,7 +542,8 @@ export function plantillasPublicas(root = process.env.FREEFIELD_PLANTILLAS?.trim
     }
 
     if (segs[0] === "portadas") {
-      if (segs.length !== 2 || slash || !COVER.test(segs[1])) return notFound(req, res);
+      const cover = segs.length === 2 && !slash ? COVER.exec(segs[1]) : null;
+      if (!cover || !list.some((p) => p.slug === cover[1])) return notFound(req, res);
       const dir = join(root, "portadas"), path = join(dir, segs[1]);
       if (!isFile(path) || !inside(dir, path)) return notFound(req, res);
       return file(req, res, path, ASSET_CACHE);
@@ -537,12 +554,12 @@ export function plantillasPublicas(root = process.env.FREEFIELD_PLANTILLAS?.trim
     const vista = join(root, slug, "vista");
     if (!isDir(vista)) return notFound(req, res);
     const search = url.search;
-    if (segs.length === 1 && !slash) return redirect(res, `/plantillas/${slug}/${search}`);
+    if (segs.length === 1 && !slash) return redirect(res, `/plantillas/${slug}/${search}`, NOINDEX);
 
     let path = join(vista, ...segs.slice(1));
     if (isDir(path)) {
       if (!inside(vista, path)) return notFound(req, res);
-      if (!slash) return redirect(res, `${raw}/${search}`);
+      if (!slash) return redirect(res, `${raw}/${search}`, NOINDEX);
       path = join(path, "index.html");
     } else if (slash) {
       return notFound(req, res);
@@ -552,7 +569,7 @@ export function plantillasPublicas(root = process.env.FREEFIELD_PLANTILLAS?.trim
     if (!isFile(path) || !inside(vista, path)) return notFound(req, res);
     const hashed = segs[1] === "_next" && segs[2] === "static";
     const html = /\.html?$/i.test(path);
-    return file(req, res, path, hashed ? HASHED_CACHE : html ? PAGE_CACHE : ASSET_CACHE);
+    return file(req, res, path, hashed ? HASHED_CACHE : html ? PAGE_CACHE : ASSET_CACHE, NOINDEX);
   };
 }
 

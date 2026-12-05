@@ -12,6 +12,9 @@ export default function Footer() {
         <span>
           © {site.footer.year} {site.brand.name} {site.brand.suffix}. {site.footer.legal}
         </span>
+        <Link href="/aviso-de-privacidad" className="link-line">
+          {site.footer.privacy}
+        </Link>
         <a href={site.footer.creditHref} className="link-line" target="_blank" rel="noreferrer">
           {site.footer.credit}
         </a>

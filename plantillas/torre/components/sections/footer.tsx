@@ -42,6 +42,7 @@ export default function Footer() {
               <a
                 key={f.label}
                 href={f.href}
+                {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                 className={`label flex h-[46px] w-full items-start justify-between rounded-[2px] p-2 md:w-[clamp(180px,16vw,320px)] ${f.primary ? "bg-ink text-paper" : "bg-fog text-ink"} transition-opacity hover:opacity-80`}
               >
                 <span>{f.label}</span>
@@ -62,7 +63,7 @@ export default function Footer() {
                 <span data-foot-letter className="wordmark-letter block pb-[0.02em]">{l}</span>
               </span>
               {i < letters.length - 1 && (
-                <span data-foot-between className="label hidden max-w-[16ch] text-center text-white/45 md:block">
+                <span data-foot-between className="label hidden max-w-[16ch] text-center text-white/55 md:block">
                   {footer.between[i] ?? ""}
                 </span>
               )}
@@ -70,17 +71,20 @@ export default function Footer() {
           ))}
         </div>
         <div>
-          <ul className="label mb-3 grid grid-cols-2 gap-y-1 text-white/45 md:hidden">
+          <ul className="label mb-3 grid grid-cols-2 gap-y-1 text-white/55 md:hidden">
             {footer.between.map((t) => <li key={t}>{t}</li>)}
           </ul>
           <div className="flex flex-col gap-3 border-t border-white/15 pt-3 md:flex-row md:items-center md:justify-between">
             <ul className="label flex flex-wrap gap-x-6 gap-y-1">
               {footer.links.map((l) => (
-                <li key={l.label}><a className="text-white/70 transition-colors hover:text-white" href={l.href}>{l.label}</a></li>
+                <li key={l.label}>
+                  {/* Sin URL (href vacío) se muestra como texto, no como un enlace que no lleva a ningún lado. */}
+                  {l.href ? <a className="text-white/70 transition-colors hover:text-white" href={l.href}>{l.label}</a> : <span className="text-white/70">{l.label}</span>}
+                </li>
               ))}
             </ul>
-            <p className="label text-white/35">{footer.legal}</p>
-            <a className="label text-white/45 hover:text-white" href={footer.credit.href}>{footer.credit.label}</a>
+            <p className="label text-white/55">{footer.legal}</p>
+            <a className="label text-white/55 hover:text-white" href={footer.credit.href}>{footer.credit.label}</a>
           </div>
         </div>
       </div>
