@@ -78,7 +78,7 @@ export default function Menu() {
       <div className="wrap grid grid-cols-12 gap-x-6 py-[clamp(96px,14vh,180px)]">
         <div className="col-span-12 md:col-span-5">
           <div className="md:sticky md:top-28">
-            <p className="label mb-8 text-ink/55">{menu.label}</p>
+            <p className="label mb-8 text-ink/65">{menu.label}</p>
             <SplitRise id="carta-title" text={menu.title} className="display text-[clamp(60px,8.4vw,148px)] leading-[0.86] tracking-[-0.05em]" />
             <p className="mt-8 max-w-[34ch] text-[15px] leading-relaxed text-ink/70">{menu.intro}</p>
 
@@ -92,11 +92,11 @@ export default function Menu() {
                   aria-selected={tab === i}
                   aria-controls={`panel-${s.id}`}
                   onClick={() => setTab(i)}
-                  className={`group flex shrink-0 items-baseline gap-3 text-left transition-colors duration-300 ${tab === i ? "text-ink" : "text-ink/40 hover:text-ink/75"}`}
+                  className={`group flex shrink-0 items-baseline gap-3 text-left transition-colors duration-300 ${tab === i ? "text-ink" : "text-ink/50 hover:text-ink/75"}`}
                 >
                   <span className={`hidden h-px bg-ember transition-all duration-500 [transition-timing-function:var(--ease-out)] md:inline-block ${tab === i ? "w-10" : "w-0 group-hover:w-4"}`} />
                   <span className={`display text-[24px] tracking-[-0.03em] md:text-[clamp(26px,2.4vw,38px)] ${tab === i ? "" : "font-normal"}`}>{s.title}</span>
-                  <span className="text-[12px] tabular-nums opacity-60">{String(s.dishes.length).padStart(2, "0")}</span>
+                  <span className="text-[12px] tabular-nums text-ink/65">{String(s.dishes.length).padStart(2, "0")}</span>
                 </button>
               ))}
             </div>
@@ -104,7 +104,9 @@ export default function Menu() {
         </div>
 
         <div className="col-span-12 mt-12 md:col-span-7 md:mt-[clamp(120px,16vh,220px)]">
-          <ul ref={list} id={`panel-${section.id}`} role="tabpanel" aria-labelledby={`tab-${section.id}`} onPointerLeave={hide} className="border-t border-ink/15">
+          {/* El rol tabpanel va en un contenedor: puesto en el <ul> sus <li> dejaban de ser una lista. */}
+          <div id={`panel-${section.id}`} role="tabpanel" aria-labelledby={`tab-${section.id}`}>
+          <ul ref={list} onPointerLeave={hide} className="border-t border-ink/15">
             {section.dishes.map((d) => (
               <li
                 key={d.name}
@@ -131,9 +133,15 @@ export default function Menu() {
               </li>
             ))}
           </ul>
+          </div>
+          {section.legend && <p className="mt-6 text-[13px] text-ink/70">{section.legend}</p>}
           <div className="mt-10 flex flex-col gap-4 text-[13px] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
             <p>{menu.footnote}</p>
-            <a href={menu.pdf.href} className="link-draw w-fit text-ink">{menu.pdf.label} ↓</a>
+            {menu.pdf.href ? (
+              <a href={menu.pdf.href} className="link-draw w-fit text-ink">{menu.pdf.label} ↓</a>
+            ) : (
+              <p>{menu.pdf.label}</p>
+            )}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { site } from "@/content/site.config";
 import SplitRise from "@/components/motion/split-rise";
@@ -114,6 +115,8 @@ export default function Reserve() {
               <p className="text-[13px] text-salt/55" role="status">
                 {touched && !valid ? "Falta la fecha o tu nombre." : "Se abre WhatsApp con el mensaje listo."}
               </p>
+              {/* LFPDPPP: quien deja su nombre ve el enlace al aviso de privacidad (el mismo del pie). */}
+              <Link href={site.footer.privacy.href} className="text-[13px] text-salt/70 underline underline-offset-[3px]">{site.footer.privacy.label}</Link>
             </div>
           </form>
         </div>
@@ -128,20 +131,27 @@ export default function Reserve() {
               </div>
             ))}
           </div>
-          <div>
+          <div id="direccion">
             <p className="label mb-4 text-tide">Dirección</p>
             <address className="not-italic leading-relaxed">
               {contact.address.map((l) => (
                 <span key={l} className="block">{l}</span>
               ))}
             </address>
-            <a href={contact.mapsUrl} {...(contact.mapsUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="link-draw mt-3 inline-block text-salt/80">Abrir en mapas ↗</a>
+            {/* Sin enlace a mapas no se muestra: la dirección ya está aquí. */}
+            {contact.mapsUrl && (
+              <a href={contact.mapsUrl} target="_blank" rel="noreferrer" className="link-draw mt-3 inline-block text-salt/80">Abrir en mapas ↗</a>
+            )}
           </div>
           <div className="grid gap-1.5">
             <p className="label mb-3 text-tide">Contacto</p>
             <span>{contact.phone}</span>
             <span>{contact.email}</span>
-            <a href={contact.instagram.href} className="link-draw w-fit">{contact.instagram.label}</a>
+            {contact.instagram.href ? (
+              <a href={contact.instagram.href} target="_blank" rel="noreferrer" className="link-draw w-fit">{contact.instagram.label}</a>
+            ) : (
+              <span>{contact.instagram.label}</span>
+            )}
           </div>
           <p className="text-[13px] text-salt/55">{reserve.groups}</p>
         </Reveal>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site.config";
 
 export default function Footer() {
@@ -13,13 +14,14 @@ export default function Footer() {
           ))}
         </nav>
         <div className="flex flex-wrap gap-x-8 gap-y-3 text-salt/55">
-          <a href={footer.privacy.href} className="link-draw">{footer.privacy.label}</a>
+          <Link href={footer.privacy.href} className="link-draw">{footer.privacy.label}</Link>
           <span>{footer.credits}</span>
           <span>{footer.note}</span>
           <span>© {new Date().getFullYear()} {brand.name}</span>
         </div>
       </div>
-      <p aria-hidden="true" className="display mt-8 select-none whitespace-nowrap text-center leading-[0.76] tracking-[-0.06em] text-salt/95" style={{ fontSize: size, marginBottom: "-0.12em" }}>
+      {/* pointer-events-none: el contorno de las letras gigantes tapaba el clic en "Aviso de privacidad" en escritorio. */}
+      <p aria-hidden="true" className="display pointer-events-none mt-8 select-none whitespace-nowrap text-center leading-[0.76] tracking-[-0.06em] text-salt/95" style={{ fontSize: size, marginBottom: "-0.12em" }}>
         {brand.name}
       </p>
     </footer>

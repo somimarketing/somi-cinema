@@ -71,7 +71,13 @@ export type Dish = {
   image?: SiteImage;
 };
 
-export type MenuSection = { id: string; title: string; dishes: Dish[] };
+export type MenuSection = {
+  id: string;
+  title: string;
+  dishes: Dish[];
+  /** Leyenda que se muestra debajo de esa sección, por ejemplo la advertencia de bebidas alcohólicas. */
+  legend?: string;
+};
 
 export const site = {
   meta: {
@@ -128,9 +134,11 @@ export const site = {
     whatsapp: "", // [DATO] ejemplo: vacío, el botón abre WhatsApp para elegir contacto
     phone: "55 0000 0000", // [DATO] ejemplo
     email: "reservas@salitre.example", // [DATO] ejemplo
-    instagram: { label: "@salitre.ejemplo", href: "#" }, // [DATO] ejemplo
+    // Sin href el usuario se muestra como texto. Pon aquí https://instagram.com/<usuario> del cliente.
+    instagram: { label: "@salitre.ejemplo", href: "" }, // [DATO] ejemplo
     address: ["Malecón de ejemplo 100", "Colonia Centro, ciudad de ejemplo, Sonora"], // [DATO] ejemplo
-    mapsUrl: "#lugar", // [DATO] ejemplo: enlace a Google Maps
+    // Vacío: "Cómo llegar" baja a la dirección y "Abrir en mapas" no aparece. Con enlace, ambos abren el mapa.
+    mapsUrl: "", // [DATO] ejemplo: enlace a Google Maps
     /** Zona horaria para el reloj de la portada. */
     timeZone: "America/Hermosillo",
     hours: [
@@ -167,7 +175,8 @@ export const site = {
       { time: "Madrugada", title: "La lancha", text: "El día empieza en el agua, antes que en la cocina.", image: images.lancha },
       { time: "Mañana", title: "El hielo", text: "Pescado entero, ojo brillante, escogido pieza por pieza.", image: images.hielo },
       { time: "Tarde", title: "La brasa", text: "Mezquite encendido desde temprano. El humo hace la mitad del trabajo.", image: images.brasa },
-      { time: "Noche", title: "La mesa", text: "Velas, vino blanco y el mar oscuro al fondo.", image: images.mesaNoche },
+      // Foto sin botellas ni copas de vino: el tono de la noche no se liga al alcohol.
+      { time: "Noche", title: "La mesa", text: "Velas, sobremesa larga y el mar oscuro al fondo.", image: images.velas },
     ],
   },
 
@@ -175,8 +184,10 @@ export const site = {
     label: "La carta",
     title: "Lo que\nhay *hoy*",
     intro: "Carta de temporada. Cambia según lo que entregue el mar.",
-    footnote: "Carta de ejemplo para la plantilla. Platillos y precios en MXN.", // [DATO] ejemplo
-    pdf: { label: "Descargar carta completa", href: "#" }, // [DATO] ejemplo: enlace al PDF
+    // Precios totales: con impuestos incluidos y en pesos (PROFECO). Quita "IVA incluido" solo si el cliente no lo cobra.
+    footnote: "Carta de ejemplo para la plantilla. Precios totales en MXN, IVA incluido.", // [DATO] ejemplo
+    // Sin href la línea se muestra como texto, sin flecha. Con el enlace al PDF se vuelve descarga.
+    pdf: { label: "Descargar carta completa", href: "" }, // [DATO] ejemplo: enlace al PDF
     sections: [
       {
         id: "crudos",
@@ -206,6 +217,8 @@ export const site = {
           { name: "Vino blanco por copa", note: "Selección de la semana", price: "$150", image: images.velaCopas }, // [DATO] ejemplo
           { name: "Cerveza artesanal", note: "Pregunta por la de temporada", price: "$95", image: images.terraza }, // [DATO] ejemplo
         ],
+        // Toda carta o anuncio con alcohol lleva la leyenda de advertencia visible.
+        legend: "El abuso en el consumo de este producto es nocivo para la salud.", // [DATO] ejemplo: usa la leyenda exacta del permiso de publicidad del cliente
       },
       {
         id: "postres",
@@ -239,7 +252,7 @@ export const site = {
       "La cocina trabaja con producto entero, fuego vivo y recetas que se dejan cambiar por la temporada.",
       "El zarandeado se hace como lo hacía la familia en la playa: pescado del día, leña de mezquite y paciencia.", // [DATO] ejemplo: historia del chef o de la familia
     ],
-    signature: "Chef Tomás Arce", // [DATO] ejemplo
+    signature: "Chef Tomás Arce", // [DATO] ejemplo: nombre ficticio, pon el del chef real
     images: [images.chef, images.emplatado],
   },
 
@@ -258,8 +271,65 @@ export const site = {
 
   footer: {
     note: "Hecho con Somi XL",
-    privacy: { label: "Aviso de privacidad", href: "#" }, // [DATO] ejemplo: enlace al aviso
+    // Página propia del sitio (app/aviso-de-privacidad). El texto vive en privacy, más abajo.
+    privacy: { label: "Aviso de privacidad", href: "/aviso-de-privacidad" },
     credits: "Fotos de referencia: Pexels",
+  },
+
+  /* ───────────── Aviso de privacidad (página /aviso-de-privacidad) ───────────── */
+  // Aviso integral (LFPDPPP 2025, art. 15). Cada párrafo es un ejemplo ficticio: confirma con el cliente
+  // razón social, domicilio, finalidades, transferencias y correo. Si agregas herramientas de medición o de
+  // publicidad, descríbelas aquí y permite rechazarlas.
+  privacy: {
+    label: "Aviso de privacidad",
+    title: "Aviso de privacidad",
+    updated: "Última actualización: 4 de diciembre de 2026", // [DATO] ejemplo
+    sections: [
+      {
+        title: "Quién es responsable de tus datos",
+        body: [
+          "Salitre, restaurante de ejemplo, con domicilio en Malecón de ejemplo 100, colonia Centro, ciudad de ejemplo, Sonora, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
+        ],
+      },
+      {
+        title: "Qué datos usamos y para qué",
+        body: [
+          "Cuando reservas, usamos tu nombre, el número de personas, la fecha y la hora que eliges, y el número de WhatsApp desde el que nos escribes.",
+          "Los usamos para confirmar tu reservación, avisarte si hay un cambio y atenderte el día de tu visita. No pedimos datos sensibles.",
+          "El formulario de este sitio no guarda nada: solo arma el mensaje y abre WhatsApp. Los datos nos llegan cuando tú lo envías.",
+        ],
+      },
+      {
+        title: "Con quién los compartimos",
+        body: [
+          "No vendemos ni compartimos tus datos con terceros sin tu consentimiento, salvo en los casos que permite la ley. WhatsApp trata el mensaje según sus propios términos.",
+        ],
+      },
+      {
+        title: "Tus derechos",
+        body: [
+          "Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), revocar tu consentimiento o limitar su uso. Escribe a privacidad@salitre.example con tu nombre y lo que solicitas.", // [DATO] ejemplo
+        ],
+      },
+      {
+        title: "Cookies y cambios a este aviso",
+        body: [
+          "Este sitio no usa cookies de medición ni de publicidad.",
+          "Si este aviso cambia, publicamos la versión nueva en esta página con su fecha.",
+        ],
+      },
+    ],
+    /** Letra chica: lo que el cliente debe completar antes de publicar. */
+    fine: "Texto de ejemplo para la plantilla. Antes de publicar, completa [DATO: razón social o nombre del responsable], [DATO: domicilio completo] y [DATO: correo o medio para derechos ARCO], y revísalo con el asesor legal del cliente.",
+    back: "Volver al inicio",
+  },
+
+  /** Página 404 (app/not-found.tsx). */
+  notFound: {
+    label: "Error 404",
+    title: "Esta página no existe.",
+    text: "Puede que el enlace esté mal escrito o que la página ya no esté aquí.",
+    back: "Volver al inicio",
   },
 };
 
