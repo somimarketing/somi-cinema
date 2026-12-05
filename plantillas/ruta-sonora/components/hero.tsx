@@ -42,6 +42,8 @@ export default function Hero() {
       </div>
       {/* Scrim inferior para el título y franja oscura detrás de la navegación */}
       <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(20,16,12,0.65), transparent 45%)" }} />
+      {/* Sombra detrás del título: "Ruta Sonora" queda en 3:1 o más sobre las zonas claras de la foto (antes 2.2:1). */}
+      <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(20,16,12,0.34) 0%, rgba(20,16,12,0.34) 76%, rgba(20,16,12,0) 100%)" }} />
       <div className="absolute inset-x-0 top-0 h-[104px]" style={{ background: "linear-gradient(to bottom, rgba(20,16,12,0.45) 0%, rgba(20,16,12,0.45) 72%, rgba(20,16,12,0) 100%)" }} />
       <div data-veil className="absolute inset-0 bg-ink opacity-0" />
 
@@ -76,6 +78,10 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      {/* Nota de foto: la del hero no es de Sonora (ver hero.photoNote en content/site.config.ts). */}
+      {h.photoNote && (
+        <p className="absolute right-[var(--gutter)] bottom-3 md:bottom-4 text-[11px] leading-none text-caliche/90 legible pointer-events-none">{h.photoNote}</p>
+      )}
     </section>
   );
 }

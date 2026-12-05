@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { site } from "@/content/site.config";
+import { site, pageUrl } from "@/content/site.config";
 import { maskLines } from "@/lib/rich";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
@@ -55,6 +55,8 @@ export default function Plan() {
                 {p.button}<span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
               </button>
               <span className="text-[13px] font-sans tracking-normal [word-spacing:normal] text-caliche/90 legible">{p.partners}</span>
+              {/* LFPDPPP: quien deja sus datos ve el enlace al aviso de privacidad (el mismo del pie). */}
+              <a href={pageUrl(site.brand.privacyUrl)} className="text-[13px] font-sans tracking-normal [word-spacing:normal] text-caliche/90 legible underline underline-offset-[3px]">Aviso de privacidad</a>
             </div>
           </form>
         </div>

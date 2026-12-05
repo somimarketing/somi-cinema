@@ -18,7 +18,8 @@ const nextConfig: NextConfig = {
         basePath: base,
         trailingSlash: true,
         productionBrowserSourceMaps: false,
-        env: { NEXT_PUBLIC_SOMI_VISTA: "1", NEXT_PUBLIC_BASE_PATH: base },
+        // NEXT_PUBLIC_SOMI_ORIGIN: las vistas previas al compartir (og:image, og:url) apuntan a xl.somi.city.
+        env: { NEXT_PUBLIC_SOMI_VISTA: "1", NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_SOMI_ORIGIN: "https://xl.somi.city" },
       }
     : {}),
   turbopack: {

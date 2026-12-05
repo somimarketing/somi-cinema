@@ -21,12 +21,27 @@
  * genéricas a propósito y su texto alternativo no dice un lugar que
  * no son. Cámbialas por fotos propias del cliente en cuanto existan.
  *
+ * Revisión de fotos que no son de Sonora (4 dic 2026):
+ * - carretera-aerea.webp (Baja California Sur) sigue como hero e imagen
+ *   para compartir: ninguna foto de Sonora de esta carpeta muestra
+ *   carretera, y las horizontales ya se usan en otra parte de la página.
+ *   El hero lleva la nota "Imagen ilustrativa" (hero.photoNote) para
+ *   que no se lea como un lugar de Sonora. Su alt no nombra lugar.
+ * - sahuaros-dorado y sahuaro-luna (Arizona), lancha-bruma, barcos-puerto
+ *   y via-lactea (genéricas): sus textos alternativos y pies de foto no
+ *   nombran ningún lugar concreto de Sonora; "desierto sonorense" se
+ *   refiere al desierto en general, que cruza los dos países. Sin cambios.
+ *
  * Títulos: *palabra* se muestra en Bookmania itálica, \n hace salto.
  * ---------------------------------------------------------------
  */
 
 // En la vista estática (SOMI_VISTA=1) el sitio vive bajo /plantillas/ruta-sonora/.
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Enlace a otra página de este sitio ("/aviso-de-privacidad/") con la base de la vista; una URL externa queda igual.
+ *  Son enlaces normales, no de Next: la portada arranca con su loader y su scroll desde cero. */
+export const pageUrl = (path: string) => (path.startsWith("/") ? `${base}${path}` : path);
 
 export type SiteImage = { src: string; alt: string; width: number; height: number; credit: string };
 
@@ -106,8 +121,8 @@ export const site = {
     operator: "Viajes Caliche, operador de ejemplo", // [DATO] ejemplo: nombre de la oficina de turismo u operador
     whatsapp: "", // [DATO] número en formato 5216620000000. Vacío = el botón usa el correo.
     email: "hola@rutasonora.example", // [DATO] ejemplo
-    instagram: "rutasonora.ejemplo", // [DATO] ejemplo. Si lleva "ejemplo" no enlaza fuera.
-    privacyUrl: "#", // [DATO] aviso de privacidad
+    instagram: "rutasonora.ejemplo", // [DATO] ejemplo. Si lleva "ejemplo" se muestra como texto, sin enlace.
+    privacyUrl: "/aviso-de-privacidad/", // Página propia (app/aviso-de-privacidad); su texto vive en privacy, abajo. Puede ser una URL externa.
   },
 
   colors: {
@@ -150,6 +165,9 @@ export const site = {
 
   hero: {
     image: images.carretera,
+    // La foto es de Baja California Sur: la nota evita que se lea como un lugar de Sonora.
+    // Con una foto propia de Sonora, borra la nota (photoNote: "").
+    photoNote: "Imagen ilustrativa",
     eyebrow: "Road trip · Sonora, México",
     title: "Ruta\nSonora",
     lede: "Del desierto al mar de Cortés y de ahí a la sierra. Cinco paradas, una sola carretera que cambia de color cada pocas horas.",
@@ -195,7 +213,7 @@ export const site = {
       mapPoint: "hermosillo",
       kicker: "Punto de partida",
       title: "Donde el calor\n*también es una forma de bienvenida*",
-      lede: "La capital de Sonora es la puerta de la ruta: aeropuerto, carretera federal 15 y la mejor carne asada para cargar energía antes de salir.",
+      lede: "La capital de Sonora es la puerta de la ruta: aeropuerto, carretera federal 15 y carne asada de la buena para cargar energía antes de salir.",
       body: "Sube al Cerro de la Campana al caer la tarde y la ciudad entera se pinta de naranja. Abajo, la catedral frente a la Plaza Zaragoza marca el centro, y el Mercado Municipal es el lugar para probar lo que Sonora come de verdad.",
       hero: images.hermosilloAtardecer,
       gallery: [images.hermosilloMercado, images.fogon],
@@ -401,6 +419,45 @@ export const site = {
     fields: { dates: "Fechas", datesPlaceholder: "marzo", people: "Personas", peoplePlaceholder: "2" },
     button: "Enviar mensaje",
     partners: "Hospedaje y experiencias aliadas: Casa Portales y Remo Bahía (aliados de ejemplo)", // [DATO] ejemplo
+  },
+
+  // Aviso de privacidad integral (LFPDPPP, DOF 20 de marzo de 2025, art. 15). Texto de ejemplo para un operador
+  // de viajes: confírmalo con el asesor legal del cliente. Si agregas medición o publicidad, descríbelas aquí.
+  privacy: {
+    title: "Aviso de privacidad",
+    updated: "Última actualización: 4 de diciembre de 2026", // [DATO] ejemplo
+    sections: [
+      {
+        title: "Quién es responsable de tus datos",
+        text: "Viajes Caliche, operador de ejemplo, con domicilio en [DATO: domicilio completo del responsable], es responsable del tratamiento de los datos personales que nos compartes en este sitio, por correo o por WhatsApp.", // [DATO] ejemplo
+      },
+      {
+        title: "Qué datos usamos",
+        text: "Tu nombre, tu correo o tu número de WhatsApp, las fechas en que quieres viajar, cuántas personas viajan y lo que nos escribas en tu mensaje. No te pedimos datos personales sensibles, como los de salud: no los incluyas en tu mensaje.",
+      },
+      {
+        title: "Para qué los usamos",
+        text: "Para responder tu mensaje, armar tu ruta con hospedaje, tiempos y paradas, cotizar y darte seguimiento a tu reservación. Si nos das permiso, también para enviarte novedades y promociones de viaje. Puedes negarte a esto último en cualquier momento sin que cambie el servicio.",
+      },
+      {
+        title: "Con quién los compartimos",
+        text: "Solo con el hospedaje y los prestadores de experiencias que elijas, y solo lo necesario para tu reservación: tu nombre, las fechas y cuántas personas viajan. No vendemos ni rentamos tus datos.",
+      },
+      {
+        title: "Cómo limitar su uso o ejercer tus derechos ARCO",
+        text: "Para acceder a tus datos, corregirlos, cancelarlos u oponerte a su uso, limitar su uso o revocar tu consentimiento, escribe a privacidad@rutasonora.example con tu nombre, lo que pides y un medio para responderte. Te contestamos en los plazos que marca la ley. Si crees que no atendimos tu solicitud, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.", // [DATO] ejemplo: correo real
+      },
+      {
+        title: "Cookies",
+        text: "Este sitio no usa cookies de medición ni de publicidad. Carga sus tipografías desde Adobe Fonts y Google Fonts.",
+      },
+      {
+        title: "Cambios a este aviso",
+        text: "Si este aviso cambia, publicamos la versión nueva en esta página con su fecha.",
+      },
+    ],
+    note: "Texto de ejemplo para la plantilla. Antes de publicar, el operador lo revisa con su asesor legal y completa sus datos reales.",
+    back: "Volver al inicio",
   },
 
   footer: {
