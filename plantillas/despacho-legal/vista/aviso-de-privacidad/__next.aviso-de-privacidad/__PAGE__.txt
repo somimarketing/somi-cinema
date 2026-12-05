@@ -1,0 +1,30 @@
+2:"$Sreact.fragment"
+3:"/plantillas/despacho-legal/_next/static/chunks/1pivovx8tjycs.js"
+4:"/plantillas/despacho-legal/_next/static/chunks/1qvrh0sbkz0ej.js"
+5:"/plantillas/despacho-legal/_next/static/chunks/17o5hy1zj-x6g.js"
+6:"/plantillas/despacho-legal/_next/static/chunks/31ukj4df-c1dd.js"
+7:I[44126,["$3","$4","$5","$6"],"default"]
+8:I[91117,["$3","$4","$5","$6"],"default"]
+d:"/plantillas/despacho-legal/_next/static/chunks/0vgcc5e9mp7js.js"
+e:I[67583,["$3","$4","$5","$6","$d"],"default"]
+f:I[28411,["$3","$4","$5","$6"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[28411,["$3","$4","$5","$6"],"$13"]
+15:"MetadataBoundary"
+16:I[28411,["$3","$4","$5","$6"],"$15"]
+17:I[87747,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"gx pt-[calc(var(--header-h)+8px)] pb-[160px]","children":[["$","$Le",null,{"as":"h1","text":"Aviso de privacidad","stagger":0.08,"duration":1,"className":"t-giant"}],["$","div",null,{"className":"mt-[14vh] grid grid-cols-1 border-t border-line pt-[14px] md:grid-cols-2","children":[["$","span",null,{}],["$","div",null,{"className":"t-body max-w-[60ch] space-y-4","children":[["$","p","[DATO] Texto completo del aviso de privacidad conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",{"children":"[DATO] Texto completo del aviso de privacidad conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares."}],["$","p","[DATO] Responsable, finalidades, datos recabados, derechos ARCO y medios de contacto.",{"children":"[DATO] Responsable, finalidades, datos recabados, derechos ARCO y medios de contacto."}]]}]]}]]}],[["$","script","script-0",{"src":"/plantillas/despacho-legal/_next/static/chunks/0vgcc5e9mp7js.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$b"}}]]
+1:[["children",{"s":"aviso-de-privacidad","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FAFAF9"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Aviso de privacidad | [DATO] Abogados"}],["$","meta","1",{"name":"description","content":"Despacho de abogados en [DATO]. Asesoría y defensa para empresas y personas con estrategia, claridad y trato directo."}],["$","meta","2",{"property":"og:title","content":"Aviso de privacidad | [DATO] Abogados"}],["$","meta","3",{"property":"og:description","content":"Despacho de abogados en [DATO]. Asesoría y defensa para empresas y personas con estrategia, claridad y trato directo."}],["$","meta","4",{"property":"og:locale","content":"es_MX"}],["$","meta","5",{"property":"og:image","content":"http://localhost:3000/plantillas/despacho-legal/images/hero-torres.webp"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Aviso de privacidad | [DATO] Abogados"}],["$","meta","9",{"name":"twitter:description","content":"Despacho de abogados en [DATO]. Asesoría y defensa para empresas y personas con estrategia, claridad y trato directo."}],["$","meta","10",{"name":"twitter:image","content":"http://localhost:3000/plantillas/despacho-legal/images/hero-torres.webp"}],["$","link","11",{"rel":"icon","href":"/plantillas/despacho-legal/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L17","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$b"}},"a":"$@19","u":"$@1a","b":"k5gWbq5gVrLXmAfLx9aq8"}
+11:null
+1a:true
+b:300
+b:C
+19:0
+9:"$undefined"
+18:"$undefined"
+12:"$undefined"

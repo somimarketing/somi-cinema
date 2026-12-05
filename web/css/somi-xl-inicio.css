@@ -1,0 +1,128 @@
+/* SOMI XL Inicio (web/js/somi-xl-inicio.js) and the bar it implies: the sections as one segmented control, the
+   "Pronto" item and the workspace picker. After the canvas "Somi XL: inicio y landing", frame Inicio C.
+   Tokens only, so the light stage (default) and the dark one both come from somi-xl.css. Geometry from the scale:
+   4, 5, 8, 12 and 9999px. The only filled control is Generar. */
+
+/* --- the bar ------------------------------------------------------------- */
+.topbar .nav-main {
+  gap: 2px; padding: 4px; border-radius: var(--r-lg);
+  background: var(--panel); border: 1px solid var(--line);
+}
+.topbar .nav-main a { height: 32px; padding: 0 12px; border-radius: var(--r); color: var(--dim); }
+.topbar .nav-main a:hover { color: var(--ink); background: var(--panel-2); }
+.topbar .nav-main a[aria-current="page"] { color: var(--ink); background: var(--panel-3); font-weight: 600; }
+.sx-soon {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 12px;
+  color: var(--dim); font-size: 13.5px; white-space: nowrap;
+}
+.sx-soon .tag { font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--r-sm); background: transparent; color: var(--dim); }
+.sx-esp {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 12px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink);
+  font: inherit; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+}
+.sx-esp span { color: var(--dim); }
+.sx-esp:hover { border-color: var(--line-2); }
+.sx-esp svg { width: 14px; height: 14px; }
+
+/* --- the page ------------------------------------------------------------ */
+.in { display: grid; gap: 52px; padding-top: 44px; }
+.in-top { width: 100%; max-width: 900px; margin: 0 auto; display: grid; gap: 18px; }
+.in-top h1 { margin: 0; text-align: center; font-size: clamp(32px, 4.6vw, 42px); line-height: 1.15; }
+
+.in-card {
+  display: grid; gap: 14px; padding: 18px 18px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-xl);
+}
+.in-card:focus-within { border-color: var(--line-2); }
+.in-card textarea {
+  width: 100%; box-sizing: border-box; resize: none; border: 0; outline: none; padding: 0;
+  background: transparent; color: var(--ink); font: inherit; font-size: 17px; line-height: 1.5;
+}
+.in-card textarea::placeholder { color: var(--faint); }
+.in-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.in-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--dim);
+  font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.in-chip:hover { color: var(--ink); border-color: var(--line-2); }
+.in-chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+.in-chip.quiet, .in-chip.static { background: var(--bg); color: var(--ink); }
+.in-chip.static { cursor: default; }
+.in-chip.static:hover { border-color: var(--line); }
+.in-chip svg { width: 13px; height: 13px; }
+.in-sep { width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+.in-go {
+  margin-left: auto; height: 44px; padding: 0 24px; border: 0; border-radius: var(--r);
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.in-go:hover { background: color-mix(in srgb, var(--accent) 88%, var(--bg)); }
+.in-go:active { transform: scale(var(--press-scale)); transition: transform var(--press) var(--ease); }
+
+.in-pills { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.in-para { margin-right: 4px; color: var(--dim); font-size: 13px; }
+.in-pills button {
+  height: 34px; padding: 0 14px; border-radius: 9999px; border: 1px solid var(--line);
+  background: transparent; color: var(--dim); font: inherit; font-size: 14px; cursor: pointer;
+}
+.in-pills button:hover { color: var(--ink); border-color: var(--line-2); }
+.in-pills button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); background: var(--panel); font-weight: 600; }
+
+.in-rows { display: grid; gap: 52px; }
+.in-row { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.in-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.in-head h2 { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -.01em; }
+.in-head .more { color: var(--dim); font-size: 14px; white-space: nowrap; }
+.in-head .more:hover { color: var(--ink); }
+.in-none { margin: 0; color: var(--dim); font-size: 14px; }
+
+.in-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.in-recent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.in-tool {
+  display: grid; gap: 4px; align-content: start; min-width: 0; padding: 0; border: 0;
+  background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.in-tool .media { aspect-ratio: 1 / 1; border-radius: var(--r-lg); margin-bottom: 6px; overflow: hidden; }
+.in-tool .media img, .in-tool .media video { width: 100%; height: 100%; object-fit: cover; }
+.in-tool b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.in-tool small { color: var(--dim); font-size: 13px; }
+.in-tool:hover .media { outline: 1px solid var(--line-2); }
+
+.in-split { display: flex; flex-wrap: wrap; gap: 40px; }
+.in-split > .in-row:first-child { flex: 999 1 560px; }
+.in-split > .in-models { flex: 1 1 320px; }
+
+.in-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.in-site { display: grid; gap: 10px; color: var(--ink); font-size: 14px; }
+.in-site img, .in-site-blank { display: block; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--panel); }
+
+.in-models ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.in-models li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.in-mthumb { flex: 0 0 44px; width: 44px; height: 44px; border-radius: var(--r); overflow: hidden; }
+.in-mthumb img, .in-mthumb video { width: 100%; height: 100%; object-fit: cover; }
+.in-mthumb.glyph { display: grid; place-items: center; background: var(--panel-2); color: var(--dim); }
+.in-mtxt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.in-mtxt b { font-size: 15px; font-weight: 600; }
+.in-mtxt small { color: var(--dim); font-size: 13px; }
+
+@media (max-width: 1180px) {
+  .sx-soon { display: none; }
+}
+@media (max-width: 900px) {
+  .in-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .sx-esp { display: none; }   /* the pills on Inicio do the same job on a phone */
+  .in { gap: 40px; padding-top: 24px; }
+  .in-rows { gap: 40px; }
+  .in-grid, .in-recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .in-sites { grid-template-columns: 1fr; }
+  .in-pills { justify-content: flex-start; }
+  .in-go { width: 100%; margin-left: 0; }
+  .in-sep { display: none; }
+  .in-split { gap: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-go:active { transform: none; }
+}

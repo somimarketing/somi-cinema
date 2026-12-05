@@ -11,3 +11,9 @@ __pycache__/
 *.pyc
 .venv/
 lab/queue/
+# SOMI CINEMA: machine-specific reads. Regenerate with tools/somi_inventory.ps1 and
+# tools/somi_reuse.py. This repository is public, and these hold the full path of
+# every model file and every file in the Somi folder, which belongs on the
+# workstation and not in a commit. The summaries in docs/somi/ are what we keep.
+somi-inventory.json
+docs/somi/local-models.json

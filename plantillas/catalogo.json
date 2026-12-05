@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "altiva-corporativa",
+    "nombre": "Altiva Corporativa",
+    "linea": "Sitio corporativo para firmas que acompañan a empresas a establecerse y crecer, con servicios, eventos y noticias.",
+    "tipo": "HTML"
+  },
+  {
+    "slug": "arquitectura-studio",
+    "nombre": "Estudio de arquitectura",
+    "linea": "Sitio editorial para estudios de arquitectura e interiores, con obra, estudio, proceso y contacto.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "paleta-mercado-arte",
+    "nombre": "Paleta · mercado de arte",
+    "linea": "Sitio para un mercado de arte donde artistas exhiben y venden su obra y coleccionistas descubren piezas originales.",
+    "tipo": "HTML"
+  },
+  {
+    "slug": "odonta",
+    "nombre": "Odonta · clínica dental",
+    "linea": "Sitio para clínicas dentales, con ventajas, tecnología, servicios y una invitación a agendar la primera cita.",
+    "tipo": "HTML"
+  },
+  {
+    "slug": "savia",
+    "nombre": "Savia · nutrición y alimentos",
+    "linea": "Sitio para marcas de nutrición y alimentos, con buscador de ingredientes, datos nutricionales, especialistas y testimonios de muestra.",
+    "tipo": "HTML"
+  },
+  {
+    "slug": "verda",
+    "nombre": "Verda",
+    "linea": "Sitio para una farmacia ficticia, con animaciones originales al desplazarte, tarjetas de datos y una esfera de partículas.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "etiqueta": "Ejemplo en inglés"
+  },
+  {
+    "slug": "torre",
+    "nombre": "Torre · oficinas clase A",
+    "linea": "Sitio para desarrollos de oficinas corporativas clase A, con torres, plantas disponibles, ubicación y una espiral animada en 3D.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "orilla",
+    "nombre": "Somi XL · bienes raíces",
+    "linea": "Sitio para inmobiliarias y desarrollos de playa, con propiedades filtrables, un desarrollo destacado, la vida en la zona y contacto por WhatsApp.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "salitre",
+    "nombre": "Salitre · restaurante de mar",
+    "linea": "Sitio para restaurantes de mariscos, con la carta, el recorrido del agua a la mesa, el lugar, la cocina y reservaciones por WhatsApp.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "agente-ia",
+    "nombre": "Agente IA · WhatsApp y voz",
+    "linea": "Página de producto para vender un agente de IA que atiende WhatsApp y llamadas, con chat de demostración, voz, casos, planes y preguntas.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "nacar",
+    "nombre": "Nácar · clínica estética",
+    "linea": "Sitio para clínicas de odontología estética y cuidado facial, con tratamientos, primera visita, equipo, preguntas y citas por WhatsApp.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "ladera",
+    "nombre": "Ladera · casas modulares",
+    "linea": "Sitio para constructoras de casas modulares y cabañas de inversión, con recorrido animado de la casa, rentabilidad, modelos con calculadora de renta, garantías y visita por WhatsApp.",
+    "tipo": "Vite"
+  },
+  {
+    "slug": "ruta-sonora",
+    "nombre": "Ruta Sonora · road trip",
+    "linea": "Sitio para oficinas de turismo y operadores de viaje, con un mapa de Sonora que se traza con el scroll, cinco paradas con sus tramos, itinerarios y un plan de viaje por WhatsApp o correo.",
+    "tipo": "Next.js"
+  },
+  {
+    "slug": "grupo-vejar",
+    "nombre": "Grupo Vejar · logística portuaria",
+    "linea": "Sitio de un grupo de logística del Puerto de Guaymas, con un tractocamión al atardecer que avanza con el scroll, sus siete empresas, cobertura en el noroeste y cotización por WhatsApp.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "exclusivo": true,
+    "etiqueta": "Proyecto exclusivo"
+  }
+]

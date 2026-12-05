@@ -2,7 +2,9 @@
 //   #/                 Explore         #/apps      the app store       #/app/<id>  an app's workspace
 //   #/image #/video #/audio            the studios (open the last app used there)
 //   #/library          history and lab examples                       #/vram      the VRAM map
+//   SOMI XL's bar: #/modelos  #/generar[/<result>]  #/sitios  #/biblioteca (somi-xl-sections.js); #/ is Inicio (somi-xl-inicio.js, ?espacio=<id> filters it), #/explore Explore
 import { el, closePopover, toast, api } from "./util.js";
+import { BRAND } from "./somi-xl-brand.js";
 import { t } from "./i18n.js";
 import { loadCatalog, byId, lastAppFor, studioOf, FEATURED, hosted, modelsPanel } from "./catalog.js";
 import { topbar, gpuState, pollGpu } from "./nav.js";
@@ -15,6 +17,9 @@ import { flags } from "./flags.js";
 import { modelsStrip, startModels, redrawModels } from "./models.js";
 import { desktopIconCard } from "./desktop.js";
 import { mygpu } from "./mygpu.js";
+import { generarView, modelosView, sitiosView, bibliotecaView } from "./somi-xl-sections.js";
+import { inicioView } from "./somi-xl-inicio.js";
+import { cotizacionesView } from "./somi-xl-cotizaciones.js";
 
 const main = el("main", { id: "main", class: "view" });
 let bar = null;
@@ -34,10 +39,17 @@ function route() {
     location.replace(`#/app/${lastAppFor(studio[1])}`);
     return null;
   }
+  const result = /^#\/generar(?:\/([\w-]+))?$/.exec(hash);
+  if (result) return generarView(result[1] ?? null);
+  if (hash.startsWith("#/modelos")) return modelosView();
+  if (hash.startsWith("#/sitios")) return sitiosView();
+  if (hash.startsWith("#/biblioteca")) return bibliotecaView();
+  if (hash.startsWith("#/explore")) return exploreView();
   if (hash.startsWith("#/apps")) return appsView();
   if (hash.startsWith("#/library")) return libraryView();
+  if (hash.startsWith("#/cotizaciones")) return cotizacionesView();   // admins only (the server says 403 to anyone else)
   if (hash.startsWith("#/vram")) return vramView(gpuState.data?.device ? gpuState.data : null);
-  return exploreView();
+  return inicioView();   // SOMI XL opens on Inicio; upstream's Explore is still at #/explore
 }
 
 function render({ keepScroll = false, keepPopover = false } = {}) {
@@ -50,7 +62,7 @@ function render({ keepScroll = false, keepPopover = false } = {}) {
   bar?.update(view.active);
   if (!keepScroll) window.scrollTo(0, 0);
   const app = view.app;
-  document.title = app ? `${app.name} · Freefield` : "Freefield";
+  document.title = app ? `${app.name} · ${BRAND.name}` : BRAND.name;
 }
 
 const strip = modelsStrip();   // under the top bar: a download on its way, apps waiting for a license

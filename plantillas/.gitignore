@@ -1,0 +1,5 @@
+# Builds locales de las plantillas Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo

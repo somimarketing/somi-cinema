@@ -6,7 +6,7 @@ import { exampleItem, thumb, hoverPlay, optionTile } from "./media.js";
 import { feed, feedView, hooks } from "./feed.js";
 import { pickOption, recreate } from "./workspace.js";
 import { flags, flagButton } from "./flags.js";
-import { needTag } from "./models.js";
+import { needTag, needFor } from "./models.js";
 import { mygpu, fitOn, variantFor } from "./mygpu.js";
 import { sizeRows, countsRow, openMyGpu } from "./gpupicker.js";
 
@@ -78,7 +78,7 @@ export function exploreView() {
 
   // hosted demo: five apps one click away from a live run (their lab example goes into the form)
   // (on a pod, only those whose pack it downloaded)
-  const starters = hosted ? START_HERE.map((id) => byId.get(id)).filter((a) => a?.example?.full && !a.missing_pack) : [];
+  const starters = hosted ? START_HERE.map((id) => byId.get(id)).filter((a) => a?.example?.full && !needFor(a, variantFor(a))) : [];
   const start = starters.length ? [
     el("div", { class: "sec-head", style: { marginTop: "6px" } },
       el("div", {}, el("h2", { class: "display" }, t("start.title")), el("p", {}, t("start.sub")))),
@@ -120,7 +120,7 @@ let appsFitOnly = false;   // only the apps that fit the chosen card, as they ar
 
 /** The badge of an app's card for the chosen card size: lite, +RAM, needs more RAM, or won't run (nothing when it fits
  *  as it is). Without a card chosen, only the apps that need more than 24 GB say so. */
-function gpuTag(a) {
+export function gpuTag(a) {
   const on = fitOn(a);
   const fit = fitOf(a);
   const title = fit ? t(fit[0], fit[2]) : null;

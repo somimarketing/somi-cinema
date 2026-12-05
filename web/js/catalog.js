@@ -138,7 +138,7 @@ export function rememberApp(app) {
   store.set(`last.${studioOf(app)}`, app.id);
 }
 
-const TAGLINES = {
+export const TAGLINES = {
   "z-image": ["Words to picture in seconds", "De palabras a imagen en segundos", "Из слов в картинку за секунды"],
   "cinema-studio": ["Shoot it on any camera", "Fílmalo con cualquier cámara", "Снимайте на любую камеру"],
   "cinema-video": ["The same film look, now moving", "El mismo look de cine, ahora en movimiento", "Тот же кинообраз, теперь в движении"],

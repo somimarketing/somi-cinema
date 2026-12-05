@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savia · Inteligencia para lo que comes</title>
+<meta name="description" content="Savia convierte cada ingrediente en información nutricional clara: busca, compara y entiende lo que comes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Savia · Inteligencia para lo que comes">
+<meta property="og:description" content="Savia convierte cada ingrediente en información nutricional clara: busca, compara y entiende lo que comes.">
+<meta property="og:url" content="https://xl.somi.city/plantillas/savia/">
+<meta property="og:image" content="https://xl.somi.city/plantillas/savia/img/pear.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230C100B'/><path d='M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19 13 11' fill='none' stroke='%23D9B26A' stroke-width='2' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="img/pear.webp">
+<style>
+/*
+VOICE: calm, scientific, premium food-tech; short confident sentences.
+IDEA: a still-life photo studio that turns into a nutrition lab: dark fruit portraits, then clear data laid over them.
+PICTURE: a lone pear in the dark that sharpens out of a blur, mist rising into a cream page.
+COLOUR and TYPE: near-black green for the hero, cream page, ink text, one warm gold for second lines; Instrument Serif for display, Segoe UI for text.
+LAYOUT: full-bleed hero, centered statement with search mock, split feature rows, pinned expanding photo with data panels, bento proof grid, team, dark closing card.
+*/
+:root{
+  --dark:#0C100B; --cream:#F4F1EA; --paper:#FBFAF6; --ink:#1C1B18; --soft:#6D6A62; --line:#E4DFD4;
+  --gold:#A8803F; --gold-l:#D9B26A; --gold-t:#886733; --leaf:#6E8A4A; /* gold-t: gold for small text, 4.6:1 on cream */
+  --serif:"Instrument Serif",Georgia,serif; --sans:"segoe-ui","Segoe UI",system-ui,-apple-system,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+p{margin:0}
+.gold{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(90px,11vw,160px) 0 0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);transition:background .2s,transform .2s}
+.btn:hover{background:#000}
+.btn.light{background:#F4F1EA;color:var(--ink)}.btn.light:hover{background:#fff}
+.txt{font-size:14px;font-weight:600;text-decoration:none;color:inherit;opacity:.8}
+.txt:hover{opacity:1}
+
+/* Motion primitives (own code): blur-in, word split, scroll-generated text */
+.bi{opacity:0;filter:blur(12px);transform:translateY(22px);transition:opacity .9s var(--out),filter .9s var(--out),transform .9s var(--out);transition-delay:var(--d,0s)}
+.bi.in{opacity:1;filter:blur(0);transform:none}
+.split .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.25em);transition:opacity .8s var(--out),filter .8s var(--out),transform .8s var(--out);transition-delay:var(--wd)}
+.split.in .w{opacity:1;filter:blur(0);transform:none}
+.gen .w{opacity:.14;filter:blur(4px);transition:opacity .35s,filter .35s}
+.gen .w.on{opacity:1;filter:blur(0)}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,color .4s,box-shadow .4s;color:#fff}
+.nav.light{background:rgba(244,241,234,.94);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav-in{max-width:1240px;margin:0 auto;padding:16px max(4vw,18px);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.logo svg{width:20px;height:20px;color:var(--gold-l)}
+.links{display:flex;gap:28px;margin:0 auto;padding:0;list-style:none}
+.links a{text-decoration:none;font-size:13.5px;opacity:.82}.links a:hover{opacity:1}
+.nav .cta{height:36px;padding:0 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:13px;font-weight:600;display:inline-flex;align-items:center;opacity:.9}
+.nav .cta:hover{opacity:1}
+
+/* Hero */
+.hero{position:relative;height:118vh;min-height:760px;background:var(--dark);overflow:hidden;color:#fff}
+.hero-img{position:absolute;inset:0;background:url(img/pear.webp) center 42%/cover no-repeat;transform:scale(var(--hs,1.12));filter:blur(var(--hb,28px)) brightness(var(--hl,.55));animation:focus 2.2s var(--out) .15s forwards}
+@keyframes focus{to{--hb:0px;--hl:1;--hs:1}}
+.hero-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,16,11,.55),rgba(14,22,12,.15) 34%,rgba(14,22,12,.05) 50%,rgba(244,241,234,.0) 58%,rgba(244,241,234,.75) 78%,var(--cream) 92%)}
+.fog{position:absolute;left:-10%;right:-10%;bottom:-6%;height:42%;background:linear-gradient(180deg,rgba(244,241,234,0),var(--cream) 60%);filter:blur(24px);transform:translateY(var(--fy,0))}
+.hero-c{position:absolute;left:0;right:0;top:50%;text-align:center;padding:0 18px;transform:translateY(var(--cy,0));opacity:var(--co,1)}
+.hero h1{font-size:clamp(46px,6.6vw,98px);text-shadow:0 2px 30px rgba(0,0,0,.25)}
+/* a soft shade behind the copy: the pear is light green, so the subtitle and "Conoce más" need it to read at 4.5:1 */
+.hero-c::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(860px,125%);height:135%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(10,14,9,.64),rgba(10,14,9,.5) 62%,rgba(10,14,9,0));pointer-events:none}
+.hero .sub{max-width:440px;margin:18px auto 26px;font-size:15px;color:rgba(255,255,255,.82);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero .ctas{display:flex;gap:22px;justify-content:center;align-items:center}
+.hero .txt{color:#fff;opacity:1}
+.brands{position:absolute;left:0;right:0;bottom:6%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.brands-in{display:flex;gap:56px;width:max-content;animation:slide 40s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;color:#5E5A50;letter-spacing:-.01em}
+.brand svg{width:18px;height:18px}
+
+/* Understand */
+.und{text-align:center}
+.und h2{font-size:clamp(40px,4.8vw,66px)}
+.und .gen{max-width:640px;margin:22px auto 0;font-size:clamp(16px,1.45vw,19px);line-height:1.6;color:#3A3832}
+.search{max-width:560px;margin:46px auto 0;background:#fff;border-radius:18px;padding:14px;text-align:left;box-shadow:0 40px 80px -40px rgba(60,50,30,.35),0 2px 6px rgba(60,50,30,.06)}
+.s-row{display:flex;align-items:center;gap:10px;padding:6px 6px 12px;border-bottom:1px solid var(--line)}
+.s-row svg{width:16px;height:16px;color:var(--soft);flex:none}
+.s-in{flex:1;font-size:14px;color:var(--soft)}
+.s-in b{color:var(--ink);font-weight:500}
+.caret{display:inline-block;width:1px;height:1.05em;background:var(--ink);vertical-align:-.15em;animation:blink 1s steps(2) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+.s-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold-l),#8C5B1E)}
+.s-row2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 6px 4px;font-size:12px;color:var(--soft)}
+.s-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:var(--cream);color:var(--ink);font-weight:500}
+.s-row2 .r{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500}
+
+/* Split feature rows */
+.feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,72px);align-items:center}
+.feat h2{font-size:clamp(36px,4vw,56px)}
+.feat p{font-size:14.5px;color:var(--soft);max-width:400px;margin-top:16px}
+.feat .btn{margin-top:24px}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:14px;color:#3A3832;padding-bottom:12px;border-bottom:1px solid var(--line);max-width:360px}
+.checks svg{width:16px;height:16px;color:var(--gold);flex:none}
+.photo{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1.12;background:#2a2016;box-shadow:0 40px 80px -40px rgba(40,30,15,.55)}
+.photo>img{width:100%;height:100%;object-fit:cover}
+
+/* Orange overview panel */
+.panel{position:absolute;left:50%;top:50%;width:min(62%,300px);transform:translate(-50%,-46%);background:rgba(28,22,14,.62);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px;color:#fff;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.panel small{font-size:11px;opacity:.75;display:block}
+.panel b{font-size:14px;font-weight:600}
+.gauge{position:relative;width:100%;aspect-ratio:2/1.1;margin:10px 0 6px}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gauge .val{position:absolute;left:0;right:0;bottom:4%;text-align:center}
+.gauge .val strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1}
+.gauge .val .lbl{font-size:10px;opacity:.7}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tile{background:rgba(255,255,255,.1);border-radius:10px;padding:7px 6px;text-align:center}
+.tile strong{display:block;font-size:15px;font-weight:600;line-height:1.1}
+.tile span{font-size:9.5px;opacity:.75;display:block;margin-top:2px}
+.tile i{display:block;height:3px;border-radius:2px;margin-top:6px;background:var(--c)}
+
+/* Ring */
+.ring{position:absolute;left:22px;bottom:22px;width:clamp(110px,12vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(28,22,14,.55);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;color:#fff}
+.ring svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);transform:rotate(-90deg)}
+.ring strong{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1}
+.ring .lbl{display:block;font-size:9.5px;opacity:.75;text-align:center;margin-top:2px}
+
+/* Smarter: pinned expanding photo */
+.smart-h{text-align:center;margin-bottom:40px}
+.smart-h h2{font-size:clamp(40px,4.8vw,66px)}
+.smart-h p{font-size:14.5px;color:var(--soft);margin-top:12px}
+.smart{position:relative;height:230vh}
+.smart-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.smart-img{position:absolute;inset:0;clip-path:inset(var(--iy,12%) var(--ix,8%) var(--iy,12%) var(--ix,8%) round var(--ir,28px))}
+.smart-img img{width:100%;height:100%;object-fit:cover;transform:scale(var(--is,1.08))}
+.cards{position:absolute;left:0;right:0;bottom:6vh;display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px;margin:0 auto;padding:0 max(4vw,18px)}
+.dc{background:rgba(244,241,234,.8);border:1px solid rgba(255,255,255,.5);border-radius:22px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;box-shadow:0 30px 60px -36px rgba(0,0,0,.55);opacity:var(--o,0);transform:translateY(var(--t,80px))}
+.dc h3{font-size:clamp(22px,2.2vw,30px)}
+.dc p{font-size:12.5px;color:#4E4A40;margin-top:6px;max-width:260px}
+.dc .mini{position:relative;width:clamp(110px,11vw,150px);aspect-ratio:1;border-radius:16px;overflow:hidden}
+.dc .mini img{width:100%;height:100%;object-fit:cover}
+.dc .meter{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(20,18,12,.66);border-radius:10px;padding:6px 8px;color:#fff}
+.dc .meter span{font-size:9px;opacity:.8;display:block}
+.dc .meter strong{font-size:16px;font-weight:600}
+.dc .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.2);margin-top:4px;overflow:hidden}
+.dc .bar i{display:block;height:100%;width:var(--w);background:var(--gold-l)}
+
+/* Proof bento */
+.proof-h{text-align:center;margin-bottom:44px}
+.proof-h h2{font-size:clamp(38px,4.4vw,60px)}
+.proof-h p{font-size:14.5px;color:var(--soft);margin-top:12px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.b{border-radius:22px;overflow:hidden;position:relative;background:var(--paper);min-height:250px}
+.b.a{background:#EFE79A}
+.b.a img{position:absolute;right:0;bottom:0;width:62%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.b .in{position:relative;z-index:1;padding:20px;height:100%;display:flex;flex-direction:column}
+.big{font-family:var(--serif);font-size:clamp(40px,4vw,56px);line-height:1}
+.b small{font-size:12.5px;color:#4E4A40}
+.wm{margin-top:auto;font-weight:700;font-size:14px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.wm svg{width:14px;height:14px}
+.b.q{grid-column:span 2;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.b.q img{width:100%;height:100%;object-fit:cover;min-height:250px}
+.b.q blockquote{margin:0;padding:22px;display:flex;flex-direction:column;font-size:15px;line-height:1.55;color:#3A3832}
+.b.q cite{font-style:normal;font-size:12px;color:var(--soft);margin-top:14px;display:block}
+/* sample testimonials carry initials, not a real person's face */
+.b.q .ini{display:grid;place-items:center;min-height:250px;background:#1E2A18;color:var(--gold-l);font-family:var(--serif);font-size:clamp(64px,7vw,96px);line-height:1;letter-spacing:.02em}
+.b.g{color:#fff;background:#1E2A18}
+.b.g>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.b.g .in{background:linear-gradient(180deg,rgba(20,30,15,.1),rgba(20,30,15,.7))}
+.b.g h3{font-size:clamp(28px,2.6vw,36px)}
+.b.g small{color:rgba(255,255,255,.85);margin-top:8px;display:block;max-width:220px}
+
+/* Team */
+.team-h{margin-bottom:40px}
+.team-h h2{font-size:clamp(36px,4vw,56px)}
+.team-h p{font-size:14.5px;color:var(--soft);margin-top:12px}
+.team-h p.ref{font-size:12px;margin-top:6px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.pf .ph{border-radius:26px;padding:10px;background:linear-gradient(160deg,#F2D39C,#E0954A 55%,#B9672B);box-shadow:0 30px 50px -36px rgba(120,60,10,.55)}
+.pf .ph div{border-radius:18px;overflow:hidden;aspect-ratio:1}
+.pf .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}
+.pf:hover .ph img{transform:scale(1.05)}
+.pf h3{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;margin-top:16px}
+.pf .role{font-size:13px;color:var(--gold-t)}
+.pf p{font-size:13.5px;color:var(--soft);margin-top:8px;max-width:280px}
+.pf p.ced{font-size:12px;line-height:1.5;margin-top:6px}
+.pf .so{display:flex;gap:12px;margin-top:12px;font-size:12px;font-weight:600}
+.pf .so a{text-decoration:none;opacity:.7}.pf .so a:hover{opacity:1}
+
+/* Closing card */
+.closing{position:relative;border-radius:30px;overflow:hidden;background:#0E130D;color:#fff;text-align:center;padding:clamp(56px,7vw,96px) 24px}
+.closing::before{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg,transparent 30%,rgba(110,138,74,.35) 45%,rgba(217,178,106,.18) 55%,transparent 70%);background-size:200% 200%;animation:sheen 9s ease-in-out infinite alternate;filter:blur(30px)}
+@keyframes sheen{from{transform:translateX(-12%) rotate(0)}to{transform:translateX(12%) rotate(6deg)}}
+.closing>*{position:relative}
+.closing h2{font-size:clamp(36px,4.4vw,62px)}
+.closing p{color:rgba(255,255,255,.75);margin:14px 0 28px;font-size:15px}
+.closing p.note{margin:18px 0 0;font-size:12.5px;color:rgba(255,255,255,.72)}
+.closing p.note a{color:#fff;text-underline-offset:2px}
+footer{padding:70px 0 34px}
+.f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start;border-top:1px solid var(--line);padding-top:30px}
+.f ul{display:flex;flex-wrap:wrap;gap:22px;list-style:none;margin:0;padding:0}
+.f ul a{text-decoration:none;font-size:14px;color:var(--soft)}.f ul a:hover{color:var(--ink)}
+.f .logo svg{color:var(--gold)}
+.copy{font-size:12px;color:var(--soft);margin-top:26px}
+.copy+.copy{margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-img{--hb:0px;--hl:1;--hs:1}
+  .bi,.split .w,.gen .w{opacity:1!important;filter:none!important;transform:none!important}
+  .dc{--o:1;--t:0px}
+}
+@media (max-width:900px){
+  .links{display:none}
+  .nav .cta{margin-left:auto}
+  .feat{grid-template-columns:1fr}
+  .feat.rev .photo{order:-1}
+  .cards{grid-template-columns:1fr;bottom:3vh;gap:10px}
+  .dc .mini{width:90px}
+  .dc p{display:none}
+  .bento{grid-template-columns:1fr}
+  .b.q{grid-column:auto}
+  .team{grid-template-columns:1fr;max-width:420px}
+}
+@media (max-width:560px){
+  .b.q{grid-template-columns:1fr}
+  .b.q img{min-height:220px;max-height:260px}
+  .b.q .ini{min-height:180px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{width:80%}
+  #orangeCard{aspect-ratio:.86}
+  .hero-c::before{height:150%}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 19 13 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="b1" viewBox="0 0 24 24"><path d="M12 3v18M12 9c-4 0-6-3-6-6 4 0 6 2 6 6Zm0 4c4 0 6-3 6-6-4 0-6 2-6 6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="b2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="b3" viewBox="0 0 24 24"><path d="M13 3 6 13h5l-1 8 7-10h-5z" fill="currentColor"/></symbol>
+  <symbol id="b4" viewBox="0 0 24 24"><path d="M4 18c3-8 13-8 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="2.5" fill="currentColor"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Savia, inicio"><svg aria-hidden="true"><use href="#leaf"/></svg>savia</a>
+    <ul class="links"><li><a href="#entiende">Cómo funciona</a></li><li><a href="#equipo">Especialistas</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#empieza">Empieza</a></li></ul>
+    <a class="cta" href="#empieza">Comenzar</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-img" role="img" aria-label="Una pera verde sobre fondo oscuro"></div>
+    <div class="hero-tint"></div>
+    <div class="fog"></div>
+    <div class="hero-c">
+      <h1 class="split" data-wd="70" data-base="600">Inteligencia para lo que comes</h1>
+      <p class="sub bi" style="--d:1.25s">Una forma más clara de entender ingredientes, nutrición y la ciencia detrás de cada alimento.</p>
+      <div class="ctas bi" style="--d:1.45s"><a class="btn" href="#entiende">Explorar ingredientes</a><a class="txt" href="#entiende">Conoce más</a></div>
+    </div>
+    <div class="brands bi" style="--d:1.7s" aria-label="Marcas que usan Savia"><div class="brands-in" id="brands"></div></div>
+  </section>
+
+  <section class="sec und" id="entiende">
+    <div class="wrap">
+      <h2 class="split gold" data-wd="60">Entiende lo que comes</h2>
+      <p class="gen" id="gen">Comemos todos los días sin saber del todo qué hay en nuestro plato. Savia te ayuda a explorar ingredientes, conocer su valor nutricional y entender cómo influyen en tu salud. La comida no debería ser confusa. Debería ser clara.</p>
+      <div class="search bi" role="img" aria-label="Buscador de ingredientes de Savia">
+        <div class="s-row"><svg><use href="#search"/></svg><span class="s-in">Busca <b id="typed"></b><span class="caret"></span></span><span class="s-av"></span></div>
+        <div class="s-row2"><span class="s-chip">Base de ingredientes <svg width="12" height="12"><use href="#chev"/></svg></span>Valor nutricional y comparaciones<span class="r">Comparar ingredientes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap feat">
+      <div>
+        <h2 class="split" data-wd="60">Qué pasa <span class="gold">después de buscar</span></h2>
+        <p class="bi" style="--d:.3s">Cada ingrediente se convierte en información detallada, diseñada para que entiendas y mejores tu alimentación diaria.</p>
+        <a class="btn bi" style="--d:.4s" href="#empieza">Empieza ahora</a>
+        <ul class="checks">
+          <li class="bi" style="--d:.5s"><svg><use href="#check"/></svg>Calorías y macronutrientes</li>
+          <li class="bi" style="--d:.6s"><svg><use href="#check"/></svg>Vitaminas y minerales</li>
+          <li class="bi" style="--d:.7s"><svg><use href="#check"/></svg>Su papel en tu alimentación</li>
+          <li class="bi" style="--d:.8s"><svg><use href="#check"/></svg>Comparación entre ingredientes</li>
+        </ul>
+      </div>
+      <div class="photo bi" style="--d:.15s" id="orangeCard">
+        <img src="img/orange.webp" alt="Naranja sobre fondo oscuro" loading="lazy">
+        <div class="panel" aria-label="Resumen nutricional de una naranja mediana">
+          <small>Naranja mediana</small><b>Resumen nutricional</b>
+          <div class="gauge"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="14" stroke-linecap="round"/><path id="gArc" d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#E8B04B"/><stop offset="1" stop-color="#F07A2B"/></linearGradient></defs></svg>
+            <div class="val"><strong><span data-count="85">0</span>%</strong><span class="lbl">Índice nutricional de ejemplo</span></div></div>
+          <div class="tiles">
+            <div class="tile" style="--c:#E8B04B"><strong data-count="62">0</strong><span>kcal</span><i></i></div>
+            <div class="tile" style="--c:#F07A2B"><strong data-count="70">0</strong><span>mg vit. C</span><i></i></div>
+            <div class="tile" style="--c:#9DBA6A"><strong data-count="3">0</strong><span>g fibra</span><i></i></div>
+            <div class="tile" style="--c:#E7D7B0"><strong data-count="12">0</strong><span>g azúcares</span><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap feat">
+      <div>
+        <h2 class="split" data-wd="60">Nutrición, <span class="gold">explicada con claridad</span></h2>
+        <p class="bi" style="--d:.3s">Los datos nutricionales suelen ser abrumadores. Savia los convierte en información sencilla y práctica.</p>
+        <p class="bi" style="--d:.4s">Entiende cómo cada ingrediente influye en tu energía, tu digestión y tu bienestar, sin necesidad de ser experto.</p>
+        <a class="btn bi" style="--d:.5s" href="#entiende">Ver cómo funciona</a>
+      </div>
+      <div class="photo bi" style="--d:.15s" id="ringCard">
+        <img src="img/nutri.webp" alt="Silueta de una mujer comiendo una hoja verde" loading="lazy">
+        <div class="ring" aria-label="78 por ciento de la meta diaria de fibra"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4" stroke-dasharray="2 3.2"/><circle id="rArc" cx="50" cy="50" r="44" fill="none" stroke="#E8B04B" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div><strong><span data-count="78">0</span>%</strong><span class="lbl">Meta diaria<br>de fibra</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap smart-h"><h2 class="split" data-wd="60">Información más clara. <span class="gold">Decisiones más inteligentes.</span></h2><p class="bi" style="--d:.3s">Una plataforma que convierte cada alimento en información útil.</p></div>
+    <div class="smart" id="smart">
+      <div class="smart-pin">
+        <div class="smart-img" id="smartImg"><img src="img/beach.webp" alt="Mujer comiendo una fresa frente al mar" loading="lazy"></div>
+        <div class="cards">
+          <article class="dc" id="dc1"><div><h3>Análisis <span class="gold">de ingredientes</span></h3><p>Cada búsqueda te muestra a detalle lo que aporta cada ingrediente.</p></div>
+            <div class="mini"><img src="img/kale.webp" alt="Kale fresco" loading="lazy"><div class="meter"><span>Nutrientes analizados</span><strong>42</strong><div class="bar" style="--w:84%"><i></i></div></div></div></article>
+          <article class="dc" id="dc2"><div><h3>Nutrición <span class="gold">a tu medida</span></h3><p>Entiende cómo influye en ti lo que eliges comer.</p></div>
+            <div class="mini"><img src="img/pear-sm.webp" alt="Peras maduras" loading="lazy"><div class="meter"><span>Variedad en tu dieta</span><strong>6.8</strong><div class="bar" style="--w:68%"><i></i></div></div></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="resultados">
+    <div class="wrap">
+      <div class="proof-h"><h2 class="split" data-wd="60">Lo que cambia <span class="gold">cuando entiendes lo que comes</span></h2><p class="bi" style="--d:.3s">Convertimos cada ingrediente en información que puedes usar todos los días.</p></div>
+      <!-- [DATO] ejemplo: cifra, testimonios y marcas de muestra -->
+      <div class="bento">
+        <div class="b a bi"><img src="img/bento-pear.webp" alt="" loading="lazy"><div class="in"><span class="big"><span data-count="50000" data-sep="1">0</span>+</span><small>comidas analizadas<br>cada mes<br>Cifra de ejemplo</small><span class="wm"><svg><use href="#b1"/></svg>Huerto</span></div></div>
+        <figure class="b q bi" style="--d:.1s;margin:0"><div class="ini" aria-hidden="true">LR</div><blockquote>“Por fin entiendo qué estoy comiendo. Comparar ingredientes antes de hacer el súper cambió por completo mi forma de cocinar.”<cite>Lucía Ramos · Usuaria de Savia · Testimonio de muestra</cite><span class="wm"><svg><use href="#b2"/></svg>Raíz</span></blockquote></figure>
+        <figure class="b q bi" style="--d:.15s;margin:0"><div class="ini" aria-hidden="true">AV</div><blockquote>“Usamos Savia con nuestros pacientes para explicar cada plan de alimentación con datos claros y visuales.”<cite>Andrés Villalobos · Nutriólogo, Clínica Prana · Testimonio de muestra</cite><span class="wm"><svg><use href="#b3"/></svg>Prana</span></blockquote></figure>
+        <div class="b g bi" style="--d:.2s"><img src="img/bento-green.webp" alt="" loading="lazy"><div class="in"><h3>Datos confiables</h3><small>Información nutricional revisada y lista para usar todos los días.</small><span class="wm"><svg><use href="#b4"/></svg>Lumen</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipo">
+    <div class="wrap">
+      <div class="team-h"><h2 class="split" data-wd="60">Desarrollado por <span class="gold">especialistas en nutrición clínica</span></h2><p class="bi" style="--d:.3s">Cada recomendación está respaldada por profesionales de la salud.</p><p class="ref bi" style="--d:.35s">Personas de referencia: nombres de ejemplo y fotografías de modelos.</p></div>
+      <!-- [DATO] ejemplo: nombres, cargos y correos de muestra; las fotos son de modelos -->
+      <div class="team">
+        <article class="pf bi"><div class="ph"><div><img src="img/team-1.webp" alt="Daniel Medina" loading="lazy"></div></div><h3>Daniel Medina</h3><span class="role">Cofundador</span><p>Médico especialista en nutrición clínica y metabolismo.</p><p class="ced">Título e institución: [DATO: título e institución] · Céd. Prof. [DATO: número] · Céd. Esp. [DATO: número]</p><div class="so"><a href="mailto:daniel@savia.example">Correo</a></div></article>
+        <article class="pf bi" style="--d:.12s"><div class="ph"><div><img src="img/team-3.webp" alt="Mariana Ortega" loading="lazy"></div></div><h3>Mariana Ortega</h3><span class="role">Cofundadora</span><p>Nutrióloga con enfoque en salud metabólica y educación alimentaria.</p><p class="ced">Título e institución: [DATO: título e institución] · Céd. Prof. [DATO: número]</p><div class="so"><a href="mailto:mariana@savia.example">Correo</a></div></article>
+        <article class="pf bi" style="--d:.24s"><div class="ph"><div><img src="img/team-2.webp" alt="Jorge Treviño" loading="lazy"></div></div><h3>Jorge Treviño</h3><span class="role">Director de producto</span><p>Diseña herramientas que hacen la nutrición fácil de entender.</p><div class="so"><a href="mailto:jorge@savia.example">Correo</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="empieza">
+    <div class="wrap"><div class="closing bi"><h2>Empieza a entender lo que comes</h2><p>Explora la información detrás de cada ingrediente.</p><!-- [DATO] ejemplo: WhatsApp sin número a propósito; pon el del cliente después de wa.me/ (52 + 10 dígitos) --><a class="btn light" href="https://wa.me/?text=Hola%2C%20quiero%20probar%20Savia." target="_blank" rel="noopener">Pide tu acceso</a><p class="note">Te respondemos por WhatsApp. Consulta el <a href="#aviso">aviso de privacidad</a>.</p></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#leaf"/></svg>savia</a><ul><li><a href="#entiende">Cómo funciona</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#equipo">Especialistas</a></li><li><a href="#empieza">Contacto</a></li><li><a href="#aviso">Aviso de privacidad</a></li></ul></div>
+    <p class="copy">© 2026 Savia. Plantilla de muestra: textos, marcas, testimonios y cifras de ejemplo. Fotografías de Pexels.</p>
+    <!-- Datos legales que llena el comprador: COFEPRIS, responsable, domicilio y enlace al aviso integral -->
+    <p class="copy">La información de este sitio es orientativa y no sustituye la consulta con un profesional de la salud. Aviso o permiso de publicidad COFEPRIS: [DATO: número].</p>
+    <p class="copy" id="aviso">Aviso de privacidad simplificado: [DATO: nombre o razón social], con domicilio en [DATO: domicilio], usa tu nombre y tu teléfono para darte acceso a Savia y responder tus dudas. No pedimos datos de salud por WhatsApp. Para ejercer tus derechos ARCO escribe a privacidad@savia.example. Aviso de privacidad integral: [DATO: enlace].</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Hero focus-in: animate the custom properties in JS (works where @property is missing)
+  const hero = $('#hero'), hImg = document.querySelector('.hero-img');
+  hImg.style.animation = 'none';
+  const t0 = performance.now(), D = 2200;
+  const focus = now => {
+    const t = reduce ? 1 : clamp((now - t0 - 150) / D), e = 1 - Math.pow(1 - t, 4);
+    hImg.style.setProperty('--hb', (28 * (1 - e)).toFixed(2) + 'px');
+    hImg.style.setProperty('--hl', (.55 + .45 * e).toFixed(3));
+    hImg.style.setProperty('--hs', (1.12 - .12 * e).toFixed(4));
+    if (t < 1) requestAnimationFrame(focus); else { hImg.style.filter = 'none'; heroDone = true; onScroll(); }
+  };
+  let heroDone = false; requestAnimationFrame(focus);
+
+  // Brands  // [DATO] ejemplo: marcas de muestra
+  const brands = [['b1','Huerto'],['b2','Raíz'],['b3','Prana'],['b4','Lumen'],['b1','Cosecha'],['b2','Brote'],['b3','Semilla'],['b4','Alba']];
+  const bh = brands.map(([i, n]) => `<span class="brand"><svg><use href="#${i}"/></svg>${n}</span>`).join('');
+  $('#brands').innerHTML = bh + bh;
+
+  // Word split for headlines (keeps inner spans such as .gold)
+  document.querySelectorAll('.split').forEach(el => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const step = +el.dataset.wd || 60, base = +(el.dataset.base || 0);
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) return f.append(p);
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true'); w.textContent = p;
+          w.style.setProperty('--wd', (base + i++ * step) + 'ms'); f.append(w);
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+  });
+  // Scroll-generated paragraph
+  const gen = $('#gen');
+  gen.innerHTML = gen.textContent.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  const gw = [...gen.querySelectorAll('.w')];
+
+  // Count-ups
+  const fmt = (n, sep) => sep ? n.toLocaleString('en-US') : String(n);
+  const countUp = root => root.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, pre = el.dataset.prefix || '', sep = el.dataset.sep;
+    if (reduce) { el.textContent = pre + fmt(to, sep); return; }
+    const s = performance.now(), d = 1600;
+    const tick = now => { const t = clamp((now - s) / d), e = 1 - Math.pow(1 - t, 3); el.textContent = pre + fmt(Math.round(to * e), sep); if (t < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+
+  // Reveals
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    if (el.id === 'orangeCard') { setTimeout(() => { $('#gArc').style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1)'; $('#gArc').style.strokeDashoffset = 15; countUp(el); }, reduce ? 0 : 500); }
+    if (el.id === 'ringCard') { setTimeout(() => { $('#rArc').style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1)'; $('#rArc').style.strokeDashoffset = 22; countUp(el); }, reduce ? 0 : 500); }
+    if (el.classList.contains('a')) countUp(el);
+  }), {threshold: .25});
+  document.querySelectorAll('.bi, .split').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
+  // hero reveals on load
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.hero .bi, .hero .split').forEach(el => el.classList.add('in'))));
+
+  // Search field typing loop
+  const typed = $('#typed'), words = ['aguacate', 'avena', 'lentejas', 'naranja', 'nueces'];
+  if (reduce) typed.textContent = words[0];
+  else {
+    let wi = 0, ci = 0, del = false;
+    const type = () => {
+      const w = words[wi];
+      ci += del ? -1 : 1; typed.textContent = w.slice(0, ci);
+      let wait = del ? 45 : 95;
+      if (!del && ci === w.length) { del = true; wait = 1400; }
+      else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; wait = 350; }
+      setTimeout(type, wait);
+    };
+    setTimeout(type, 900);
+  }
+
+  // Scroll-linked motion
+  const nav = $('#nav'), smart = $('#smart'), simg = $('#smartImg'), dc = [$('#dc1'), $('#dc2')];
+  const fog = document.querySelector('.fog'), hc = document.querySelector('.hero-c');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const vh = innerHeight;
+    nav.classList.toggle('light', hero.getBoundingClientRect().bottom < 80);
+    if (reduce) { gw.forEach(w => w.classList.add('on')); simg.style.cssText = '--ix:0%;--iy:0%;--ir:0px;--is:1'; dc.forEach(c => c.style.cssText = '--o:1;--t:0px'); return; }
+    // hero: content drifts up and fades, fog rises
+    const hp = clamp(scrollY / (vh * .9));
+    hc.style.setProperty('--cy', (-hp * 80).toFixed(1) + 'px'); hc.style.setProperty('--co', (1 - hp * 1.3).toFixed(3));
+    fog.style.setProperty('--fy', (-hp * 18).toFixed(1) + '%');
+    if (heroDone) hImg.style.transform = `scale(${(1 + hp * .1).toFixed(4)})`;
+    // paragraph: words light up as it crosses the viewport
+    const gr = gen.getBoundingClientRect(), gp = clamp((vh * .88 - gr.top) / (vh * .55));
+    const n = Math.round(gp * gw.length); gw.forEach((w, i) => w.classList.toggle('on', i < n));
+    // smarter: photo opens to full bleed, then data cards rise
+    const sr = smart.getBoundingClientRect(), sp = clamp(-sr.top / (sr.height - vh));
+    const open = clamp(sp / .45), e = 1 - Math.pow(1 - open, 2);
+    simg.style.setProperty('--ix', lerp(8, 0, e).toFixed(2) + '%'); simg.style.setProperty('--iy', lerp(12, 0, e).toFixed(2) + '%');
+    simg.style.setProperty('--ir', lerp(28, 0, e).toFixed(1) + 'px'); simg.style.setProperty('--is', lerp(1.08, 1, e).toFixed(4));
+    dc.forEach((c, i) => { const t = clamp((sp - .45 - i * .1) / .25), ee = 1 - Math.pow(1 - t, 3); c.style.setProperty('--o', ee.toFixed(3)); c.style.setProperty('--t', ((1 - ee) * 80).toFixed(1) + 'px'); });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); frame();
+}
+</script>
+</body>
+</html>

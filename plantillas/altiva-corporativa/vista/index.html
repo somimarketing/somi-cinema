@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altiva · Expande tu empresa en Sonora</title>
+<meta name="description" content="Altiva acompaña a empresas de manufactura, tecnología, energía y ciencias de la vida a establecerse, iniciar operaciones y crecer en Sonora.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -13 60 60'%3E%3Crect x='-6' y='-13' width='60' height='60' rx='12' fill='%23121318'/%3E%3Cpath d='M3 27h12V17h12V7h18' fill='none' stroke='%23F7801F' stroke-width='5' stroke-linecap='square'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Altiva · Expande tu empresa en Sonora">
+<meta property="og:description" content="Altiva acompaña a empresas de manufactura, tecnología, energía y ciencias de la vida a establecerse, iniciar operaciones y crecer en Sonora.">
+<meta property="og:url" content="https://xl.somi.city/plantillas/altiva-corporativa/">
+<meta property="og:image" content="https://xl.somi.city/plantillas/altiva-corporativa/img/media-sonora.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..700&display=swap">
+<!-- Segoe UI via Adobe Fonts kit (loads on Somi domains; local Segoe UI covers Windows elsewhere) -->
+<link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css">
+<style>
+/*
+VOICE: institutional and precise, a regional development agency speaking to directors and founders.
+IDEA: blue hour in a business district, offices still lit; the brand mark is one of those light strips.
+PICTURE: a building corner against blue sky with an orange ceiling; an orange ribbon flies out of the sky and into its open floor as you scroll. Headline set low and bold, the stepped mark drawn on as glowing light.
+COLOUR and TYPE: white and ink with orange (the ribbon and the building's ceiling) as the single accent; Mona Sans expanded light for display, Segoe UI for text.
+LAYOUT: floating pill nav, 1100px column, photo cards, alternating media rows, listings, orange light-panel CTA, ink footer.
+*/
+:root{
+  /* Palette: Tinta, Naranja (the ribbon's), Naranja profundo, Ladrillo, Piedra, Blanco */
+  --ink:#121318; --light:#F7801F; --amber:#C4541A; --brick:#B2361F; --stone:#F2F0EC; --white:#fff;
+  --muted:#5B5C63; --line:#E5E3DE;
+  --display:"Mona Sans","segoe-ui","Segoe UI",system-ui,sans-serif;
+  --text:"segoe-ui","Segoe UI",system-ui,-apple-system,sans-serif;
+  --wrap:1100px; --r:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.55 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:300;font-stretch:115%;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* on the dark surfaces (photo hero, bar over it, menu, footer) the ring turns white so it stays visible */
+.hero :focus-visible,.nav:not(.light) :focus-visible,.nav.open :focus-visible,.menu :focus-visible,footer :focus-visible{outline-color:#fff}
+
+/* Buttons: pill + separate circle */
+.btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;font-size:15px}
+.btn span{display:inline-flex;align-items:center;height:44px;border-radius:999px;background:var(--b,var(--ink));color:var(--c,#fff);transition:background .2s}
+.btn .t{padding:0 22px;white-space:nowrap}
+.btn .i{width:44px;justify-content:center}
+.btn:hover span{background:var(--bh,#000)}
+.btn:focus-visible{outline-offset:4px;border-radius:999px}
+.btn.glow{--b:var(--light);--bh:#FF9A48;--c:var(--ink)}
+.btn.soft{--b:var(--stone);--bh:#E6E3DC;--c:var(--ink)}
+.arrow{width:14px;height:14px}
+
+/* Nav: a bare bar over the photo, after Ladera: menu on the left, the mark in the middle, tools on the right.
+   White with a soft shadow over the hero; ink once the page below is under it. */
+.nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;z-index:30;padding:0 max(2.4vw,14px);pointer-events:none}
+.nav-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;min-height:48px;color:#fff;
+  filter:drop-shadow(0 1px 8px rgba(0,0,0,.3));transition:color .35s ease,filter .35s ease}
+.nav.light .nav-bar{color:var(--ink);filter:none}
+/* past the hero the bar gets a light band, so its text never sits on top of a card or a photo */
+.nav::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(-16px - env(safe-area-inset-top,0px));bottom:-10px;background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.nav.light:not(.open)::before{opacity:1}
+.nav.open .nav-bar{color:#fff;filter:none}
+.burger{pointer-events:auto;grid-column:1;justify-self:start;position:relative;width:40px;height:40px;margin-left:-8px;border:0;background:transparent;color:inherit;cursor:pointer}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;border-radius:9px;background:currentColor;transition:transform .35s ease,top .35s ease,opacity .25s ease}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19.25px}.burger span:nth-child(3){top:25.5px}
+.burger[aria-expanded="true"] span:nth-child(1){top:19.25px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:19.25px;transform:rotate(-45deg)}
+.logo{pointer-events:auto;grid-column:2;display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.logo svg{width:26px;height:17px;color:var(--light)}
+.logo span{font:500 14px/1 var(--text);letter-spacing:.28em;padding-left:.28em;text-transform:uppercase}
+.tools{grid-column:3;justify-self:end;display:flex;align-items:center;gap:6px}
+.lang{font-size:13px;letter-spacing:.12em;margin-right:6px}
+.icon{pointer-events:auto;display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:inherit;cursor:pointer;transition:opacity .2s ease,transform .2s ease}
+.icon:hover{opacity:.7}.icon:active{transform:scale(.94)}
+.icon svg{width:21px;height:21px}
+/* the menu: the whole screen, dark and blurred, big links */
+.menu{position:fixed;inset:0;z-index:25;display:grid;align-items:center;padding:96px max(4vw,22px) 48px;background:rgba(10,10,14,.82);
+  -webkit-backdrop-filter:blur(48px);backdrop-filter:blur(48px);color:#fff;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+.menu-links{display:grid;gap:14px;justify-items:start;max-width:var(--wrap);width:100%;margin:0 auto}
+.menu-links a:not(.btn){font:600 clamp(36px,6vw,72px)/1 var(--display);font-stretch:105%;letter-spacing:-.02em;text-decoration:none}
+.menu-links a:not(.btn):hover{color:var(--light)}
+.menu-links .btn{margin-top:18px}
+.menu-links>*{opacity:0;transform:translateY(28px);transition:opacity .45s ease,transform .45s ease}
+.menu.open .menu-links>*{opacity:1;transform:none}
+.menu.open .menu-links>*:nth-child(2){transition-delay:50ms}.menu.open .menu-links>*:nth-child(3){transition-delay:100ms}
+.menu.open .menu-links>*:nth-child(4){transition-delay:150ms}.menu.open .menu-links>*:nth-child(5){transition-delay:200ms}
+.menu.open .menu-links>*:nth-child(6){transition-delay:250ms}
+html.lock{overflow:hidden}
+
+/* Hero */
+/* The hero is a tall track with the picture pinned in it: scrolling through it draws the orange ribbon out of the
+   sky's upper left, across to the right and in through the building's open floor, under the orange ceiling. */
+.hero{position:relative;height:190vh;color:#fff;background:#0d1a2a}
+.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.ribbon{fill:none;stroke:var(--light);stroke-width:48;stroke-linecap:round;stroke-linejoin:round}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to top,rgba(6,10,18,.78) 0%,rgba(6,10,18,.42) 34%,rgba(6,10,18,0) 62%),
+  linear-gradient(to right,rgba(6,10,18,.4) 0%,rgba(6,10,18,0) 55%)}
+.hero-in{position:relative;z-index:1;width:100%;padding:0 max(3vw,18px) clamp(28px,4vw,48px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.hero h1{font-size:clamp(46px,8vw,118px);font-weight:700;font-stretch:108%;line-height:.94;letter-spacing:-.02em}
+.hero p{max-width:440px;margin:28px 0 0;font-size:16px;line-height:1.5;color:rgba(255,255,255,.88)}
+.hero-side{display:grid;justify-items:end;gap:14px;text-align:right}
+.clock{font-size:13px;line-height:1.4;color:rgba(255,255,255,.75)}
+.clock b{font:500 15px/1 var(--display);font-stretch:110%;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Signature: the stepped mark drawn as a strip of light */
+.strip{display:inline-block;width:1.02em;height:.56em;margin-right:.16em;vertical-align:.04em;color:var(--light);overflow:visible;filter:drop-shadow(0 0 .07em rgba(247,128,31,.9)) drop-shadow(0 0 .22em rgba(247,128,31,.45))}
+.strip use{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Sections */
+.sec{padding:clamp(80px,9vw,128px) 0 0}
+.center{text-align:center}
+h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 20px;margin-bottom:28px}
+.head .btn{flex:none}
+
+/* Photo cards: progressive blur at the bottom, text on top of it */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px}
+.card{position:relative;aspect-ratio:4/3.4;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;background:#222;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card .pb{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none}
+.card .pb i{position:absolute;inset:0}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 60%,rgba(0,0,0,0));pointer-events:none} /* was .5 to 0: the card text needs 4.5:1 over light photos */
+.card .tx{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
+.card h3{font-size:clamp(24px,2.2vw,30px);font-weight:400;line-height:1.1;display:flex;align-items:center;gap:10px}
+.card h3 svg{width:0;height:16px;opacity:0;color:var(--light);transition:width .35s ease,opacity .35s}
+.card p{font-size:14px;line-height:1.45;margin:6px 0 0;color:#fff;max-width:300px}
+.card:hover img,.card:focus-visible img{transform:scale(1.04)}
+.card:hover h3 svg,.card:focus-visible h3 svg{width:26px;opacity:1}
+.card:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+
+/* Media rows */
+.media{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.media+.media{margin-top:clamp(64px,8vw,110px)}
+.media h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:22px}
+.media p{font-size:15px;color:#2C2D33;max-width:470px}
+.media p a{text-underline-offset:3px}
+.media .btn{margin-top:14px}
+.pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.media.flip .pic{order:-1}
+
+/* Listings */
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.item{text-decoration:none;display:block;margin:0}
+.item .ph{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:#ddd}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+a.item:hover .ph img{transform:scale(1.03)}
+.item h3{font:600 17px/1.3 var(--text);letter-spacing:-.005em;margin:12px 0 6px}
+a.item:hover h3{text-decoration:underline;text-underline-offset:3px}
+.date{position:absolute;left:0;bottom:0;display:flex;background:rgba(18,19,24,.88);color:#fff;border-top-right-radius:8px}
+.date div{padding:8px 14px;text-align:center;line-height:1}
+.date b{display:block;font:300 30px/1 var(--display);font-stretch:110%;font-variant-numeric:tabular-nums}
+.date small{font-size:11px}
+.date div+div{border-left:1px solid rgba(255,255,255,.25)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:13px;height:13px;color:var(--brick);flex:none}
+.tag{display:inline-block;margin-top:12px;font-size:12px;border:1px solid var(--brick);color:var(--brick);border-radius:999px;padding:1px 9px}
+.tag+h3{margin-top:8px}
+
+/* CTA: orange light panel */
+.cta{display:grid;grid-template-columns:1fr 1.85fr;gap:12px}
+.cta .pic{aspect-ratio:auto;min-height:360px}
+.cta .pic img{object-position:78% 30%}
+.cta .box{background:var(--light);color:var(--ink);border-radius:var(--r);padding:clamp(28px,4.5vw,54px);display:flex;flex-direction:column}
+.cta h2{font-size:clamp(32px,3.8vw,50px);line-height:1.02}
+.cta p{margin:22px 0 32px;max-width:480px;font-size:15px;color:#2A2006}
+.cta .btn{margin-top:auto}
+.cta .note{margin:14px 0 0;font-size:12.5px;color:#2A2006}
+.cta .note a{text-underline-offset:2px}
+.ref{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(18,19,24,.72);color:#fff;font-size:11px;line-height:1.3}
+
+/* Footer */
+footer{margin-top:clamp(80px,9vw,128px);background:var(--ink);color:#fff;padding:64px 0 28px}
+.f-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:28px}
+footer h4{margin:0 0 14px;font:500 17px/1.2 var(--display);font-stretch:110%}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{text-decoration:none;font-size:14px;color:#D6D6DA}
+footer a:hover{color:#fff}
+.f-news p{font-size:14px;color:#D6D6DA;margin:0 0 18px;max-width:300px}
+.social{display:flex;gap:16px;margin-top:22px}
+.f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #2C2D33;margin-top:72px;padding-top:20px;font-size:12px;color:#A4A4AA}
+.f-bot div{display:flex;flex-wrap:wrap;gap:20px}
+.f-bot a{font-size:12px;color:#A4A4AA}
+.social span{font-size:14px;color:#D6D6DA}
+.legal{margin-top:20px;font-size:12px;line-height:1.55;color:#A4A4AA;max-width:860px}
+.legal p{margin:0 0 6px}
+
+/* Text effect: per-character fade (motion-primitives TextEffect per="char" preset="fade") */
+.te .ch{opacity:0;transition:opacity .5s ease}
+.te.in .ch{opacity:1}
+.te .w{white-space:nowrap}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv,.te .ch{opacity:1;transform:none}.strip use{stroke-dashoffset:0}}
+
+/* Responsive */
+@media (max-width:1020px){
+  .lang{display:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-news{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .hero-in{flex-direction:column;align-items:flex-start}
+  .hero-side{justify-items:start;text-align:left}
+  .cards,.list{grid-template-columns:1fr;gap:28px}
+  .cards{gap:12px}
+  .card{aspect-ratio:4/3}
+  .card h3 svg{width:22px;opacity:1}
+  .media{grid-template-columns:1fr}
+  .media .pic,.media.flip .pic{order:-1}
+  .cta{grid-template-columns:1fr}
+  .cta .pic{min-height:280px}
+  .head .btn .t{padding:0 16px}
+}
+@media (max-width:520px){
+  .logo span{font-size:12px}
+  .f-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="-2 -2 52 34"><path pathLength="1" d="M3 27h12V17h12V7h18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></symbol>
+  <symbol id="ar" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 16 16"><path d="M8 14.5s5-4.6 5-8.3A5 5 0 0 0 3 6.2c0 3.7 5 8.3 5 8.3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="6.3" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="clk" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-bar">
+    <button class="burger" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a class="logo" href="#top" aria-label="Altiva, inicio"><svg aria-hidden="true"><use href="#mk"/></svg><span>Altiva</span></a>
+    <div class="tools">
+      <span class="lang" aria-label="Idioma: español">ES</span>
+      <a class="icon" href="#contacto" aria-label="Agenda una consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu-links" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#sonora">Por qué Sonora</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#noticias">Noticias</a>
+    <a href="#contacto">Contacto</a>
+    <a class="btn glow" href="#contacto"><span class="t">Agenda una consulta</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+  </nav>
+</div>
+
+<main id="top">
+  <section class="hero" id="hero">
+   <div class="stage">
+    <svg class="scene" id="scene" viewBox="0 260 2000 1408" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquina de un edificio de paneles oscuros con un plafón naranja, contra el cielo azul">
+      <defs>
+        <clipPath id="railing"><polygon points="1140,1196 2000,1528 2000,1668 1140,1668"/></clipPath>
+        <clipPath id="peak"><polygon points="900,645 1144,489 1146,474 1154,474 1156,489 1420,666 1420,900 900,900"/></clipPath>
+        <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="1530" y1="1215" x2="1290" y2="1150"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <mask id="inside" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2400" height="2100">
+          <rect x="-200" y="-200" width="2400" height="2100" fill="#fff"/>
+          <polygon points="1212,1028 2000,1392 2000,1545 1212,1226" fill="url(#fade)"/>
+        </mask>
+      </defs>
+      <image href="img/hero.webp" width="2000" height="1668"/>
+      <path class="ribbon" id="ribbon" mask="url(#inside)" d="M-60 630C120 490 330 410 470 490C600 565 590 750 460 750C330 750 330 560 520 510C760 445 980 540 1200 510C1420 480 1560 440 1700 490C1850 550 1880 670 1800 750C1720 830 1640 900 1640 1000C1640 1100 1600 1170 1500 1200C1420 1222 1360 1190 1280 1150"/>
+      <image href="img/hero.webp" width="2000" height="1668" clip-path="url(#railing)" aria-hidden="true"/>
+      <image href="img/hero.webp" width="2000" height="1668" clip-path="url(#peak)" aria-hidden="true"/>
+    </svg>
+    <div class="hero-in">
+      <div>
+        <h1 class="te">Expande<br><svg class="strip" aria-hidden="true"><use href="#mk"/></svg>tu empresa<br>en Sonora</h1>
+        <p>Acompañamos a empresas de manufactura, tecnología, energía y ciencias de la vida a establecerse, iniciar operaciones y crecer en Sonora, con información local, conexiones clave y gestión de trámites.</p>
+      </div>
+      <div class="hero-side">
+        <a class="btn glow" href="#servicios"><span class="t">Conoce nuestros servicios</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        <div class="clock"><b id="clock">--:--</b> en Hermosillo<br>Misma hora que Arizona todo el año</div>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <h2 class="center te">Acompañamiento en cada etapa<br>de tu empresa</h2>
+      <div class="cards">
+        <a class="card rv" href="#ventaja"><img src="img/card-instalate.webp" alt="Tres profesionales caminando frente a un edificio de oficinas" loading="lazy"><div class="pb" aria-hidden="true"></div><div class="tx"><h3><svg aria-hidden="true"><use href="#mk"/></svg>Establecimiento</h3><p>Asesoría para empresas nacionales y extranjeras que llegan a Sonora.</p></div></a>
+        <a class="card rv" href="#ventaja"><img src="img/card-arranca.webp" alt="Equipo joven revisando un proyecto en una laptop" loading="lazy"><div class="pb" aria-hidden="true"></div><div class="tx"><h3><svg aria-hidden="true"><use href="#mk"/></svg>Aceleración</h3><p>Programas para startups, desde la validación del modelo de negocio hasta los primeros clientes.</p></div></a>
+        <a class="card rv" href="#ventaja"><img src="img/card-escala.webp" alt="Ingenieros con casco recorriendo una planta industrial" loading="lazy"><div class="pb" aria-hidden="true"></div><div class="tx"><h3><svg aria-hidden="true"><use href="#mk"/></svg>Expansión</h3><p>Estrategia, financiamiento y alianzas para pymes e industrias en crecimiento.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ventaja">
+    <div class="wrap">
+      <div class="media rv">
+        <div>
+          <h2 class="te">Información local para decidir con certeza</h2>
+          <p>Trabajamos con startups, pymes y corporativos en expansión. Les damos información de mercado, orientación para acceder a financiamiento no dilutivo y acompañamiento puntual en cada etapa.</p>
+          <p>A través de <a href="#servicios">consultoría, mentoría y programas de aceleración</a>, además de eventos especializados, conectamos a cada empresa con la infraestructura, el talento y la red que necesita para operar en la región.</p>
+          <a class="btn" href="#servicios"><span class="t">Conoce nuestros servicios</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        </div>
+        <div class="pic"><img src="img/media-ventaja.webp" alt="Reunión de trabajo en una oficina moderna" loading="lazy">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M150 300V215h90v-90h90V40h70" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M240 300V215" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/></svg>
+        </div>
+      </div>
+
+      <div class="media flip rv" id="sonora">
+        <div class="pic"><img src="img/media-sonora.webp" alt="Costa de San Carlos con el cerro Tetakawi y el Mar de Cortés" loading="lazy">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250h70v-70h90v-80h90" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/><path d="M160 100v200" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1"/></svg>
+        </div>
+        <div>
+          <h2 class="te">Sonora, un puente estratégico entre México y Estados Unidos</h2>
+          <p>Sonora comparte frontera con Arizona, cuenta con el puerto de altura de Guaymas y se conecta con el resto del país por carretera y ferrocarril.</p>
+          <p>Su base productiva incluye minería, manufactura automotriz y aeroespacial, energía solar y agroindustria, respaldada por universidades y una red consolidada de proveedores.</p>
+          <a class="btn" href="#contacto"><span class="t">Habla con un asesor</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="eventos">
+    <div class="wrap">
+      <div class="head rv"><h2 class="te">Próximos eventos</h2></div>
+      <div class="list" id="evList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="noticias">
+    <div class="wrap">
+      <div class="head rv"><h2 class="te">Noticias y análisis</h2></div>
+      <div class="list" id="nwList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacto">
+    <div class="wrap">
+      <div class="cta rv">
+        <div class="pic"><img src="img/cta.webp" alt="Consultor sonriendo con los brazos cruzados en su oficina" loading="lazy"><span class="ref">Imagen de referencia</span></div>
+        <div class="box">
+          <h2 class="te">Hablemos de tu próximo proyecto en Sonora</h2>
+          <p>Cuéntanos en qué etapa está tu empresa. Te proponemos una ruta de trabajo con tiempos, contactos y apoyos disponibles para tu sector.</p>
+          <!-- [DATO] ejemplo: WhatsApp sin número a propósito; pon el del cliente después de wa.me/ (52 + 10 dígitos) -->
+          <a class="btn" href="https://wa.me/?text=Hola%2C%20quiero%20agendar%20una%20consulta%20con%20Altiva." target="_blank" rel="noopener"><span class="t">Agenda una consulta</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+          <p class="note">Te respondemos por WhatsApp. Consulta el <a href="#aviso">aviso de privacidad</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-news">
+        <h4>Recibe nuestro boletín</h4>
+        <p>Convocatorias, eventos y análisis del ecosistema empresarial de Sonora, una vez al mes.</p>
+        <a class="btn glow" href="https://wa.me/?text=Hola%2C%20quiero%20recibir%20el%20bolet%C3%ADn%20mensual%20de%20Altiva." target="_blank" rel="noopener"><span class="t">Suscríbete</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        <div class="social" aria-label="Redes sociales"><span>LinkedIn</span><span>Instagram</span><span>YouTube</span></div>
+      </div>
+      <div><h4>Servicios</h4><ul><li><a href="#servicios">Establecimiento</a></li><li><a href="#servicios">Aceleración</a></li><li><a href="#servicios">Expansión</a></li><li><a href="#servicios">Programas</a></li></ul></div>
+      <div><h4>Nosotros</h4><ul><li><a href="#sonora">Por qué Sonora</a></li><li><a href="#contacto">Quiénes somos</a></li><li><a href="#contacto">Equipo</a></li><li><a href="#contacto">Vacantes</a></li></ul></div>
+      <div><h4>Recursos</h4><ul><li><a href="#noticias">Noticias</a></li><li><a href="#noticias">Análisis</a></li><li><a href="#noticias">Guías</a></li><li><a href="#noticias">Prensa</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="#contacto">Agenda una consulta</a></li><li><a href="#eventos">Eventos</a></li><li><a href="#noticias">Medios</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Altiva. Plantilla de muestra con textos de ejemplo y fotografías de Pexels.</span>
+      <div><a href="#aviso">Aviso de privacidad</a></div>
+    </div>
+    <div class="legal" id="aviso">
+      <!-- Datos legales que llena el comprador: responsable, domicilio y enlace al aviso integral -->
+      <p>Aviso de privacidad simplificado: Altiva Consultores, S.C. (marca de ejemplo), con domicilio en Blvd. de Ejemplo 100, Hermosillo, Sonora, usa tu nombre, tu empresa y tu teléfono para responder tu solicitud y, si lo pides, enviarte el boletín. No compartimos tus datos con terceros sin tu consentimiento. Para ejercer tus derechos ARCO o dejar de recibir el boletín, escribe a privacidad@altiva.example. Aviso de privacidad integral: altiva.example/privacidad.</p><!-- [DATO] ejemplo: razón social, domicilio y enlace del aviso integral del cliente -->
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // [DATO] ejemplo: eventos, fechas, sedes y horarios de muestra
+  const events = [
+    {img:'evento-1', d:[['18','FEB 27']], t:'Foro de Manufactura Avanzada 2027', p:'Centro de Convenciones, Hermosillo', h:'9:00 a 14:00'},
+    {img:'evento-2', d:[['04','MAR 27']], t:'Sesión con inversionistas: cómo preparar tu primera ronda', p:'Híbrido: en línea y en Campus Norte, Hermosillo', h:'17:30 a 19:00'},
+    {img:'evento-3', d:[['20','ABR 27'],['24','ABR 27']], t:'Semana de Innovación del Mar de Cortés', p:'Malecón Turístico, Guaymas', h:'10:00 a 18:00'}
+  ];
+  // [DATO] ejemplo: WhatsApp sin número; con el del cliente queda https://wa.me/52XXXXXXXXXX?text=...
+  const wa = text => 'https://wa.me/?text=' + encodeURIComponent(text);
+  // [DATO] ejemplo: notas de muestra
+  const news = [
+    {img:'nota-1', tag:'Noticia', t:'Presentamos a la generación 2027 de nuestro programa de aceleración'},
+    {img:'nota-2', tag:'Noticia', t:'Cómo evalúa nuestro comité a las empresas postulantes'},
+    {img:'nota-3', tag:'Análisis', t:'Nueva ruta de apoyo para empresas de Arizona que buscan operar en Sonora'}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('evList').innerHTML = events.map(e => `
+    <a class="item rv" href="${wa('Hola, quiero registrarme en: ' + e.t)}" target="_blank" rel="noopener">
+      <div class="ph"><img src="img/${esc(e.img)}.webp" alt="" loading="lazy">
+        <div class="date">${e.d.map(([n,m]) => `<div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div></div>
+      <h3>${esc(e.t)}</h3>
+      <div class="meta"><span><svg aria-hidden="true"><use href="#pin"/></svg>${esc(e.p)}</span><span><svg aria-hidden="true"><use href="#clk"/></svg>${esc(e.h)}</span></div>
+    </a>`).join('');
+  document.getElementById('nwList').innerHTML = news.map(n => `
+    <article class="item rv">
+      <div class="ph"><img src="img/${esc(n.img)}.webp" alt="" loading="lazy"></div>
+      <span class="tag">${esc(n.tag)}</span><h3>${esc(n.t)}</h3>
+    </article>`).join('');
+
+  // Live local time in Hermosillo (UTC-7 all year, same as Arizona)
+  const clock = document.getElementById('clock');
+  const fmt = new Intl.DateTimeFormat('es-MX', {timeZone:'America/Hermosillo', hour:'2-digit', minute:'2-digit', hour12:false});
+  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  tick(); setInterval(tick, 20000);
+
+  // Progressive blur: 8 stacked backdrop-blur layers, each masked to its own band, stronger toward the bottom
+  const layers = 8, seg = 1 / (layers + 1), k = 6;
+  const pbHTML = Array.from({length: layers}, (_, i) => {
+    const g = 'linear-gradient(180deg,' + [i, i + 1, i + 2, i + 3].map((p, j) => `rgba(0,0,0,${j === 1 || j === 2 ? 1 : 0}) ${(p * seg * 100).toFixed(2)}%`).join(',') + ')';
+    return `<i style="backdrop-filter:blur(${i * k}px);-webkit-backdrop-filter:blur(${i * k}px);mask-image:${g};-webkit-mask-image:${g}"></i>`;
+  }).join('');
+  document.querySelectorAll('.card .pb').forEach(pb => pb.innerHTML = pbHTML);
+
+  // Text effect: wrap each character in a span with a 30ms stagger; words stay unbreakable
+  const splitChars = el => {
+    el.setAttribute('aria-label', el.innerText.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            [...part].forEach(c => { const ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; ch.style.transitionDelay = (i++ * 30) + 'ms'; w.append(ch); });
+            frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'svg' && n.tagName !== 'BR') walk(n);
+      });
+    };
+    walk(el);
+  };
+  document.querySelectorAll('.te').forEach(splitChars);
+
+  const nav = document.getElementById('nav'), menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+  const setMenu = open => {
+    menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.classList.toggle('open', open); menu.setAttribute('aria-hidden', !open); nav.classList.toggle('open', open);
+    document.documentElement.classList.toggle('lock', open);
+    if (open) menu.querySelector('a').focus();
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // the bar turns ink once the white page is under it
+  const hero = document.getElementById('hero'), stage = hero.querySelector('.stage');
+  const onLight = () => nav.classList.toggle('light', hero.getBoundingClientRect().bottom < 60);
+
+  // the ribbon: about a quarter of it draws in on arrival, the rest follows the scroll through the hero
+  const ribbon = document.getElementById('ribbon'), scene = document.getElementById('scene');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, desk = ribbon.getAttribute('d');
+  // a phone sees only the right side of the picture, so its ribbon starts in that piece of sky
+  const phone = 'M1260 430C1450 300 1700 330 1720 470C1740 600 1560 640 1520 540C1480 430 1700 380 1880 430C2040 480 1990 620 1890 710C1800 790 1640 900 1640 1000C1640 1100 1600 1170 1500 1200C1420 1222 1360 1190 1280 1150';
+  let len = 1;
+  let intro = still ? 1 : 0, ticking = false;
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const draw = () => {
+    ticking = false; onLight();
+    const run = hero.offsetHeight - stage.offsetHeight;
+    const p = still ? 1 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (run * .85 || 1)));
+    const shown = still ? 1 : .26 * ease(intro) + .74 * ease(p);
+    ribbon.style.strokeDashoffset = len * (1 - shown);
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, {passive: true});
+  // on a narrow screen the picture keeps its right side: the ribbon's way down and the open floor
+  const frame = () => {
+    const narrow = innerWidth < 760;
+    scene.setAttribute('preserveAspectRatio', narrow ? 'xMaxYMid slice' : 'xMidYMid slice');
+    ribbon.setAttribute('d', narrow ? phone : desk);
+    len = ribbon.getTotalLength(); ribbon.style.strokeDasharray = len; ask();
+  };
+  addEventListener('resize', frame); frame();
+  if (!still) { const t0 = performance.now() + 450; const tick = now => { intro = Math.min(1, Math.max(0, (now - t0) / 1400)); draw(); if (intro < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv, .te').forEach(el => io.observe(el));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero .te')?.classList.add('in')));
+}
+</script>
+</body>
+</html>

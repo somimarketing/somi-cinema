@@ -1,0 +1,6 @@
+:HL["/plantillas/ruta-sonora/_next/static/chunks/3kk_t-efaftrb.css","style"]
+:HL["https://use.typekit.net/yxy1zur.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"aviso-de-privacidad","h":96,"c":"$Q2"}]]
+0:{"b":"kTVqtOpPY6-TYBtjTE_KP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

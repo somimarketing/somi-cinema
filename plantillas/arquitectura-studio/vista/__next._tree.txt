@@ -1,0 +1,4 @@
+:HL["/plantillas/arquitectura-studio/_next/static/chunks/3f4gunl36vfwx.css","style"]
+:HL["https://use.typekit.net/yxy1zur.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"nhwxj3e7wVbhCjz3uRoza","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

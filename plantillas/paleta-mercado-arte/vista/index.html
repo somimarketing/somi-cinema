@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paleta · Mercado de arte</title>
+<meta name="description" content="Paleta es el mercado donde artistas exhiben y venden su obra, y coleccionistas descubren piezas originales.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='5' width='12' height='15' rx='3' fill='%23121212' transform='rotate(-10 9 12.5)'/%3E%3Crect x='9' y='3.5' width='12' height='15' rx='3' fill='%23F26A2E' transform='rotate(8 15 11)'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Paleta · Mercado de arte">
+<meta property="og:description" content="Paleta es el mercado donde artistas exhiben y venden su obra, y coleccionistas descubren piezas originales.">
+<meta property="og:url" content="https://xl.somi.city/plantillas/paleta-mercado-arte/">
+<meta property="og:image" content="https://xl.somi.city/plantillas/paleta-mercado-arte/img/gateway.webp">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Segoe UI via Adobe Fonts kit (loads on Somi domains; local Segoe UI covers Windows elsewhere) -->
+<link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css">
+<style>
+/*
+VOICE: confident, warm art marketplace; professional Spanish, short sentences.
+IDEA: a gallery wall that keeps rearranging itself as you scroll: cards fan, spread, gather.
+PICTURE: a fan of nine artworks under the headline, chat-bubble handles of real-sounding artists.
+COLOUR and TYPE: light gray gallery wall, ink, orange as the one warm accent, wine for one headline line, lime for the closing band; Segoe UI throughout.
+LAYOUT: centered hero, split sections, full-bleed expanding image cards, avatar rows, staggered story grid, carousel, portrait wall, pricing, marquee.
+*/
+:root{
+  --bg:#F4F4F2; --white:#fff; --ink:#121212; --soft:#5F5F5C; --gray:#8B8B88; --dim:#CFCFCB; --line:#E4E4E0;
+  --orange:#F26A2E; --orange-d:#DC5A20; --orange-t:#C2440C; --wine:#8C1D18; --lime:#E3F04D; --blue:#2B68FF; --mint:#8FD9B6;
+  /* contrast: --gray passes 3:1 for the large second lines; --orange-t is the accent for small text on light grounds;
+     text on an orange surface is ink */
+  --font:"segoe-ui","Segoe UI",system-ui,-apple-system,sans-serif;
+  --wrap:1160px; --pad:max(4vw,18px); --r:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.g{color:var(--gray)}
+.eyebrow{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.eyebrow em{font-style:normal;color:var(--orange-t)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.phone :focus-visible{outline-color:#fff}
+/* the hero fan and the cards that slide in reach past the right edge on phones: clip them here, or the page pans sideways */
+main{overflow-x:clip}
+.sec{padding:clamp(88px,10vw,150px) 0 0}
+
+/* Buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;border:0;cursor:pointer;transition:background .2s}
+.pill:hover{background:#000}
+.pill.orange{background:var(--orange);color:var(--ink)}.pill.orange:hover{background:var(--orange-d)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.pill.ghost:hover{background:var(--white)}
+.pill.sm{height:34px;padding:0 14px;font-size:13px}
+.link{font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}
+.link:hover{color:var(--ink)}
+.ctas{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.round{width:40px;height:40px;border-radius:50%;border:0;background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.round svg{width:16px;height:16px}
+.round:hover{background:var(--ink);color:#fff}
+a.round{text-decoration:none}
+
+/* Chat-bubble handles */
+.bub{position:absolute;z-index:5;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;color:#fff;background:var(--c,var(--ink));animation:bob 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bub::after{content:"";position:absolute;bottom:-4px;left:var(--tail,18px);width:10px;height:10px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.bub.blue{--c:var(--blue)}.bub.mint{--c:var(--mint);color:var(--ink)}.bub.wine{--c:var(--wine)}.bub.orange{--c:var(--orange);color:var(--ink)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav-in{max-width:var(--wrap);margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.03em}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:26px;margin:0 0 0 auto;padding:0;list-style:none}
+.links a{text-decoration:none;font-size:14px;color:#2A2A28}
+.links a:hover{color:var(--orange-t)}
+.tools{display:flex;gap:8px}
+.menu{display:none}
+
+/* Hero */
+.hero{position:relative;text-align:center;padding:clamp(40px,7vw,86px) var(--pad) 0}
+.hero h1{font-size:clamp(40px,6.2vw,80px);max-width:880px;margin:0 auto}
+.hb1{left:0;top:-30px;--d:.4s}
+.hb2{right:4%;top:62%;--tail:70%;--d:1.2s}
+.fan{position:relative;height:clamp(240px,26vw,330px);max-width:980px;margin:clamp(28px,4vw,44px) auto 0}
+.fc{position:absolute;left:50%;top:10%;width:clamp(96px,13.4vw,168px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transform:translate(-50%,0) rotate(0) scale(.9);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s ease;transition-delay:var(--dl);z-index:var(--z)}
+.fan.open .fc{opacity:1;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--rot))}
+.fan.open .fc:hover{transform:translate(calc(-50% + var(--x)),calc(var(--y) - 4px)) rotate(0) scale(1.06);z-index:20;transition-delay:0s}
+.fan .fc:nth-child(5){opacity:1}
+.hero .lead{max-width:430px;margin:clamp(26px,3.5vw,40px) auto 22px;font-size:15px;color:var(--soft)}
+.hero .ctas{justify-content:center}
+
+/* Showcase */
+.show{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.show h2{font-size:clamp(36px,4.8vw,62px)}
+.show h2 .w{color:var(--wine)}
+.show .lead{max-width:330px;margin:24px 0 26px;font-size:14px;color:var(--soft)}
+.cluster{position:relative;aspect-ratio:1.12}
+.cluster img{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);transform:translateX(90px) rotate(calc(var(--rot) + 8deg));opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:var(--dl)}
+.cluster.in img{transform:rotate(var(--rot));opacity:1}
+
+/* Gateway + orange expanding cards */
+.gw-head{position:relative;margin-bottom:34px}
+.gw-head h2{font-size:clamp(36px,4.8vw,62px)}
+.xp{--inset:0px;position:relative}
+.xp-card{position:relative;height:clamp(340px,46vw,620px);clip-path:inset(0 var(--inset) round 22px);overflow:hidden;background:var(--orange)}
+.xp-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gw .xp-card>img{object-position:70% 40%}
+.ui{position:absolute;z-index:2}
+.toggle{left:calc(var(--inset) + 24px);top:24px;display:grid;gap:6px;padding:6px;border-radius:12px;background:rgba(255,255,255,.25)}
+.toggle span{width:28px;height:28px;border-radius:8px;background:#fff}.toggle span+span{background:var(--ink)}
+.watch{left:calc(var(--inset) + 24px);bottom:24px;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+.watch svg{width:14px;height:14px}
+.arrows{right:calc(var(--inset) + 24px);bottom:24px;display:flex;gap:8px}
+.arrows .round{background:#fff;box-shadow:none;width:36px;height:36px}
+.dots{right:calc(var(--inset) + 26px);top:28px;display:flex;gap:5px}
+.ref{right:calc(var(--inset) + 24px);top:24px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-size:11px;font-weight:600}
+.note-s{display:block;margin-top:8px;font-size:12px;color:var(--soft)}
+
+/* Trusted */
+.trust .row{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.trust h2{font-size:clamp(28px,3vw,40px)}
+.trust p{font-size:14px;color:var(--soft);margin-top:8px}
+.arr{display:flex;gap:8px}
+.marq{overflow:hidden;margin-top:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq-in{display:flex;gap:64px;width:max-content;animation:slide 34s linear infinite;align-items:center}
+.marq:hover .marq-in{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.brand{font-size:22px;color:#6E6E6B;white-space:nowrap;letter-spacing:-.02em}
+.brand.b1{font-weight:700;letter-spacing:.18em;font-size:15px}.brand.b2{font-weight:300;font-style:italic}
+.brand.b3{font-weight:600}.brand.b4{font-weight:900;letter-spacing:-.05em}.brand.b5{font-weight:400;letter-spacing:.32em;font-size:14px}
+.brand.b6{font-weight:200;font-size:26px}.brand.b7{font-weight:700;font-style:italic}.brand.b8{font-weight:600;letter-spacing:.06em;font-size:16px}
+
+/* Statement */
+.stmt{text-align:center}
+.stack{position:relative;height:clamp(170px,18vw,220px);max-width:520px;margin:0 auto 24px}
+.stack img{position:absolute;left:50%;top:0;width:clamp(100px,11vw,140px);aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 16px 36px -16px rgba(0,0,0,.45);transform:translateX(calc(-50% + var(--sx) * var(--sp))) rotate(calc(var(--sr) * var(--sp)))}
+.stmt .say{font-size:clamp(26px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.2;max-width:900px;margin:0 auto;text-wrap:balance}
+.say .sw{color:var(--dim);transition:color .25s}
+.say .sw.on{color:var(--ink)}
+.say .inl{display:inline-block;width:1.05em;height:1.05em;border-radius:.28em;object-fit:cover;vertical-align:-.15em;margin:0 .08em}
+.chips3{display:flex;justify-content:center;gap:10px;margin-top:30px}
+.chips3 img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
+
+/* Vision */
+.vision{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.vision h2{font-size:clamp(30px,3.2vw,42px);margin:14px 0 14px}
+.vision .lead{font-size:14px;color:var(--soft);max-width:330px;margin-bottom:20px}
+.eye{width:30px;height:30px}
+.tags{position:relative;height:210px;margin-top:40px;max-width:360px}
+.tag{position:absolute;left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 8px 20px -12px rgba(0,0,0,.3);font-size:13px;font-weight:600;transform:rotate(var(--rot));animation:bob 6s ease-in-out infinite;animation-delay:var(--d)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.folder{background:#fff;border-radius:20px;padding:12px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.tabs{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.tab{height:40px;padding:0 20px;border:0;border-radius:12px 12px 4px 4px;background:var(--bg);font:600 14px var(--font);color:var(--soft);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tabs [role=tablist]{display:flex;align-items:center;gap:6px}
+.tabs .pill{margin-left:auto}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.panel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;transition:opacity .35s,transform .35s}
+.panel.swap img{opacity:0;transform:scale(.97)}
+
+/* Among us */
+.among{overflow:hidden;padding-bottom:10px}
+.arow{display:flex;gap:18px;width:max-content;align-items:center;will-change:transform}
+.arow img{width:var(--s);height:var(--s);border-radius:16px;object-fit:cover;transform:translateY(var(--ay));box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
+.among-c{text-align:center;padding:clamp(28px,4vw,50px) var(--pad)}
+.among-c h2{font-size:clamp(32px,3.8vw,50px);margin:12px 0 12px}
+.among-c p{font-size:14px;color:var(--soft);max-width:340px;margin:0 auto}
+.spark{width:22px;height:22px;color:var(--orange)}
+
+/* Story */
+.story-h{text-align:center;margin-bottom:44px}
+.story-h h2{font-size:clamp(34px,4.2vw,56px)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.scol{display:grid;gap:18px}
+.scol.off{margin-top:90px}
+.scard{background:#fff;border-radius:20px;padding:12px 12px 18px}
+.scard img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:13px}
+.scard h3{font-size:19px;letter-spacing:-.02em;margin:16px 6px 6px}
+.scard p{font-size:13.5px;color:var(--soft);margin:0 6px 14px;max-width:420px}
+.scard .pill{margin-left:6px}
+.phone-card{display:grid;place-items:center;padding:34px 12px}
+.phone{width:min(240px,70%);aspect-ratio:9/15;background:var(--ink);border-radius:30px;padding:22px 18px;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.phone .notch{width:60px;height:6px;border-radius:3px;background:#333;margin-bottom:22px}
+.phone img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--orange)}
+.phone b{font-size:17px;margin-top:14px}
+.phone small{font-size:12px;color:#A9A9A6;margin-top:2px}
+.phone .st{display:flex;gap:18px;margin-top:18px;font-size:12px;color:#A9A9A6}
+.phone .st strong{display:block;color:#fff;font-size:16px}
+.phone .pill{margin-top:auto;height:36px;width:100%}
+.phone-card .note-s{margin-top:14px}
+
+/* Marketplace carousel */
+.mk{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,48px)}
+.mk h2{font-size:clamp(34px,4.2vw,56px)}
+.mk .lead{font-size:14px;color:var(--soft);max-width:270px;margin:18px 0 28px}
+.mk-ctrl{display:flex;gap:8px}
+.mk-r{display:flex;flex-direction:column}
+.mk-r .pill{align-self:flex-end;margin-bottom:22px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.mkc{flex:0 0 clamp(170px,19vw,230px);scroll-snap-align:start;text-decoration:none}
+.mkc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.mkc span{display:block;font-size:13px;font-weight:600;margin-top:10px}
+.prog{height:2px;background:var(--line);margin-top:24px;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:30%;background:var(--ink);transition:transform .2s}
+
+/* Dock + orange */
+.dock{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:96px;margin:0 auto 46px}
+.dock>*{display:block;width:44px;height:44px;border-radius:12px;overflow:hidden;transform-origin:bottom center;transition:transform .18s ease;box-shadow:0 10px 18px -10px rgba(0,0,0,.4)}
+.dock>* img{width:100%;height:100%;object-fit:cover}
+.dock .me{width:58px;height:58px;border-radius:16px;background:var(--orange);display:grid;place-items:center}
+.dock .me svg{width:30px;height:30px}
+.or .xp-card>img{object-position:62% 50%}
+.or .xp-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(48,16,4,.62) 0%,rgba(48,16,4,.28) 34%,rgba(48,16,4,0) 58%);pointer-events:none}
+.or-tx{left:calc(var(--inset) + clamp(24px,4vw,56px));right:calc(var(--inset) + clamp(24px,4vw,56px));bottom:clamp(24px,4vw,52px);color:#fff;max-width:520px}
+.or-tx h2{font-size:clamp(30px,4vw,54px)}
+.or-tx p{font-size:15px;margin-top:12px;max-width:380px;color:rgba(255,255,255,.9)}
+
+/* Portrait wall */
+.wall{overflow:hidden;padding:20px 0}
+.wcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,26px);max-width:1080px;margin:0 auto;padding:0 var(--pad);align-items:start}
+.wcol{display:grid;gap:clamp(10px,2vw,26px);will-change:transform}
+.wcol img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.wcol:nth-child(2n){margin-top:60px}
+.wcol:nth-child(3){position:relative;z-index:2}
+.feat{position:relative;z-index:3;background:var(--orange);border-radius:22px;padding:10px;transform:scale(1.35);box-shadow:0 40px 70px -30px rgba(160,60,10,.6)}
+.feat img{border-radius:14px;aspect-ratio:3/4}
+.feat .like{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#fff;font-size:11px;font-weight:600}
+.feat .like svg{width:11px;height:11px;color:var(--orange)}
+.feat .who{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;color:#fff;font-size:11px;line-height:1.25}
+.feat .who img{width:26px;height:26px;border-radius:8px;aspect-ratio:1}
+.feat .who b{display:block;font-size:12px}
+.feat .bub{top:36%;left:-14px;font-size:11px;padding:4px 10px}
+
+/* Membership */
+.member{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.member h2{font-size:clamp(34px,4vw,52px);margin:14px 0 12px}
+.member .lead{font-size:14px;color:var(--soft);max-width:330px}
+.member .terms{font-size:12px;line-height:1.5;color:var(--soft);max-width:330px;margin-top:16px}
+.member .terms a{text-underline-offset:2px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.plan{background:#fff;border-radius:18px;padding:20px 18px 18px;box-shadow:0 24px 44px -30px rgba(0,0,0,.35);transform:rotate(var(--rot)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.plan:hover{transform:rotate(0) translateY(var(--ty,0))}
+.plan small{font-size:13px;font-weight:600}
+.price{display:flex;align-items:flex-start;gap:2px;margin:14px 0 2px;letter-spacing:-.04em}
+.price sup{font-size:16px;font-weight:600;margin-top:6px}
+.price b{font-size:clamp(36px,3.6vw,48px);line-height:1;font-weight:700}
+.unit{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:10px}
+.plan p{font-size:12.5px;color:var(--soft);min-height:38px}
+.plan .pill{width:100%;margin-top:14px}
+.plan.hot{background:var(--orange);color:var(--ink);--ty:-14px}
+.plan.hot .unit,.plan.hot p{color:var(--ink)}
+.plan.hot .pill{background:#fff;color:var(--ink)}
+.plan .pop{float:right;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:#fff;color:var(--orange-t)}
+
+/* Lime band */
+.band{margin:clamp(80px,9vw,130px) var(--pad) 0;border-radius:24px;background:var(--lime);overflow:hidden;padding:clamp(22px,3vw,34px) 0}
+.band-in{display:flex;align-items:center;gap:28px;width:max-content;animation:slide 30s linear infinite}
+.band span{font-size:clamp(36px,5.4vw,72px);font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.band img{width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);border-radius:14px;object-fit:cover;transform:rotate(var(--rot))}
+
+/* Footer */
+footer{padding:80px 0 30px}
+.f-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:28px}
+.f-grid p{font-size:14px;color:var(--soft);max-width:300px;margin:14px 0 20px}
+footer h4{margin:0 0 14px;font-size:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer ul a{text-decoration:none;font-size:14px;color:var(--soft)}
+footer ul a:hover{color:var(--ink)}
+.f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:60px;padding-top:20px;font-size:12px;color:var(--soft)}
+.f-bot div{display:flex;gap:18px}
+.f-bot a{text-decoration:none}
+.legal{margin-top:18px;font-size:12px;line-height:1.55;color:var(--soft);max-width:860px}
+
+/* Reveal + text effect */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+.te .ch{opacity:0;transition:opacity .5s ease}
+.te.in .ch{opacity:1}
+.te .w2{white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.te .ch,.fc,.cluster img{opacity:1!important;transform:none}
+  .fan .fc{transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--rot))}
+  .cluster img{transform:rotate(var(--rot))}
+}
+
+/* Responsive */
+@media (max-width:980px){
+  .links{display:none}
+  .tools{margin-left:auto}
+  .menu{display:grid}
+  .nav.open .links{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:8px var(--pad) 18px;gap:2px;border-bottom:1px solid var(--line)}
+  .nav.open .links a{display:block;padding:10px 0;font-size:17px}
+  .show,.vision,.mk,.member{grid-template-columns:1fr}
+  .cluster{max-width:560px;width:100%;margin:0 auto}
+  .mk-r .pill{align-self:flex-start}
+  .f-grid{grid-template-columns:1fr 1fr}.f-grid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .sgrid{grid-template-columns:1fr}
+  .scol.off{margin-top:0}
+  .wcols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wcol:nth-child(1),.wcol:nth-child(5){display:none}
+  .feat{transform:scale(1.12)}
+  .plans{grid-template-columns:1fr;max-width:340px;margin:0 auto;gap:18px}
+  .plan{--ty:0px!important}
+  .trust .row{align-items:start}
+  .trust .arr{display:none}
+  .dock{gap:7px}.dock>*{width:36px;height:36px}.dock .me{width:48px;height:48px}
+  .bub{font-size:11px;padding:4px 10px}
+  .hb2{top:auto;bottom:-44px;right:2%}
+  .feat .who span,.feat .bub{display:none}
+  .feat .like{top:12px;right:12px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="15" rx="3" fill="#121212" transform="rotate(-10 9 12.5)"/><rect x="9" y="3.5" width="12" height="15" rx="3" fill="#F26A2E" transform="rotate(8 15 11)"/></symbol>
+  <symbol id="arL" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arR" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 16 16"><path d="M8 14s-5.5-3.3-5.5-7.2A3.1 3.1 0 0 1 8 4.9a3.1 3.1 0 0 1 5.5 1.9C13.5 10.7 8 14 8 14Z" fill="currentColor"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Paleta, inicio"><svg aria-hidden="true"><use href="#logo"/></svg>paleta</a>
+    <ul class="links" id="links">
+      <li><a href="#explorar">Explorar</a></li>
+      <li><a href="#artistas">Artistas</a></li>
+      <li><a href="#colecciones">Colecciones</a></li>
+      <li><a href="#membresia">Membresía</a></li>
+      <li><a href="#historias">Historias</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="tools">
+      <a class="round" href="#membresia" aria-label="Crea tu cuenta"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 14c.8-2.6 2.8-4 5.2-4s4.4 1.4 5.2 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+      <button class="round menu" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" id="explorar">
+    <div style="position:relative;max-width:880px;margin:0 auto">
+      <h1 class="te">Un lugar para exhibir y vender tu obra.</h1>
+      <span class="bub blue hb1">@lucia.arte</span>
+      <span class="bub mint hb2">@andres_mx</span>
+    </div>
+    <div class="fan" id="fan" role="group" aria-label="Obras destacadas"></div>
+    <p class="lead">Los artistas exhiben su trabajo y los coleccionistas descubren y adquieren piezas originales en un mismo lugar.</p>
+    <div class="ctas"><a class="pill" href="#membresia">Únete por $199 MXN al mes</a><a class="link" href="#showcase">Conoce más</a></div>
+  </section>
+
+  <!-- Showcase -->
+  <section class="sec" id="showcase">
+    <div class="wrap show">
+      <div class="rv">
+        <span class="eyebrow">Mercado de arte</span>
+        <h2>Exhibe, vende <span class="w">y colecciona arte</span> en un solo lugar.</h2>
+        <p class="lead">Una comunidad donde artistas y compradores se encuentran directamente. Paleta reúne a quienes crean y a quienes coleccionan arte original.</p>
+        <div class="ctas"><a class="pill" href="#membresia">Únete por $199 MXN al mes</a><a class="link" href="#historias">Conoce más</a></div>
+      </div>
+      <div class="cluster" id="cluster">
+        <span class="bub wine" style="left:38%;top:-2%;--d:.6s">@sofia.rd</span>
+        <span class="bub" style="right:-2%;top:44%;--tail:75%;--d:1.6s">@marco.estudio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gateway -->
+  <section class="sec gw" id="artistas">
+    <div class="wrap gw-head rv">
+      <span class="eyebrow">Clase magistral con Valeria Ochoa</span><!-- [DATO] ejemplo: nombre y usuarios de muestra -->
+      <h2>La puerta de entrada<br><span class="g">a la comunidad artística.</span></h2>
+      <span class="bub" style="right:6%;top:58%;--tail:70%">@valeria.o</span>
+    </div>
+    <div class="xp" data-xp>
+      <div class="xp-card">
+        <img src="img/gateway.webp" alt="Artista sonriendo con lentes de sol frente a un fondo naranja" loading="lazy">
+        <div class="ui toggle" aria-hidden="true"><span></span><span></span></div>
+        <span class="ui ref">Persona de referencia</span>
+        <a class="ui watch" href="https://wa.me/?text=Hola%2C%20quiero%20apartar%20mi%20lugar%20en%20la%20clase%20magistral%20de%20Paleta." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#arR"/></svg>Aparta tu lugar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted -->
+  <section class="sec trust">
+    <div class="wrap">
+      <div class="row rv">
+        <div><h2>Galerías y colectivos <span class="g">que confían en Paleta.</span></h2><p>Venden y compran obra original a través de la plataforma. Nombres de ejemplo.</p></div>
+        
+      </div>
+    </div>
+    <div class="marq" role="group" aria-label="Galerías de ejemplo"><div class="marq-in" id="brands"></div></div>
+  </section>
+
+  <!-- Statement -->
+  <section class="sec stmt">
+    <div class="wrap">
+      <div class="stack" id="stack" style="--sp:0">
+        <span class="bub" style="left:2%;top:46%;--d:.3s">@alicia.ink</span>
+        <span class="bub blue" style="right:0;top:12%;--tail:70%;--d:1.1s">@andres_mx</span>
+      </div>
+      <p class="say" id="say">Ya seas artista y quieras vender tu obra, <img class="inl" src="img/fan-4.webp" alt="" loading="lazy"> o coleccionista en busca de piezas únicas, <img class="inl" src="img/mk-1.webp" alt="" loading="lazy"> Paleta te conecta con el mundo de la creatividad <img class="inl" src="img/show-3.webp" alt="" loading="lazy"> y el comercio.</p>
+      <div class="chips3 rv"><img src="img/av-3.webp" alt="" loading="lazy"><img src="img/av-9.webp" alt="" loading="lazy"><img src="img/av-20.webp" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section class="sec" id="colecciones">
+    <div class="wrap vision">
+      <div class="rv">
+        <svg class="eye" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16Z" fill="none" stroke="#121212" stroke-width="1.8"/><circle cx="16" cy="16" r="4.2" fill="#F26A2E"/></svg>
+        <h2 class="te">Nuestra visión: tecnología al servicio del arte.</h2>
+        <p class="lead">Paleta permite a cada artista mostrar su proceso y su trayectoria a través de su trabajo.</p>
+        <a class="pill ghost sm" href="#historias">Conoce más</a>
+        <div class="tags" id="tags"></div>
+      </div>
+      <div class="folder rv" style="--rd:.15s">
+        <div class="tabs">
+          <div role="tablist" aria-label="Contenido destacado"><button class="tab" role="tab" id="t-col" aria-selected="true" aria-controls="panel">Colecciones</button><button class="tab" role="tab" id="t-art" aria-selected="false" aria-controls="panel">Artistas</button></div>
+          <a class="pill sm" href="#membresia">Crear colección</a>
+        </div>
+        <div class="panel" id="panel" role="tabpanel" aria-labelledby="t-col"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Among us -->
+  <section class="sec among" id="comunidad">
+    <div class="arow" id="row1"></div>
+    <div class="among-c rv">
+      <svg class="spark" aria-hidden="true"><use href="#star"/></svg>
+      <h2 class="te">Encontrarás tu lugar entre nosotros</h2>
+      <p>Una comunidad activa donde artistas y compradores se encuentran todos los días.</p>
+      <small class="note-s">Personas de referencia.</small>
+    </div>
+    <div class="arow" id="row2"></div>
+  </section>
+
+  <!-- Story -->
+  <section class="sec" id="historias">
+    <div class="wrap">
+      <div class="story-h rv"><span class="eyebrow">Tu historia</span><h2 class="te">Cada obra cuenta una historia</h2></div>
+      <div class="sgrid">
+        <div class="scol">
+          <article class="scard rv"><img src="img/mk-2.webp" alt="Obra abstracta con curvas en rosa y turquesa" loading="lazy"><h3>Conecta, crea y vende</h3><p>Cada compra acerca al coleccionista a la historia detrás de la obra y a la persona que la creó.</p><a class="pill ghost sm" href="#membresia">Cómo funciona</a></article>
+          <article class="scard rv"><img src="img/story-3.webp" alt="Retrato con vestuario de pompones de colores" loading="lazy"><h3>Convierte tu arte en ingresos</h3><p>Vende originales, ediciones limitadas y encargos desde un solo perfil, con pagos seguros.</p><a class="pill ghost sm" href="#membresia">Únete ahora</a></article>
+        </div>
+        <div class="scol off">
+          <article class="scard rv" style="--rd:.1s"><img src="img/show-4.webp" alt="Obra abstracta de ondas en verde, azul y naranja" loading="lazy"><h3>Donde el arte y el comercio se unen</h3><p>Combinamos la visión artística con herramientas comerciales para que tu obra llegue más lejos.</p><a class="pill ghost sm" href="#colecciones">Conoce más</a></article>
+          <article class="scard phone-card rv" style="--rd:.1s" aria-label="Ejemplo de perfil de artista">
+            <div class="phone"><span class="notch"></span><img src="img/av-14.webp" alt="" loading="lazy"><b>Tu marca personal</b><small>Tu perfil, tu portafolio, tu tienda</small>
+              <div class="st"><span><strong>24</strong>obras</span><span><strong>1.2 mil</strong>seguidores</span><span><strong>18</strong>ventas</span></div>
+              <a class="pill orange" href="#membresia">Crear mi perfil</a></div>
+            <small class="note-s">Perfil y cifras de ejemplo.</small>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace -->
+  <section class="sec">
+    <div class="wrap mk">
+      <div class="rv">
+        <span class="eyebrow">Obra <em>en venta</em></span>
+        <h2 class="te">Un mercado para la creatividad</h2>
+        <p class="lead">En Paleta la creatividad no tiene límites. Un mercado abierto que celebra el arte en todas sus formas.</p>
+        <div class="mk-ctrl"><button class="round" id="mkPrev" aria-label="Obras anteriores"><svg><use href="#arL"/></svg></button><button class="round" id="mkNext" aria-label="Obras siguientes"><svg><use href="#arR"/></svg></button></div>
+      </div>
+      <div class="mk-r rv" style="--rd:.12s">
+        <a class="pill orange sm" href="#membresia">Vende tu obra</a>
+        <div class="track" id="track" tabindex="0" aria-label="Obras en venta"></div>
+        <div class="prog"><i id="prog"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dock + orange -->
+  <section class="sec or">
+    <div class="dock rv" id="dock" aria-label="Obras de la comunidad"></div>
+    <div class="xp" data-xp>
+      <div class="xp-card">
+        <img src="img/orange.webp" alt="Retrato de perfil sobre fondo naranja" loading="lazy">
+        <div class="ui or-tx"><h2>Arte original, directo de quien lo crea.</h2><p>Trato directo con el artista: cada pieza llega con su firma y su historia.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portrait wall -->
+  <section class="sec wall" aria-label="Artistas de la comunidad">
+    <div class="wcols" id="wall"></div>
+  </section>
+
+  <!-- Membership -->
+  <section class="sec" id="membresia">
+    <div class="wrap member">
+      <div class="rv">
+        <svg class="spark" aria-hidden="true"><use href="#star"/></svg>
+        <h2 class="te">Membresía</h2>
+        <p class="lead">Perfil verificado, tienda propia y herramientas para vender tu obra. Elige el plan que se ajuste a tu ritmo.</p>
+        <!-- [DATO] ejemplo: día de cargo, aviso previo y lugar de cancelación de muestra -->
+        <p class="terms" id="terminos">Precios de ejemplo en MXN, IVA incluido. Los planes se renuevan solos al terminar cada periodo, con cargo el mismo día en que te uniste. Te avisamos por correo 5 días antes de renovar y puedes cancelar sin penalización desde Mi perfil, en Membresía. La contratación es por WhatsApp; consulta el <a href="#aviso">aviso de privacidad</a>.</p>
+      </div>
+      <!-- [DATO] ejemplo: precios de muestra en MXN con IVA -->
+      <div class="plans rv" style="--rd:.12s">
+        <div class="plan" style="--rot:-3deg"><small>Mensual</small><div class="price"><sup>$</sup><b>199</b></div><span class="unit">MXN al mes</span><p>Pago mes a mes. Cancela cuando quieras.</p><a class="pill" href="https://wa.me/?text=Hola%2C%20quiero%20el%20plan%20Mensual%20de%20Paleta." target="_blank" rel="noopener">Elegir plan</a></div>
+        <div class="plan hot" style="--rot:0deg"><small>Trimestral</small><span class="pop">Recomendado</span><div class="price"><sup>$</sup><b>499</b></div><span class="unit">MXN cada 3 meses</span><p>Ahorra 16% frente al plan mensual.</p><a class="pill" href="https://wa.me/?text=Hola%2C%20quiero%20el%20plan%20Trimestral%20de%20Paleta." target="_blank" rel="noopener">Elegir plan</a></div>
+        <div class="plan" style="--rot:3deg"><small>Anual</small><div class="price"><sup>$</sup><b>1,799</b></div><span class="unit">MXN al año</span><p>Ahorra 24% frente al plan mensual.</p><a class="pill" href="https://wa.me/?text=Hola%2C%20quiero%20el%20plan%20Anual%20de%20Paleta." target="_blank" rel="noopener">Elegir plan</a></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr">Los artistas mandan. Hecho por artistas reales. Nuevas obras cada semana.</p>
+  <div class="band">
+    <div class="band-in" id="band" aria-hidden="true"></div>
+  </div>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="f-grid">
+      <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>paleta</a><p>El mercado donde el arte original encuentra a su coleccionista.</p><a class="pill" href="#membresia">Únete por $199 MXN al mes</a></div>
+      <div><h4>Explorar</h4><ul><li><a href="#explorar">Obras</a></li><li><a href="#artistas">Artistas</a></li><li><a href="#colecciones">Colecciones</a></li></ul></div>
+      <div><h4>Comunidad</h4><ul><li><a href="#historias">Historias</a></li><li><a href="#artistas">Clases</a></li><li><a href="#comunidad">Eventos</a></li></ul></div>
+      <!-- [DATO] ejemplo: WhatsApp sin número a propósito y correo de muestra -->
+      <div><h4>Ayuda</h4><ul><li><a href="#membresia">Membresía</a></li><li><a href="https://wa.me/?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20Paleta." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:hola@paleta.example">hola@paleta.example</a></li></ul></div>
+    </div>
+    <div class="f-bot"><span>© 2026 Paleta. Plantilla de muestra: textos, nombres, usuarios, galerías, cifras y precios de ejemplo. Fotografías de Pexels.</span><div><a href="#aviso">Aviso de privacidad</a><a href="#terminos">Términos</a></div></div>
+    <div class="legal" id="aviso">
+      <!-- Datos legales que llena el comprador: responsable, domicilio y enlace al aviso integral -->
+      <p>Aviso de privacidad simplificado: [DATO: nombre o razón social], con domicilio en [DATO: domicilio], usa tu nombre, tu teléfono y tu correo para darte de alta, cobrar tu membresía y avisarte antes de cada renovación. No compartimos tus datos con terceros sin tu consentimiento, salvo con quien procesa los pagos. Para ejercer tus derechos ARCO escribe a privacidad@paleta.example. Aviso de privacidad integral: [DATO: enlace].</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero fan: nine works that open from a single stack
+  const fan = $('#fan'), N = 9;
+  // fan-1, fan-5 and fan-8 showed other people's murals and graffiti: three paintings from the collection take their place
+  const fanImgs = ['col-4','fan-2','fan-3','fan-4','col-6','fan-6','fan-7','col-3','fan-9'];
+  fan.innerHTML = Array.from({length: N}, (_, i) => {
+    const k = i - 4, a = Math.abs(k);
+    return `<img class="fc" src="img/${fanImgs[i]}.webp" alt="" style="--x:calc(${k} * var(--sp));--y:${a * a * 4}px;--rot:${k * 4.5}deg;--z:${10 - a};--dl:${a * 70}ms">`;
+  }).join('');
+  const fanSpread = () => fan.style.setProperty('--sp', Math.min(108, innerWidth * .085) + 'px');
+  fanSpread(); addEventListener('resize', fanSpread);
+  setTimeout(() => fan.classList.add('open'), reduce ? 0 : 350);
+
+  // Showcase cluster
+  const cl = [[0,30,33,-5],[21,6,35,3],[43,32,31,-3],[61,8,33,6],[28,50,30,4],[62,48,33,-2]];
+  // show-6 was a café wall drawing by someone else: col-1 takes its place
+  const clImgs = ['show-1','show-2','show-3','show-4','show-5','col-1'];
+  $('#cluster').insertAdjacentHTML('beforeend', cl.map(([x,y,w,r], i) => `<img src="img/${clImgs[i]}.webp" alt="" loading="lazy" style="--x:${x}%;--y:${y}%;--w:${w}%;--rot:${r}deg;--dl:${i * 90}ms">`).join(''));
+
+  // Trusted names (sample galleries)  // [DATO] ejemplo
+  const brands = [['SALA SOMBRA','b1'],['casa tinta','b2'],['Galería Oeste','b3'],['ÁMBAR','b4'],['B I E N A L','b5'],['foto lago','b6'],['Estudio Cobre','b7'],['TALLER NUEVE','b8']];
+  const bhtml = brands.map(([n, c]) => `<span class="brand ${c}">${n}</span>`).join('');
+  $('#brands').innerHTML = bhtml + bhtml;
+
+  // Statement: stack + scroll-revealed words
+  const stack = $('#stack');
+  const st = [[-150,-14],[-75,-7],[0,0],[75,7],[150,14]];
+  stack.insertAdjacentHTML('afterbegin', st.map(([x, r], i) => `<img src="img/${['fan-2','show-2','fan-7','show-5','fan-9'][i]}.webp" alt="" loading="lazy" style="--sx:${x}px;--sr:${r}deg;z-index:${i === 2 ? 3 : 2 - Math.abs(i - 2) + 1}">`).join(''));
+  const say = $('#say');
+  [...say.childNodes].forEach(n => {
+    if (n.nodeType !== 3) return;
+    const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(p => {
+      if (!p) return;
+      if (/^\s+$/.test(p)) return f.append(p);
+      const s = document.createElement('span'); s.className = 'sw'; s.textContent = p; f.append(s);
+    });
+    n.replaceWith(f);
+  });
+  const words = [...say.querySelectorAll('.sw')];
+
+  // Vision: category tags + tabbed panel
+  const tags = [['Óleo','#F26A2E',2,10,-6],['Acuarela','#2F6BFF',40,0,4],['Fotografía','#121212',10,44,3],['Escultura','#8FD9B6',52,36,-4],['Grabado','#8C1D18',0,78,-2],['Arte digital','#E3C21C',36,72,5],['Cerámica','#F26A2E',70,60,-3]];
+  $('#tags').innerHTML = tags.map(([t, c, x, y, r], i) => `<span class="tag" style="--dot:${c};--x:${x}%;--y:${y}%;--rot:${r}deg;--d:${i * .5}s"><i></i>${t}</span>`).join('');
+  const sets = {col: ['col-1','col-2','col-3','col-4','col-5','col-6'], art: ['art-1','art-2','art-3','art-4','art-5','art-6']};
+  const panel = $('#panel');
+  const fill = k => { panel.innerHTML = sets[k].map(n => `<img src="img/${n}.webp" alt="" loading="lazy">`).join(''); };
+  fill('col');
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    if (t.getAttribute('aria-selected') === 'true') return;
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b === t));
+    panel.setAttribute('aria-labelledby', t.id);
+    panel.classList.add('swap');
+    setTimeout(() => { fill(t.id === 't-col' ? 'col' : 'art'); requestAnimationFrame(() => panel.classList.remove('swap')); }, reduce ? 0 : 300);
+  }));
+
+  // Among us: two rows of members
+  const row = (el, order, phase) => { el.innerHTML = order.map((i, j) => {
+    const s = 56 + ((i * 7) % 3) * 8;
+    return `<img src="img/av-${i}.webp" alt="" loading="lazy" style="--s:${s}px;--ay:${Math.round(Math.sin(j * .75 + phase) * 16)}px">`;
+  }).join(''); };
+  const all = Array.from({length: 26}, (_, i) => i + 1);
+  row($('#row1'), all, 0); row($('#row2'), [...all.slice(13), ...all.slice(0, 13)], 1.6);
+
+  // Marketplace carousel
+  const mk = [['mk-1','Órbita'],['mk-2','Espectro suave'],['mk-3','Trazo libre'],['mk-4','Bucle'],['mk-5','Movimiento'],['mk-6','Capas']];
+  const track = $('#track');
+  // [DATO] ejemplo: WhatsApp sin número; cada obra abre WhatsApp con su título
+  const waObra = t => 'https://wa.me/?text=' + encodeURIComponent(`Hola, me interesa la obra «${t}» que vi en Paleta.`);
+  track.innerHTML = mk.map(([n, t]) => `<a class="mkc" href="${waObra(t)}" target="_blank" rel="noopener"><img src="img/${n}.webp" alt="" loading="lazy"><span>${t}</span></a>`).join('');
+  const prog = $('#prog');
+  const upd = () => { const max = track.scrollWidth - track.clientWidth; const vis = track.clientWidth / track.scrollWidth; prog.style.width = (vis * 100) + '%'; prog.style.transform = `translateX(${max ? (track.scrollLeft / max) * ((1 - vis) / vis) * 100 : 0}%)`; };
+  track.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+  const step = d => track.scrollBy({left: d * (track.querySelector('.mkc').offsetWidth + 14), behavior: reduce ? 'auto' : 'smooth'});
+  $('#mkPrev').addEventListener('click', () => step(-1)); $('#mkNext').addEventListener('click', () => step(1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+
+  // Dock with magnify
+  const dockItems = ['fan-2','fan-7','mk-1','me','fan-9','mk-2','show-2'];
+  const dock = $('#dock');
+  dock.innerHTML = dockItems.map(n => n === 'me' ? `<a class="me" href="#membresia" aria-label="Tu perfil en Paleta"><svg><use href="#logo"/></svg></a>` : `<span aria-hidden="true"><img src="img/${n}.webp" alt="" loading="lazy"></span>`).join('');
+  const icons = [...dock.children];
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    dock.addEventListener('mousemove', e => icons.forEach(a => { const r = a.getBoundingClientRect(); const d = Math.abs(e.clientX - (r.left + r.width / 2)); a.style.transform = `scale(${1 + Math.max(0, 1 - d / 140) * .55})`; }));
+    dock.addEventListener('mouseleave', () => icons.forEach(a => a.style.transform = ''));
+  }
+
+  // Portrait wall with a featured artist  // [DATO] ejemplo: nombre y usuario de muestra
+  // the last slot was fan-5 (a mural by someone else): mk-6 takes its place
+  const pics = ['art-1','fan-3','show-1','art-2','col-2','art-3','show-3','fan-6','art-4','show-5','art-5','col-5','art-6','mk-6'];
+  let p = 0; const wall = $('#wall');
+  wall.innerHTML = Array.from({length: 5}, (_, c) => `<div class="wcol" data-k="${[-70,50,-30,60,-60][c]}">` + Array.from({length: 3}, (_, r) => {
+    if (c === 2 && r === 1) return `<div class="feat"><img src="img/featured.webp" alt="Nadia Ferrer frente a un muro naranja" loading="lazy"><span class="bub orange" style="--d:.5s">@nadia.art</span><span class="like"><svg><use href="#heart"/></svg>Me gusta</span><div class="who"><img src="img/av-21.webp" alt="" loading="lazy"><span><b>Nadia Ferrer</b>Persona de referencia</span></div></div>`;
+    return `<img src="img/${pics[p++]}.webp" alt="" loading="lazy">`;
+  }).join('') + `</div>`).join('');
+  const cols = [...wall.querySelectorAll('.wcol')];
+
+  // Lime band
+  const bandHTML = `<span>Los artistas mandan</span><img src="img/fan-4.webp" alt="" style="--rot:-6deg"><img src="img/show-4.webp" alt="" style="--rot:5deg"><span>Hecho por artistas reales</span><img src="img/mk-3.webp" alt="" style="--rot:-4deg"><span>Nuevas obras cada semana</span><img src="img/av-5.webp" alt="" style="--rot:6deg">`;
+  $('#band').innerHTML = bandHTML + bandHTML;
+
+  // Text effect: per-character fade on headings
+  document.querySelectorAll('.te').forEach(el => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return f.append(part);
+          const w = document.createElement('span'); w.className = 'w2'; w.setAttribute('aria-hidden', 'true');
+          [...part].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.transitionDelay = (i++ * 28) + 'ms'; w.append(s); });
+          f.append(w);
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+    walk(el);
+  });
+
+  // Reveals
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.rv, .te, #cluster').forEach(el => io.observe(el));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero .te').classList.add('in')));
+
+  // Scroll-linked motion, one rAF loop
+  const nav = $('#nav'), xps = [...document.querySelectorAll('[data-xp]')], r1 = $('#row1'), r2 = $('#row2'), among = $('#comunidad');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const prog01 = (el, start, end) => { const r = el.getBoundingClientRect(), vh = innerHeight; return clamp((vh * start - r.top) / (vh * (start - end))); };
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    nav.classList.toggle('scrolled', scrollY > 10);
+    if (reduce) { words.forEach(w => w.classList.add('on')); stack.style.setProperty('--sp', 1); xps.forEach(x => x.style.setProperty('--inset', '0px')); return; }
+    const W = document.documentElement.clientWidth, pad = Math.max(W * .04, 18), target = Math.min(W - pad * 2, 1160 - pad * 2);
+    xps.forEach(x => { const t = prog01(x, .95, .2); x.style.setProperty('--inset', ((W - target) / 2 * (1 - t)).toFixed(1) + 'px'); });
+    const sp = prog01(say, 1, .45); stack.style.setProperty('--sp', sp.toFixed(3));
+    const n = Math.round(prog01(say, .9, .35) * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n));
+    const a = prog01(among, 1.1, -.2); r1.style.transform = `translateX(${(-200 - a * 260).toFixed(1)}px)`; r2.style.transform = `translateX(${(-460 + a * 260).toFixed(1)}px)`;
+    const g = prog01(wall, 1.1, -.1) - .5; cols.forEach(c => c.style.transform = `translateY(${(g * c.dataset.k).toFixed(1)}px)`);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); frame();
+
+  // Mobile menu
+  const menuBtn = $('#menuBtn');
+  menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+  document.querySelectorAll('#links a').forEach(l => l.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+}
+</script>
+</body>
+</html>

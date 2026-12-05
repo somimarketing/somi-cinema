@@ -1,0 +1,5 @@
+:HL["/plantillas/despacho-legal/_next/static/chunks/3sb8fw67tcipa.css","style"]
+:HL["/plantillas/despacho-legal/_next/static/media/4a0b7dd978568ff2-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["https://use.typekit.net/yxy1zur.css","style"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"k5gWbq5gVrLXmAfLx9aq8","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

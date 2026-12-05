@@ -1,8 +1,9 @@
-// On your own Windows PC (the launcher, start.ps1, started this Freefield), a card asks once whether to put a
-// Freefield icon on the desktop. The server keeps the answer in the volume, and the launcher's window, still open on
+// On your own Windows PC (the launcher, start.ps1, started this SOMI XL studio), a card asks once whether to put a
+// SOMI XL icon on the desktop. The server keeps the answer in the volume, and the launcher's window, still open on
 // Windows, makes the icon (server/desktop.ts). /api/gpu carries the state; it is null where there is no launcher:
 // RunPod, Vast.ai, the hosted demo.
-import { el, api, toast, logoMark } from "./util.js";
+import { el, api, toast } from "./util.js";
+import { brandIcon } from "./somi-xl-brand.js";
 import { t } from "./i18n.js";
 
 let card = null;
@@ -40,7 +41,7 @@ export function desktopIconCard(g) {
   if (g?.desktop_icon !== "ask") return close();
   if (card?.isConnected) return;
   card = el("div", { class: "iconcard", role: "dialog", "aria-label": t("icon.q") },
-    logoMark(),
+    brandIcon(),
     el("div", { class: "txt" },
       el("b", {}, t("icon.q")),
       el("p", {}, t("icon.sub")),

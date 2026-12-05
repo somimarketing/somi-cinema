@@ -1,13 +1,18 @@
 // The top bar: studios (with a menu of their apps on hover, menu.js), featured apps, the "My GPU" chip (the card size
 // every app is judged against, gpupicker.js), language, and the GPU pill that tells whether the backend is warm (and
 // wakes it on request; looking never starts it).
-import { el, icon, logoMark, api, popover, closePopover, toast, live } from "./util.js";
+import { el, icon, api, popover, closePopover, toast, live } from "./util.js";
+import { BRAND, brandLockup } from "./somi-xl-brand.js";
+import { themeButton } from "./somi-xl-theme.js";
+import { accountButton } from "./somi-xl-account.js";
 import { t, lang, LANGS, setLang } from "./i18n.js";
-import { byId, FEATURED } from "./catalog.js";
+import { byId, hosted } from "./catalog.js";
 import { attachMenus } from "./menu.js";
 import { models, openModels, gpuProblemText } from "./models.js";
 import { detect, noteDevice } from "./mygpu.js";
 import { gpuChip } from "./gpupicker.js";
+import { SECTIONS, SOON, sectionOf } from "./somi-xl-sections.js";
+import { espacioPicker } from "./somi-xl-inicio.js";
 
 export const gpuState = { data: null, listeners: new Set() };
 let pollTimer = null;
@@ -82,45 +87,38 @@ function gpuPill() {
 /** Build the bar once; update() marks the current page. */
 export function topbar({ onLang }) {
   gpuState.listeners.clear();   // a rebuilt bar (language change) replaces the old pill
-  const items = [
-    ["explore", "#/", "compass"], ["image", "#/image", "image"], ["video", "#/video", "video"], ["audio", "#/audio", "audio"],
-    ["apps", "#/apps", "layers"], ["library", "#/library", "film"],
-  ];
+  // SOMI XL's four sections replace upstream's studios and featured apps (somi-xl-sections.js)
   const links = new Map();
-  const nav = el("nav", { class: "nav-main", "aria-label": "Freefield" });
-  for (const [key, hash] of items) {
-    const a = el("a", { href: hash }, t(`nav.${key}`));
+  const nav = el("nav", { class: "nav-main", "aria-label": BRAND.name });
+  for (const [key, hash, , label] of SECTIONS) {
+    const a = el("a", { href: hash }, label);
     links.set(key, a);
     nav.append(a);
   }
-  nav.append(el("span", { class: "sep opt-hide" }));
-  for (const f of FEATURED) {
-    const app = byId.get(f.id);
-    if (!app) continue;
-    const a = el("a", { href: `#/app/${app.id}`, class: "opt-hide" }, app.name, f.tag ? el("span", { class: `tag${f.tag === "new" ? "" : " violet"}` }, t(`tag.${f.tag}`)) : null);
-    links.set(app.id, a);
-    nav.append(a);
-  }
-  const vram = gpuChip();   // its panel links to the VRAM map
-  links.set("vram", vram);
+  nav.append(el("span", { class: "sx-soon" }, SOON, el("span", { class: "tag ghost" }, "Pronto")));
+  // "My GPU" picks the card size for someone running the studio on their own machine. On the hosted site the GPU is
+  // Modal's, so the chip and the VRAM map mean nothing to a client, and on a phone the chip crowded the logo.
+  const vram = hosted ? null : gpuChip();   // its panel links to the VRAM map
+  if (vram) links.set("vram", vram);
   const langBtn = el("button", { class: "icon-btn", type: "button", title: t("nav.lang"), "aria-label": t("nav.lang") }, icon("globe"));
   langBtn.onclick = () => popover(langBtn, el("div", {}, ...LANGS.map(([code, name]) => el("button", { class: "opt", type: "button", "aria-selected": String(code === lang),
     onclick: () => { closePopover(); setLang(code); onLang(); } }, name, el("span", { class: "chk" }, icon("check"))))), { align: "end" });
   // phones: the same links in a menu
   const menuBtn = el("button", { class: "icon-btn menu-btn", type: "button", "aria-label": t("nav.menu") }, icon("menu"));
-  menuBtn.onclick = () => popover(menuBtn, el("div", {}, ...[...items.map(([key, hash, ic]) => [t(`nav.${key}`), hash, ic]),
-    ...FEATURED.filter((f) => byId.has(f.id)).map((f) => [byId.get(f.id).name, `#/app/${f.id}`, "spark"]), [t("nav.vram"), "#/vram", "chip"]]
+  menuBtn.onclick = () => popover(menuBtn, el("div", {}, ...[...SECTIONS.map(([, hash, ic, label]) => [label, hash, ic]), ...(hosted ? [] : [[t("nav.vram"), "#/vram", "chip"]])]
     .map(([label, hash, ic]) => el("a", { class: "opt", href: hash, onclick: closePopover }, icon(ic), label))));
   const bar = el("header", { class: "topbar" },
     menuBtn,
-    el("a", { class: "logo", href: "#/", "aria-label": "Freefield" }, logoMark(), el("span", { class: "word" }, "freefield")),
+    el("a", { class: "logo", href: "#/", "aria-label": BRAND.name }, brandLockup()),
     nav,
-    el("div", { class: "nav-right" }, vram, langBtn, gpuPill(), el("a", { class: "btn lime small cta", href: "#/image" }, icon("spark"), t("nav.create"))));
+    el("div", { class: "nav-right" }, espacioPicker(), vram, langBtn, themeButton({ dark: t("nav.theme.dark"), light: t("nav.theme.light") }), gpuPill(), accountButton()));   // Generar is a section now, so the bar has no separate Create button.
+    // The account button (somi-xl-account.js) shows only when someone is signed in. No credits pill: accounts count runs per day, not credits.
   attachMenus(bar, links);
   if (!pollTimer) pollGpu();
   return {
     node: bar,
     update(active) {
+      active = sectionOf(active);
       for (const [key, a] of links) {
         if (key === active) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");

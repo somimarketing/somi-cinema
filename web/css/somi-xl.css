@@ -1,0 +1,288 @@
+/* SOMI XL theme. Loaded after app.css, which it only overrides.
+
+   Every value comes from the Somi UI Design System, audited from somi-crm-pro at
+   commit 8cecd27: the same tokens the Somi CRM and the Client Portal run on. This
+   file maps them onto the token names upstream's app.css already uses, so the
+   whole studio restyles without a single component rule being touched. That is
+   docs/somi/upstream.md's rule: tokens over edits, new files over modified ones.
+
+   The foundation is black and white, permanently. The seven signature colours are
+   artwork: a hero, a poster wall, a chart, an attention dot. They are never a
+   surface, a control fill or body text. There is no mandatory accent colour, and
+   the primary action is simply the opposite of its background.
+
+   Upstream ships dark only. SOMI XL ships both: light is the default
+   ([data-theme="light"] on <html>, set before first paint by index.html) and the
+   sun and moon button in the top bar switches a browser to dark. */
+
+:root {
+  /* --- neutral foundation, dark -------------------------------------------
+     The page is Ink, not Midnight, and that is a deliberate reading of the
+     design system rather than a shortcut.
+
+     Ink #111111 is its "dark depth" value, and its starter kit for this studio
+     says to build cinematic stages on "dark Ink or Tinto bases" and to keep the
+     theatre dark where the concept needs it. A studio looking at artwork all day
+     is that concept.
+
+     It also happens to be where upstream already is. app.css writes 99 colours at
+     call sites, and the near-neutral ones cluster between #0b0b0c and #18181b. On
+     an Ink page those sit flush and the raised surfaces below rise above them. On
+     a Midnight page they would read as near-black patches punched into it, with
+     every card darker than the page behind it: hierarchy upside down. So Ink buys
+     a correct dark stage with no edit to upstream's file, which is what
+     docs/somi/upstream.md asks for. Midnight stays the light theme's text and its
+     primary fill. */
+  --bg: #111111;            /* Ink: the page */
+  --bg-2: #0d0d0d;          /* one step down, for wells and insets */
+  --panel: #1c1c1c;         /* Midnight: a raised surface */
+  --panel-2: #252525;       /* Graphite: a surface on a surface, menu focus */
+  --panel-3: #2c2c2c;
+  --line: #383838;          /* border */
+  --line-2: #4a4a4a;        /* line-strong: dashed tiles, idle dots */
+  --ink: #ffffff;
+  --dim: #a3a3a3;           /* muted foreground */
+  --faint: #6b6b6b;
+
+  /* --- the two fills ------------------------------------------------------
+     Only the action you want and the action you cannot undo are filled. On a
+     dark page the action is white; on a light page it is Midnight. Everything
+     else is a chip. */
+  --accent: #ffffff;
+  --accent-ink: #1c1c1c;
+  --accent-soft: rgb(255 255 255 / .10);
+  --bad: #c8371f;           /* destructive holds one value in both themes */
+
+  /* --- signature palette, artwork only ----------------------------------- */
+  --art-sea-glass: #8ddac7;
+  --art-mist: #d9eae3;
+  --art-blush: #f7b8d9;
+  --art-bougainvillea: #f77da8;
+  --art-ember: #f9753a;
+  --art-chiltepin: #c8371f;
+  --art-tinto: #481314;
+  --art-ink: #1c1c1c;
+  --art-paper: #ffffff;
+
+  /* A ring only has to be seen, so it is Ember on dark and Chiltepin on light.
+     It is never a selection marker. */
+  --ring: var(--art-ember);
+  --signal: var(--art-ember);
+
+  /* Upstream's three label colours, remapped onto artwork colours. They sit on
+     small tags with dark text, which is why the light end of the palette is
+     right for them. */
+  --violet: var(--art-sea-glass);
+  --pink: var(--art-bougainvillea);
+  --lite: var(--art-mist);
+  --ok: oklch(0.72 0.16 155);
+  --warn: oklch(0.8 0.15 75);
+
+  /* --- geometry ----------------------------------------------------------
+     The scale, and nothing between it. Rounder than the portal's 4/5/8/12 at
+     the owner's call (29 Nov 2026): 6 for the smallest controls, 10 for inputs,
+     14 for cards, 20 for large panels, and a full pill for every button, chip
+     and pill (web/css/somi-xl-round.css). */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 9999px;
+
+  /* --- type --------------------------------------------------------------
+     One family. Windows resolves Segoe UI locally, so the studio needs no
+     network; the Adobe kit in index.html is progressive enhancement and never a
+     dependency. No second family, and no self-hosted font file. */
+  --font: "segoe-ui", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "segoe-ui", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* --- motion ------------------------------------------------------------
+     Out for anything that enters, in-out for anything that loops. Never linear
+     for movement, never ease-in for an entrance. */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-reward: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press: 90ms;
+  --release: 160ms;
+  --swap: 240ms;
+  --settle: 400ms;
+  --press-scale: 0.97;
+
+  /* --- elevation ---------------------------------------------------------- */
+  --shadow-hairline: 0 1px 2px 0 rgb(0 0 0 / .4);
+  --shadow-float: 0 8px 24px 0 rgb(0 0 0 / .5);
+
+  color-scheme: dark;
+}
+
+/* The light stage. Dark is relit, not inverted: the same artwork colours on a
+   different neutral ground, which is why no --art-* value changes here.
+
+   Tokens alone are not enough: app.css paints about 190 colours at call sites,
+   most of them near-black surfaces. web/css/somi-xl-light.css relights each one,
+   generated by tools/somi_light_css.mjs and scoped to this attribute, so the dark
+   stage is untouched. Reviewed on screen 2026-11-28. */
+[data-theme="light"] {
+  --bg: #f7f6f2;            /* Canvas */
+  --bg-2: #efeee9;          /* Stone */
+  --panel: #ffffff;
+  --panel-2: #f7f6f2;
+  --panel-3: #efeee9;
+  --line: #e3e1db;
+  --line-2: #c9c6be;
+  --ink: #1c1c1c;
+  --dim: #6b6b6b;
+  --faint: #8c8c8c;
+
+  --accent: #1c1c1c;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(28 28 28 / .08);
+
+  --ring: var(--art-chiltepin);
+  --ok: oklch(0.55 0.13 150);
+  --warn: oklch(0.62 0.14 65);
+
+  --shadow-hairline: 0 1px 2px 0 rgb(28 28 28 / .06);
+  --shadow-float: 0 8px 24px 0 rgb(28 28 28 / .14);
+
+  color-scheme: light;
+}
+
+/* --- what the token swap alone cannot reach ------------------------------
+   Upstream writes a few values at the call site. Each rule below exists because
+   a token could not carry it, and for no other reason. */
+
+/* Upstream's display face is Archivo, wide and uppercase. Somi headlines are
+   Segoe UI Light with tight tracking, in sentence case: the type is quiet and
+   the artwork is loud. */
+.display {
+  font-family: var(--display);
+  font-weight: 300;
+  font-stretch: normal;
+  text-transform: none;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+}
+
+/* A ring only has to be seen. Upstream rings in the accent, which is now white
+   on dark and would read as a selection. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r);
+}
+
+/* The bar is painted with a literal near-black in app.css, so it has to be said
+   again here or it floats free of the page behind it. */
+.topbar {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Same reason: a hardcoded thumb and hover. */
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border: 2px solid var(--bg);
+}
+.nav-main a:hover,
+.icon-btn:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+.nav-main a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--panel-2);
+}
+
+/* The official lockup: the XL mark, as artwork rather than live text. Two files,
+   one per stage, so the artwork is never filtered or recoloured. Height is set and
+   width follows, because the mark is 205 by 110 and only its height should ever be
+   chosen. */
+.somi-xl-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.somi-xl-lockup img {
+  display: block;
+  /* 26px matches the mark upstream drew here. The cuts that make the X and the L
+     are a few units wide in a 205 unit mark, so much smaller and they close up. */
+  height: 26px;
+  width: auto;
+}
+.somi-xl-lockup .on-light { display: none; }
+[data-theme="light"] .somi-xl-lockup .on-dark { display: none; }
+[data-theme="light"] .somi-xl-lockup .on-light { display: block; }
+
+/* The icono mark, square, for the desktop-icon card. */
+.somi-xl-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-lg);
+  flex: none;
+}
+
+/* The only two places upstream writes the accent as a literal: a lighter lime on
+   hover. Left alone, the primary action would flash acid yellow on a studio whose
+   accent is white. A filled action dims slightly instead, which is what a white
+   fill can do without changing hue. */
+.btn.lime:hover,
+.generate:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--bg));
+}
+.generate:hover {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* The lime is not only in the accent token. Upstream tints six surfaces with it
+   directly, which is why the hero and the promo panel came up olive on a neutral
+   studio. Each one becomes the neutral it was always meant to be. */
+.wave {
+  background: radial-gradient(120% 140% at 50% 120%, var(--panel-2), var(--bg) 70%);
+}
+.promo-lead {
+  background: radial-gradient(140% 100% at 0% 0%, var(--panel-2) 0%, var(--panel) 55%);
+  border-color: var(--line);
+}
+.ws-hero {
+  background: radial-gradient(120% 140% at 0% 0%, var(--panel) 0%, var(--bg) 60%);
+  border-color: var(--line);
+}
+.drop:hover,
+.drop.over {
+  background: var(--panel-2);
+}
+.generate:disabled {
+  background: var(--panel-2);
+  color: var(--faint);
+}
+/* The VRAM meter is a reading, so it is the one place a signature colour belongs:
+   artwork, not a control fill. */
+.vbar > i {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--art-ember) 55%, var(--panel-2)), var(--art-ember));
+}
+
+/* Press. One scale, one duration, and nothing under reduced motion. */
+.btn:active,
+.icon-btn:active {
+  transform: scale(var(--press-scale));
+  transition: transform var(--press) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active,
+  .icon-btn:active {
+    transform: none;
+  }
+}

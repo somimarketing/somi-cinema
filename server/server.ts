@@ -23,6 +23,16 @@
 //   GET    /api/models/licenses[?repos=a,b]  which licenses that token can already read
 // On your own Windows PC (start.ps1 sets FREEFIELD_DESKTOP_ICON=1), the desktop icon (server/desktop.ts):
 //   POST   /api/desktop-icon                 JSON { want }: put an icon on the desktop or not (/api/gpu has the state)
+// SOMI XL with accounts (SUPABASE_URL set, server/somi-auth.ts and server/somi-accounts.ts):
+//   GET    /auth/google · POST /auth/email · GET /auth/callback · POST /auth/logout     the way in and out
+//   GET    /api/account                      who is signed in, their plan and today's runs
+//   GET    /api/account/usage                everyone's runs today (admins only)
+//   POST   /api/account/checkout             JSON { plan }: buy a plan; 501 until a payment provider exists
+//   GET    /api/cotizaciones                 the quote requests from /cotizar, newest first (admins only; server/somi-puerta.ts)
+// SOMI XL's front door (server/somi-puerta.ts), public: GET / signed out (the template gallery), GET /entrar[?para=imagen|video],
+//   GET /cotizar[?plantilla=<slug>] · POST /cotizar · GET /cotizar/gracias
+// SOMI XL's public brand files (server/somi-marca.ts), everywhere: GET /favicon.ico, /apple-touch-icon.png and the
+//   link preview picture /brand/xl-compartir.png; the rest of /brand stays behind the gate
 // Everything else is served from web/ when it exists (with byte ranges, so videos seek everywhere).
 // Hosted (server/guard.ts): FREEFIELD_PASSCODE closes every route behind a passcode, FREEFIELD_MAX_RUNS_PER_DAY and
 // FREEFIELD_MAX_ACTIVE cap the runs (429 past them), lab marks become read-only and uploads are capped at
@@ -30,16 +40,23 @@
 // refused (guard.ts foreign()). FREEFIELD_OUT moves out/ (history, the run count), FREEFIELD_HOST the listening address.
 // web/examples/ holds one example per app, written by lab/publish.py; /api/apps carries it along.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { loadRegistry, repoRoot, isFileInput, type App } from "./registry.ts";
 import { explainSubmitError, InputError, resolveValues, Runner, type Values } from "./runner.ts";
 import { History } from "./history.ts";
 import { Flags } from "./flags.ts";
 import { DOOR_HTML, foreign, Guard, ownerDoor, plainHttpToIp } from "./guard.ts";
+import { authDoor } from "./somi-door.ts";
 import { needOf, refusal, type Downloads } from "./models.ts";
 import { hasLite, parseVariant, versionGb, type Variant } from "./variants.ts";
 import { DesktopIcon } from "./desktop.ts";
+import { isSecure, SupabaseAuth, type Account } from "./somi-auth.ts";
+import { BillingUnavailable, NoBilling, Usage, type Billing } from "./somi-accounts.ts";
+import { freeTools } from "./somi-tools.ts";
+import { plantillas } from "./somi-plantillas.ts";
+import { puertaFor } from "./somi-puerta.ts";
+import { marcaPublica } from "./somi-marca.ts";
 
 const root = repoRoot();
 const { apps, problems } = loadRegistry(root);
@@ -67,7 +84,12 @@ const getRunner = () => (runner ??= new Runner());
 const draftsAllowed = process.env.FREEFIELD_DRAFTS === "1";
 const outDir = process.env.FREEFIELD_OUT || join(root, "out");
 const guard = Guard.fromEnv(join(outDir, "limits.json"));
-const maxUploadMb = Number(process.env.FREEFIELD_MAX_UPLOAD_MB || (guard.hosted ? 100 : 0));
+// SOMI XL: accounts on Supabase Auth in place of the passcode, when SUPABASE_URL is set (server/somi-auth.ts)
+const auth = SupabaseAuth.fromEnv();
+const usage = new Usage(join(outDir, "usage.json"));
+const billing: Billing = new NoBilling(/^\d+$/.test(process.env.XL_RUNS_PER_DAY ?? "") ? Number(process.env.XL_RUNS_PER_DAY) : 5);
+const hosted = guard.hosted || Boolean(auth);
+const maxUploadMb = Number(process.env.FREEFIELD_MAX_UPLOAD_MB || (hosted ? 100 : 0));
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.FREEFIELD_HOST || "127.0.0.1";
 const origins = {
@@ -143,11 +165,42 @@ function gateway(path: string, init: RequestInit = {}, timeoutMs = init.method &
 }
 
 // Only known for a backend that is always on (a pod, your own GPU), which downloads its own models: a pod with
-// FREEFIELD_PACKS=image,upscale cannot run Face Swap. Modal is never asked, since asking would wake a GPU, and it has
-// every pack. Kept 30 s, 3 s while a download runs (the bar in the studio moves).
+// FREEFIELD_PACKS=image,upscale cannot run Face Swap. Kept 30 s, 3 s while a download runs (the bar in the studio moves).
+//
+// Modal is never asked, since asking would wake a GPU. Upstream assumes its volume has every pack; SOMI XL's has only
+// the packs it chose, so infra/web_app.py mounts the models volume read-only into this CPU container and names it in
+// FREEFIELD_MODELS_DIR. Its file list is read here instead: an app whose files are not in it is left out of the
+// catalog, and an app that has only its lite copies runs lite (web/js/mygpu.js). Re-read every 10 minutes.
 type Backend = { at: number; files: Set<string> | null; downloads: Downloads | null };
 let backend: Backend = { at: 0, files: null, downloads: null };
+const volumeDir = alwaysOn ? "" : process.env.FREEFIELD_MODELS_DIR?.trim() || "";
+
+/** Every model file in the volume, as fileKey() writes it: the top folder and the file's own name. */
+function volumeFiles(dir: string): Set<string> | null {
+  const out = new Set<string>();
+  const walk = (path: string, top: string) => {
+    for (const e of readdirSync(path, { withFileTypes: true })) {
+      if (e.name.startsWith(".")) continue;   // .incoming: downloads still on their way
+      if (e.isDirectory()) walk(join(path, e.name), top);
+      else out.add(`${top}/${e.name}`);
+    }
+  };
+  try {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory() && !e.name.startsWith(".")) walk(join(dir, e.name), e.name);
+    }
+    return out;
+  } catch (err) {
+    console.error(`cannot read the models volume at ${dir}: ${(err as Error).message}`);
+    return null;   // nothing is hidden: better a failed run than an empty studio
+  }
+}
+
 async function backendState(fresh = false): Promise<Backend> {
+  if (volumeDir) {
+    if (fresh || Date.now() - backend.at > 10 * 60 * 1000) backend = { at: Date.now(), files: volumeFiles(volumeDir), downloads: null };
+    return backend;
+  }
   if (!alwaysOn || !process.env.COMFY_BASE_URL) return backend;
   const moving = backend.downloads?.job?.state === "running" || Boolean(backend.downloads?.queued?.length);
   if (!fresh && Date.now() - backend.at < (moving ? 3000 : 30_000)) return backend;
@@ -311,15 +364,15 @@ let admitting = 0;
 const activeRuns = () => history.list(undefined, 50).filter((e) => !DONE.includes(e.status)).length + admitting;
 
 let gpuCache: { at: number; body: unknown } | null = null;
-async function gpuStatus(withDevice = false) {
+async function gpuStatus(withDevice = false, account: Account | null = null) {
   const configured = Boolean(process.env.COMFY_BASE_URL);
-  const host = configured ? (alwaysOn || (guard.hosted ? "Modal" : new URL(process.env.COMFY_BASE_URL!).host)) : null;
+  const host = configured ? (alwaysOn || (hosted ? "Modal" : new URL(process.env.COMFY_BASE_URL!).host)) : null;
   const warm = Boolean(alwaysOn && configured) || Date.now() - lastContact < WARM_MS;
   const running = activeRuns();
   const base = { configured, host, warm, always_on: Boolean(alwaysOn), problem: gpuProblem, desktop_icon: desktopIcon.state(),
     last_contact: lastContact ? new Date(lastContact).toISOString() : null,
     waking: waking ? { seconds: Math.round((Date.now() - waking.since) / 1000), error: waking.error ?? null } : null,
-    running, demo: guard.hosted ? guard.status(running) : null };
+    running, demo: account ? accountDemo(account, running) : guard.hosted ? guard.status(running) : null };
   // only on request and only while warm: looking never starts a GPU, and the background poll never touches it
   if (!withDevice || !warm || !configured) return { ...base, device: null };
   if (gpuCache && Date.now() - gpuCache.at < 5000) return { ...base, device: gpuCache.body };
@@ -345,6 +398,13 @@ async function gpuStatus(withDevice = false) {
   return { ...base, device };
 }
 
+/** The GPU pill's "runs left today" for a signed-in account: their own, never the studio's total. */
+function accountDemo(account: Account, running: number) {
+  const s = usage.status(account, billing.plan(account));
+  return { runs_today: s.runs_today, max_runs_per_day: s.runs_per_day, runs_left: s.runs_left,
+    max_active: guard.maxActive ?? null, active: running };
+}
+
 function wake() {
   if (waking && !waking.error) return;
   const r = getRunner();   // throws without COMFY_BASE_URL: the caller answers 400
@@ -359,13 +419,60 @@ function wake() {
     .catch((e) => { if (waking === started) waking = { ...started, error: (e as Error).message }; });
 }
 
+// SOMI XL's front door (server/somi-puerta.ts): with accounts, or locally with no guard; on a pod behind its passcode
+// it stays out of the way, and robots.txt keeps search engines on /herramientas alone there
+const frontDoor = Boolean(auth) || !guard.hosted;
+
+// SOMI XL: /herramientas, public pages that run three open-licence apps with no passcode (server/somi-tools.ts)
+const free = freeTools({
+  apps: byId,
+  pick: async (app) => {
+    if (!runnable(app)) return null;
+    const { files, downloads } = await backendState();
+    if (!needOf(app, files, downloads)) return "full";
+    return liteHere && hasLite(app) && !needOf(app, files, downloads, "lite") ? "lite" : null;
+  },
+  busy: () => guard.refuse(activeRuns()),
+  start: (app, values, owner, variant) => startRun(app, values, undefined, owner, variant),
+  resolve: resolveValues,
+  get: (id, owner) => history.get(id, owner),
+  file: (id, name, owner) => history.file(id, name, owner),
+  sendFile,
+  outDir,
+  trustForwarded: !origins.loopbackOnly,
+  secure: (req) => !plainHttpToIp(req),
+  frontDoor,
+});
+
+// SOMI XL's front door (server/somi-puerta.ts): /entrar and /cotizar are public, and signed out / is the template gallery.
+// With accounts, or locally with no guard; on a pod behind its passcode it stays out of the way.
+const puerta = puertaFor({ session: auth ? (req) => auth.session(req) : null, enabled: frontDoor, outDir,
+  trustForwarded: !origins.loopbackOnly, secure: isSecure });
+
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? "/", "http://local");
     const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     const refusedOrigin = foreign(req, origins);
     if (refusedOrigin) return send(res, 403, { error: refusedOrigin });
-    if (guard.passcode) {
+    if (marcaPublica(req, res, url)) return;   // the favicon and the share picture: public, before everything else
+    if (await free(req, res, parts)) return;   // /herramientas is public: before accounts and the passcode
+    if (await plantillas(req, res, parts, url)) return;   // /plantillas is public: before accounts and the passcode
+    if (await puerta(req, res, parts, url)) return;   // /entrar and /cotizar are public: before accounts and the passcode
+    // SOMI XL accounts: the /auth/* routes, then a session or the door. The passcode is not asked for then.
+    let account: Account | null = null;
+    if (auth) {
+      if (parts[0] === "auth" && await auth.route(req, res, url)) return;
+      const session = await auth.session(req);
+      for (const c of session.cookies) res.appendHeader("set-cookie", c);
+      if (!session.account) {
+        if (parts[0] === "api") return send(res, 401, { error: "Tu sesión terminó. Vuelve a entrar." });
+        if (!parts.length) return puerta.chooser(res);   // signed out, / is the template gallery; the door is /entrar
+        res.writeHead(401, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+        return res.end(authDoor());
+      }
+      account = session.account;
+    } else if (guard.passcode) {
       const key = url.searchParams.get("key");
       const cookie = key !== null ? guard.login(key, !plainHttpToIp(req)) : null;
       if (cookie) {   // the passcode leaves the address bar and lives on as a cookie
@@ -379,19 +486,53 @@ const server = createServer(async (req, res) => {
         return res.end(alwaysOn ? ownerDoor(alwaysOn, String(req.headers["accept-language"] ?? "")) : DOOR_HTML);
       }
     }
-    const visitor = guard.visitor(req.headers.cookie, !plainHttpToIp(req));   // hosted: this browser's id; locally undefined (no filter)
-    if (visitor.setCookie) res.setHeader("set-cookie", visitor.setCookie);
-    const me = visitor.id;
+    // whose runs this request sees: an account's own (an admin sees everyone's), else this browser's on a passcode demo,
+    // else everything (locally)
+    let me: string | undefined;
+    if (account) me = account.admin ? undefined : account.id;
+    else {
+      const visitor = guard.visitor(req.headers.cookie, !plainHttpToIp(req));   // hosted: this browser's id; locally undefined (no filter)
+      if (visitor.setCookie) res.setHeader("set-cookie", visitor.setCookie);
+      me = visitor.id;
+    }
     if (parts[0] === "api") {
       const [, area, id, sub, arg] = parts;
+      if (area === "cotizaciones" && parts.length === 2) return puerta.api(req, res, account, hosted);   // admins only
+      if (area === "account") {
+        if (!account) return send(res, 200, null);   // no accounts here (locally, a pod): the top bar shows no account button
+        const plan = billing.plan(account);
+        if (req.method === "GET" && !id) {
+          return send(res, 200, { email: account.email, admin: account.admin, provider: account.provider,
+            plan: { id: plan.id, name: plan.name }, ...usage.status(account, plan), billing: { available: Boolean(billing.provider) } });
+        }
+        if (req.method === "GET" && id === "usage") {
+          if (!account.admin) return send(res, 403, { error: "Solo para administradores." });
+          return send(res, 200, usage.today());
+        }
+        if (req.method === "POST" && id === "checkout") {
+          try {
+            const body = (await (await toRequest(req)).json().catch(() => ({}))) as { plan?: unknown };
+            const planId = String(body.plan ?? "");
+            return send(res, 200, await billing.checkout(account, planId));
+          } catch (e) {
+            if (e instanceof BillingUnavailable) return send(res, 501, { error: e.message });
+            throw e;
+          }
+        }
+        return send(res, 404, { error: "not found" });
+      }
       if (req.method === "GET" && area === "apps" && parts.length === 2) {
         const order = { image: 0, video: 1, audio: 2, utility: 3 } as Record<string, number>;
         const sorted = [...apps].sort((a, b) => order[a.section] - order[b.section]
           || Number(b.status === "ready") - Number(a.status === "ready") || a.name.localeCompare(b.name));
         const examples = loadExamples();
         const { files, downloads } = await backendState();
-        return send(res, 200, { apps: sorted.map((a) => ({ ...publicApp(a, files, downloads), example: examples[a.id] ?? null })), drafts: draftsAllowed,
-          hosted: guard.hosted, models_panel: Boolean(downloads?.enabled), lite_here: liteHere });
+        // on Modal, only what the volume can run in some version: a client never meets an app that cannot work
+        const shown = volumeDir && files
+          ? sorted.filter((a) => !needOf(a, files, downloads) || (liteHere && hasLite(a) && !needOf(a, files, downloads, "lite")))
+          : sorted;
+        return send(res, 200, { apps: shown.map((a) => ({ ...publicApp(a, files, downloads), example: examples[a.id] ?? null })), drafts: draftsAllowed,
+          hosted: hosted, models_panel: Boolean(downloads?.enabled), lite_here: liteHere });
       }
       if (req.method === "GET" && area === "apps" && sub === "workflow") {
         // the app's ComfyUI workflow (API format) as a file: drag it onto ComfyUI's canvas to open the app as nodes
@@ -416,7 +557,11 @@ const server = createServer(async (req, res) => {
         const { files, downloads } = await backendState();
         const need = needOf(app, files, downloads, variant);
         if (need) throw new InputError(refusal(app.id, need));
-        const refused = guard.refuse(activeRuns());
+        // an account's own allowance first, then the studio's caps; an admin is held only by runs at the same time
+        const plan = account ? billing.plan(account) : null;
+        const refused = account?.admin
+          ? (guard.maxActive && activeRuns() >= guard.maxActive ? guard.refuse(activeRuns()) : null)
+          : (account && plan ? usage.refuse(account, plan) : null) ?? guard.refuse(activeRuns());
         if (refused) return send(res, 429, { error: refused });
         admitting++;
         let view;
@@ -426,7 +571,8 @@ const server = createServer(async (req, res) => {
         } finally {
           admitting--;
         }
-        guard.record();
+        if (account) usage.record(account);
+        if (!account?.admin) guard.record();
         return send(res, 202, view);
       }
       if (area === "history") {
@@ -449,10 +595,10 @@ const server = createServer(async (req, res) => {
         if (req.method === "DELETE" && id && !sub) return send(res, history.remove(id, me) ? 200 : 404, { removed: id });
       }
       if (area === "gpu") {
-        if (req.method === "GET" && !id) return send(res, 200, await gpuStatus(url.searchParams.get("device") === "1"));
+        if (req.method === "GET" && !id) return send(res, 200, await gpuStatus(url.searchParams.get("device") === "1", account));
         if (req.method === "POST" && id === "wake") {
           try { wake(); } catch (e) { throw new InputError((e as Error).message); }
-          return send(res, 202, await gpuStatus());
+          return send(res, 202, await gpuStatus(false, account));
         }
       }
       if (area === "models") {
@@ -494,7 +640,7 @@ const server = createServer(async (req, res) => {
       if (area === "flags" && parts.length === 2) {
         if (req.method === "GET") return send(res, 200, { mediocre: flags.list() });
         if (req.method === "POST") {
-          if (guard.hosted) return send(res, 403, { error: "lab marks are read-only on the hosted demo" });
+          if (hosted) return send(res, 403, { error: "lab marks are read-only on the hosted demo" });
           const body = await (await toRequest(req)).json().catch(() => null) as { key?: unknown; mediocre?: unknown; note?: unknown } | null;
           if (!body || typeof body.key !== "string" || typeof body.mediocre !== "boolean") throw new InputError("expected JSON { key, mediocre, note? }");
           try {
@@ -505,7 +651,7 @@ const server = createServer(async (req, res) => {
         }
       }
       // the raw job view reaches any backend job by id, past the history's per-visitor view: local scripts only
-      if (area === "jobs" && guard.hosted) return send(res, 404, { error: "not found" });
+      if (area === "jobs" && hosted) return send(res, 404, { error: "not found" });
       if (req.method === "GET" && area === "jobs" && parts.length === 3) {
         return send(res, 200, await jobView(id));
       }
@@ -535,5 +681,5 @@ const server = createServer(async (req, res) => {
 // runs that were still going when the server stopped are followed again
 history.resume(async (jobId) => getRunner().jobs().get(jobId));
 
-server.listen(port, host, () => console.log(`freefield on http://${host}:${port} (${apps.length} apps)`
-  + (guard.passcode ? " · passcode required" : "") + (guard.maxRunsPerDay ? ` · ${guard.maxRunsPerDay} runs a day` : "")));
+server.listen(port, host, () => console.log(`SOMI XL on http://${host}:${port} (${apps.length} apps)`
+  + (auth ? " · accounts (Supabase Auth)" : guard.passcode ? " · passcode required" : "") + (guard.maxRunsPerDay ? ` · ${guard.maxRunsPerDay} runs a day` : "")));

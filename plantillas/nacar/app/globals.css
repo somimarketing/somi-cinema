@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-porcelain: var(--c-porcelain);
+  --color-shell: var(--c-shell);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-olive: var(--c-olive);
+  --color-olive-soft: var(--c-olive-soft);
+  --color-accent: var(--c-accent);
+  --color-accent-text: var(--c-accent-text);
+  --color-accent-text-dark: var(--c-accent-text-dark);
+  --color-pearl: var(--c-pearl);
+  --font-display: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gx: 20px;
+  --header-h: 64px;
+}
+@media (min-width: 768px) { :root { --gx: 32px; --header-h: 76px; } }
+@media (min-width: 1280px) { :root { --gx: 44px; } }
+
+html { background: var(--c-porcelain); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  background: var(--c-porcelain);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss03";
+}
+
+::selection { background: var(--c-ink); color: var(--c-porcelain); }
+
+:focus-visible { outline: 1.5px solid var(--c-accent); outline-offset: 3px; border-radius: 2px; }
+
+@layer components {
+  .gx { padding-left: var(--gx); padding-right: var(--gx); }
+
+  /* Tipografía: Neue Haas Grotesk Display para titulares (la portada en negrita), Inter para texto */
+  .t-hero {
+    font-family: var(--font-display); font-weight: 700;
+    letter-spacing: -0.02em; line-height: 0.92; font-size: clamp(54px, 10.4vw, 180px);
+  }
+  .t-hero .it { font-weight: 700; letter-spacing: -0.02em; }
+  .t-display {
+    font-family: var(--font-display); font-weight: 300;
+    letter-spacing: -0.03em; line-height: 0.96; font-size: clamp(44px, 7vw, 116px);
+  }
+  .t-h2 {
+    font-family: var(--font-display); font-weight: 300;
+    letter-spacing: -0.025em; line-height: 1; font-size: clamp(38px, 4.9vw, 80px);
+  }
+  .t-h3 {
+    font-family: var(--font-display); font-weight: 350;
+    letter-spacing: -0.018em; line-height: 1.04; font-size: clamp(27px, 2.5vw, 40px);
+  }
+  .t-lede {
+    font-family: var(--font-display); font-weight: 300;
+    letter-spacing: -0.02em; line-height: 1.12; font-size: clamp(28px, 3.5vw, 56px);
+  }
+  .t-quote {
+    font-family: var(--font-display); font-weight: 300;
+    letter-spacing: -0.022em; line-height: 1.06; font-size: clamp(32px, 4.4vw, 72px);
+  }
+  .t-body { font-size: 16px; line-height: 1.55; letter-spacing: -0.006em; }
+  @media (min-width: 768px) { .t-body { font-size: 17px; } }
+  .t-small { font-size: 14px; line-height: 1.45; letter-spacing: -0.003em; }
+  .t-label { font-size: 13px; line-height: 1.2; letter-spacing: 0.005em; font-weight: 450; }
+  .t-num { font-family: var(--font-display); font-style: italic; font-weight: 350; font-variant-numeric: lining-nums; }
+  .it { font-style: italic; font-weight: 300; letter-spacing: -0.03em; }
+
+  /* Enlace con subrayado que se dibuja */
+  .u-link { background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 3px; transition: background-size 500ms var(--ease-in-out-soft); }
+  .u-link:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+  /* Botón principal: rectangular, sin píldora */
+  .btn {
+    position: relative; display: inline-flex; align-items: center; gap: 14px; height: 54px; padding: 0 22px;
+    border-radius: 2px; font-size: 15px; font-weight: 500; letter-spacing: -0.005em; overflow: hidden; isolation: isolate;
+    transition: color 450ms var(--ease-out-soft), transform 200ms var(--ease-out-soft);
+  }
+  .btn::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; transform: scaleY(0); transform-origin: 50% 100%;
+    transition: transform 550ms var(--ease-out-expo);
+  }
+  .btn:hover::before { transform: scaleY(1); }
+  .btn:active { transform: scale(0.98); }
+  .btn-ink { background: var(--c-ink); color: var(--c-porcelain); }
+  .btn-ink::before { background: var(--c-accent); }
+  .btn-pearl { background: var(--c-pearl); color: var(--c-ink); }
+  .btn-pearl::before { background: var(--c-shell); }
+  .btn-line { box-shadow: inset 0 0 0 1px currentColor; }
+  .btn-line::before { background: currentColor; }
+  .btn-line:hover { color: var(--c-porcelain); }
+  .btn .arrow { transition: transform 450ms var(--ease-out-expo); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .hairline { height: 1px; background: var(--c-line); }
+}
+
+/* Revelado por palabras: solo se oculta si el script de motion está activo */
+.sw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.sw > span { display: inline-block; will-change: transform; }
+html.motion .sw > span { transform: translateY(105%); }
+html.motion [data-rise] { opacity: 0; transform: translateY(28px); }
+html.motion [data-fade] { opacity: 0; }
+
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Si el director de animación no arrancó en 4 s, se muestra todo */
+html.motion-safe-timeout:not(.motion-ready) .sw > span,
+html.motion-safe-timeout:not(.motion-ready) [data-rise],
+html.motion-safe-timeout:not(.motion-ready) [data-fade] { transform: none; opacity: 1; }
+
+@keyframes drip { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
