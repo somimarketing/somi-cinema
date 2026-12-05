@@ -47,6 +47,8 @@ body {
   .t-lead { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; letter-spacing: -0.006em; }
   .t-body { font-size: 15px; line-height: 1.6; }
   .label { font-family: var(--font-mono); font-size: 12px; line-height: 1; letter-spacing: 0.01em; color: var(--c-muted); }
+  /* Sobre las secciones claras la etiqueta usa un gris más oscuro para tener contraste AA. */
+  .bg-paper .label { color: var(--c-muted-light); }
   .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.03em; }
   .t-hero .serif-accent, .t-h2 .serif-accent { letter-spacing: -0.035em; padding-right: 0.04em; }
 

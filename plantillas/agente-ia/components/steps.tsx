@@ -48,7 +48,7 @@ export default function Steps() {
                   </motion.span>
                 </AnimatePresence>
               </span>
-              <span className="mb-4 font-mono text-[13px] text-ink/40">/ {String(s.items.length).padStart(2, "0")}</span>
+              <span className="mb-4 font-mono text-[13px] text-ink/60">/ {String(s.items.length).padStart(2, "0")}</span>
             </div>
           </div>
         </div>
@@ -60,13 +60,13 @@ export default function Steps() {
             {s.items.map((it, i) => (
               <li key={it.title} data-step className="relative py-10 pl-8 md:pl-12 lg:min-h-[44vh] lg:py-14">
                 <span className={`absolute left-[-4px] top-[3.3rem] h-[9px] w-[9px] rounded-full border transition-colors duration-500 lg:top-[4.35rem] ${i <= active ? "border-signal bg-signal" : "border-ink/25 bg-paper"}`} aria-hidden />
-                <p className="font-mono text-[12px] text-ink/40 lg:hidden">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className={`mt-2 font-display text-[clamp(28px,2.8vw,44px)] font-medium leading-[1.02] tracking-[-0.04em] transition-colors duration-500 lg:mt-0 ${i === active ? "text-ink" : "lg:text-ink/30"}`}>{it.title}</h3>
-                <p className={`mt-4 max-w-[30rem] text-[16px] leading-[1.6] transition-colors duration-500 ${i === active ? "text-ink/65" : "text-ink/65 lg:text-ink/30"}`}>{it.text}</p>
+                <p className="font-mono text-[12px] text-ink/60 lg:hidden">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className={`mt-2 font-display text-[clamp(28px,2.8vw,44px)] font-medium leading-[1.02] tracking-[-0.04em] transition-colors duration-500 lg:mt-0 ${i === active ? "text-ink" : "lg:text-ink/50"}`}>{it.title}</h3>
+                <p className={`mt-4 max-w-[30rem] text-[16px] leading-[1.6] transition-colors duration-500 ${i === active ? "text-ink/65" : "text-ink/65 lg:text-ink/60"}`}>{it.text}</p>
               </li>
             ))}
           </ol>
-          <p className="pl-8 pt-4 text-[13px] text-ink/45 md:pl-12">{s.note}</p>
+          <p className="pl-8 pt-4 text-[13px] text-ink/60 md:pl-12">{s.note}</p>
         </div>
       </div>
     </section>

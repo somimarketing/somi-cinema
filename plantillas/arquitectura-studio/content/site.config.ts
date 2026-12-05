@@ -5,6 +5,9 @@
  * tipografías, navegación, contacto y proyectos.
  * Para convertir la plantilla en el sitio de un cliente, edita solo
  * este archivo. Busca "[DATO]" para encontrar cada dato pendiente.
+ * En la vista de muestra cada [DATO] lleva un valor de ejemplo ficticio,
+ * marcado "// [DATO] ejemplo": nombres, proyectos, cifras y contacto son
+ * inventados. Cámbialos todos por los datos reales del estudio.
  *
  * Imágenes: puedes usar rutas locales (/images/archivo.webp dentro de
  * /public) o URLs remotas de images.unsplash.com. Para otro dominio,
@@ -83,14 +86,15 @@ const projects: Project[] = [
     title: "Casa mirador",
     emphasis: "mirador",
     typology: "Vivienda unifamiliar",
-    location: "[DATO]",
-    year: "[DATO]",
-    area: "[DATO] m²",
-    status: "[DATO]",
+    location: "San Carlos, Sonora", // [DATO] ejemplo
+    year: "2024", // [DATO] ejemplo
+    area: "320 m²", // [DATO] ejemplo
+    status: "Construida", // [DATO] ejemplo
     summary: "Una casa baja que se abre al prado y deja que el horizonte haga de fachada.",
     body: [
       "La casa se tiende sobre el terreno en una sola planta. Un muro de piedra local ordena el acceso y protege del viento; del otro lado, todo se abre hacia el paisaje.",
-      "Los espacios de día miran al sur y se protegen con un alero profundo. La luz entra rasante en invierno y se queda afuera en verano. [DATO: confirmar estrategia bioclimática con el cliente]",
+      // [DATO] confirmar la estrategia bioclimática con el cliente.
+      "Los espacios de día miran al sur y se protegen con un alero profundo. La luz entra rasante en invierno y se queda afuera en verano.",
     ],
     cover: images.miradorCover,
     gallery: [images.miradorCampo, images.luzConcreto, images.muroCactus],
@@ -100,10 +104,10 @@ const projects: Project[] = [
     title: "Casa sobre pilotes",
     emphasis: "pilotes",
     typology: "Vivienda unifamiliar",
-    location: "[DATO]",
-    year: "[DATO]",
-    area: "[DATO] m²",
-    status: "[DATO]",
+    location: "Álamos, Sonora", // [DATO] ejemplo
+    year: "2023", // [DATO] ejemplo
+    area: "210 m²", // [DATO] ejemplo
+    status: "Construida", // [DATO] ejemplo
     summary: "Un volumen ligero que toca el terreno en pocos puntos para no alterar la roca.",
     body: [
       "El proyecto parte de una decisión: no mover la ladera. La casa se apoya en pilotes y deja correr el agua y la vegetación por debajo.",
@@ -117,10 +121,10 @@ const projects: Project[] = [
     title: "Conjunto patio",
     emphasis: "patio",
     typology: "Vivienda colectiva",
-    location: "[DATO]",
-    year: "[DATO]",
-    area: "[DATO] m²",
-    status: "[DATO]",
+    location: "Hermosillo, Sonora", // [DATO] ejemplo
+    year: "2025", // [DATO] ejemplo
+    area: "1,850 m²", // [DATO] ejemplo
+    status: "En obra", // [DATO] ejemplo
     summary: "Vivienda alrededor de un vacío común donde la sombra es el material principal.",
     body: [
       "Los departamentos se organizan en torno a un patio que ventila, da sombra y reúne. Las circulaciones abiertas convierten cada recorrido en un encuentro.",
@@ -134,10 +138,10 @@ const projects: Project[] = [
     title: "Pabellón voladizo",
     emphasis: "voladizo",
     typology: "Espacio cultural",
-    location: "[DATO]",
-    year: "[DATO]",
-    area: "[DATO] m²",
-    status: "[DATO]",
+    location: "Bahía de Kino, Sonora", // [DATO] ejemplo
+    year: "2022", // [DATO] ejemplo
+    area: "140 m²", // [DATO] ejemplo
+    status: "Construido", // [DATO] ejemplo
     summary: "Una losa que vuela para dar sombra a un espacio de encuentro abierto.",
     body: [
       "Una sola losa de concreto define el lugar. Debajo, un espacio sin muros que cambia con la hora del día.",
@@ -151,10 +155,10 @@ const projects: Project[] = [
     title: "Casa de tierra",
     emphasis: "tierra",
     typology: "Vivienda rural",
-    location: "[DATO]",
-    year: "[DATO]",
-    area: "[DATO] m²",
-    status: "[DATO]",
+    location: "Ures, Sonora", // [DATO] ejemplo
+    year: "2021", // [DATO] ejemplo
+    area: "180 m²", // [DATO] ejemplo
+    status: "Construida", // [DATO] ejemplo
     summary: "Muros gruesos de tierra que guardan el fresco y hablan el idioma del lugar.",
     body: [
       "La casa recupera técnicas de construcción con tierra y las lleva a una geometría contemporánea. Los muros de gran espesor mantienen una temperatura estable todo el día.",
@@ -168,10 +172,10 @@ const projects: Project[] = [
     title: "Galería de concreto",
     emphasis: "concreto",
     typology: "Interiores y comercio",
-    location: "[DATO]",
-    year: "[DATO]",
-    area: "[DATO] m²",
-    status: "[DATO]",
+    location: "Hermosillo, Sonora", // [DATO] ejemplo
+    year: "2024", // [DATO] ejemplo
+    area: "95 m²", // [DATO] ejemplo
+    status: "Construida", // [DATO] ejemplo
     summary: "Un interior silencioso donde la luz cenital recorta cada objeto.",
     body: [
       "Concreto aparente, una sola entrada de luz y nada más. La galería funciona como una caja de resonancia para lo que se exhibe.",
@@ -185,16 +189,16 @@ const projects: Project[] = [
 /* ------------------------------ Sitio ------------------------------ */
 export const site = {
   meta: {
-    title: "[DATO] arquitectura | Estudio de arquitectura e interiores",
+    title: "Alero arquitectura | Estudio de arquitectura e interiores", // [DATO] ejemplo: nombre del estudio
     description:
       "Estudio de arquitectura y diseño de interiores. Casas, vivienda colectiva y espacios culturales pensados desde el lugar.",
-    url: "https://[DATO].com",
+    url: "https://alero.example", // [DATO] ejemplo
     locale: "es_MX",
   },
 
   brand: {
     /** Nombre corto del estudio para el logotipo de texto */
-    name: "[DATO]",
+    name: "Alero", // [DATO] ejemplo: estudio inventado para la vista
     /** Segunda palabra del logotipo, en itálica serif */
     suffix: "arquitectura",
   },
@@ -204,7 +208,7 @@ export const site = {
     paper: "#EDEAE4", // fondo principal
     paperDeep: "#E2DED6", // fondo secundario
     ink: "#161513", // texto y fondos oscuros
-    stone: "#6E685F", // texto secundario
+    stone: "#66605A", // texto secundario (contraste AA en texto chico sobre paper y paperDeep)
     line: "rgba(22, 21, 19, 0.14)", // líneas finas
     accent: "#A9532F", // acento mínimo (terracota)
   },
@@ -231,7 +235,7 @@ export const site = {
     /** Cada elemento es una línea. Envuelve una palabra en *asteriscos* para itálica serif. */
     title: ["Arquitectura que", "*escucha* al lugar"],
     lead: "Diseñamos casas y espacios que nacen del sitio, de su luz y de quienes los van a habitar.",
-    location: "[DATO], Sonora, México",
+    location: "Hermosillo, Sonora, México", // [DATO] ejemplo
     scrollLabel: "Conoce el estudio",
     image: images.heroLadera,
   },
@@ -246,9 +250,9 @@ export const site = {
     ],
     image: images.muroCactus,
     facts: [
-      { label: "Proyectos construidos", value: "[DATO]" },
-      { label: "Años de experiencia", value: "[DATO]" },
-      { label: "Sede", value: "[DATO]" },
+      { label: "Proyectos construidos", value: "40" }, // [DATO] ejemplo
+      { label: "Años de experiencia", value: "12" }, // [DATO] ejemplo
+      { label: "Sede", value: "Hermosillo" }, // [DATO] ejemplo
     ],
   },
 
@@ -307,20 +311,24 @@ export const site = {
     image: images.maquetaBlanca,
     secondaryImage: images.maquetaNoche,
     team: [
-      { name: "[DATO] Nombre", role: "Fundador, arquitectura" },
-      { name: "[DATO] Nombre", role: "Socia, interiorismo" },
-      { name: "[DATO] Nombre", role: "Proyecto ejecutivo" },
-      { name: "[DATO] Nombre", role: "Dirección de obra" },
+      { name: "Andrés Robles", role: "Fundador, arquitectura" }, // [DATO] ejemplo: nombre inventado
+      { name: "Lucía Ferrer", role: "Socia, interiorismo" }, // [DATO] ejemplo: nombre inventado
+      { name: "Diego Cano", role: "Proyecto ejecutivo" }, // [DATO] ejemplo: nombre inventado
+      { name: "Mariana Soto", role: "Dirección de obra" }, // [DATO] ejemplo: nombre inventado
     ],
   },
 
+  /**
+   * Solo publica menciones y premios reales, con su enlace. En la vista son ejemplos
+   * ficticios ("de ejemplo") y van sin enlace: con href vacío la fila se muestra como texto.
+   */
   press: {
     label: "Prensa y reconocimientos",
     items: [
-      { outlet: "[DATO] Publicación", title: "[DATO] Título del artículo o premio", year: "[DATO]", href: "#" },
-      { outlet: "[DATO] Publicación", title: "[DATO] Título del artículo o premio", year: "[DATO]", href: "#" },
-      { outlet: "[DATO] Premio", title: "[DATO] Categoría o mención", year: "[DATO]", href: "#" },
-      { outlet: "[DATO] Bienal", title: "[DATO] Selección o exposición", year: "[DATO]", href: "#" },
+      { outlet: "Revista de ejemplo", title: "Casa mirador, una casa que mira al horizonte", year: "2025", href: "" }, // [DATO] ejemplo
+      { outlet: "Diario de ejemplo", title: "Cinco estudios que construyen con el clima", year: "2024", href: "" }, // [DATO] ejemplo
+      { outlet: "Premio de ejemplo", title: "Mención en vivienda unifamiliar", year: "2024", href: "" }, // [DATO] ejemplo
+      { outlet: "Bienal de ejemplo", title: "Selección, Casa de tierra", year: "2023", href: "" }, // [DATO] ejemplo
     ],
   },
 
@@ -328,25 +336,45 @@ export const site = {
     label: "Contacto",
     title: "Hablemos de tu *proyecto*",
     text: "Cuéntanos dónde está tu terreno y qué imaginas. Respondemos cada mensaje personalmente.",
-    email: "[DATO]@[DATO].com",
-    phone: "[DATO]",
+    email: "hola@alero.example", // [DATO] ejemplo
+    phone: "55 0000 0000", // [DATO] ejemplo
     whatsapp: "", // ej. "https://wa.me/52XXXXXXXXXX" (déjalo vacío para ocultarlo)
-    address: ["[DATO] Calle y número", "[DATO] Colonia, ciudad", "Sonora, México"],
-    hours: "[DATO] Lunes a viernes, 9:00 a 18:00",
+    address: ["Calle de ejemplo 100", "Colonia Centro, Hermosillo", "Sonora, México"], // [DATO] ejemplo
+    hours: "Lunes a viernes, 9:00 a 18:00 h", // [DATO] ejemplo
     image: images.pasilloSombra,
   },
 
+  /** Sin URL (href vacío) cada red se muestra como texto. */
   social: [
-    { label: "Instagram", href: "https://instagram.com/[DATO]" },
-    { label: "LinkedIn", href: "https://linkedin.com/company/[DATO]" },
-    { label: "Pinterest", href: "https://pinterest.com/[DATO]" },
+    { label: "Instagram", href: "" }, // [DATO] https://instagram.com/tu-cuenta
+    { label: "LinkedIn", href: "" }, // [DATO] https://linkedin.com/company/tu-estudio
+    { label: "Pinterest", href: "" }, // [DATO] https://pinterest.com/tu-cuenta
   ],
 
   footer: {
     year: "2026",
-    legal: "Todos los derechos reservados.",
+    // [DATO] ejemplo: en el sitio del estudio deja solo "Todos los derechos reservados."
+    legal: "Estudio de ejemplo: nombres, proyectos y cifras son ficticios.",
     credit: "Diseño web por Somi City",
     creditHref: "https://somi.city",
+    privacy: "Aviso de privacidad",
+  },
+
+  /**
+   * Aviso de privacidad integral (LFPDPPP 2025, art. 15), en /aviso-de-privacidad.
+   * Cada párrafo es un ejemplo ficticio: confirma razón social, domicilio, finalidades,
+   * transferencias y correo con el estudio.
+   */
+  privacyPage: {
+    title: "Aviso de privacidad",
+    updated: "Última actualización: 4 de diciembre de 2026", // [DATO] ejemplo
+    body: [
+      "Alero arquitectura, estudio de ejemplo, con domicilio en Calle de ejemplo 100, colonia Centro, Hermosillo, Sonora, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
+      "Usamos tu nombre, tu correo, tu teléfono y lo que nos cuentes de tu proyecto para responderte, preparar una propuesta y darte seguimiento.", // [DATO] ejemplo
+      "Para limitar el uso de tus datos, revocar tu consentimiento o ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición), escríbenos a privacidad@alero.example.", // [DATO] ejemplo
+      "No compartimos tus datos con terceros sin tu consentimiento, salvo en los casos que permite la ley. Si este aviso cambia, publicamos la versión nueva en esta página con su fecha.", // [DATO] ejemplo
+    ],
+    back: "Volver al inicio",
   },
 
   /** Textos de la página de proyecto */

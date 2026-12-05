@@ -55,7 +55,26 @@ async function boot(): Promise<void> {
 
 	if (sequence) {
 		window.addEventListener("resize", () => sequence.resize());
-		void sequence.loadRest().then(() => hero?.classList.add("has-sequence"));
+		// El resto de los cuadros (unos 5 MB en escritorio) se pide cuando el visitante empieza a bajar,
+		// no en la primera carga. Mientras llegan, la portada usa el cuadro listo más cercano.
+		whenVisitorMoves(() => void sequence.loadRest().then(() => hero?.classList.add("has-sequence")));
+	}
+}
+
+function whenVisitorMoves(run: () => void): void {
+	if (window.scrollY > 0) {
+		run();
+		return;
+	}
+	const events = ["wheel", "touchstart", "keydown", "scroll", "pointerdown"] as const;
+	const once = (): void => {
+		for (const name of events) {
+			window.removeEventListener(name, once);
+		}
+		run();
+	};
+	for (const name of events) {
+		window.addEventListener(name, once, { passive: true });
 	}
 }
 

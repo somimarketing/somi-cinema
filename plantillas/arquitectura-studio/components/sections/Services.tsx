@@ -17,7 +17,7 @@ export default function Services() {
               key={s.title}
               className="group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 border-b border-white/15 py-7 md:grid-cols-12 md:items-baseline md:gap-x-8 md:py-10"
             >
-              <span className="label !text-paper/45 tabular-nums md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+              <span className="label !text-paper/55 tabular-nums md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="font-display text-[clamp(1.9rem,4.4vw,4.25rem)] leading-[1] tracking-[-0.03em] transition-transform duration-700 ease-[var(--ease-out)] md:col-span-6 md:col-start-4 md:group-hover:translate-x-3">
                 {s.title}
               </h3>
@@ -31,7 +31,7 @@ export default function Services() {
           <ol className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-8 md:col-span-9 lg:grid-cols-4">
             {process.steps.map((step, i) => (
               <li key={step.title} className="border-t border-white/25 pt-5">
-                <span className="label !text-paper/45 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="label !text-paper/55 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-8 font-display text-[1.75rem] leading-[1.1] tracking-[-0.02em] md:mt-14">{step.title}</h3>
                 <p className="mt-3 text-[15px] leading-[1.55] text-paper/65">{step.text}</p>
               </li>

@@ -18,6 +18,16 @@ export default function Treatments() {
   const [hover, setHover] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
+  // Las fotos de la vista previa se montan cuando la lista se acerca a la pantalla, no en la primera carga.
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setArmed(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    io.observe(list);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -74,6 +84,7 @@ export default function Treatments() {
                       onClick={() => setOpen(isOpen ? null : idx)}
                       onPointerEnter={() => setHover(idx)}
                       onFocus={() => setHover(null)}
+                      id={`trat-btn-${idx}`}
                       aria-expanded={isOpen}
                       aria-controls={`trat-${idx}`}
                       className="group grid w-full grid-cols-12 items-baseline gap-x-5 py-6 text-left md:py-8"
@@ -93,6 +104,7 @@ export default function Treatments() {
                     <div
                       id={`trat-${idx}`}
                       role="region"
+                      aria-labelledby={`trat-btn-${idx}`}
                       className={`grid transition-[grid-template-rows] duration-700 ease-[var(--ease-in-out-soft)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                     >
                       <div className="overflow-hidden">
@@ -103,7 +115,7 @@ export default function Treatments() {
                           <div className="col-span-12 md:col-span-6 md:col-start-4">
                             <p className="t-body max-w-[52ch] text-ink/85"><Dato text={it.detail} /></p>
                             <a
-                              href={waLink(`Hola, me interesa ${it.name.toLowerCase()}. ¿Podrían darme información?`)}
+                              href={waLink(`Hola, me gustaría información sobre ${it.name.toLowerCase()}.`)}
                               target="_blank"
                               rel="noopener"
                               tabIndex={isOpen ? 0 : -1}
@@ -135,7 +147,7 @@ export default function Treatments() {
           className="relative -ml-[150px] -mt-[200px] h-[400px] w-[300px] overflow-hidden rounded-t-[999px] transition-[clip-path,opacity] duration-700 ease-[var(--ease-out-expo)]"
           style={{ clipPath: hover !== null ? "inset(0 0 0 0)" : "inset(100% 0 0 0)", opacity: hover !== null ? 1 : 0 }}
         >
-          {t.items.map((it, i) => (
+          {armed && t.items.map((it, i) => (
             <NextImage
               key={it.name}
               src={it.image.src}

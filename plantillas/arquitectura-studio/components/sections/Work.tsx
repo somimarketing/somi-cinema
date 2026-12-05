@@ -28,7 +28,7 @@ export default function Work() {
           const l = layout[i % layout.length];
           return (
             <article key={p.slug} className={`${l.col} ${l.offset}`}>
-              <Link href={`/proyectos/${p.slug}`} className="group block" aria-label={`${work.cta}: ${p.title}`}>
+              <Link href={`/proyectos/${p.slug}`} className="group block">
                 <Reveal className={`relative overflow-hidden bg-paper-deep ${l.ratio}`}>
                   <Image
                     src={p.cover.src}

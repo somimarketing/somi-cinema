@@ -40,10 +40,12 @@ const site = {
     email: "hola@velador.example", // [DATO] ejemplo
     // Enlace directo para probar el agente, ej. https://wa.me/52XXXXXXXXXX?text=Hola
     whatsappDemo: "https://wa.me/?text=Hola", // [DATO] ejemplo: abre WhatsApp sin destinatario
-    // Enlace para agendar llamada de venta (Calendly, Cal.com, formulario, etc.)
-    booking: "#contacto",
-    instagram: "#", // [DATO] ejemplo: enlace a Instagram
-    privacy: "#aviso-de-privacidad",
+    // Enlace para agendar la demo (Calendly, Cal.com, formulario o WhatsApp con el mensaje listo).
+    booking: `https://wa.me/?text=${encodeURIComponent("Hola, quiero agendar una demo de Velador.")}`, // [DATO] ejemplo: abre WhatsApp sin destinatario
+    // Sin URL ("") Instagram se muestra como texto en el pie.
+    instagram: "", // [DATO] ejemplo: enlace a Instagram
+    // Página del aviso de privacidad (su texto está en privacyPage, al final de este archivo).
+    privacy: `${base}/aviso-de-privacidad`,
     legal: "Velador, marca de ejemplo", // [DATO] ejemplo: razón social
   },
 
@@ -54,7 +56,8 @@ const site = {
       bone: "#ECE8DE", // texto sobre oscuro
       paper: "#F3F0E8", // fondo de secciones claras
       ink: "#121211", // texto sobre claro
-      muted: "#8A867C", // texto secundario
+      muted: "#8A867C", // texto secundario sobre fondo oscuro
+      mutedLight: "#6B675E", // texto secundario sobre paper (contraste AA en texto chico)
       signal: "#FF5A1F", // acento único: la señal del agente
       ember: "#B8320E", // sombra del acento (orbe)
       live: "#8FD694", // punto de "en línea"
@@ -95,12 +98,13 @@ const site = {
       online: "en línea",
       placeholder: "Mensaje",
       // Guiones de demostración. Son ilustrativos: ajústalos al giro del cliente.
+      // En su primer mensaje el agente siempre dice que es un asistente con IA.
       scenarios: [
         {
-          label: "Reservas",
+          label: "Reservaciones",
           lines: [
             { from: "cliente", text: "Hola, ¿tienen mesa para 4 mañana a las 9?", time: "03:07" },
-            { from: "agente", text: "¡Hola! Sí. Tengo mesa a las 9:00 en terraza o a las 9:30 adentro. ¿Cuál prefieres?", time: "03:07" },
+            { from: "agente", text: "¡Hola! Soy el asistente con IA del restaurante. Sí: tengo mesa a las 9:00 en terraza o a las 9:30 adentro. ¿Cuál prefieres?", time: "03:07" },
             { from: "cliente", text: "Terraza porfa", time: "03:08" },
             { from: "agente", text: "Listo, mesa para 4 mañana a las 9:00 en terraza. ¿A nombre de quién la dejo?", time: "03:08" },
             { from: "cliente", text: "Mariana", time: "03:08" },
@@ -111,17 +115,18 @@ const site = {
           label: "Citas",
           lines: [
             { from: "cliente", text: "Buenas noches, ¿atienden el sábado? Me duele una muela", time: "23:41" },
-            { from: "agente", text: "Lamento la molestia. El sábado tengo espacio a las 10:00 y a las 12:30. ¿Te aparto alguno?", time: "23:41" },
+            { from: "agente", text: "Hola, soy el asistente con IA del consultorio. Lamento la molestia: el sábado tengo espacio a las 10:00 y a las 12:30. ¿Te aparto alguno?", time: "23:41" },
             { from: "cliente", text: "10 está bien", time: "23:42" },
-            { from: "agente", text: "Hecho: sábado 10:00. ¿Me compartes tu nombre completo para el expediente?", time: "23:42" },
+            // Antes de pedir datos, el agente comparte el aviso de privacidad (datos de salud: LFPDPPP art. 8).
+            { from: "agente", text: "Hecho: sábado 10:00. Te comparto el aviso de privacidad del consultorio. ¿A nombre de quién registro la cita?", time: "23:42" },
           ] as ChatLine[],
         },
         {
           label: "Pedidos",
           lines: [
             { from: "cliente", text: "¿Ya salió mi pedido? Lo hice ayer", time: "06:15" },
-            { from: "agente", text: "Déjame revisar. Tu pedido ya está en camino y llega hoy por la tarde.", time: "06:15" },
-            { from: "cliente", text: "Perfecto, gracias!", time: "06:16" },
+            { from: "agente", text: "Hola, soy el asistente con IA de la tienda. Déjame revisar: tu pedido ya está en camino y llega hoy por la tarde.", time: "06:15" },
+            { from: "cliente", text: "¡Perfecto, gracias!", time: "06:16" },
             { from: "agente", text: "Con gusto. Si necesitas cambiar la dirección, aquí mismo lo resolvemos.", time: "06:16" },
           ] as ChatLine[],
         },
@@ -138,15 +143,15 @@ const site = {
   cases: {
     label: "Casos de uso",
     title: "Un agente para *cualquier* mostrador.",
-    lead: "Lo entrenamos con tu menú, tus precios, tus horarios y tus políticas. Habla como tú y sabe lo que tú sabes.",
+    lead: "Lo configuramos con tu menú, tus precios, tus horarios y tus políticas. Habla con el tono de tu negocio y responde con tu información.",
     items: [
       {
         name: "Restaurantes",
-        does: "Reservas, cambios de mesa, menú del día y pedidos para llevar.",
+        does: "Reservaciones, cambios de mesa, menú del día y pedidos para llevar.",
         image: images.restaurante,
         chat: [
           { from: "cliente", text: "¿Tienen opciones sin gluten?", time: "21:12" },
-          { from: "agente", text: "Sí, te comparto las opciones del menú marcadas sin gluten. ¿Quieres reservar?", time: "21:12" },
+          { from: "agente", text: "Hola, soy el asistente con IA del restaurante. Sí, te comparto las opciones del menú marcadas sin gluten. ¿Quieres reservar?", time: "21:12" },
         ] as ChatLine[],
       },
       {
@@ -155,7 +160,7 @@ const site = {
         image: images.clinica,
         chat: [
           { from: "cliente", text: "Necesito mover mi cita del jueves", time: "07:30" },
-          { from: "agente", text: "Claro. Tengo viernes 11:00 o lunes 16:00. ¿Cuál te acomoda?", time: "07:30" },
+          { from: "agente", text: "Hola, soy el asistente con IA de la clínica. Claro: tengo viernes 11:00 o lunes 16:00. ¿Cuál te acomoda?", time: "07:30" },
         ] as ChatLine[],
       },
       {
@@ -164,7 +169,7 @@ const site = {
         image: images.inmobiliaria,
         chat: [
           { from: "cliente", text: "Me interesa la casa que publicaron, ¿sigue disponible?", time: "22:04" },
-          { from: "agente", text: "Sí. ¿Buscas para comprar o rentar, y en qué fechas podrías visitarla?", time: "22:04" },
+          { from: "agente", text: "Hola, soy el asistente con IA de la inmobiliaria. Sí. ¿Buscas para comprar o rentar, y en qué fechas podrías visitarla?", time: "22:04" },
         ] as ChatLine[],
       },
       {
@@ -173,7 +178,7 @@ const site = {
         image: images.tienda,
         chat: [
           { from: "cliente", text: "¿Tienen esta en talla mediana?", time: "00:18" },
-          { from: "agente", text: "Déjame revisar existencias y te confirmo en un momento.", time: "00:18" },
+          { from: "agente", text: "Hola, soy el asistente con IA de la tienda. Déjame revisar existencias y te confirmo en un momento.", time: "00:18" },
         ] as ChatLine[],
       },
       {
@@ -182,7 +187,7 @@ const site = {
         image: images.hotel,
         chat: [
           { from: "cliente", text: "¿A qué hora es el check-in?", time: "02:47" },
-          { from: "agente", text: "El check-in es a partir de las 15:00. ¿Te ayudo con algo para tu llegada?", time: "02:47" }, // [DATO] ejemplo
+          { from: "agente", text: "Hola, soy el asistente con IA del hotel. El check-in es a partir de las 15:00. ¿Te ayudo con algo para tu llegada?", time: "02:47" }, // [DATO] ejemplo
         ] as ChatLine[],
       },
     ],
@@ -192,10 +197,10 @@ const site = {
     label: "Voz",
     title: "También contesta *el teléfono.*",
     lead: "Una voz natural que atiende llamadas, resuelve lo de siempre y pasa la llamada a una persona cuando hace falta.",
-    // Transcripción de demostración (ilustrativa).
+    // Transcripción de demostración (ilustrativa). Al contestar, el agente dice que es un asistente con IA y que la llamada se graba.
     transcript: [
       { from: "cliente", text: "Hola, quería saber si hoy abren hasta tarde." },
-      { from: "agente", text: "Hola, gracias por llamar. Hoy cerramos a las 11 de la noche. ¿Te gustaría apartar una mesa?" }, // [DATO] ejemplo
+      { from: "agente", text: "Hola, gracias por llamar. Soy el asistente con IA del restaurante y esta llamada se graba. Hoy cerramos a las 11 de la noche. ¿Te gustaría apartar una mesa?" }, // [DATO] ejemplo: hora de cierre
       { from: "cliente", text: "Sí, para dos a las ocho." },
       { from: "agente", text: "Perfecto, quedó para dos a las ocho. Te llega la confirmación por WhatsApp." },
     ] as { from: "cliente" | "agente"; text: string }[],
@@ -213,7 +218,7 @@ const site = {
     title: "De tu forma de trabajar a un agente en línea.",
     items: [
       { title: "Nos cuentas cómo trabajas", text: "Una llamada para entender tu negocio, tus clientes y las preguntas que más se repiten." },
-      { title: "Lo entrenamos con tu información", text: "Menú, precios, horarios, políticas y tono. Nada que tú no hayas aprobado." },
+      { title: "Lo configuramos con tu información", text: "Menú, precios, horarios, políticas y tono. Nada que tú no hayas aprobado." },
       { title: "Lo conectamos a tus canales", text: "WhatsApp, teléfono, redes y las herramientas que ya usas para agendar o vender." },
       { title: "Lo revisas y mejora contigo", text: "Ves cada conversación desde un panel y ajustamos sus respuestas con el tiempo." },
     ],
@@ -233,7 +238,7 @@ const site = {
   plans: {
     label: "Planes",
     title: "Elige cuánto quieres que *atienda.*",
-    lead: "Todos los planes incluyen configuración inicial y entrenamiento con tu información.",
+    lead: "Todos los planes incluyen la configuración inicial con la información de tu negocio.",
     currency: "MXN",
     period: "/mes",
     items: [
@@ -263,21 +268,26 @@ const site = {
         featured: false,
       },
     ],
-    footnote: "Precios de ejemplo, más IVA. Sin plazo forzoso y sin costo de configuración.", // [DATO] ejemplo: impuestos, plazo mínimo y configuración
+    // Los precios se publican como total final en MXN, con IVA incluido (LFPC art. 7 Bis): nunca "más IVA".
+    // Cobro recurrente: di cuándo se cobra, que se renueva y cómo cancelar (LFPC art. 76 Bis).
+    footnote: "Precios de ejemplo en MXN, IVA incluido. Cobro mensual con renovación automática: te avisamos 5 días antes de cada cobro y cancelas cuando quieras por WhatsApp o por correo. Sin plazo forzoso y sin costo de configuración.", // [DATO] ejemplo: plazo mínimo, aviso de cobro y configuración
   },
 
   faq: {
     label: "Preguntas",
     title: "Lo que todos *preguntan.*",
-    contact: "¿Otra duda? Escríbenos y te contesta una persona.",
+    // El botón de al lado abre brand.whatsappDemo, el número del agente: no prometas que contesta una persona.
+    contact: "¿Otra duda? Escríbenos por WhatsApp.",
     items: [
-      { q: "¿Se nota que es un robot?", a: "Habla con el tono que definas para tu negocio y en español natural. Si alguien pregunta, puede decir con claridad que es un asistente virtual." },
-      { q: "¿Qué pasa si no sabe la respuesta?", a: "No inventa. Toma los datos del cliente y te avisa para que una persona dé seguimiento." },
+      // El agente dice que es un asistente con IA en su primer mensaje, en chat y en llamada.
+      { q: "¿Se nota que es un robot?", a: "Se presenta como asistente con IA de tu negocio desde el primer mensaje. Después habla en español natural y con el tono que definas." },
+      { q: "¿Qué pasa si no sabe la respuesta?", a: "Le indicamos que no adivine: si la respuesta no está en la información de tu negocio, toma los datos del cliente y te avisa para que una persona dé seguimiento." },
       { q: "¿Tengo que cambiar mi número de WhatsApp?", a: "Puedes conservar el número de tu negocio. Antes de conectarlo te explicamos los requisitos de WhatsApp Business; si prefieres, usamos uno nuevo." }, // [DATO] ejemplo
       { q: "¿Cuánto tarda en estar listo?", a: "Entre 7 y 10 días hábiles desde la primera llamada, según cuántos canales conectemos." }, // [DATO] ejemplo
       { q: "¿Puedo ver lo que contesta?", a: "Sí. Todas las conversaciones quedan en un panel donde puedes revisarlas y pedir ajustes." },
       { q: "¿Cómo se protegen mis datos y los de mis clientes?", a: "La información se guarda en servidores con acceso restringido y solo se usa para atender a tus clientes. Puedes pedir que la borremos cuando quieras; los detalles están en el aviso de privacidad." }, // [DATO] ejemplo
-      { q: "¿Hay plazo forzoso?", a: "No. Los planes son mes a mes y puedes cancelar avisando con 30 días de anticipación." }, // [DATO] ejemplo
+      // Cobro recurrente: di frecuencia, renovación y cómo cancelar (LFPC art. 76 Bis, reforma DOF 12-12-2025).
+      { q: "¿Hay plazo forzoso?", a: "No. El plan se cobra cada mes y se renueva solo. Te avisamos 5 días antes de cada cobro y puedes cancelar cuando quieras, sin penalización, por WhatsApp o por correo." }, // [DATO] ejemplo
     ],
   },
 
@@ -296,8 +306,24 @@ const site = {
     ],
   },
 
+  // Aviso de privacidad integral (LFPDPPP 2025, art. 15). Se enlaza desde el pie de página.
+  privacyPage: {
+    title: "Aviso de privacidad",
+    updated: "Última actualización: diciembre de 2026", // [DATO] ejemplo
+    body: [
+      "Velador, marca de ejemplo con domicilio en Calle de ejemplo 123, colonia Centro, ciudad de ejemplo, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
+      "Usamos tu nombre, tu teléfono, tu correo y lo que nos escribas por WhatsApp o nos digas por teléfono para responderte, agendar demostraciones y darte seguimiento comercial.", // [DATO] ejemplo
+      "Las conversaciones con el agente de demostración, por escrito o por voz, se guardan para revisar y mejorar sus respuestas.", // [DATO] ejemplo
+      "Cuando el agente atiende a los clientes de tu negocio, tu negocio es responsable de esos datos y nosotros los tratamos por su cuenta, según el contrato y el aviso de privacidad de tu negocio.", // [DATO] ejemplo
+      "Para limitar el uso de tus datos, revocar tu consentimiento o ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición), escríbenos a hola@velador.example.", // [DATO] ejemplo
+      "Si cambiamos este aviso, publicamos la nueva versión en esta página.",
+    ],
+    back: "Volver al inicio",
+  },
+
   images,
-  ogImage: "/images/restaurante.webp",
+  // Con la ruta base, para que la imagen para redes también funcione en la vista de Somi.
+  ogImage: images.restaurante.src,
 };
 
 export default site;

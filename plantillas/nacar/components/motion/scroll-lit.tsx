@@ -24,7 +24,9 @@ export default function ScrollLit({ text, className = "", dim = 0.16 }: { text: 
   }, [dim]);
   const words = text.split(" ");
   return (
-    <p ref={ref} className={className} aria-label={text}>
+    <p ref={ref} className={className}>
+      {/* aria-label no vale en un párrafo: el texto para lectores de pantalla va en un span sr-only. */}
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} data-w aria-hidden>
           {w}

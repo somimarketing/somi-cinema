@@ -8,9 +8,12 @@ import MotionDirector from "@/components/motion/motion-director";
 const text = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 const hasUrl = !site.brand.url.includes("[DATO]");
+// En la vista de Somi la imagen para redes debe apuntar a xl.somi.city, donde se sirve la vista;
+// en tu sitio usa brand.url.
+const vista = process.env.NEXT_PUBLIC_SOMI_VISTA === "1";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(hasUrl ? site.brand.url : "http://localhost:3420"),
+  metadataBase: new URL(vista ? "https://xl.somi.city" : hasUrl ? site.brand.url : "http://localhost:3420"),
   title: { default: `${site.brand.name} · ${site.brand.descriptor}`, template: `%s · ${site.brand.name}` },
   description: site.brand.description,
   openGraph: { images: [site.hero.image.src], locale: "es_MX", type: "website" },
@@ -27,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const vars = {
     "--c-porcelain": c.porcelain, "--c-shell": c.shell, "--c-ink": c.ink, "--c-muted": c.muted,
     "--c-line": c.line, "--c-olive": c.olive, "--c-olive-soft": c.oliveSoft, "--c-accent": c.accent, "--c-pearl": c.pearl,
+    "--c-accent-text": c.accentText, "--c-accent-text-dark": c.accentTextDark,
   } as React.CSSProperties;
   return (
     <html lang="es-MX" className={text.variable} style={vars} suppressHydrationWarning>

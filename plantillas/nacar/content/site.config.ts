@@ -88,11 +88,13 @@ const site = {
       porcelain: "#F4F1EB", // fondo principal
       shell: "#EAE4D9", // superficie secundaria
       ink: "#1C1E1A", // texto
-      muted: "#6F6A60", // texto secundario
+      muted: "#68635A", // texto secundario (contraste AA en texto chico sobre porcelain y shell)
       line: "rgba(28, 30, 26, 0.14)",
       olive: "#272B23", // secciones oscuras
       oliveSoft: "#3A3F34",
       accent: "#B4664B", // arcilla: detalles mínimos
+      accentText: "#98503A", // arcilla más oscura para números chicos sobre fondo claro (contraste AA)
+      accentTextDark: "#D08A70", // arcilla más clara para números chicos sobre olive (contraste AA)
       pearl: "#FBFAF7",
     },
     /* Títulos: Neue Haas Grotesk Display del kit de Adobe Fonts; texto: Inter con next/font. Ambas en app/layout.tsx.
@@ -140,7 +142,8 @@ const site = {
     label: "Tratamientos",
     title: "Lo que hacemos,",
     titleAccent: "explicado sin prisa.",
-    intro: "Toca un tratamiento para leer de qué se trata y preguntar por WhatsApp. La duración y el costo se definen en tu valoración.",
+    // Servicios estéticos: la publicidad debe decir que hay riesgos y contraindicaciones (RLGSMP art. 65).
+    intro: "Toca un tratamiento para leer de qué se trata y preguntar por WhatsApp. En tu valoración definimos la duración y el costo, y te explicamos los riesgos y las contraindicaciones.",
     askLabel: "Preguntar por este tratamiento",
     groups: { dental: "Sonrisa", skin: "Piel" },
     items: [
@@ -246,19 +249,22 @@ const site = {
       { label: "Formas de pago", value: "Efectivo, tarjeta y transferencia" }, // [DATO] ejemplo
     ],
     mapLabel: "Abrir en Google Maps",
-    mapUrl: "#clinica", // [DATO] ejemplo: enlace a Google Maps
+    mapUrl: "", // [DATO] ejemplo: enlace a Google Maps; vacío oculta el enlace en la vista de muestra
   },
 
   team: {
     label: "Equipo",
     title: "Quién te atiende",
     intro: "Especialistas que te explican lo que ven y te dicen lo que no hace falta hacer.",
+    /* Ley General de Salud art. 83: título, institución que lo expidió y cédula profesional;
+       si el puesto nombra una especialidad, también la cédula de especialidad. */
     members: [
-      { name: "Dra. Sofía Garza", role: "Odontología estética", license: "Cédula profesional: ejemplo", image: images.doctorOne }, // [DATO] ejemplo
-      { name: "Dra. Paula Méndez", role: "Ortodoncia", license: "Cédula profesional: ejemplo", image: images.doctorTwo }, // [DATO] ejemplo
-      { name: "Dr. Andrés Villalobos", role: "Implantes y rehabilitación", license: "Cédula profesional: ejemplo", image: images.doctorThree }, // [DATO] ejemplo
+      { name: "Dra. Sofía Garza", role: "Odontología estética", license: "Cirujana dentista, Universidad de ejemplo · Cédula profesional: ejemplo · Cédula de especialidad: ejemplo", image: images.doctorOne }, // [DATO] ejemplo
+      { name: "Dra. Paula Méndez", role: "Ortodoncia", license: "Cirujana dentista, Universidad de ejemplo · Cédula profesional: ejemplo · Cédula de especialidad: ejemplo", image: images.doctorTwo }, // [DATO] ejemplo
+      { name: "Dr. Andrés Villalobos", role: "Implantes y rehabilitación", license: "Cirujano dentista, Universidad de ejemplo · Cédula profesional: ejemplo · Cédula de especialidad: ejemplo", image: images.doctorThree }, // [DATO] ejemplo
     ],
-    note: "Fotos de referencia. Sustitúyelas por retratos reales del equipo.",
+    // [DATO] ejemplo: quita esta nota cuando pongas retratos reales del equipo.
+    note: "Personas de referencia: las fotos son de modelos, no del equipo de la clínica.",
   },
 
   testimonial: {
@@ -275,7 +281,7 @@ const site = {
     items: [
       {
         q: "¿Cuánto cuesta la valoración?",
-        a: "La valoración cuesta $500 MXN y se descuenta de tu tratamiento si decides empezar con nosotros.", // [DATO] ejemplo
+        a: "La valoración tiene un costo total de $500 MXN y se descuenta de tu tratamiento si decides empezar con nosotros.", // [DATO] ejemplo: precio total final en MXN
       },
       {
         q: "¿Cómo agendo?",
@@ -287,7 +293,8 @@ const site = {
       },
       {
         q: "¿Aceptan seguros o meses sin intereses?",
-        a: "Aceptamos tarjetas de crédito y débito, y meses sin intereses con bancos participantes. Por ahora no trabajamos con seguros de gastos médicos.", // [DATO] ejemplo
+        // Si anuncias meses sin intereses, di con qué bancos, a cuántos meses y con qué condiciones.
+        a: "Aceptamos tarjetas de crédito y débito. Con tarjetas de bancos participantes puedes pagar a meses sin intereses; antes de cobrar te decimos los plazos y las condiciones. Por ahora no trabajamos con seguros de gastos médicos.", // [DATO] ejemplo
       },
       {
         q: "Me da miedo el dentista. ¿Qué hago?",
@@ -313,12 +320,15 @@ const site = {
     contact: [
       { label: "WhatsApp", value: "+52 55 0000 0000" }, // [DATO] ejemplo
       { label: "Correo", value: "hola@nacar.example" }, // [DATO] ejemplo
-      { label: "Instagram", value: "@nacar.ejemplo", href: "#" }, // [DATO] ejemplo
+      { label: "Instagram", value: "@nacar.ejemplo", href: "" }, // [DATO] ejemplo: pon el enlace completo; vacío se muestra como texto
     ],
     legal: {
-      sanitaryLead: "Responsable sanitario: Dra. Sofía Garza, cédula profesional: ejemplo", // [DATO] ejemplo
-      adNotice: "Aviso de publicidad COFEPRIS: ejemplo", // [DATO] ejemplo
-      disclaimer: "La información de este sitio es orientativa y no sustituye una valoración profesional. Los resultados varían en cada paciente.",
+      sanitaryLead: "Responsable sanitario: Dra. Sofía Garza, cirujana dentista, Universidad de ejemplo, cédula profesional: ejemplo", // [DATO] ejemplo
+      /* Una clínica que anuncia servicios de salud o estéticos necesita permiso de publicidad COFEPRIS
+         (RLGSMP art. 79). Un profesional que anuncia solo su consultorio presenta aviso: cambia el texto. */
+      adNotice: "Permiso de publicidad COFEPRIS: ejemplo", // [DATO] ejemplo
+      // [DATO] ejemplo: la última frase aplica mientras uses fotos de referencia.
+      disclaimer: "La información de este sitio es orientativa y no sustituye una valoración profesional. Los resultados varían en cada paciente. Las personas de las fotografías son modelos, no pacientes ni el equipo de la clínica.",
       privacyLabel: "Aviso de privacidad",
       privacyHref: `${base}/aviso-de-privacidad`,
     },
@@ -333,12 +343,21 @@ const site = {
       "Nácar, clínica de ejemplo con domicilio en Calle de ejemplo 123, colonia Centro, ciudad de ejemplo, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
       "Usamos tus datos para agendar citas, dar seguimiento clínico y responder tus mensajes.", // [DATO] ejemplo
       "Recabamos tu nombre y tu teléfono y, cuando tu atención lo requiere, datos sensibles de salud. Solo los consulta el personal que te atiende.", // [DATO] ejemplo
-      "Para ejercer tus derechos ARCO o revocar tu consentimiento, escríbenos a hola@nacar.example.", // [DATO] ejemplo
+      "Tus datos de salud solo los tratamos con tu consentimiento expreso y por escrito, que te pedimos en la clínica antes de tu primera valoración.", // [DATO] ejemplo
+      "No compartimos tus datos con terceros sin tu consentimiento, salvo en los casos que permite la ley.", // [DATO] ejemplo
+      "Para ejercer tus derechos ARCO (acceso, rectificación, cancelación u oposición), limitar el uso o la divulgación de tus datos o revocar tu consentimiento, escríbenos a hola@nacar.example.", // [DATO] ejemplo
+      "Si cambiamos este aviso, publicamos la versión nueva en esta página con su fecha de actualización.", // [DATO] ejemplo
     ],
     back: "Volver al inicio",
   },
 
   mobileBar: { label: "Agendar por WhatsApp" },
+
+  notFound: {
+    title: "No encontramos esta página",
+    text: "Puede que el enlace esté mal escrito o que la página ya no exista.",
+    back: "Volver al inicio",
+  },
 };
 
 export default site;

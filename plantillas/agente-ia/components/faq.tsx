@@ -16,7 +16,7 @@ export default function Faq() {
         <div className="lg:col-span-4">
           <p className="label mb-6">{f.label}</p>
           <RiseHeading text={f.title} className="t-h2 max-w-[10ch]" />
-          <p className="mt-8 max-w-[20rem] text-[15px] leading-[1.55] text-ink/55">{f.contact}</p>
+          <p className="mt-8 max-w-[20rem] text-[15px] leading-[1.55] text-ink/60">{f.contact}</p>
           <a href={href("WHATSAPP")} target="_blank" rel="noreferrer" className="btn btn-line-ink mt-5">Escribir por WhatsApp</a>
         </div>
         <ul className="lg:col-span-7 lg:col-start-6">

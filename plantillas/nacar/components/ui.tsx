@@ -20,10 +20,11 @@ export function WhatsAppGlyph({ className = "" }: { className?: string }) {
   );
 }
 
-export function Label({ children, index, className = "" }: { children: ReactNode; index?: string; className?: string }) {
+/** `dark`: la etiqueta va sobre una sección oscura (olive); el número usa la arcilla clara. */
+export function Label({ children, index, className = "", dark = false }: { children: ReactNode; index?: string; className?: string; dark?: boolean }) {
   return (
     <p className={`t-label flex items-baseline gap-3 ${className}`}>
-      {index ? <span className="t-num text-[15px] text-accent">{index}</span> : null}
+      {index ? <span className={`t-num text-[15px] ${dark ? "text-accent-text-dark" : "text-accent-text"}`}>{index}</span> : null}
       <span>{children}</span>
     </p>
   );

@@ -10,7 +10,8 @@ const serif = Newsreader({ variable: "--font-serif-fallback", subsets: ["latin"]
 const mono = Geist_Mono({ variable: "--font-mono-fallback", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.brand.url.includes("[DATO]") ? "http://localhost:3000" : site.brand.url),
+  // En la vista de Somi la base es xl.somi.city (next.config.ts); en tu sitio, brand.url.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SOMI_ORIGIN ?? (site.brand.url.includes("[DATO]") ? "http://localhost:3000" : site.brand.url)),
   title: { default: `${site.brand.name} | ${site.brand.tagline}`, template: `%s | ${site.brand.name}` },
   description: site.brand.description,
   openGraph: { images: [site.ogImage], locale: "es_MX", type: "website" },
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const f = site.theme.fonts;
   const vars = {
     "--c-night": c.night, "--c-carbon": c.carbon, "--c-bone": c.bone, "--c-paper": c.paper, "--c-ink": c.ink,
-    "--c-muted": c.muted, "--c-signal": c.signal, "--c-ember": c.ember, "--c-live": c.live,
+    "--c-muted": c.muted, "--c-muted-light": c.mutedLight, "--c-signal": c.signal, "--c-ember": c.ember, "--c-live": c.live,
     "--f-display": f.display, "--f-text": f.text, "--f-serif": f.serif,
   } as React.CSSProperties;
   return (

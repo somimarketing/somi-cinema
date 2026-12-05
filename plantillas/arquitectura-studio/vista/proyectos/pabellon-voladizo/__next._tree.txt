@@ -1,6 +1,6 @@
-:HL["/plantillas/arquitectura-studio/_next/static/chunks/44arojkw-3dvj.css","style"]
+:HL["/plantillas/arquitectura-studio/_next/static/chunks/3f4gunl36vfwx.css","style"]
 :HL["https://use.typekit.net/yxy1zur.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"pabellon-voladizo","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"proyectos","h":96,"c":"$Q2"}]]
-0:{"b":"d7tq17BZEEokTzwKrmv1h","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nhwxj3e7wVbhCjz3uRoza","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

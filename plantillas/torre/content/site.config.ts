@@ -5,6 +5,8 @@
  *
  * Reglas de copy (es-MX):
  * - Reemplaza cada [DATO] con información confirmada por el desarrollador antes de publicar.
+ * - En la vista de muestra cada [DATO] lleva un valor de ejemplo ficticio, marcado "// [DATO] ejemplo".
+ *   Busca "[DATO] ejemplo" y cambia cada valor por el dato real del cliente.
  * - Sin guiones largos.
  * - Titulares y párrafos en minúscula de oración. Las MAYÚSCULAS se generan con CSS
  *   solo en etiquetas pequeñas, botones y navegación; escribe esos textos normal.
@@ -50,14 +52,14 @@ const images = {
 const site = {
   /* ───────────── Marca ───────────── */
   brand: {
-    name: "[DATO] Centro de negocios", // nombre comercial del desarrollo
+    name: "ALZA Centro de negocios", // [DATO] ejemplo: nombre comercial del desarrollo (marca inventada)
     // Letras del logotipo gigante (hero y footer). Se reparten a lo ancho de la pantalla.
     // Usa 3 o 4 letras. Ejemplo: ["A", "L", "Z", "A"].
     wordmark: ["A", "L", "Z", "A"],
     classLabel: "Clase A", // etiqueta corta junto al logotipo
     description:
-      "Centro de negocios clase A en [DATO]. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y una ubicación bien comunicada.",
-    url: "https://[DATO].mx",
+      "Centro de negocios clase A en el corredor de negocios de la ciudad. Oficinas corporativas con vestíbulos de doble altura, fachadas de vidrio y una ubicación bien comunicada.", // [DATO] ejemplo: ciudad
+    url: "https://alza.example", // [DATO] ejemplo
     locale: "es-MX",
   },
 
@@ -67,7 +69,7 @@ const site = {
       paper: "#FFFFFF", // fondo principal
       ink: "#0A0A0A", // texto y botones
       fog: "#F5F5F5", // paneles grises
-      muted: "#7A7A7A", // texto secundario
+      muted: "#6F6F6F", // texto secundario (contraste AA en texto chico sobre blanco y sobre fog)
       night: "#000000", // secciones oscuras y footer
       panel: "#161616", // tarjetas sobre negro
     },
@@ -97,25 +99,27 @@ const site = {
       { label: "Contacto", href: "#oficinas" },
     ],
     contact: {
-      phone: "+52 [DATO]",
-      email: "ventas@[DATO].mx",
-      address: "[DATO] Calle y número, colonia, ciudad, estado",
+      phone: "+52 55 0000 0000", // [DATO] ejemplo
+      email: "ventas@alza.example", // [DATO] ejemplo
+      address: "Avenida de ejemplo 100, colonia Centro, ciudad de ejemplo", // [DATO] ejemplo
     },
   },
 
   /* ───────────── Aviso de cookies (opcional) ───────────── */
   cookies: {
     enabled: true,
-    text: "Usamos cookies para mejorar tu visita.",
+    // El sitio no pone cookies; solo guarda en el navegador que cerraste este aviso.
+    // Si agregas medición o publicidad, cambia el texto y permite rechazarlas.
+    text: "Este sitio no usa cookies de medición ni de publicidad.",
     linkLabel: "Más información",
-    href: "#aviso-de-privacidad",
-    accept: "Aceptar",
+    href: `${base}/aviso-de-privacidad`,
+    accept: "Entendido",
   },
 
   /* ───────────── 1. Portada ───────────── */
   hero: {
     title: ["La arquitectura", "de tu próximo éxito"],
-    sideNote: ["[DATO] Clase A", "Centro de negocios", "premium"],
+    sideNote: ["Oficinas clase A", "Centro de negocios", "premium"], // [DATO] ejemplo
     scrollLabel: "Ir al proyecto",
   },
 
@@ -123,14 +127,14 @@ const site = {
   momentum: {
     image: images.torreImpulso,
     headline: ["El impulso", "para llegar más alto"],
-    note: "[DATO] torres de oficinas corporativas en el corredor de negocios de [DATO], pensadas para empresas que crecen.",
+    note: "Tres torres de oficinas corporativas en el corredor de negocios de la ciudad, pensadas para empresas que crecen.", // [DATO] ejemplo
   },
 
   /* ───────────── 3. Formato premium (texto + imágenes que suben) ───────────── */
   format: {
     id: "proyecto",
     lead: "Plantas eficientes e infraestructura premium, vidrio panorámico con vistas abiertas, vestíbulos de lujo. Un nuevo estándar en oficinas corporativas.",
-    label: ["Oficinas desde [DATO] m²", "Entrega [DATO]"],
+    label: ["Oficinas desde 120 m²", "Entrega en 2028"], // [DATO] ejemplo
     images: [images.torreCurva, images.lobbyCurvo],
     headline: ["Un nuevo", "concepto", "de oficinas"],
   },
@@ -143,9 +147,9 @@ const site = {
     id: "torres",
     intro: "Tres volúmenes de vidrio conectados por un basamento común. Cada torre tiene su propio carácter y todas comparten la misma calidad.",
     items: [
-      { name: "Torre A", text: "[DATO] niveles de oficinas con plantas libres de [DATO] m² y vistas a [DATO]." },
-      { name: "Torre B", text: "[DATO] niveles con terrazas en las plantas superiores y acceso directo desde la plaza." },
-      { name: "Torre C", text: "[DATO] niveles con oficinas flexibles desde [DATO] m², ideales para corporativos regionales." },
+      { name: "Torre A", text: "24 niveles de oficinas con plantas libres de 1,200 m² y vistas a la sierra." }, // [DATO] ejemplo
+      { name: "Torre B", text: "18 niveles con terrazas en las plantas superiores y acceso directo desde la plaza." }, // [DATO] ejemplo
+      { name: "Torre C", text: "12 niveles con oficinas flexibles desde 120 m², ideales para corporativos regionales." }, // [DATO] ejemplo
     ],
   },
 
@@ -153,7 +157,7 @@ const site = {
   materials: {
     image: images.fachadaJardin,
     title: "Vidrio curvo y metal en perfecto equilibrio",
-    label: "Fachada de doble piel [DATO]",
+    label: "Fachada de doble piel de vidrio", // [DATO] ejemplo
   },
 
   /* ───────────── 7. Ubicación (negro) ───────────── */
@@ -161,26 +165,26 @@ const site = {
     id: "ubicacion",
     headline: ["En el centro", "de todo"],
     image: images.conjuntoParque,
-    text: "[DATO] Centro de negocios está pensado para convertirse en un símbolo de la ciudad: un desarrollo de gran escala en una de las zonas de negocios más importantes de [DATO].",
-    label: "Ubicación [DATO]",
-    // Columnas de distancia. "value" es el número grande, "unit" la unidad. Confirma cada tiempo y quita [DATO].
+    text: "ALZA Centro de negocios está pensado para convertirse en un símbolo de la ciudad: un desarrollo de gran escala en una de sus zonas de negocios más importantes.", // [DATO] ejemplo
+    label: "Avenida de ejemplo 100", // [DATO] ejemplo: ubicación
+    // Columnas de distancia. "value" es el número grande, "unit" la unidad. Confirma cada tiempo.
     columns: [
-      { value: "1", unit: "min [DATO]", label: "Centro comercial" },
-      { value: "3", unit: "min [DATO]", label: "Transporte público" },
-      { value: "7", unit: "min [DATO]", label: "Centro de la ciudad" },
-      { value: "11", unit: "min [DATO]", label: "Autopista" },
+      { value: "1", unit: "min", label: "Centro comercial" }, // [DATO] ejemplo
+      { value: "3", unit: "min", label: "Transporte público" }, // [DATO] ejemplo
+      { value: "7", unit: "min", label: "Centro de la ciudad" }, // [DATO] ejemplo
+      { value: "11", unit: "min", label: "Autopista" }, // [DATO] ejemplo
     ],
     map: {
       pinLabel: "ALZA", // texto dentro del marcador central (usa el logotipo)
-      pinNote: "[DATO] Av. principal",
+      pinNote: "Av. de ejemplo 100", // [DATO] ejemplo
       // Etiquetas del mapa. x, y en porcentaje del mapa (0 a 100).
       labels: [
-        { x: 38, y: 15, text: "[DATO] Parque" },
-        { x: 57, y: 33, text: "[DATO] Estación" },
-        { x: 24, y: 41, text: "[DATO] Plaza" },
-        { x: 70, y: 58, text: "[DATO] Centro comercial" },
-        { x: 31, y: 82, text: "[DATO] Periférico" },
-        { x: 84, y: 80, text: "[DATO] Autopista" },
+        { x: 38, y: 15, text: "Parque" }, // [DATO] ejemplo
+        { x: 57, y: 33, text: "Estación" }, // [DATO] ejemplo
+        { x: 24, y: 41, text: "Plaza" }, // [DATO] ejemplo
+        { x: 70, y: 58, text: "Centro comercial" }, // [DATO] ejemplo
+        { x: 31, y: 82, text: "Periférico" }, // [DATO] ejemplo
+        { x: 84, y: 80, text: "Autopista" }, // [DATO] ejemplo
       ],
       note: "Mapa ilustrativo, no a escala",
     },
@@ -193,14 +197,14 @@ const site = {
     headline: ["Diseñado pensando", "en las personas"],
     text: "El proyecto se abre a la ciudad. Las torres no están aisladas: un basamento común las une y forma patios abiertos y acogedores.",
     gallery: [images.plazaTorres, images.plazaAbierta, images.reflejoVidrio],
-    note: "[DATO] m² de plaza, jardines y terrazas",
+    note: "8,000 m² de plaza, jardines y terrazas", // [DATO] ejemplo
   },
 
   /* ───────────── 9. Estatus (planta baja) ───────────── */
   status: {
     image: images.plantaBaja,
     headline: ["Estatus", "desde la entrada"],
-    text: "Vestíbulos de [DATO] m de altura, recepción con control de acceso y [DATO] elevadores de alta velocidad por torre.",
+    text: "Vestíbulos de 9 m de altura, recepción con control de acceso y 6 elevadores de alta velocidad por torre.", // [DATO] ejemplo
   },
 
   /* ───────────── 10. Niveles (número grande que cambia) ───────────── */
@@ -212,17 +216,17 @@ const site = {
       {
         number: "1",
         image: images.lobbyEstancia,
-        text: "Vestíbulo principal de doble altura, zona de estar para visitas y acceso controlado a los núcleos de elevadores. [DATO]",
+        text: "Vestíbulo principal de doble altura, zona de estar para visitas y acceso controlado a los núcleos de elevadores.", // [DATO] ejemplo
       },
       {
         number: "2",
         image: images.recepcion,
-        text: "Recepción corporativa y salas de juntas compartidas para todas las empresas del edificio, con reservación en línea. [DATO]",
+        text: "Recepción corporativa y salas de juntas compartidas para todas las empresas del edificio, con reservación en línea.", // [DATO] ejemplo
       },
       {
         number: "3",
         image: images.salaEspera,
-        text: "Plantas tipo desde [DATO] m², con altura libre de [DATO] m y piso técnico listo para tu proyecto.",
+        text: "Plantas tipo de 1,200 m², con altura libre de 2.9 m y piso técnico listo para tu proyecto.", // [DATO] ejemplo
       },
     ],
   },
@@ -231,22 +235,45 @@ const site = {
   offices: {
     id: "oficinas",
     headline: ["Elige", "una oficina"],
+    // Botones de cierre: abren WhatsApp con el mensaje listo. Sin número, WhatsApp deja elegir el contacto.
+    // [DATO] ejemplo: pon el número de ventas, https://wa.me/52XXXXXXXXXX?text=...
     filters: [
-      { label: "[DATO] oficinas disponibles", href: "#oficinas", primary: true },
-      { label: "Buscar por superficie y nivel", href: "#oficinas", primary: false },
+      { label: "12 oficinas disponibles", href: `https://wa.me/?text=${encodeURIComponent("Hola, quiero información de las oficinas disponibles en ALZA.")}`, primary: true }, // [DATO] ejemplo: número de oficinas
+      { label: "Buscar por superficie y nivel", href: `https://wa.me/?text=${encodeURIComponent("Hola, busco una oficina en ALZA. Superficie: ___ m². Nivel: ___.")}`, primary: false },
     ],
   },
 
   footer: {
-    between: ["© 2026 [DATO]", "Precios desde [DATO] MXN/m²", "Ventas +52 [DATO]"], // textos entre letras (uno por hueco)
+    // textos entre letras (uno por hueco). Precios: total final en MXN, con IVA incluido (LFPC art. 7 Bis).
+    between: ["© 2026 ALZA", "Precios desde $45,000 MXN/m², IVA incluido", "Ventas +52 55 0000 0000"], // [DATO] ejemplo
+    // Sin enlace (href vacío) se muestra como texto. [DATO] ejemplo: pon la URL real de cada red.
     links: [
-      { label: "Aviso de privacidad", href: "#aviso-de-privacidad" },
-      { label: "Instagram", href: "https://instagram.com/[DATO]" },
-      { label: "LinkedIn", href: "https://linkedin.com/company/[DATO]" },
-      { label: "ventas@[DATO].mx", href: "mailto:ventas@[DATO].mx" },
+      { label: "Aviso de privacidad", href: `${base}/aviso-de-privacidad` },
+      { label: "Instagram", href: "" }, // [DATO] https://instagram.com/tu-cuenta
+      { label: "LinkedIn", href: "" }, // [DATO] https://linkedin.com/company/tu-empresa
+      { label: "ventas@alza.example", href: "mailto:ventas@alza.example" }, // [DATO] ejemplo
     ],
-    legal: "Imágenes ilustrativas. Superficies, precios y fechas sujetos a cambio sin previo aviso.",
+    // [DATO] ejemplo: en un sitio real usa "Imágenes ilustrativas. Precios vigentes al [fecha]." Los precios anunciados
+    // se respetan (LFPC art. 7), así que evita "sujetos a cambio sin previo aviso".
+    legal: "Imágenes ilustrativas. ALZA es una marca de ejemplo: superficies, precios y fechas son ficticios.",
     credit: { label: "Diseño web por Somi City", href: "https://somi.city" },
+  },
+
+  /* ───────────── Aviso de privacidad (página /aviso-de-privacidad) ───────────── */
+  // Aviso integral (LFPDPPP 2025, art. 15). Sustituye cada [DATO] con el texto del desarrollador.
+  privacy: {
+    title: "Aviso de privacidad",
+    // Cada párrafo es un ejemplo ficticio: confirma razón social, domicilio, finalidades, transferencias y correo
+    // con el desarrollador. Si agregas herramientas de medición o de publicidad, descríbelas aquí y permite rechazarlas.
+    updated: "Última actualización: 4 de diciembre de 2026", // [DATO] ejemplo
+    body: [
+      "ALZA, marca de ejemplo, con domicilio en Avenida de ejemplo 100, colonia Centro, ciudad de ejemplo, es responsable del tratamiento de tus datos personales.", // [DATO] ejemplo
+      "Usamos tu nombre, tu teléfono y tu correo para responder tus solicitudes de información, agendar visitas y darte seguimiento sobre las oficinas disponibles.", // [DATO] ejemplo
+      "Este sitio no usa cookies de medición ni de publicidad. Solo guarda en tu navegador que ya cerraste el aviso de cookies.",
+      "Para limitar el uso de tus datos, revocar tu consentimiento o ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición), escribe a privacidad@alza.example.", // [DATO] ejemplo
+      "No compartimos tus datos con terceros sin tu consentimiento, salvo en los casos que permite la ley. Si este aviso cambia, publicamos la versión nueva en esta página con su fecha.", // [DATO] ejemplo
+    ],
+    back: "Volver al inicio",
   },
 };
 

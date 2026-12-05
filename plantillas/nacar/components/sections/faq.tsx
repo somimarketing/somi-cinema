@@ -26,6 +26,7 @@ export default function Faq() {
                     type="button"
                     className="group flex w-full items-start justify-between gap-6 py-6 text-left"
                     aria-expanded={isOpen}
+                    id={`faq-btn-${i}`}
                     aria-controls={`faq-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
                   >
@@ -36,7 +37,7 @@ export default function Faq() {
                     </span>
                   </button>
                 </h3>
-                <div id={`faq-${i}`} role="region" className={`grid transition-[grid-template-rows] duration-600 ease-[var(--ease-in-out-soft)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                <div id={`faq-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} className={`grid transition-[grid-template-rows] duration-600 ease-[var(--ease-in-out-soft)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div className="overflow-hidden">
                     <p className="t-body max-w-[48ch] pb-7 text-muted"><Dato text={it.a} /></p>
                   </div>

@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/plantillas/arquitectura-studio/_next/static/chunks/3qfy96eoyh-ek.js"
+3:"/plantillas/arquitectura-studio/_next/static/chunks/03wsyfpz8skai.js"
+4:"/plantillas/arquitectura-studio/_next/static/chunks/15yf_wf0k068l.js"
+5:I[47420,["$2","$3","$4"],"default"]
+6:I[70119,["$2","$3","$4"],"default"]
+7:I[39756,["$2","$3","$4"],"default"]
+8:I[37457,["$2","$3","$4"],"default"]
+9:I[22016,["$2","$3","$4"],""]
+10:I[97367,["$2","$3","$4"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$2","$3","$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2","$3","$4"],"$16"]
+18:I[27201,["$2","$3","$4"],"IconMark"]
+:HL["/plantillas/arquitectura-studio/_next/static/chunks/3f4gunl36vfwx.css","style"]
+:HL["https://use.typekit.net/yxy1zur.css","style"]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"wrap flex min-h-[100svh] flex-col justify-center pt-32 pb-20","children":[["$","p",null,{"className":"label","children":"Error 404"}],["$","h1",null,{"className":"display mt-6 max-w-[14ch] text-[clamp(2.8rem,8vw,7.5rem)]","children":"Esta página no existe."}],["$","p",null,{"className":"lead mt-8 max-w-[40ch]","children":"Puede que el enlace esté mal escrito o que la página ya no esté aquí."}],["$","$L9",null,{"href":"/","className":"link-line mt-10 inline-block self-start text-[clamp(1.1rem,1.6vw,1.4rem)] font-display","children":"Volver al inicio"}]]}],null,["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$b"}}]]
+c:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/plantillas/arquitectura-studio/_next/static/chunks/3f4gunl36vfwx.css","precedence":"next"}],["$","script","script-0",{"src":"/plantillas/arquitectura-studio/_next/static/chunks/3qfy96eoyh-ek.js","async":true}],["$","script","script-1",{"src":"/plantillas/arquitectura-studio/_next/static/chunks/03wsyfpz8skai.js","async":true}],["$","script","script-2",{"src":"/plantillas/arquitectura-studio/_next/static/chunks/15yf_wf0k068l.js","async":true}]],["$","html",null,{"lang":"es-MX","style":{"--paper":"#EDEAE4","--paper-deep":"#E2DED6","--ink":"#161513","--stone":"#66605A","--line":"rgba(22, 21, 19, 0.14)","--accent":"#A9532F","--font-display":"\"neue-haas-grotesk-display\", \"Inter\", system-ui, sans-serif","--font-text":"\"neue-haas-grotesk-text\", \"Inter\", system-ui, sans-serif","--font-serif":"\"bookmania\", \"Iowan Old Style\", Georgia, serif"},"children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://use.typekit.net","crossOrigin":""}],["$","link",null,{"rel":"preconnect","href":"https://p.typekit.net","crossOrigin":""}],["$","link",null,{"rel":"stylesheet","href":"https://use.typekit.net/yxy1zur.css"}]]}],["$","body",null,{"children":[["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[["$","main",null,{"className":"wrap flex min-h-[100svh] flex-col justify-center pt-32 pb-20","children":[["$","p",null,{"className":"label","children":"Error 404"}],["$","h1",null,{"className":"display mt-6 max-w-[14ch] text-[clamp(2.8rem,8vw,7.5rem)]","children":"Esta página no existe."}],["$","p",null,{"className":"lead mt-8 max-w-[40ch]","children":"Puede que el enlace esté mal escrito o que la página ya no esté aquí."}],["$","$L9",null,{"href":"/","className":"link-line mt-10 inline-block self-start text-[clamp(1.1rem,1.6vw,1.4rem)] font-display","children":"Volver al inicio"}]]}],[]]}]]}]]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#EDEAE4"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Alero arquitectura | Estudio de arquitectura e interiores"}],["$","meta","1",{"name":"description","content":"Estudio de arquitectura y diseño de interiores. Casas, vivienda colectiva y espacios culturales pensados desde el lugar."}],["$","meta","2",{"property":"og:title","content":"Alero arquitectura | Estudio de arquitectura e interiores"}],["$","meta","3",{"property":"og:description","content":"Estudio de arquitectura y diseño de interiores. Casas, vivienda colectiva y espacios culturales pensados desde el lugar."}],["$","meta","4",{"property":"og:locale","content":"es_MX"}],["$","meta","5",{"property":"og:image","content":"https://xl.somi.city/plantillas/arquitectura-studio/images/hero-ladera.webp"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Alero arquitectura | Estudio de arquitectura e interiores"}],["$","meta","9",{"name":"twitter:description","content":"Estudio de arquitectura y diseño de interiores. Casas, vivienda colectiva y espacios culturales pensados desde el lugar."}],["$","meta","10",{"name":"twitter:image","content":"https://xl.somi.city/plantillas/arquitectura-studio/images/hero-ladera.webp"}],["$","link","11",{"rel":"icon","href":"/plantillas/arquitectura-studio/icon.svg?icon.0vih_tae_g86d.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","12",{}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$b"}},"a":"$@1a","u":"$@1b","b":"nhwxj3e7wVbhCjz3uRoza"}
+12:null
+b:300
+1b:true
+b:C
+1a:0
+d:"$undefined"
+a:"$undefined"
+19:"$undefined"
+13:"$undefined"

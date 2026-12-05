@@ -48,7 +48,7 @@ export default function Cases() {
             {c.items.map((it, i) => {
               const on = i === active;
               return (
-                <li key={it.name} className="border-t hairline-ink last:border-b">
+                <li key={it.name} role="presentation" className="border-t hairline-ink last:border-b">
                   <button
                     role="tab"
                     aria-selected={on}
@@ -56,9 +56,9 @@ export default function Cases() {
                     onMouseEnter={() => choose(i)}
                     className="group grid w-full grid-cols-[48px_1fr] items-baseline py-6 text-left"
                   >
-                    <span className={`font-mono text-[12px] transition-colors duration-500 ${on ? "text-signal" : "text-ink/35"}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={`font-mono text-[12px] transition-colors duration-500 ${on ? "text-ember" : "text-ink/60"}`}>{String(i + 1).padStart(2, "0")}</span>
                     <span>
-                      <span className={`block font-display text-[clamp(28px,2.6vw,42px)] font-medium leading-none tracking-[-0.04em] transition-colors duration-500 ${on ? "text-ink" : "text-ink/25 group-hover:text-ink/50"}`}>
+                      <span className={`block font-display text-[clamp(28px,2.6vw,42px)] font-medium leading-none tracking-[-0.04em] transition-colors duration-500 ${on ? "text-ink" : "text-ink/50 group-hover:text-ink/75"}`}>
                         {it.name}
                       </span>
                       <motion.span
@@ -108,7 +108,7 @@ export default function Cases() {
                 </AnimatePresence>
               </div>
             </div>
-            <p className="mt-3 text-right text-[11px] text-ink/35">Foto: {item.image.credit}</p>
+            <p className="mt-3 text-right text-[11px] text-ink/60">Foto: {item.image.credit}</p>
           </div>
         </div>
 
@@ -124,7 +124,7 @@ export default function Cases() {
                 </div>
               </div>
               <div className="mt-5 grid grid-cols-[40px_1fr]">
-                <span className="pt-2 font-mono text-[12px] text-signal">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pt-2 font-mono text-[12px] text-ember">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-display text-[30px] font-medium leading-none tracking-[-0.04em]">{it.name}</h3>
                   <p className="mt-2 text-[15px] leading-[1.55] text-ink/60">{it.does}</p>
