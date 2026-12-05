@@ -50,3 +50,7 @@ Las familias de `src/styles.css` son Neue Haas Grotesk Text y Display (nombres d
 `public/img/` (escenas en 960, 1280 y 1600 px) y `public/frames/` (121 cuadros de escritorio a 1600x890 y 61 de teléfono a 1280x712, de un mismo movimiento de cámara de 10 s). La primera carga solo pide 12 cuadros clave; el resto se pide cuando el visitante empieza a bajar (`whenVisitorMoves` en `src/main.ts`). La fuente y la licencia son desconocidas: el zip no trae créditos. Parecen renders generados de casas ficticias. Ver `plantillas/IMAGENES.md`. Cambia las imágenes por las del cliente antes de publicar.
 
 `public/og.webp` es la imagen para redes. Algunas redes leen mejor JPG en `og:image`; si el cliente lo necesita, expórtala en JPG.
+
+## Fuente de la vista
+
+La vista de muestra carga el kit de Adobe Fonts `mwl5cya` para Neue Haas Grotesk Display. Ese kit es de Somi y su licencia cubre solo sus dominios: no viene con la compra. Pon el kit del cliente en `index.html` o deja que entren Helvetica Neue y Arial.
