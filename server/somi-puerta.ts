@@ -22,7 +22,13 @@
 //   XL_COTIZAR_PER_IP    quote requests per address per UTC day (default 5)
 //   XL_COTIZAR_PER_DAY   quote requests per UTC day across everyone (default 100)
 //   FREEFIELD_PLANTILLAS where catalogo.json lives (default <repo>/plantillas), as server/somi-plantillas.ts reads it
+//   FREEFIELD_PUBLIC_URL the address in the pages' og:url (default https://xl.somi.city), as server/somi-tools.ts reads it
 // Requests from other sites never get here: server.ts's foreign() refuses a cross-site POST first.
+//
+// The form shows the simplified privacy notice next to its button (LFPDPPP 2025, art. 16 fr. II with art. 15 frs. I
+// to IV) and links Somi's full notice. Every fact in it is read from that full notice at somi.city/privacy (updated
+// 28 Nov 2026): the responsible party, its domicile, the address for ARCO requests and the purposes. If that page
+// changes, change AVISO below with it.
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -34,6 +40,7 @@ import { authDoor } from "./somi-door.ts";
 import { INTRO_CSS, INTRO_HEAD_SIEMPRE, INTRO_MARKUP, introScript } from "./somi-intro.ts";
 import type { Account } from "./somi-auth.ts";
 import { galeriaPage } from "./somi-puerta-galeria.ts";
+import { FAVICON_LINK, shareImageTags } from "./somi-marca.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -176,6 +183,14 @@ export const DICE = {
   visitante: "Ya recibimos varias solicitudes desde tu conexión hoy. Inténtalo de nuevo mañana.",
   todos: "Hoy recibimos muchas solicitudes. Inténtalo de nuevo mañana.",
   formulario: "No pudimos leer el formulario. Recarga la página y envía otra vez.",
+} as const;
+
+/** Somi's own privacy notice, as published at somi.city/privacy: the facts the form's simplified notice repeats. */
+export const AVISO = {
+  url: "https://somi.city/privacy",
+  responsable: "Somi AI Solutions & Marketing",
+  domicilio: "Guaymas, Sonora, México",
+  correo: "office@somi.city",
 } as const;
 
 /** An email address, or a phone number for WhatsApp (7 to 15 digits, spaces, dashes, dots and brackets allowed). */
@@ -428,18 +443,36 @@ a{color:inherit}
 main{flex:1}
 h1{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:24px 16px 28px;color:var(--dim);font-size:11px}
+footer a{color:inherit;text-underline-offset:3px}
 .somi{display:block;height:13px;width:auto;opacity:.75}
 @media (max-width:640px){.top{padding:16px 16px 0}.words{display:none}}
 @media (prefers-reduced-motion:reduce){.entrar{transition:none}.entrar:active{transform:none}}
 `;
 
-/** `intro` plays the SOMI XL intro (server/somi-intro.ts) over the page every time it opens: only the home asks for it. */
-export function shell(o: { title: string; description: string; css: string; body: string; top?: string; script?: string; intro?: boolean }): string {
+/** The public address, for og:url (the same setting and default as server/somi-tools.ts). */
+const SITE = (process.env.FREEFIELD_PUBLIC_URL || "https://xl.somi.city").replace(/\/$/, "");
+
+/** The link preview a shared page gets (WhatsApp, Facebook, X), as /herramientas has it: title, description, the
+ *  share picture (server/somi-marca.ts, as a large card) and, with `path`, the page's address and its canonical. */
+export function ogTags(o: { title: string; description: string; path?: string }): string {
+  const image = shareImageTags();
+  return `<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="SOMI XL">
+<meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.description)}">${
+  o.path ? `<meta property="og:url" content="${esc(SITE + o.path)}">` : ""}${image}
+<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">${
+  o.path ? `\n<link rel="canonical" href="${esc(SITE + o.path)}">` : ""}`;
+}
+
+/** `intro` plays the SOMI XL intro (server/somi-intro.ts) over the page every time it opens: only the home asks for it.
+ *  `noindex` keeps a page out of search results (the thank-you page). */
+export function shell(o: { title: string; description: string; css: string; body: string; top?: string; script?: string; intro?: boolean; path?: string;
+  noindex?: boolean }): string {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>${esc(o.title)}</title><meta name="description" content="${esc(o.description)}">
-${FAVICON ? `<link rel="icon" type="image/svg+xml" href="${FAVICON}">` : ""}
+<title>${esc(o.title)}</title><meta name="description" content="${esc(o.description)}">${o.noindex ? `<meta name="robots" content="noindex">` : ""}
+${ogTags(o)}
+${FAVICON_LINK}${FAVICON ? `<link rel="icon" type="image/svg+xml" href="${FAVICON}">` : ""}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 ${THEME}
@@ -448,7 +481,7 @@ ${o.intro ? INTRO_HEAD_SIEMPRE : ""}
 </head><body>${o.intro ? INTRO_MARKUP : ""}
 <header class="top"><a class="lock" href="/" aria-label="SOMI XL, inicio">${MARK}<span class="words" aria-hidden="true">Somi Extended Library</span></a>${o.top ?? ""}</header>
 ${o.body}
-<footer><span>Hecho por</span>${SOMI}</footer>
+<footer><span>Hecho por</span>${SOMI}<span aria-hidden="true">·</span><a href="${AVISO.url}">Aviso de privacidad</a></footer>
 ${o.script ?? ""}
 ${o.intro ? introScript("body > :not(.intro):not(script)") : ""}
 </body></html>`;
@@ -467,6 +500,10 @@ form{display:grid;gap:18px}
 label{font-size:13px;font-weight:600}
 .opt{font-weight:400;color:var(--dim)}
 .hint{margin:0;color:var(--dim);font-size:12.5px}
+.aviso{margin:0;color:var(--dim);font-size:12.5px;line-height:1.5;text-wrap:pretty}
+.aviso b{font-weight:600;color:var(--fg)}
+.aviso a{color:var(--fg);text-underline-offset:3px}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
 input,textarea{width:100%;padding:10px 14px;font:inherit;font-size:16px;color:inherit;background:var(--field);border:1px solid var(--field-line);border-radius:14px;outline:none}
 input{height:46px}
 textarea{min-height:140px;resize:vertical;line-height:1.5}
@@ -503,7 +540,7 @@ export function cotizarPage(v: FormView): string {
   const chip = v.plantilla && v.plantillaDe
     ? `<p class="chip"><span>${rotuloPlantilla(v.plantillaDe, (t) => `<b>${esc(t)}</b>`)}</span><a href="/cotizar">Quitar</a></p>` : "";
   return shell({
-    title: "Cotizar mi proyecto · SOMI XL", description: "Cuéntanos qué necesitas y te escribimos.",
+    title: "Cotizar mi proyecto · SOMI XL", description: "Cuéntanos qué necesitas y te escribimos.", path: "/cotizar",
     css: FORM_CSS,
     body: `<main class="wrap">
 <h1>Cotizar mi proyecto</h1>
@@ -524,6 +561,10 @@ ${chip}
 <div class="row"><label for="presupuesto">Presupuesto <span class="opt">(opcional)</span></label>
 <input id="presupuesto" name="presupuesto" maxlength="${LIMITES.presupuesto}" placeholder="Lo que tengas en mente" value="${val("presupuesto")}"></div>
 <div class="pot" aria-hidden="true"><label for="sitio">No llenes este campo</label><input id="sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
+<p class="aviso"><b>Aviso de privacidad simplificado.</b> ${esc(AVISO.responsable)}, con domicilio en ${esc(AVISO.domicilio)}, es responsable de tus datos personales.
+Usamos tu nombre, tu correo o número de WhatsApp, lo que nos cuentes de tu proyecto y tu presupuesto, si nos lo das, para responder tu solicitud y darte seguimiento sobre ella.
+Para limitar el uso de tus datos o ejercer tus derechos ARCO, escribe a <a href="mailto:${AVISO.correo}">${AVISO.correo}</a>.
+Consulta el <a href="${AVISO.url}" target="_blank" rel="noopener">aviso de privacidad integral<span class="sr"> (se abre en otra pestaña)</span></a>.</p>
 <button class="send" type="submit">Enviar</button>
 </form>
 </div>
@@ -533,7 +574,7 @@ ${chip}
 
 export function graciasPage(): string {
   return shell({
-    title: "Gracias · SOMI XL", description: "Recibimos tu solicitud.",
+    title: "Gracias · SOMI XL", description: "Recibimos tu solicitud.", noindex: true,
     css: FORM_CSS,
     body: `<main class="wrap done">
 <div class="seal" aria-hidden="true"></div>

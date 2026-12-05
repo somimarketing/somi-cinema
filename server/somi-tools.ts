@@ -7,7 +7,10 @@
 //   POST /herramientas/api/<tool>               multipart: imagen, escala (ampliar only), reto, nonce → 202 { id, left }
 //   GET  /herramientas/api/resultado/:id        how the run goes
 //   GET  /herramientas/api/resultado/:id/files/:file   its input and output
-//   GET  /robots.txt, /sitemap.xml              so search engines find the pages, and only the pages
+//   GET  /robots.txt, /sitemap.xml              so search engines find the pages, and only the pages. With the front
+//                                               door on (FreeDeps.frontDoor) that is also /, /plantillas and /cotizar;
+//                                               the previews under /plantillas/<slug>/ answer noindex themselves
+//                                               (server/somi-plantillas.ts), so they may be crawled but not listed
 //
 // Only apps whose every model, lite copies included, is Apache-2.0 or MIT can back a tool: docs/somi/licences.md
 // calls those OPEN, the only status safe for anyone's work. The check runs at start-up, so a manifest that changes
@@ -317,8 +320,19 @@ export type FreeDeps = {
   trustForwarded: boolean;
   /** may cookies be Secure on this request (not on plain http to a bare IP) */
   secure: (req: IncomingMessage) => boolean;
+  /** the public front door is on (server/somi-puerta.ts): /, /plantillas and /cotizar may be indexed too */
+  frontDoor?: boolean;
   env?: NodeJS.ProcessEnv;
 };
+
+/** What search engines may crawl: the free tools, and with the front door its pages, the favicon and the share picture.
+ *  `Allow: /$` is the home alone (Google and Bing read `$` as the end of the address). */
+export function robotsTxt(site: string, frontDoor: boolean): string {
+  const allow = frontDoor
+    ? ["/$", "/plantillas", "/cotizar", "/herramientas", "/favicon.ico", "/apple-touch-icon.png", "/brand/xl-compartir.png"]
+    : ["/herramientas"];
+  return `User-agent: *\n${allow.map((a) => `Allow: ${a}\n`).join("")}Disallow: /\n\nSitemap: ${site}/sitemap.xml\n`;
+}
 
 const OWNER = "ff_free";
 const OWNER_ID = /^[0-9a-f]{32}$/;
@@ -412,11 +426,13 @@ export function freeTools(deps: FreeDeps) {
     const method = (req.method ?? "GET").toUpperCase();
     const read = method === "GET" || method === "HEAD";
     if (parts.length === 1 && parts[0] === "robots.txt" && read) {
-      sendText(res, "text/plain; charset=utf-8", `User-agent: *\nAllow: /herramientas\nDisallow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+      sendText(res, "text/plain; charset=utf-8", robotsTxt(site, Boolean(deps.frontDoor)));
       return true;
     }
     if (parts.length === 1 && parts[0] === "sitemap.xml" && read) {
-      const urls = ["", ...tools.map((t) => t.slug)].map((s) => `  <url><loc>${site}/herramientas${s ? `/${s}` : ""}</loc></url>`);
+      const paths = [...(deps.frontDoor ? ["/", "/plantillas", "/cotizar"] : []),
+        "/herramientas", ...tools.map((t) => `/herramientas/${t.slug}`)];
+      const urls = paths.map((p) => `  <url><loc>${site}${p}</loc></url>`);
       sendText(res, "application/xml; charset=utf-8",
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
       return true;
@@ -580,7 +596,7 @@ h2{margin:0 0 12px;font-size:20px;font-weight:300;letter-spacing:-.01em}
 .others strong{display:block;font-weight:600;margin-bottom:4px}
 .others span{color:#6b6b6b;font-size:14px}
 .fine{margin-top:40px;color:#6b6b6b;font-size:13px;max-width:72ch}
-footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:24px;color:#8c8c8c;font-size:12px}
+footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:24px;color:#6b6b6b;font-size:12px}
 .somi{display:block;height:13px;width:auto;opacity:.7}
 .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}

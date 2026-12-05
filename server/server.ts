@@ -31,6 +31,8 @@
 //   GET    /api/cotizaciones                 the quote requests from /cotizar, newest first (admins only; server/somi-puerta.ts)
 // SOMI XL's front door (server/somi-puerta.ts), public: GET / signed out (the template gallery), GET /entrar[?para=imagen|video],
 //   GET /cotizar[?plantilla=<slug>] · POST /cotizar · GET /cotizar/gracias
+// SOMI XL's public brand files (server/somi-marca.ts), everywhere: GET /favicon.ico, /apple-touch-icon.png and the
+//   link preview picture /brand/xl-compartir.png; the rest of /brand stays behind the gate
 // Everything else is served from web/ when it exists (with byte ranges, so videos seek everywhere).
 // Hosted (server/guard.ts): FREEFIELD_PASSCODE closes every route behind a passcode, FREEFIELD_MAX_RUNS_PER_DAY and
 // FREEFIELD_MAX_ACTIVE cap the runs (429 past them), lab marks become read-only and uploads are capped at
@@ -54,6 +56,7 @@ import { BillingUnavailable, NoBilling, Usage, type Billing } from "./somi-accou
 import { freeTools } from "./somi-tools.ts";
 import { plantillas } from "./somi-plantillas.ts";
 import { puertaFor } from "./somi-puerta.ts";
+import { marcaPublica } from "./somi-marca.ts";
 
 const root = repoRoot();
 const { apps, problems } = loadRegistry(root);
@@ -416,6 +419,10 @@ function wake() {
     .catch((e) => { if (waking === started) waking = { ...started, error: (e as Error).message }; });
 }
 
+// SOMI XL's front door (server/somi-puerta.ts): with accounts, or locally with no guard; on a pod behind its passcode
+// it stays out of the way, and robots.txt keeps search engines on /herramientas alone there
+const frontDoor = Boolean(auth) || !guard.hosted;
+
 // SOMI XL: /herramientas, public pages that run three open-licence apps with no passcode (server/somi-tools.ts)
 const free = freeTools({
   apps: byId,
@@ -434,11 +441,12 @@ const free = freeTools({
   outDir,
   trustForwarded: !origins.loopbackOnly,
   secure: (req) => !plainHttpToIp(req),
+  frontDoor,
 });
 
 // SOMI XL's front door (server/somi-puerta.ts): /entrar and /cotizar are public, and signed out / is the template gallery.
 // With accounts, or locally with no guard; on a pod behind its passcode it stays out of the way.
-const puerta = puertaFor({ session: auth ? (req) => auth.session(req) : null, enabled: Boolean(auth) || !guard.hosted, outDir,
+const puerta = puertaFor({ session: auth ? (req) => auth.session(req) : null, enabled: frontDoor, outDir,
   trustForwarded: !origins.loopbackOnly, secure: isSecure });
 
 const server = createServer(async (req, res) => {
@@ -447,6 +455,7 @@ const server = createServer(async (req, res) => {
     const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
     const refusedOrigin = foreign(req, origins);
     if (refusedOrigin) return send(res, 403, { error: refusedOrigin });
+    if (marcaPublica(req, res, url)) return;   // the favicon and the share picture: public, before everything else
     if (await free(req, res, parts)) return;   // /herramientas is public: before accounts and the passcode
     if (await plantillas(req, res, parts, url)) return;   // /plantillas is public: before accounts and the passcode
     if (await puerta(req, res, parts, url)) return;   // /entrar and /cotizar are public: before accounts and the passcode

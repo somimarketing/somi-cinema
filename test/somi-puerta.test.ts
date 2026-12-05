@@ -194,8 +194,8 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /\.g-dot\[aria-current\] i::after\{animation:g-llena var\(--turno,5\.5s\) linear forwards\}/);
   // the hero's video: muted, inline, looping, nothing loaded until the script asks; only the first slide's poster
   // comes in with the page, the others' when their turn is near
-  assert.match(html, /id="g-d0"[\s\S]*?<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback poster="\/plantillas\/portadas\/altiva-corporativa-video\.webp\?v=0" data-src="\/plantillas\/portadas\/altiva-corporativa-video\.mp4\?v=0"><\/video><\/span>/);
-  assert.match(html, /<video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-poster="\/plantillas\/portadas\/verda-video\.webp\?v=0" data-src="\/plantillas\/portadas\/verda-video\.mp4\?v=0"><\/video>/);
+  assert.match(html, /id="g-d0"[\s\S]*?<span class="g-screen g-vid"><video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback poster="\/plantillas\/portadas\/altiva-corporativa-video\.webp\?v=0" data-src="\/plantillas\/portadas\/altiva-corporativa-video\.mp4\?v=0" data-portada="\/plantillas\/portadas\/altiva-corporativa-escritorio\.webp"><\/video><\/span>/);
+  assert.match(html, /<video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-poster="\/plantillas\/portadas\/verda-video\.webp\?v=0" data-src="\/plantillas\/portadas\/verda-video\.mp4\?v=0" data-portada="\/plantillas\/portadas\/verda-escritorio\.webp"><\/video>/);
   assert.doesNotMatch(html, /despacho-legal-video/, "a site that is not featured has no video in the showcase");
   assert.doesNotMatch(html, /<video[^>]* src=/, "no video file is asked for before the script picks one");
   assert.doesNotMatch(html, /torre-video/);
@@ -203,6 +203,21 @@ test("signed out, / is the template gallery: the showcase, the templates with a 
   assert.match(html, /<button type="button" class="g-sig" aria-label="Siguiente plantilla"><svg/, "a next arrow, not a pause button");
   assert.doesNotMatch(html, /g-pausa|Pausar/);
   assert.match(html, /url\(\/plantillas\/portadas\/torre-recorrido\.webp\)/, "torre plays its scroll strip");
+  // the hover strip is downloaded only where a mouse can show it, motion is allowed and the browser is not saving data
+  assert.match(html, /<span class="g-run" style="--run:url\(\/plantillas\/portadas\/torre-recorrido\.webp\)"><\/span>/);
+  assert.doesNotMatch(html, /class="g-run" style="background-image/, "never fetched by a phone that cannot hover");
+  assert.match(html, /@media \(hover:hover\) and \(prefers-reduced-motion:no-preference\)\{:root:not\(\.g-ahorro\) \.g-run\{background-image:var\(--run\)\}\}/);
+  assert.match(html, /navigator\.connection\.saveData\)document\.documentElement\.classList\.add\("g-ahorro"\)<\/script>\n<main>/, "set before the cards");
+  // standing still (reduced motion, data saver) a slide shows its cover, not the video's first frame
+  assert.match(html, /data-src="\/plantillas\/portadas\/altiva-corporativa-video\.mp4\?v=0" data-portada="\/plantillas\/portadas\/altiva-corporativa-escritorio\.webp"><\/video>/);
+  assert.match(html, /if\(quieto\)\{if\(v\.dataset\.portada&&v\.getAttribute\("poster"\)!==v\.dataset\.portada\)v\.setAttribute\("poster",v\.dataset\.portada\)\}/);
+  // a shared link gets a preview, as /herramientas does
+  assert.match(html, /<meta property="og:title" content="SOMI XL"><meta property="og:description" content="Plantillas web, imágenes y video con IA/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/xl\.somi\.city\/">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/xl\.somi\.city\/brand\/xl-compartir\.png\?v=[0-9a-f]{10}">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/xl\.somi\.city\/">/);
+  assert.match(html, /<footer><span>Hecho por<\/span><svg class="somi"[\s\S]*?<\/svg><span aria-hidden="true">·<\/span><a href="https:\/\/somi\.city\/privacy">Aviso de privacidad<\/a><\/footer>/);
   assert.match(html, /href="\/cotizar\?plantilla=torre"/);
   // the meta row boxes only the date; the site sits in its browser frame
   assert.match(html, /<p class="g-meta"><span>Plantilla destacada<\/span><time class="g-fecha" datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time><span>Oficinas corporativas<\/span><\/p>/);
@@ -261,6 +276,62 @@ test("/entrar is the door; ?para=video is remembered and the sign-in lands on H3
   assert.equal(again.location, "/#/app/create-image");
 });
 
+test("the sign-in card links Somi's privacy notice under the way in, in the card's own style", async () => {
+  const html = await (await get("/entrar")).text();
+  const card = /<section class="card"[\s\S]*?<\/section>/.exec(html)?.[0] ?? "";
+  assert.match(card, /Mandarme el enlace<\/button>\n<\/form>\n<p class="priv">Consulta cómo usamos tus datos en el <a href="https:\/\/somi\.city\/privacy" target="_blank" rel="noopener">aviso de privacidad<span class="sr"> \(se abre en otra pestaña\)<\/span><\/a>\.<\/p>/);
+  assert.match(html, /\.priv\{margin:16px 0 0;color:#6b6b6b;font-size:12px;/);
+  assert.match(html, /<meta name="description" content="Imágenes y video con IA, en un solo estudio\.">/);
+  assert.doesNotMatch(card, /[—–]/, "no dashes");
+  // small grey text at 4.5:1 or more on the white card
+  assert.match(html, /\.or\{[^}]*color:#767676;/);
+  assert.match(html, /footer\{[^}]*color:#767676;/);
+  assert.doesNotMatch(html, /#8c8c8c/i);
+});
+
+test("the favicon, the touch icon and the share picture are public, cached and real; the rest of /brand is not", async () => {
+  const ico = await get("/favicon.ico");
+  assert.equal(ico.status, 200);
+  assert.equal(ico.headers.get("content-type"), "image/x-icon");
+  assert.equal(ico.headers.get("cache-control"), "public, max-age=86400, stale-while-revalidate=604800");
+  const icoBytes = Buffer.from(await ico.arrayBuffer());
+  assert.deepEqual([...icoBytes.subarray(0, 6)], [0, 0, 1, 0, 3, 0], "an ICO with three pictures");
+  assert.deepEqual([0, 1, 2].map((i) => icoBytes[6 + 16 * i]), [16, 32, 48]);
+  const etag = ico.headers.get("etag")!;
+  assert.match(etag, /^"[0-9a-f]{10}"$/);
+  assert.equal((await get("/favicon.ico", "", { headers: { "if-none-match": etag } })).status, 304);
+  assert.equal((await get("/favicon.ico", "", { method: "HEAD" })).headers.get("content-length"), String(icoBytes.length));
+  const png = (b: Buffer) => ({ sig: b.subarray(1, 4).toString(), w: b.readUInt32BE(16), h: b.readUInt32BE(20) });
+  for (const path of ["/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]) {
+    const r = await get(path);
+    assert.equal(r.status, 200, path);
+    assert.deepEqual(png(Buffer.from(await r.arrayBuffer())), { sig: "PNG", w: 180, h: 180 });
+  }
+  const home = await (await get("/")).text();
+  const shared = /<meta property="og:image" content="https:\/\/xl\.somi\.city(\/brand\/xl-compartir\.png\?v=[0-9a-f]{10})">/.exec(home)![1];
+  const pic = await get(shared);
+  assert.equal(pic.status, 200);
+  assert.equal(pic.headers.get("content-type"), "image/png");
+  assert.equal(pic.headers.get("cache-control"), "public, max-age=31536000, immutable", "its hashed address can be kept for a year");
+  assert.deepEqual(png(Buffer.from(await pic.arrayBuffer())), { sig: "PNG", w: 1200, h: 630 });
+  assert.equal((await get("/brand/xl-compartir.png?v=old")).headers.get("cache-control"), "public, max-age=86400, stale-while-revalidate=604800");
+  for (const shut of ["/brand/xl-icono-midnight.svg", "/brand/somi-xl-icon.svg", "/brand/xl-favicon.ico", "/favicon.ico/", "/favicon.ico.bak"]) {
+    assert.equal((await get(shut)).status, 401, shut);
+  }
+  assert.equal((await get("/favicon.ico", "", { method: "POST" })).status, 401, "read only");
+});
+
+test("search engines may list /, /plantillas, /cotizar and /herramientas, and nothing else", async () => {
+  const robots = await (await get("/robots.txt")).text();
+  assert.equal(robots, "User-agent: *\nAllow: /$\nAllow: /plantillas\nAllow: /cotizar\nAllow: /herramientas\n"
+    + "Allow: /favicon.ico\nAllow: /apple-touch-icon.png\nAllow: /brand/xl-compartir.png\nDisallow: /\n\nSitemap: https://xl.somi.city/sitemap.xml\n");
+  const sitemap = await (await get("/sitemap.xml")).text();
+  for (const loc of ["https://xl.somi.city/", "https://xl.somi.city/plantillas", "https://xl.somi.city/cotizar", "https://xl.somi.city/herramientas"]) {
+    assert.ok(sitemap.includes(`<loc>${loc}</loc>`), loc);
+  }
+  assert.doesNotMatch(sitemap, /entrar|gracias|plantillas\/[a-z]/, "not the door, the thank-you page or a preview");
+});
+
 test("an unknown para is ignored, and without one the sign-in lands on / as before", async () => {
   for (const p of ["https%3A%2F%2Fevil.example", "%2F%2Fevil.example", "toString", "VIDEO"]) {
     const r = await get(`/entrar?para=${p}`);
@@ -303,6 +374,23 @@ test("/cotizar prefills the template by its catalogue name, shows an unknown slu
   const html = await empty.text();
   for (const f of ["nombre", "contacto", "necesidad", "presupuesto", "sitio", "t"]) assert.match(html, new RegExp(`name="${f}"`));
   assert.match(html, /Correo o WhatsApp/);
+  // LFPDPPP 2025 art. 16 fr. II: the simplified notice next to the button (who, where, what, what for, how to limit it
+  // or exercise ARCO) and the full notice's address, all as Somi publishes them at somi.city/privacy
+  const aviso = /<p class="aviso">([\s\S]*?)<\/p>\s*<button class="send" type="submit">/.exec(html)?.[1] ?? "";
+  assert.ok(aviso, "the notice sits right before the button");
+  assert.match(aviso, /Aviso de privacidad simplificado/);
+  assert.match(aviso, /Somi AI Solutions &amp; Marketing, con domicilio en Guaymas, Sonora, México, es responsable de tus datos personales/);
+  assert.match(aviso, /tu nombre, tu correo o número de WhatsApp/);
+  assert.match(aviso, /para responder tu solicitud/);
+  assert.match(aviso, /derechos ARCO, escribe a <a href="mailto:office@somi\.city">office@somi\.city<\/a>/);
+  assert.match(aviso, /<a href="https:\/\/somi\.city\/privacy" target="_blank" rel="noopener">aviso de privacidad integral/);
+  assert.doesNotMatch(aviso, /[—–]/, "no dashes");
+  assert.match(html, /<meta property="og:title" content="Cotizar mi proyecto · SOMI XL">/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/xl\.somi\.city\/cotizar">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/xl\.somi\.city\/brand\/xl-compartir\.png\?v=[0-9a-f]{10}">/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/xl\.somi\.city\/brand\/xl-compartir\.png\?v=[0-9a-f]{10}">/);
+  assert.match(known, /<link rel="canonical" href="https:\/\/xl\.somi\.city\/cotizar">/, "one address for every prefilled form");
+  assert.match(html, /input::placeholder,textarea::placeholder\{color:var\(--dim\);opacity:1\}/, "placeholders at 4.5:1 in both themes");
 });
 
 const stampOf = async (q = "") => /name="t" value="([^"]+)"/.exec(await (await get(`/cotizar${q}`)).text())![1];
@@ -330,6 +418,8 @@ test("a quote request is one JSON line with what was asked and no address; the l
   assert.equal(thanks.status, 200);
   const thanksHtml = await thanks.text();
   assert.match(thanksHtml, /Gracias, te escribimos pronto\./);
+  assert.match(thanksHtml, /<meta name="robots" content="noindex">/, "a thank-you page is never a search result");
+  assert.doesNotMatch(thanksHtml, /rel="canonical"/);
   assert.match(thanksHtml, /href="\/"/);
   assert.equal(lines().length, 1);
   const entry = JSON.parse(lines()[0]);

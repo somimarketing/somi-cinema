@@ -17,6 +17,7 @@
 //
 // Design system values throughout: Canvas page, a white card, the Midnight primary action on light,
 // a Chiltepín focus ring, Segoe UI, radii from the portal scale (20 card, 14 tile, 8 controls).
+// Small grey text is #767676 or darker (4.5:1 on white, WCAG 1.4.3), and the placeholder #6b6b6b on the Canvas field.
 // Every word is Spanish, because the design system makes client-facing text Spanish.
 //
 // The artwork is read from web/brand at start-up and inlined. It has to be: the guard closes
@@ -93,7 +94,7 @@ label{font-size:12px;font-weight:600}
 .field{position:relative}
 input{width:100%;height:40px;padding:0 42px 0 12px;font:inherit;font-size:16px;color:inherit;background:#f7f6f2;
   border:1px solid #d9d6ce;border-radius:8px;outline:none}
-input::placeholder{color:#a3a3a3}
+input::placeholder{color:#6b6b6b}
 input:focus-visible{border-color:#6b6b6b}
 .eye{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;
   border-radius:8px;background:transparent;color:#6b6b6b;cursor:pointer}
@@ -105,7 +106,7 @@ input:focus-visible{border-color:#6b6b6b}
 .go:hover{background:#333333}
 .go:active{transform:scale(.97)}
 :focus-visible{outline:2px solid #c8371f;outline-offset:2px}
-footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;color:#8c8c8c;font-size:11px}
+footer{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px;color:#767676;font-size:11px}
 .somi{display:block;height:13px;width:auto;opacity:.7}
 ${INTRO_CSS}@media (prefers-reduced-motion:reduce){.go{transition:none}.go:active{transform:none}}
 .alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;border:1px solid #d9d6ce;
@@ -115,7 +116,7 @@ ${INTRO_CSS}@media (prefers-reduced-motion:reduce){.go{transition:none}.go:activ
 .alt:active{transform:scale(.97)}
 .g{width:16px;height:16px}
 .ways{margin-top:24px}
-.or{display:flex;align-items:center;gap:10px;margin-top:16px;color:#8c8c8c;font-size:11px}
+.or{display:flex;align-items:center;gap:10px;margin-top:16px;color:#767676;font-size:11px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:#e3e1db}
 .or+form{margin-top:16px}
 .err{margin:16px 0 0;padding:10px 12px;border-radius:8px;background:#f7f6f2;box-shadow:inset 0 0 0 1px #e3e1db;
@@ -123,6 +124,8 @@ ${INTRO_CSS}@media (prefers-reduced-motion:reduce){.go{transition:none}.go:activ
 .sent{display:grid;gap:16px;justify-items:center;margin-top:20px;text-align:center}
 .sent b{font-weight:600;color:#1c1c1c;word-break:break-all}
 .link{color:#1c1c1c;font-size:12px;font-weight:600;text-underline-offset:3px}
+.priv{margin:16px 0 0;color:#6b6b6b;font-size:12px;text-align:center;text-wrap:balance}
+.priv a{color:#1c1c1c;font-weight:600;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.alt{transition:none}.alt:active{transform:none}}
 
 /* The welcome (29 Nov 2026, after portal.somi.city's "Bienvenido de nuevo."): the lockup and a round home button,
@@ -291,7 +294,8 @@ function page(heading: string, text: string, body: string, script = "", open = f
   return `<!doctype html>${DOOR_LANG}<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f6f2"><meta name="referrer" content="no-referrer">
-<title>SOMI XL</title>${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
+<title>SOMI XL</title><meta name="description" content="Imágenes y video con IA, en un solo estudio.">
+${favicon ? `<link rel="icon" type="image/svg+xml" href="${favicon}">` : ""}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/mwl5cya.css" media="print" onload="this.media='all'">
 <style>${STYLE}</style>
@@ -341,6 +345,10 @@ const GOOGLE = '<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill
 // Lucide: mail.
 const MAIL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 
+// Somi's privacy notice, which covers SOMI XL accounts (LFPDPPP 2025): the card collects an email, or Google's, so it
+// links the notice right under the way in. The same address as the quote form's (server/somi-puerta.ts AVISO).
+const PRIVACY = "https://somi.city/privacy";
+
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export type DoorState = { sent?: string; error?: string; email?: string; confirm?: { token_hash: string; type: string } };
@@ -377,7 +385,8 @@ export function authDoor(state: DoorState = {}): string {
 <div class="row"><label for="email">Correo</label>
 <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" value="${esc(state.email ?? "")}" required></div>
 <button class="go" type="submit">${MAIL}Mandarme el enlace</button>
-</form>`, `<script>(function(){var h=new URLSearchParams(location.hash.slice(1));if(!h.get("error"))return;
+</form>
+<p class="priv">Consulta cómo usamos tus datos en el <a href="${PRIVACY}" target="_blank" rel="noopener">aviso de privacidad<span class="sr"> (se abre en otra pestaña)</span></a>.</p>`, `<script>(function(){var h=new URLSearchParams(location.hash.slice(1));if(!h.get("error"))return;
 var e=document.querySelector(".err");e.textContent=/expired|otp|invalid/i.test((h.get("error_code")||"")+" "+(h.get("error_description")||""))?${JSON.stringify(expired)}:${JSON.stringify(failed)};
 e.hidden=false;var d=document.querySelector(".door");d.classList.add("open");document.querySelector(".stage .card").removeAttribute("inert");document.querySelector(".hero").setAttribute("inert","");
 history.replaceState(null,"",location.pathname+location.search)})();</script>`, Boolean(state.error));
