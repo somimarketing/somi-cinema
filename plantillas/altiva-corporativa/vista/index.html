@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altiva · Expande tu empresa en Sonora</title>
 <meta name="description" content="Altiva acompaña a empresas de manufactura, tecnología, energía y ciencias de la vida a establecerse, iniciar operaciones y crecer en Sonora.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -13 60 60'%3E%3Crect x='-6' y='-13' width='60' height='60' rx='12' fill='%23121318'/%3E%3Cpath d='M3 27h12V17h12V7h18' fill='none' stroke='%23F7801F' stroke-width='5' stroke-linecap='square'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Altiva · Expande tu empresa en Sonora">
+<meta property="og:description" content="Altiva acompaña a empresas de manufactura, tecnología, energía y ciencias de la vida a establecerse, iniciar operaciones y crecer en Sonora.">
+<meta property="og:url" content="https://xl.somi.city/plantillas/altiva-corporativa/">
+<meta property="og:image" content="https://xl.somi.city/plantillas/altiva-corporativa/img/media-sonora.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +45,8 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:300;font-stretch:115%;l
 p{margin:0 0 1em}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(4vw,18px)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* on the dark surfaces (photo hero, bar over it, menu, footer) the ring turns white so it stays visible */
+.hero :focus-visible,.nav:not(.light) :focus-visible,.nav.open :focus-visible,.menu :focus-visible,footer :focus-visible{outline-color:#fff}
 
 /* Buttons: pill + separate circle */
 .btn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;font-size:15px}
@@ -55,6 +65,10 @@ p{margin:0 0 1em}
 .nav-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;min-height:48px;color:#fff;
   filter:drop-shadow(0 1px 8px rgba(0,0,0,.3));transition:color .35s ease,filter .35s ease}
 .nav.light .nav-bar{color:var(--ink);filter:none}
+/* past the hero the bar gets a light band, so its text never sits on top of a card or a photo */
+.nav::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(-16px - env(safe-area-inset-top,0px));bottom:-10px;background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.nav.light:not(.open)::before{opacity:1}
 .nav.open .nav-bar{color:#fff;filter:none}
 .burger{pointer-events:auto;grid-column:1;justify-self:start;position:relative;width:40px;height:40px;margin-left:-8px;border:0;background:transparent;color:inherit;cursor:pointer}
 .burger span{position:absolute;left:10px;right:10px;height:1.5px;border-radius:9px;background:currentColor;transition:transform .35s ease,top .35s ease,opacity .25s ease}
@@ -120,11 +134,11 @@ h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .card .pb{position:absolute;left:0;right:0;bottom:0;height:55%;pointer-events:none}
 .card .pb i{position:absolute;inset:0}
-.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 60%,rgba(0,0,0,0));pointer-events:none} /* was .5 to 0: the card text needs 4.5:1 over light photos */
 .card .tx{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
 .card h3{font-size:clamp(24px,2.2vw,30px);font-weight:400;line-height:1.1;display:flex;align-items:center;gap:10px}
 .card h3 svg{width:0;height:16px;opacity:0;color:var(--light);transition:width .35s ease,opacity .35s}
-.card p{font-size:14px;line-height:1.45;margin:6px 0 0;color:rgba(255,255,255,.86);max-width:300px}
+.card p{font-size:14px;line-height:1.45;margin:6px 0 0;color:#fff;max-width:300px}
 .card:hover img,.card:focus-visible img{transform:scale(1.04)}
 .card:hover h3 svg,.card:focus-visible h3 svg{width:26px;opacity:1}
 .card:focus-visible{outline:3px solid var(--light);outline-offset:3px}
@@ -143,12 +157,12 @@ h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
 
 /* Listings */
 .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.item{text-decoration:none;display:block}
+.item{text-decoration:none;display:block;margin:0}
 .item .ph{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:#ddd}
 .item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.item:hover .ph img{transform:scale(1.03)}
+a.item:hover .ph img{transform:scale(1.03)}
 .item h3{font:600 17px/1.3 var(--text);letter-spacing:-.005em;margin:12px 0 6px}
-.item:hover h3{text-decoration:underline;text-underline-offset:3px}
+a.item:hover h3{text-decoration:underline;text-underline-offset:3px}
 .date{position:absolute;left:0;bottom:0;display:flex;background:rgba(18,19,24,.88);color:#fff;border-top-right-radius:8px}
 .date div{padding:8px 14px;text-align:center;line-height:1}
 .date b{display:block;font:300 30px/1 var(--display);font-stretch:110%;font-variant-numeric:tabular-nums}
@@ -168,6 +182,9 @@ h2{font-size:clamp(32px,3.9vw,50px);line-height:1.04}
 .cta h2{font-size:clamp(32px,3.8vw,50px);line-height:1.02}
 .cta p{margin:22px 0 32px;max-width:480px;font-size:15px;color:#2A2006}
 .cta .btn{margin-top:auto}
+.cta .note{margin:14px 0 0;font-size:12.5px;color:#2A2006}
+.cta .note a{text-underline-offset:2px}
+.ref{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(18,19,24,.72);color:#fff;font-size:11px;line-height:1.3}
 
 /* Footer */
 footer{margin-top:clamp(80px,9vw,128px);background:var(--ink);color:#fff;padding:64px 0 28px}
@@ -181,6 +198,9 @@ footer a:hover{color:#fff}
 .f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #2C2D33;margin-top:72px;padding-top:20px;font-size:12px;color:#A4A4AA}
 .f-bot div{display:flex;flex-wrap:wrap;gap:20px}
 .f-bot a{font-size:12px;color:#A4A4AA}
+.social span{font-size:14px;color:#D6D6DA}
+.legal{margin-top:20px;font-size:12px;line-height:1.55;color:#A4A4AA;max-width:860px}
+.legal p{margin:0 0 6px}
 
 /* Text effect: per-character fade (motion-primitives TextEffect per="char" preset="fade") */
 .te .ch{opacity:0;transition:opacity .5s ease}
@@ -232,7 +252,6 @@ footer a:hover{color:#fff}
     <a class="logo" href="#top" aria-label="Altiva, inicio"><svg aria-hidden="true"><use href="#mk"/></svg><span>Altiva</span></a>
     <div class="tools">
       <span class="lang" aria-label="Idioma: español">ES</span>
-      <button class="icon" type="button" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <a class="icon" href="#contacto" aria-label="Agenda una consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
     </div>
   </div>
@@ -320,14 +339,14 @@ footer a:hover{color:#fff}
 
   <section class="sec" id="eventos">
     <div class="wrap">
-      <div class="head rv"><h2 class="te">Próximos eventos</h2><a class="btn" href="#eventos"><span class="t">Ver calendario</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a></div>
+      <div class="head rv"><h2 class="te">Próximos eventos</h2></div>
       <div class="list" id="evList"></div>
     </div>
   </section>
 
   <section class="sec" id="noticias">
     <div class="wrap">
-      <div class="head rv"><h2 class="te">Noticias y análisis</h2><a class="btn soft" href="#noticias"><span class="t">Ver todas</span><span class="i" aria-hidden="true" style="color:var(--brick)"><svg class="arrow"><use href="#ar"/></svg></span></a></div>
+      <div class="head rv"><h2 class="te">Noticias y análisis</h2></div>
       <div class="list" id="nwList"></div>
     </div>
   </section>
@@ -335,11 +354,13 @@ footer a:hover{color:#fff}
   <section class="sec" id="contacto">
     <div class="wrap">
       <div class="cta rv">
-        <div class="pic"><img src="img/cta.webp" alt="Consultor sonriendo con los brazos cruzados en su oficina" loading="lazy"></div>
+        <div class="pic"><img src="img/cta.webp" alt="Consultor sonriendo con los brazos cruzados en su oficina" loading="lazy"><span class="ref">Imagen de referencia</span></div>
         <div class="box">
           <h2 class="te">Hablemos de tu próximo proyecto en Sonora</h2>
           <p>Cuéntanos en qué etapa está tu empresa. Te proponemos una ruta de trabajo con tiempos, contactos y apoyos disponibles para tu sector.</p>
-          <a class="btn" href="#contacto"><span class="t">Agenda una consulta</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+          <!-- [DATO] ejemplo: WhatsApp sin número a propósito; pon el del cliente después de wa.me/ (52 + 10 dígitos) -->
+          <a class="btn" href="https://wa.me/?text=Hola%2C%20quiero%20agendar%20una%20consulta%20con%20Altiva." target="_blank" rel="noopener"><span class="t">Agenda una consulta</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+          <p class="note">Te respondemos por WhatsApp. Consulta el <a href="#aviso">aviso de privacidad</a>.</p>
         </div>
       </div>
     </div>
@@ -352,8 +373,8 @@ footer a:hover{color:#fff}
       <div class="f-news">
         <h4>Recibe nuestro boletín</h4>
         <p>Convocatorias, eventos y análisis del ecosistema empresarial de Sonora, una vez al mes.</p>
-        <a class="btn glow" href="#contacto"><span class="t">Suscríbete</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
-        <div class="social"><a href="#top">LinkedIn</a><a href="#top">Instagram</a><a href="#top">YouTube</a></div>
+        <a class="btn glow" href="https://wa.me/?text=Hola%2C%20quiero%20recibir%20el%20bolet%C3%ADn%20mensual%20de%20Altiva." target="_blank" rel="noopener"><span class="t">Suscríbete</span><span class="i" aria-hidden="true"><svg class="arrow"><use href="#ar"/></svg></span></a>
+        <div class="social" aria-label="Redes sociales"><span>LinkedIn</span><span>Instagram</span><span>YouTube</span></div>
       </div>
       <div><h4>Servicios</h4><ul><li><a href="#servicios">Establecimiento</a></li><li><a href="#servicios">Aceleración</a></li><li><a href="#servicios">Expansión</a></li><li><a href="#servicios">Programas</a></li></ul></div>
       <div><h4>Nosotros</h4><ul><li><a href="#sonora">Por qué Sonora</a></li><li><a href="#contacto">Quiénes somos</a></li><li><a href="#contacto">Equipo</a></li><li><a href="#contacto">Vacantes</a></li></ul></div>
@@ -362,18 +383,26 @@ footer a:hover{color:#fff}
     </div>
     <div class="f-bot">
       <span>© 2026 Altiva. Plantilla de muestra con textos de ejemplo y fotografías de Pexels.</span>
-      <div><a href="#top">Aviso de privacidad</a><a href="#top">Términos y condiciones</a><a href="#top">Cookies</a></div>
+      <div><a href="#aviso">Aviso de privacidad</a></div>
+    </div>
+    <div class="legal" id="aviso">
+      <!-- Datos legales que llena el comprador: responsable, domicilio y enlace al aviso integral -->
+      <p>Aviso de privacidad simplificado: [DATO: nombre o razón social], con domicilio en [DATO: domicilio], usa tu nombre, tu empresa y tu teléfono para responder tu solicitud y, si lo pides, enviarte el boletín. No compartimos tus datos con terceros sin tu consentimiento. Para ejercer tus derechos ARCO o dejar de recibir el boletín, escribe a privacidad@altiva.example. Aviso de privacidad integral: [DATO: enlace].</p>
     </div>
   </div>
 </footer>
 
 <script>
 {
+  // [DATO] ejemplo: eventos, fechas, sedes y horarios de muestra
   const events = [
-    {img:'evento-1', d:[['04','DIC 26']], t:'Foro de Manufactura Avanzada 2026', p:'Centro de Convenciones, Hermosillo', h:'9:00 a 14:00'},
-    {img:'evento-2', d:[['11','DIC 26']], t:'Sesión con inversionistas: cómo preparar tu primera ronda', p:'Híbrido: en línea y en Campus Norte, Hermosillo', h:'17:30 a 19:00'},
-    {img:'evento-3', d:[['20','ENE 27'],['24','ENE 27']], t:'Semana de Innovación del Mar de Cortés', p:'Malecón Turístico, Guaymas', h:'10:00 a 18:00'}
+    {img:'evento-1', d:[['18','FEB 27']], t:'Foro de Manufactura Avanzada 2027', p:'Centro de Convenciones, Hermosillo', h:'9:00 a 14:00'},
+    {img:'evento-2', d:[['04','MAR 27']], t:'Sesión con inversionistas: cómo preparar tu primera ronda', p:'Híbrido: en línea y en Campus Norte, Hermosillo', h:'17:30 a 19:00'},
+    {img:'evento-3', d:[['20','ABR 27'],['24','ABR 27']], t:'Semana de Innovación del Mar de Cortés', p:'Malecón Turístico, Guaymas', h:'10:00 a 18:00'}
   ];
+  // [DATO] ejemplo: WhatsApp sin número; con el del cliente queda https://wa.me/52XXXXXXXXXX?text=...
+  const wa = text => 'https://wa.me/?text=' + encodeURIComponent(text);
+  // [DATO] ejemplo: notas de muestra
   const news = [
     {img:'nota-1', tag:'Noticia', t:'Presentamos a la generación 2027 de nuestro programa de aceleración'},
     {img:'nota-2', tag:'Noticia', t:'Cómo evalúa nuestro comité a las empresas postulantes'},
@@ -381,17 +410,17 @@ footer a:hover{color:#fff}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('evList').innerHTML = events.map(e => `
-    <a class="item rv" href="#eventos">
+    <a class="item rv" href="${wa('Hola, quiero registrarme en: ' + e.t)}" target="_blank" rel="noopener">
       <div class="ph"><img src="img/${esc(e.img)}.webp" alt="" loading="lazy">
         <div class="date">${e.d.map(([n,m]) => `<div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div></div>
       <h3>${esc(e.t)}</h3>
       <div class="meta"><span><svg aria-hidden="true"><use href="#pin"/></svg>${esc(e.p)}</span><span><svg aria-hidden="true"><use href="#clk"/></svg>${esc(e.h)}</span></div>
     </a>`).join('');
   document.getElementById('nwList').innerHTML = news.map(n => `
-    <a class="item rv" href="#noticias">
+    <article class="item rv">
       <div class="ph"><img src="img/${esc(n.img)}.webp" alt="" loading="lazy"></div>
       <span class="tag">${esc(n.tag)}</span><h3>${esc(n.t)}</h3>
-    </a>`).join('');
+    </article>`).join('');
 
   // Live local time in Hermosillo (UTC-7 all year, same as Arizona)
   const clock = document.getElementById('clock');

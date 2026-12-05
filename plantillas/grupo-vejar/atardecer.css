@@ -8,7 +8,7 @@
 
 :root{
   --bg:#FCFAF7; --paper:#F5F1EB; --tile:#EDE7DF; --line:#E6DED4;
-  --ink:#16120F; --ink-2:#5E5650; --ink-3:#8E857C;
+  --ink:#16120F; --ink-2:#5E5650; --ink-3:#736B63; /* era #8E857C (3.2:1); con #736B63 el texto chico pasa 4.5:1 */
   --night:#120E0B; --on-night:#F4EFE9; --on-night-2:#B3A99F;
 }
 body{background:var(--bg)}
@@ -65,3 +65,7 @@ input:focus,select:focus,textarea:focus{background:#FFFDFB}
 @media (prefers-reduced-motion:reduce){
   .rv .bw,.rvb,.rvt{opacity:1!important;filter:none!important;transform:none!important;animation:none!important;transition:none!important}
 }
+
+/* Revisión 4 dic 2026 (vista de la tienda): contraste del texto chico sobre el rojo */
+.tile-red .tile-cap small{color:#fff}
+.foot a.pill-red,.foot a.pill-red:hover{color:#fff}

@@ -53,20 +53,40 @@
 
   fetch(BASE+'colors.json').then(r=>r.json()).then(c=>{cols=c;draw(true)}).catch(()=>{});
 
-  // Carga progresiva: primero cada 16, luego 8, 4, 2, 1
+  // Carga progresiva: primero cada 16, luego 8, 4, 2, 1.
+  // Revisión 4 dic 2026: los cuadros ya no compiten con la primera pantalla.
+  //  1) Mientras carga la página solo baja el póster (se ve igual que el cuadro 1).
+  //  2) Después del evento load, en un momento libre: la pasada gruesa (1 de cada 16, 12 cuadros).
+  //  3) El resto en cuanto el visitante empieza a desplazarse, o tras 6 s en la página
+  //     (con Ahorro de datos o en 2G espera al scroll). Ya cargada, la toma se ve igual que antes.
   (function load(){
     const order=[],seen=new Set();
     [16,8,4,2,1].forEach(s=>{for(let i=0;i<N;i+=s)if(!seen.has(i)){seen.add(i);order.push(i)}});
-    let k=0;
-    const next=()=>{
-      if(k>=order.length)return;
-      const i=order[k++],im=new Image();
-      im.decoding='async';
-      im.onload=()=>{imgs[i]=im;if(i===0){vi.classList.add('cv-on');draw(true)}next()};
-      im.onerror=next;
-      im.src=BASE+set+'/'+String(i+1).padStart(4,'0')+'.webp';
+    const coarse=Math.ceil(N/16);
+    let k=0,limit=0,active=0,rest=false;
+    const pump=()=>{
+      while(active<4&&k<limit){
+        const i=order[k++],im=new Image();active++;
+        im.decoding='async';
+        im.onload=()=>{imgs[i]=im;active--;if(i===0){vi.classList.add('cv-on');draw(true)}pump()};
+        im.onerror=()=>{active--;pump()};
+        im.src=BASE+set+'/'+String(i+1).padStart(4,'0')+'.webp';
+      }
     };
-    for(let c=0;c<4;c++)next();
+    const allow=n=>{if(n>limit){limit=n;pump()}};
+    const intent=['scroll','wheel','touchmove','keydown'];
+    const more=()=>{if(rest)return;rest=true;intent.forEach(t=>removeEventListener(t,more));allow(order.length)};
+    const conn=navigator.connection||{};
+    const frugal=!!conn.saveData||/(^|-)2g$/.test(conn.effectiveType||'');
+    const start=()=>{
+      allow(coarse);
+      intent.forEach(t=>addEventListener(t,more,{passive:true}));
+      if(scrollY>0)more();
+      else if(!frugal)setTimeout(more,6000);
+    };
+    const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:1500}):f=>setTimeout(f,200);
+    if(document.readyState==='complete')idle(start);
+    else addEventListener('load',()=>idle(start),{once:true});
   })();
 
   function size(){

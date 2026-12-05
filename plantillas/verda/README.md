@@ -109,3 +109,10 @@ The recording covered the first four; pricing and the footer were extended in th
 design language so the navigation resolves.
 
 Responsive at 1040 / 860 / 680 px. Tested at 1440×900 and 375×812.
+
+## Links and sample data (4 Dec 2026)
+
+- Every link does something: the plan buttons and "Contact" open an email to `hello@verda.example` (a sample address; the plan buttons carry the plan's name as the subject), "Privacy" and "Terms" lead to the demonstration notice in the footer (`#legal`). Careers, Licensing and Accessibility were placeholders and are gone.
+- Prices read "USD/month" and the delivery minimum "$35 USD", so Mexican visitors do not read them as pesos.
+- "Recommended" replaces "Most popular" (a popularity claim needs data). The adherence card's total is 85%, consistent with its three components.
+- `--bone-faint` was raised from 34% to 52% opacity, so the small captions, the footer and the disclaimer read at 5:1 or more. The hero eyebrow (50% to 68%) and the small text on the light floating card (55-66% to 74-76%) were raised the same way.
