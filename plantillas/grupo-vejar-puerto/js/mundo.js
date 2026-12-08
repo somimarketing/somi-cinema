@@ -1,6 +1,6 @@
 // El puerto de Grupo Vejar en 3D: una maqueta de barro claro que la cámara recorre con el scroll.
-// La ruta sale del corporativo, la casona del centro de Guaymas frente a la bahía, y pasa por las siete empresas, en
-// orden: AZX, Sonora Logistics, AAVSA, Aceros de Sonora, SEISA, MACOVE y SEOPSA; termina en la plaza del muelle, junto
+// La ruta sale del corporativo, la casona del centro de Guaymas frente a la bahía, y pasa por las ocho empresas, en
+// orden: AZX, Sonora Logistics, AAVSA, Aceros de Sonora, ADPV, SEISA, MACOVE y SEOPSA; termina en la plaza del muelle, junto
 // a los tanques de Punta de Lastre, donde se enciende la marca del grupo. El corporativo, el patio de Aceros y la
 // terminal siguen lo que se ve de ellos en Google Maps (vista satelital y fotos, 8 dic 2026).
 // Cada empresa ocupa su propio predio, compuesto para su toma: una pieza principal, una fila que marca el ritmo y
@@ -12,7 +12,7 @@ import { RoundedBoxGeometry } from './addons/RoundedBoxGeometry.js';
 export const ANCLAS = {
   portadaFin: 0.05,
   corporativo: 0.12,
-  pasos: [0.19, 0.285, 0.38, 0.475, 0.57, 0.665, 0.76],
+  pasos: [0.19, 0.271, 0.353, 0.434, 0.516, 0.597, 0.679, 0.76],
   losa: 0.9,
 };
 
@@ -105,9 +105,9 @@ function texturaTexto(texto) {
   g.fillRect(56, 70, 22, 80);
   g.fillStyle = '#0B0D1A';
   let px = 112;
-  g.font = `700 ${px}px "helvetica-neue-lt-pro", "Helvetica Neue", Arial, sans-serif`;
+  g.font = `700 ${px}px "neue-haas-grotesk-text", "Helvetica Neue", Arial, sans-serif`;
   if ('letterSpacing' in g) g.letterSpacing = '2px';
-  while (g.measureText(texto).width > 860 && px > 40) { px -= 4; g.font = `700 ${px}px "helvetica-neue-lt-pro", "Helvetica Neue", Arial, sans-serif`; }
+  while (g.measureText(texto).width > 860 && px > 40) { px -= 4; g.font = `700 ${px}px "neue-haas-grotesk-text", "Helvetica Neue", Arial, sans-serif`; }
   g.textBaseline = 'middle';
   g.fillText(texto, 112, 114);
   const t = new THREE.CanvasTexture(c);
@@ -148,7 +148,7 @@ function texturaAcanalada(base, raya) {
 const cargarImagen = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 
 // ---------------------------------------------------------------------------------------------------------------
-export async function crearMundo(canvas, { telefono = false } = {}) {
+export async function crearMundo(canvas, { telefono = false, alMirar = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, telefono ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -256,14 +256,15 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     reserva(x, z, w, d, 0.5);
   }
 
-  // ---------- la ruta: sale del corporativo y recorre las siete empresas ----------
+  // ---------- la ruta: sale del corporativo y recorre las ocho empresas ----------
   const ESQ = [V(0, 4), V(0, 64), V(64, 64), V(64, 128), V(128, 128), V(128, 192), V(192, 192), V(192, 298), V(184, 322)];
   const ruta = crearRuta(ESQ, 20);
   const LARGO = ruta.getLength();
   const N = 1600;
   const muestras = ruta.getSpacedPoints(N);
   const paramDe = (p) => { let best = 0, bd = Infinity; muestras.forEach((m, i) => { const d = m.distanceToSquared(p); if (d < bd) { bd = d; best = i; } }); return best / N; };
-  const sEst = [...ESQ.slice(1, 7).map(paramDe), paramDe(V(192, 262))];   // las siete empresas
+  // las ocho empresas: las esquinas, y las básculas de ADPV a media recta entre Aceros y SEISA
+  const sEst = [...ESQ.slice(1, 5).map(paramDe), paramDe(V(128, 160)), ...ESQ.slice(5, 7).map(paramDe), paramDe(V(192, 262))];
   const PLAZA = ESQ[ESQ.length - 1];
 
   // camino: una calzada clara con orillas y raya central discontinua
@@ -444,8 +445,8 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   }
 
   // ---------- texturas (tipos del kit y logotipo del cliente) ----------
-  const fuentes = document.fonts ? Promise.race([document.fonts.load('700 100px "helvetica-neue-lt-pro"'), new Promise((r) => setTimeout(r, 2500))]) : Promise.resolve();
-  const [logo, marca] = await Promise.all([cargarImagen('img/logo.webp'), cargarImagen('img/favicon.png'), fuentes]);
+  const fuentes = document.fonts ? Promise.race([document.fonts.load('700 100px "neue-haas-grotesk-text"'), new Promise((r) => setTimeout(r, 2500))]) : Promise.resolve();
+  const [logo, marca] = await Promise.all([cargarImagen(new URL('../img/logo.webp', import.meta.url).href), cargarImagen(new URL('../img/favicon.png', import.meta.url).href), fuentes]);
 
   // =============================================================================================================
   // PORTADA · el centro de Guaymas, frente a la bahía. El corporativo es la casona de dos pisos en esquina de la
@@ -728,7 +729,38 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   }
 
   // =============================================================================================================
-  // 05 · SEISA · supervisión y reexpedición. Tres pilas de granel en fila decreciente, la banda que lleva la carga
+  // 05 · ADPV · básculas. Antes de SEISA, a pie de carretera: dos básculas camioneras con su marco de acero, un
+  // tractocamión pesándose, plumas en cada extremo, el tablero del peso y la oficina con su letrero.
+  // =============================================================================================================
+  {
+    predio(111, 160, 26, 30);
+    for (const bx of [113, 119]) {
+      L.add('caja', 'barro2', bx, 0.16, 160, 3.6, 0.24, 22);
+      for (const s of [-1, 1]) L.add('filo', 'oscuro', bx + s * 1.86, 0.16, 160, 0.12, 0.3, 22.2);
+      for (let k = 1; k < 6; k++) L.add('filo', 'linea', bx, 0.41, 149 + k * 3.667, 3.4, 0.02, 0.14);
+      for (const pz of [147.6, 172.4]) {
+        L.add('caja', 'barro', bx - 2.3, 0.16, pz, 0.5, 1.3, 0.5);
+        L.add('filo', 'barro2', bx, 1.15, pz, 4.2, 0.18, 0.18);
+        L.add('filo', 'rojo', bx + 0.6, 1.15, pz, 0.6, 0.2, 0.2);
+      }
+    }
+    camion(119, 160, Math.PI / 2);
+    // tablero del peso, de frente a la báscula
+    L.add('caja', 'barro2', 116, 0.16, 145.4, 0.3, 4.4, 0.3);
+    L.add('caja', 'barro', 116, 4.4, 145.4, 3.2, 1.5, 0.5);
+    L.add('filo', 'oscuro', 116, 4.65, 145.67, 2.6, 1.0, 0.06);
+    L.add('filo', 'rojo', 116, 5.0, 145.71, 1.8, 0.3, 0.04);
+    // caseta del basculista, con ventana a las básculas
+    L.add('caja', 'barro', 107.4, 0.16, 150, 3.4, 3, 3.6);
+    L.add('filo', 'ventana', 109.13, 1.4, 150, 0.06, 1.1, 2.6);
+    L.add('caja', 'barro2', 107.4, 3.16, 150, 4, 0.3, 4.2);
+    const t = edificio(104, 165, 8, 10, 7, { tipo: 'cinta' });
+    letrero(104, 165, t, 7.2, texturaTexto('ADPV'), 4);
+    personas(110, 155, 2);
+  }
+
+  // =============================================================================================================
+  // 06 · SEISA · supervisión y reexpedición. Tres pilas de granel en fila decreciente, la banda que lleva la carga
   // al buque de MACOVE, la torre de inspección y el laboratorio.
   // =============================================================================================================
   {
@@ -746,13 +778,13 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     L.add('caja', 'barro2', 166, 18.2, 150, 5.2, 0.4, 5.2);
     reserva(166, 150, 6, 6);
     const t = edificio(165, 176, 10, 8, 6, { tipo: 'cinta' });
-    letrero(165, 176, t, 7.6, texturaTexto('SEISA'), 4);
+    letrero(165, 176, t, 7.6, texturaTexto('SEISA'), 5);
     personas(156, 154, 2);
     camion(156, 182, 0);
   }
 
   // =============================================================================================================
-  // 06 · MACOVE · agenciamiento de buques. Granelero atracado bajo la banda de SEISA, remolcador y lancha de
+  // 07 · MACOVE · agenciamiento de buques. Granelero atracado bajo la banda de SEISA, remolcador y lancha de
   // prácticos; la agencia frente al muelle.
   // =============================================================================================================
   let remolcador, lancha;
@@ -804,7 +836,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   {
     buque(MUELLE + 10.5, 170, 60, 12, 'granel');
     const t = edificio(186, 148, 10, 10, 8, { tipo: 'reja' });
-    letrero(186, 148, t, 8.8, texturaTexto('MACOVE'), 5);
+    letrero(186, 148, t, 8.8, texturaTexto('MACOVE'), 6);
     personas(199, 176, 3);
     personas(199, 196, 2);
     remolcador = new THREE.Group();
@@ -825,7 +857,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   }
 
   // =============================================================================================================
-  // 07 · SEOPSA · logística y fletes. Dos grúas de muelle gemelas sobre un portacontenedores, el patio en bloques
+  // 08 · SEOPSA · logística y fletes. Dos grúas de muelle gemelas sobre un portacontenedores, el patio en bloques
   // exactos y la oficina.
   // =============================================================================================================
   const carros = [];
@@ -866,7 +898,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     for (const gz of [233.5, 247.5]) L.add('caja', 'barro', 158, 10.5, gz, 15, 0.9, 0.9);
     L.add('caja', 'barro2', 160, 11.1, 240.5, 2.6, 1.2, 15.2);
     const t = edificio(172, 286, 10, 10, 8, { tipo: 'cinta' });
-    letrero(172, 286, t, 8.8, texturaTexto('SEOPSA'), 6);
+    letrero(172, 286, t, 8.8, texturaTexto('SEOPSA'), 7);
     personas(198, 266, 2);
     camion(184, 276, -Math.PI / 2);
   }
@@ -896,7 +928,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     im.castShadow = im.receiveShadow = true;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ROT, 0));
     let n = 0;
-    const base = new THREE.Color(C.barro), cian = new THREE.Color(0xE9FBFF);
+    const base = new THREE.Color(C.barro), cian = new THREE.Color(0xFBF0F2);
     for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) {
       if (Math.hypot(i, j) > 4.6) continue;
       const [ox, oz] = AB(i * 4.4, j * 4.4);
@@ -928,14 +960,14 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   for (const [x, z, e] of [
     [-34, 34, 1], [-26, 56, 0.85], [48, -20, 0.9],
     [30, 84, 1], [20, 104, 0.8], [44, 118, 0.9], [108, 62, 0.9], [118, 76, 1],
-    [94, 150, 1], [82, 170, 0.85], [104, 178, 0.8], [186, 112, 0.9], [184, 92, 1],
+    [84, 146, 1], [80, 172, 0.85], [98, 188, 0.8], [186, 112, 0.9], [184, 92, 1],
     [140, 214, 1], [124, 232, 0.85], [150, 226, 0.8], [-100, 40, 1], [-40, 90, 0.9], [60, 160, 0.9],
   ]) monte(x, z, e);
 
   L.construir(mundo, GEO, MAT);
 
   // ---------- luz de la ruta: el trazo que avanza y la trama de puntos ----------
-  const uniGlow = { uHead: { value: 0 }, uColor: { value: new THREE.Color(C.cian) }, uAlpha: { value: 1 }, uTime: { value: 0 } };
+  const uniGlow = { uHead: { value: 0 }, uColor: { value: new THREE.Color(C.rojo) }, uAlpha: { value: 1 }, uTime: { value: 0 } };
   const vsTubo = `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
     void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
   const fsTubo = (fuerza, borde) => `uniform float uHead; uniform vec3 uColor; uniform float uAlpha; uniform float uTime; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
@@ -943,7 +975,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
       float rim = pow(abs(dot(vN, vV)), ${borde});
       float cerca = smoothstep(uHead - 0.04, uHead, vUv.x);
       float pulso = 0.5 + 0.5 * sin(vUv.x * 900.0 - uTime * 5.0);
-      vec3 col = mix(uColor, vec3(1.0), clamp(cerca * 0.85 + rim * 0.45 + pulso * 0.08, 0.0, 1.0));
+      vec3 col = mix(uColor, vec3(1.0, 0.86, 0.9), clamp(cerca * 0.8 + rim * 0.3 + pulso * 0.08, 0.0, 1.0));
       gl_FragColor = vec4(col, uAlpha * ${fuerza} * rim * (0.65 + 0.35 * cerca)); }`;
   const tuboNucleo = new THREE.Mesh(new THREE.TubeGeometry(ruta, 1800, 0.42, 10, false),
     new THREE.ShaderMaterial({ uniforms: uniGlow, vertexShader: vsTubo, fragmentShader: fsTubo('1.0', '0.6'), transparent: true, depthWrite: false }));
@@ -977,7 +1009,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     geo.setAttribute('aS', new THREE.InstancedBufferAttribute(aS, 1));
     geo.setAttribute('aD', new THREE.InstancedBufferAttribute(aD, 1));
     mesh.material = new THREE.ShaderMaterial({
-      uniforms: { uHead: uniGlow.uHead, uAtras: { value: LARGO / 26 }, uAdelante: { value: LARGO / 7 }, uC1: { value: new THREE.Color(0x8FD9EE) }, uC2: { value: new THREE.Color(0xF2FDFF) } },
+      uniforms: { uHead: uniGlow.uHead, uAtras: { value: LARGO / 26 }, uAdelante: { value: LARGO / 7 }, uC1: { value: new THREE.Color(0xE98AA0) }, uC2: { value: new THREE.Color(0xFFF1F4) } },
       vertexShader: `attribute float aS; attribute float aD; uniform float uHead; uniform float uAtras; uniform float uAdelante; varying float vA; varying float vG;
         void main(){
           float atras = uHead - aS;
@@ -1001,12 +1033,37 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
 
   // ---------- tráfico: tractocamiones que circulan por su carril ----------
   const camiones = [];
-  const finTrafico = sEst[6] - 0.02;
+  const finTrafico = sEst[7] - 0.02;
   for (let i = 0; i < 7; i++) {
     const g = grupoDe(CAMION);
     mundo.add(g);
     camiones.push({ g, s: 0.02 + (i / 7) * (finTrafico - 0.02), v: i % 2 ? -1 : 1 });
   }
+
+  // ---------- empresas que se abren: una mira sobre el edificio con su letrero y cajas invisibles para el clic ----------
+  // p = punto de la mira; cajas = [x, z, y, ancho, fondo, alto] de lo que responde al clic (predio, buque, grúas).
+  const FOCOS = [
+    { p: V(17, 38, 3), cajas: [[21, 38, 4, 24, 28, 8]] },
+    { p: V(80, 27, 3.5), cajas: [[92, 38, 4.5, 40, 34, 9]] },
+    { p: V(92, 108, 5), cajas: [[82, 104, 5.5, 56, 30, 11]] },
+    { p: V(144, 93, 4), cajas: [[151, 100, 6, 48, 50, 12]] },
+    { p: V(104, 165, 3.5), cajas: [[111, 160, 4, 26, 30, 8]] },
+    { p: V(165, 176, 3), cajas: [[150, 162, 4.5, 44, 48, 9]] },
+    { p: V(186, 148, 4), cajas: [[186, 148, 5, 12, 12, 10], [216.5, 170, 5, 14, 62, 14]] },
+    { p: V(172, 286, 4), cajas: [[166, 252, 7, 34, 46, 14], [203, 267, 11, 16, 40, 22], [172, 286, 5, 12, 12, 10]] },
+  ];
+  const cajas = [];
+  const geoCaja = new THREE.BoxGeometry(1, 1, 1);
+  FOCOS.forEach((f, i) => {
+    Object.assign(f, { i, x: 0, y: 0, k: 0, letreros: letreros.filter((l) => l.i === i) });
+    for (const [x, z, y, sx, sz, sy] of f.cajas) {
+      const m = new THREE.Mesh(geoCaja);
+      m.position.set(x, y, z); m.scale.set(sx, sy, sz);
+      m.visible = false; m.userData.i = i;
+      mundo.add(m); cajas.push(m);
+    }
+  });
+  const rayo = new THREE.Raycaster(), puntero = new THREE.Vector2(), proy = new THREE.Vector3();
 
   // ---------- cámara: una toma compuesta por parada ----------
   // t = punto al que mira; D = distancia; el = elevación en grados. La empresa queda a la derecha de la toma
@@ -1020,9 +1077,10 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     { P: ANCLAS.pasos[1], s: sEst[1], t: enPant(64, 64, -2, 24), D: 88, el: 38 },
     { P: ANCLAS.pasos[2], s: sEst[2], t: enPant(64, 128, -6, 22), D: 88, el: 38 },
     { P: ANCLAS.pasos[3], s: sEst[3], t: enPant(128, 128, -10, 24), D: 92, el: 38 },
-    { P: ANCLAS.pasos[4], s: sEst[4], t: enPant(128, 192, -2, 22), D: 92, el: 38 },
-    { P: ANCLAS.pasos[5], s: sEst[5], t: enPant(192, 192, -8, 22), D: 98, el: 38 },
-    { P: ANCLAS.pasos[6], s: sEst[6], t: enPant(192, 262, 2, 10), D: 98, el: 38 },
+    { P: ANCLAS.pasos[4], s: sEst[4], t: enPant(111, 160, -2, -8), D: 84, el: 38 },
+    { P: ANCLAS.pasos[5], s: sEst[5], t: enPant(128, 192, -2, 22), D: 92, el: 38 },
+    { P: ANCLAS.pasos[6], s: sEst[6], t: enPant(192, 192, -8, 22), D: 98, el: 38 },
+    { P: ANCLAS.pasos[7], s: sEst[7], t: enPant(192, 262, 2, 10), D: 98, el: 38 },
     { P: ANCLAS.losa, s: 1, t: losas.centro, D: 100, el: 74 },
   ];
   const fD = (telefono ? 1.5 : 1) * ALEJA;
@@ -1038,7 +1096,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     return paradas[paradas.length - 1];
   }
 
-  let ancho = 1, alto = 1, P = 0, intro = 0, introInicio = -1;
+  let ancho = 1, alto = 1, P = 0, intro = 0, introInicio = -1, asentar = false;
   const tmp = new THREE.Vector3(), objetivo = new THREE.Vector3();
   const reloj = new THREE.Clock();
 
@@ -1056,7 +1114,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     objetivo.copy(PORTADA.t).lerp(T.t, kPortada);
     let el = lerp(PORTADA.el, T.el, kPortada);
     let D = lerp(PORTADA.D, T.D * fD, kPortada);
-    const finLosa = sstep(P, ANCLAS.pasos[6] + 0.04, ANCLAS.losa);
+    const finLosa = sstep(P, ANCLAS.pasos[7] + 0.04, ANCLAS.losa);
     el += (1 - ei) * 14;
     D *= 1 + (1 - ei) * 0.28;
     const az = Math.PI / 4;
@@ -1087,6 +1145,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     // letreros: brotan con resorte cuando la ruta llega a su empresa (el del corporativo, con la entrada)
     for (const l of letreros) {
       const meta = l.i < 0 ? (ei > 0.6 ? 1 : 0) : (cabeza >= sEst[l.i] - 0.03 ? 1 : 0);
+      if (asentar) { l.e = meta; l.v = 0; l.g.scale.setScalar(Math.max(0.001, l.e)); continue; }
       const a = (meta - l.e) * 140 - l.v * 13;
       l.v += a * dt; l.e += l.v * dt;
       l.g.scale.setScalar(Math.max(0.001, l.e));
@@ -1134,6 +1193,21 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     carros.forEach((c) => { c.g.position.x = c.base + 14 + Math.sin(t * 0.45 + c.fase) * 11; });
 
     renderer.render(scene, camera);
+
+    // miras: dónde cae cada empresa en pantalla; aparecen con su letrero y se van al llegar a la plaza
+    if (alMirar) {
+      const kMira = kPortada * (1 - finLosa);
+      for (const f of FOCOS) {
+        let e = 0;
+        for (const l of f.letreros) e = Math.max(e, l.e);
+        proy.copy(f.p).project(camera);
+        const dentro = proy.z < 1 && Math.abs(proy.x) < 1.02 && Math.abs(proy.y) < 1.02;
+        f.x = (proy.x + 1) / 2 * ancho;
+        f.y = (1 - proy.y) / 2 * alto;
+        f.k = dentro ? clamp(e, 0, 1) * kMira : 0;
+      }
+      alMirar(FOCOS);
+    }
   }
 
   function medir() {
@@ -1153,7 +1227,14 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     poner,
     medir,
     entrar() { introInicio = reloj.elapsedTime; },
-    quieto() { intro = 1; introInicio = -1; letreros.forEach((l) => { if (l.i < 0) { l.e = 1; l.v = 0; } }); cuadro(); },
+    quieto() { intro = 1; introInicio = -1; asentar = true; cuadro(); },
+    // la empresa bajo el puntero (x, y en píxeles del canvas), solo si su mira está a la vista; -1 si no hay
+    elegir(x, y) {
+      puntero.set((x / ancho) * 2 - 1, -(y / alto) * 2 + 1);
+      rayo.setFromCamera(puntero, camera);
+      for (const g of rayo.intersectObjects(cajas, false)) if (FOCOS[g.object.userData.i].k > 0.5) return g.object.userData.i;
+      return -1;
+    },
     dibujar: cuadro,
     arrancar() { if (corriendo) return; corriendo = true; reloj.getDelta(); raf = requestAnimationFrame(bucle); },
     detener() { corriendo = false; cancelAnimationFrame(raf); },
