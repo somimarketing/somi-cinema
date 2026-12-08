@@ -22,20 +22,25 @@ la cámara, como fracción de ese recorrido; `js/sitio.js` usa las mismas para l
 
 | Punto | Qué se ve |
 | --- | --- |
-| 0 a 0.05 | Portada: el centro de Guaymas, el corporativo con el logotipo y las vías rojas del grupo. El título se hunde en 3D al bajar |
+| 0 a 0.05 | Portada: el centro de Guaymas frente a la bahía. El corporativo es la casona de dos pisos en esquina (aplanado crema, pilastras y cornisas café claro, balcones, faroles), con manzanas de casonas blancas, la parroquia, los cerros y el malecón con palmas y camaroneros. Las vías rojas del grupo corren por las calles. El título se hunde en 3D al bajar |
 | 0.12 | El corporativo; de ahí sale el trazo de luz |
 | 0.19 | 01 AZX: pórtico "EE. UU. › GUAYMAS" sobre la carretera y terminal de cruce con cuatro tráileres en sus andenes |
 | 0.285 | 02 Sonora Logistics: seis tractocamiones en batería, taller y oficina |
 | 0.38 | 03 AAVSA: techumbre de la aduana con casetas y plumas, y el semáforo fiscal, que pasa a verde cuando llega el trazo |
-| 0.475 | 04 Aceros de Sonora: dos naves gemelas, patio de rollos bajo su grúa viajera, atados de viga y báscula |
+| 0.475 | 04 Aceros de Sonora: como su patio en la salida de Guaymas, una nave larga con su anexo, el patio de acero bajo la grúa viajera, cerca con portón y caseta frente a la carretera, torre de luz, palmas y un volteo |
 | 0.57 | 05 SEISA: tres pilas de granel, la banda que carga el buque de MACOVE, torre de inspección y laboratorio |
 | 0.665 | 06 MACOVE: granelero atracado, remolcador y lancha de prácticos, la agencia frente a la proa |
 | 0.76 | 07 SEOPSA: dos grúas de muelle gemelas sobre un portacontenedores, patio en bloques y oficina |
-| 0.9 | La plaza al final del muelle se enciende en una ola hacia el centro y sube la loseta con la marca del grupo, donde termina el trazo |
+| 0.9 | La plaza al final del muelle, junto a los tanques redondos de Punta de Lastre, se enciende en una ola hacia el centro y sube la loseta con la marca del grupo, donde termina el trazo |
 
 Cada empresa trabaja en su propio predio, compuesto para su toma: una pieza principal, una fila que marca el ritmo
 y un detalle a escala humana. Cada parada tiene su toma fija en `paradas` (`js/mundo.js`): punto al que mira la
 cámara, distancia y elevación. El desierto lleva montes de sahuaros en puntos elegidos, no regados al azar.
+
+El corporativo, el patio de Aceros de Sonora y la terminal de Punta de Lastre siguen lo que se ve de ellos en Google
+Maps (vista satelital y fotos que mandó Santy, 8 dic 2026): son modelos hechos en código a partir de esa referencia,
+no fotos ni modelos copiados. Solo el corporativo lleva su color real (crema y café claro); todo lo demás va en el
+barro azul claro de la maqueta.
 
 Cada empresa tiene un letrero con su nombre que brota cuando el trazo llega. El texto de cada una sale de vejar.mx y
 del sitio `grupo-vejar` (las páginas de MACOVE, SEOPSA y SEISA en vejar.mx, 8 dic 2026); no se inventó ningún dato ni

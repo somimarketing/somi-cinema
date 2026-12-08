@@ -1,6 +1,8 @@
 // El puerto de Grupo Vejar en 3D: una maqueta de barro claro que la cámara recorre con el scroll.
-// La ruta sale del corporativo en Guaymas y pasa por las siete empresas, en orden: AZX, Sonora Logistics, AAVSA,
-// Aceros de Sonora, SEISA, MACOVE y SEOPSA; termina en la plaza del muelle, donde se enciende la marca del grupo.
+// La ruta sale del corporativo, la casona del centro de Guaymas frente a la bahía, y pasa por las siete empresas, en
+// orden: AZX, Sonora Logistics, AAVSA, Aceros de Sonora, SEISA, MACOVE y SEOPSA; termina en la plaza del muelle, junto
+// a los tanques de Punta de Lastre, donde se enciende la marca del grupo. El corporativo, el patio de Aceros y la
+// terminal siguen lo que se ve de ellos en Google Maps (vista satelital y fotos, 8 dic 2026).
 // Cada empresa ocupa su propio predio, compuesto para su toma: una pieza principal, una fila que marca el ritmo y
 // un detalle a escala humana. Todo se construye en código con Three.js (MIT): ningún modelo, video ni imagen generada.
 import * as THREE from 'three';
@@ -191,6 +193,9 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     barro: mat(C.barro), barro2: mat(C.barro2), ventana: mat(C.ventana, { roughness: 0.5 }), oscuro: mat(C.oscuro),
     linea: mat(C.linea, { roughness: 1 }), predio: mat(C.predio, { roughness: 1 }), rojo: mat(C.rojo, { roughness: 0.6, emissive: C.rojo, emissiveIntensity: 0.18 }),
     cont: mat(0xffffff, { map: acan }), cont2: mat(0xffffff, { map: acan2 }),
+    // solo el corporativo lleva su color real: aplanado crema con molduras café claro y puertas de madera
+    crema: mat(0xF8F3EA), moldura: mat(0xDDD0BE), madera: mat(0xAE9680, { roughness: 0.7 }),
+    cerro: mat(0xBACFDC),
   };
 
   const mundo = new THREE.Group();
@@ -218,18 +223,30 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     return g;
   }
 
-  // ---------- piso, predios y mar ----------
-  const piso = new THREE.Mesh(new THREE.BoxGeometry(1400, 2, 1600), mat(C.suelo, { roughness: 1 }));
-  piso.position.set(MUELLE - 700, -1, 150);
-  piso.receiveShadow = true;
-  mundo.add(piso);
+  // ---------- piso, bahía y mar ----------
+  // El piso es una placa con la bahía de Guaymas recortada: el centro queda en su orilla sur y oeste, y la bahía
+  // se abre al mar del muelle. En la forma, sy = -z (la placa se acuesta girándola sobre x).
+  const ORILLA_Z = -26, ORILLA_X = 22, BOCA_Z = -230;
+  {
+    const f = new THREE.Shape();
+    const P2 = (x, z) => [x, -z];
+    f.moveTo(...P2(-494, 950)); f.lineTo(...P2(-494, -650)); f.lineTo(...P2(MUELLE, -650)); f.lineTo(...P2(MUELLE, BOCA_Z));
+    f.lineTo(...P2(ORILLA_X + 24, BOCA_Z)); f.quadraticCurveTo(...P2(ORILLA_X, BOCA_Z), ...P2(ORILLA_X, BOCA_Z + 24));
+    f.lineTo(...P2(ORILLA_X, ORILLA_Z - 18)); f.quadraticCurveTo(...P2(ORILLA_X, ORILLA_Z), ...P2(ORILLA_X + 18, ORILLA_Z));
+    f.lineTo(...P2(MUELLE, ORILLA_Z)); f.lineTo(...P2(MUELLE, 950)); f.closePath();
+    const g = new THREE.ExtrudeGeometry(f, { depth: 2, bevelEnabled: false, curveSegments: 16 });
+    g.rotateX(-Math.PI / 2); g.translate(0, -2, 0);
+    const piso = new THREE.Mesh(g, mat(C.suelo, { roughness: 1 }));
+    piso.receiveShadow = true;
+    mundo.add(piso);
+  }
   const agua = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), mat(C.agua, { roughness: 0.4 }));
   agua.rotation.x = -Math.PI / 2;
   agua.position.y = -2.2;
   agua.receiveShadow = true;
   mundo.add(agua);
   // cantil del muelle: el borde de concreto y sus defensas
-  L.add('filo', 'barro2', MUELLE - 0.6, -2.2, 150, 1.2, 2.35, 1600);
+  L.add('filo', 'barro2', MUELLE - 0.6, -2.2, 462, 1.2, 2.35, 976);
   for (let z = 120; z <= 300; z += 6) L.add('caja', 'oscuro', MUELLE + 0.15, -1.6, z, 0.5, 1.2, 1.4);
   for (let z = 124; z <= 300; z += 8) { L.add('cil', 'oscuro', MUELLE - 1.6, 0, z, 0.7, 0.7, 0.7); L.add('esf', 'oscuro', MUELLE - 1.6, 0.75, z, 0.8, 0.5, 0.8); }
 
@@ -431,27 +448,139 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   const [logo, marca] = await Promise.all([cargarImagen('img/logo.webp'), cargarImagen('img/favicon.png'), fuentes]);
 
   // =============================================================================================================
-  // PORTADA · el centro de Guaymas. Un racimo en rombo alrededor del corporativo, una nave suelta arriba a la
-  // derecha, un palmar ordenado a la derecha y una casa sola a la izquierda. Las vías rojas del grupo llegan desde
-  // los dos lados y se juntan frente al corporativo, donde arranca la ruta.
+  // PORTADA · el centro de Guaymas, frente a la bahía. El corporativo es la casona de dos pisos en esquina de la
+  // calle 23: aplanado crema, pilastras y cornisas café claro, balcones con barandal y faroles en la banqueta.
+  // Alrededor, manzanas de casonas blancas y la parroquia; arriba a la izquierda los cerros, arriba a la derecha
+  // el malecón con sus palmas y los barcos camaroneros. Las vías rojas del grupo corren por las calles.
   // =============================================================================================================
-  const techoHQ = edificio(0, -7, 12, 12, 13, { tipo: 'cinta', sobre: [8, 8, 6] });
-  if (logo) letrero(-0.9, -7.9, techoHQ, 9.5, texturaImagen(logo), -1, { postes: 0.9 });
-  edificio(-21, -5, 12, 10, 7, { tipo: 'cinta' });
-  edificio(1, -29, 10, 10, 15, { tipo: 'reja' });
-  edificio(-21, -27, 9, 9, 13, { tipo: 'cinta', sobre: [6, 6, 4] });
-  edificio(-43, -15, 11, 12, 11, { tipo: 'reja' });
-  edificio(-15, -50, 13, 9, 9, { tipo: 'reja' });
-  edificio(-40, -40, 8, 8, 5, { tipo: 'cinta' });
-  // plaza frente al corporativo: palmas en fila a los lados del arranque
+  // una cara visible del edificio: 'x' es la fachada +x (corre en z), 'z' la fachada +z (corre en x)
+  function enCara(b, cara, t, y, fuera, largo, alto, grueso, m) {
+    if (cara === 'x') L.add('filo', m, b.x + b.w / 2 + fuera, y, b.z - b.d / 2 + t, grueso, alto, largo);
+    else L.add('filo', m, b.x - b.w / 2 + t, y, b.z + b.d / 2 + fuera, largo, alto, grueso);
+  }
+  function farol(x, z) {
+    L.add('cil', 'oscuro', x, 0.22, z, 0.24, 4.6, 0.24);
+    L.add('cil', 'oscuro', x, 0.22, z, 0.5, 0.5, 0.5);
+    L.add('filo', 'oscuro', x, 3.75, z, 1.7, 0.1, 0.1, Math.PI / 4);
+    for (const s of [-1, 1]) L.add('esf', 'barro', x + s * 0.6, 4.15, z - s * 0.6, 0.62, 0.62, 0.62);
+    L.add('esf', 'barro', x, 5.05, z, 0.66, 0.66, 0.66);
+  }
+  // casona: banqueta, zócalo, pilastras, cornisa entre pisos y de remate, vanos con marco; arriba balcones
+  function casona(x, z, w, d, h, { pisos = 2, cuerpo = 'barro', moldura = 'barro2', madera = 'oscuro', esquina = false, balcon = true, puertaCada = 3 } = {}) {
+    const b = { x, z, w, d };
+    reserva(x, z, w + 2, d + 2);
+    L.add('losa', 'linea', x + 0.6, 0, z + 0.6, w + 3.4, 0.22, d + 3.4);
+    const y0 = 0.22, hp = h / pisos;
+    L.add('caja', cuerpo, x, y0, z, w, h, d);
+    L.add('filo', moldura, x, y0, z, w + 0.24, 0.75, d + 0.24);                          // zócalo
+    for (let p = 1; p < pisos; p++) L.add('filo', moldura, x, y0 + p * hp - 0.3, z, w + 0.5, 0.42, d + 0.5);   // cornisa entre pisos
+    L.add('filo', moldura, x, y0 + h - 0.55, z, w + 0.8, 0.6, d + 0.8);                  // cornisa de remate
+    L.add('filo', cuerpo, x, y0 + h + 0.05, z, w + 0.2, 0.55, d + 0.2);                  // pretil
+    L.add('filo', moldura, x, y0 + h + 0.6, z, w + 0.4, 0.16, d + 0.4);
+    if (esquina) L.add('cil', moldura, x + w / 2 - 0.35, y0, z + d / 2 - 0.35, 1.7, h, 1.7);
+    for (const cara of ['x', 'z']) {
+      const largo = cara === 'x' ? d : w;
+      const n = Math.max(2, Math.round(largo / 3.6)), bahia = largo / n;
+      for (let i = 0; i <= n; i++) {
+        if (esquina && i === n) continue;
+        enCara(b, cara, Math.min(largo - 0.35, Math.max(0.35, i * bahia)), y0, 0.08, 0.8, h - 0.6, 0.16, moldura);   // pilastras
+      }
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) * bahia;
+        for (let p = 0; p < pisos; p++) {
+          const yb = y0 + p * hp;
+          if (p === 0) {
+            const puerta = puertaCada && i % puertaCada === 1;
+            const vw = puerta ? 1.3 : bahia * 0.46, vh = puerta ? hp * 0.66 : hp * 0.44, vy = puerta ? yb : yb + hp * 0.22;
+            enCara(b, cara, t, vy - (puerta ? 0 : 0.22), 0.05, vw + 0.5, vh + (puerta ? 0.25 : 0.44), 0.1, moldura);
+            enCara(b, cara, t, vy, 0.1, vw, vh, 0.06, puerta ? madera : 'ventana');
+          } else {
+            const vw = 1.15, vh = hp * 0.6, vy = yb + 0.45;
+            enCara(b, cara, t, vy, 0.05, vw + 0.5, vh + 0.4, 0.1, moldura);
+            enCara(b, cara, t, vy, 0.1, vw, vh, 0.06, madera);
+            enCara(b, cara, t, vy + vh * 0.55, 0.12, vw * 0.8, vh * 0.3, 0.04, 'ventana');
+            if (balcon) {
+              enCara(b, cara, t, vy - 0.12, 0.55, vw + 0.9, 0.2, 0.9, moldura);
+              enCara(b, cara, t, vy + 0.95, 0.96, vw + 0.8, 0.08, 0.08, 'oscuro');
+              for (const k of [-0.5, -0.17, 0.17, 0.5]) enCara(b, cara, t + k * (vw + 0.7), vy + 0.08, 0.96, 0.06, 0.88, 0.06, 'oscuro');
+            }
+          }
+        }
+      }
+    }
+    return y0 + h + 0.6;
+  }
+
+  // el corporativo de Grupo Vejar, en la esquina frente a la plaza de donde sale la ruta
+  const techoHQ = casona(0.5, -7, 16, 13, 9.4, { cuerpo: 'crema', moldura: 'moldura', madera: 'madera', esquina: true, puertaCada: 3 });
+  if (logo) letrero(-1.2, -8.6, techoHQ, 8.6, texturaImagen(logo), -1, { postes: 0.7 });
+  for (const [fx, fz] of [[10.6, -12], [10.6, -3], [6, 1.9], [-4, 1.9]]) farol(fx, fz);
+  personas(-5, 3.4, 2); personas(10.4, 2.6, 2);
+  // manzanas vecinas: casonas blancas de uno y dos pisos
+  casona(-23, -7, 15, 13, 8.2, { puertaCada: 2 });
+  casona(0.5, -28, 16, 11, 5.4, { pisos: 1, puertaCada: 2 });
+  casona(-23, -28, 15, 11, 8.6, { balcon: false });
+  casona(-46, -7, 13, 13, 5.4, { pisos: 1 });
+  casona(-46, -28, 13, 11, 8.2);
+  casona(-23, -50, 15, 12, 5.6, { pisos: 1 });
+  casona(-46, -50, 13, 12, 8.4, { balcon: false });
+  casona(-72, 16, 10, 8, 5, { pisos: 1 });
+  // la parroquia: nave, cúpula y dos torres con campanario, frente a su atrio
+  {
+    const [px, pz] = [0.5, -54];
+    reserva(px, pz, 18, 22);
+    L.add('losa', 'linea', px, 0, pz, 19, 0.22, 24);
+    L.add('caja', 'barro', px, 0.22, pz - 2, 11, 9, 16);
+    L.add('filo', 'barro2', px, 9.0, pz - 2, 11.8, 0.5, 16.8);
+    L.add('cil', 'barro', px, 9.2, pz - 6, 6.4, 2.2, 6.4);
+    L.add('esf', 'barro', px, 11.4, pz - 6, 6.2, 5.2, 6.2);
+    L.add('cil', 'barro2', px, 13.6, pz - 6, 0.8, 1.4, 0.8);
+    L.add('caja', 'barro', px, 0.22, pz + 6.5, 13.4, 11.5, 2.4);                       // fachada
+    L.add('filo', 'ventana', px, 0.22, pz + 7.74, 2.6, 5.2, 0.06);                     // portada
+    L.add('filo', 'barro2', px, 5.42, pz + 7.75, 3.6, 0.6, 0.12);
+    L.add('esf', 'ventana', px, 8.3, pz + 7.7, 1.6, 1.6, 0.1);                         // óculo
+    for (const s of [-1, 1]) {
+      const tx = px + s * 5.4, tz = pz + 6.5;
+      L.add('caja', 'barro', tx, 0.22, tz, 3.6, 15, 3.6);
+      L.add('filo', 'barro2', tx, 15.2, tz, 4.2, 0.5, 4.2);
+      L.add('caja', 'barro', tx, 15.7, tz, 3, 3.4, 3);
+      L.add('filo', 'oscuro', tx + 1.52, 16.3, tz, 0.06, 2.1, 1.1);
+      L.add('filo', 'oscuro', tx, 16.3, tz + 1.52, 1.1, 2.1, 0.06);
+      L.add('esf', 'barro', tx, 19.1, tz, 2.8, 2.6, 2.8);
+      L.add('cil', 'barro2', tx, 20.2, tz, 0.3, 1.2, 0.3);
+    }
+    for (const s of [-1, 1]) palma(px + s * 7.2, pz + 10.6, 6);
+  }
+  // plaza frente al corporativo: palmas a los lados del arranque
   for (const z of [11, 19]) { palma(-6.5, z); palma(6.5, z, 6); }
-  personas(-5, 2, 3); personas(9, -1, 2);
-  // palmar ordenado a la derecha (el malecón)
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) palma(24 + i * 7.5, -52 + j * 7.5, 5.6 + ((i + j) % 2) * 0.9);
-  reserva(31, -41, 22, 30);
-  // nave suelta arriba a la derecha y casa sola a la izquierda
-  nave(36, -86, 14, 18, 6, 2.6, { andenes: 3 });
-  nave(-72, 16, 7, 6, 3.2, 1.6, { traga: false });
+  // malecón: paseo con barandal, palmas y faroles a lo largo de la orilla; barcos camaroneros en fila
+  {
+    const zm = ORILLA_Z + 2.6, xm = ORILLA_X - 2.6;
+    L.add('losa', 'linea', 76, 0, zm, 108, 0.24, 5.2);
+    L.add('losa', 'linea', xm, 0, -96, 5.2, 0.24, 140);
+    L.add('filo', 'barro2', 76, -2.2, ORILLA_Z - 0.3, 110, 2.7, 0.6);
+    L.add('filo', 'barro2', ORILLA_X + 0.3, -2.2, -96, 0.6, 2.7, 142);
+    L.add('filo', 'barro2', 76, 0.24, ORILLA_Z + 0.25, 108, 0.7, 0.3);
+    L.add('filo', 'barro2', ORILLA_X - 0.25, 0.24, -96, 0.3, 0.7, 140);
+    for (let x = 34; x <= 126; x += 8) { palma(x, zm, 5.8 + (x % 16 ? 0 : 0.8)); farol(x + 4, zm + 1.6); }
+    for (let z = -46; z >= -158; z -= 8) { palma(xm, z, 5.8 + (z % 16 ? 0.8 : 0)); farol(xm + 1.6, z - 4); }
+    ocupado.push([ORILLA_X - 6, -170, 130, ORILLA_Z + 6]);
+    // camaroneros: casco, caseta, mástil y las dos plumas abiertas
+    const CAMARONERO = [
+      ['caja', 'barro2', 0, 0, 0, 11, 2.6, 3.6], ['filo', 'oscuro', 0, 0.1, 0, 11.2, 0.5, 3.7],
+      ['caja', 'barro', 2.4, 2.6, 0, 3.4, 2.2, 2.8], ['filo', 'ventana', 4.13, 3.5, 0, 0.06, 0.8, 2.2],
+      ['cil', 'barro', 0.2, 2.6, 0, 0.28, 8.5, 0.28],
+      ['filo', 'barro2', 0.2, 8.2, 0, 0.18, 6.5, 0.18, -1.05, 0], ['filo', 'barro2', 0.2, 8.2, 0, 0.18, 6.5, 0.18, 1.05, 0],
+      ['cil', 'barro2', -3.6, 2.6, 0, 0.2, 3.2, 0.2],
+    ];
+    for (const [bx, bz] of [[ORILLA_X + 4.4, -58], [ORILLA_X + 4.4, -66], [ORILLA_X + 4.4, -74]]) colocar(CAMARONERO, bx, bz, -Math.PI / 2, 1, -3.2);
+    for (const [bx, bz, r] of [[60, -78, 0.6], [92, -120, -0.4], [54, -150, 1.2]]) colocar(CAMARONERO, bx, bz, r, 0.9, -3.1);
+  }
+  // los cerros detrás del centro: lomas suaves de barro
+  for (const [cx, cz, rx, rz, h] of [[-150, -70, 70, 48, 26], [-128, 44, 52, 42, 18], [-110, -170, 80, 56, 34], [-40, -150, 44, 34, 16]]) {
+    L.add('esf', 'cerro', cx, -h * 0.25, cz, rx * 2, h * 2, rz * 2);
+    ocupado.push([cx - rx, cz - rz, cx + rx, cz + rz]);
+  }
   // vías rojas: líneas dobles que corren por las calles
   const vias = [];
   function via(pts) {
@@ -536,13 +665,20 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   }
 
   // =============================================================================================================
-  // 04 · Aceros de Sonora · almacén y maniobras. Dos naves gemelas, el patio de rollos bajo su grúa viajera,
-  // atados de viga y la báscula junto a la carretera.
+  // 04 · Aceros de Sonora · almacén y maniobras. Como su patio en la salida de Guaymas: una nave larga de techo
+  // claro con su anexo más bajo, el patio de acero en filas bajo la grúa viajera, la caseta de acceso con su
+  // portón y cerca, la torre de luz, palmas junto a la entrada y un volteo esperando turno.
   // =============================================================================================================
   {
     predio(152, 100, 44, 40);
-    nave(141, 94, 13, 26, 7, 3, { andenes: 3 });
-    nave(157, 94, 13, 26, 7, 3, { andenes: 3 });
+    nave(144, 93, 15, 30, 7.6, 3, { andenes: 0 });
+    // anexo de techo plano pegado a la nave
+    reserva(159, 90, 13, 22);
+    L.add('caja', 'barro2', 159, 0, 90, 12, 5.6, 22);
+    L.add('filo', 'barro', 159, 5.5, 90, 12.6, 0.5, 22.6);
+    for (let i = 0; i < 3; i++) L.add('filo', 'ventana', 165.04, 0.2, 82 + i * 7.5, 0.06, 4, 4.6);
+    L.add('filo', 'ventana', 159, 1.4, 101.04, 9.4, 0.9, 0.06);
+    // patio de acero: rollos en cuna y atados de lámina, en filas exactas
     for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) {
       const rx = 139 + i * 3.4, rz = 113 + j * 3.6;
       L.add('filo', 'barro2', rx, 0.16, rz, 2.4, 0.5, 1.6);
@@ -553,14 +689,42 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     for (const gz of [110, 120]) L.add('caja', 'barro', 148, 9, gz, 26, 0.9, 0.9);
     L.add('caja', 'barro2', 150, 9.6, 115, 2.4, 1.2, 11.4);
     L.add('cil', 'oscuro', 150, 5.4, 115, 0.12, 4.2, 0.12);
-    for (let k = 0; k < 3; k++) for (let i = 0; i < 4 - k; i++) L.add('filo', 'barro2', 168.5, 0.16 + k * 0.72, 86 + i * 1.5 + k * 0.75, 7, 0.7, 1.2);
-    colocar(MONTA, 168, 104, Math.PI);
-    personas(165, 116, 3);
+    for (let k = 0; k < 3; k++) for (let i = 0; i < 4 - k; i++) L.add('filo', 'barro2', 169.5, 0.16 + k * 0.72, 93 + i * 1.5 + k * 0.75, 7, 0.7, 1.2);
+    // frente a la carretera: cerca de reja, portón corredizo abierto y caseta de vigilancia
+    const zc = 122.6;
+    for (const [x0, x1] of [[130, 161], [170, 174]]) {
+      const n = Math.round((x1 - x0) / 3);
+      L.add('filo', 'oscuro', (x0 + x1) / 2, 2.1, zc, x1 - x0, 0.12, 0.12);
+      L.add('filo', 'oscuro', (x0 + x1) / 2, 0.3, zc, x1 - x0, 0.12, 0.12);
+      for (let k = 0; k <= n; k++) L.add('filo', 'oscuro', x0 + (x1 - x0) * k / n, 0.16, zc, 0.16, 2.1, 0.16);
+    }
+    L.add('filo', 'oscuro', 157, 0.3, zc + 0.5, 7.6, 1.8, 0.1);
+    L.add('caja', 'barro', 172, 0.16, 119.2, 2.6, 3.1, 2.6);
+    L.add('filo', 'barro2', 172, 3.26, 119.2, 3.2, 0.3, 3.2);
+    L.add('filo', 'ventana', 173.33, 1.3, 119.2, 0.05, 1.2, 1.9);
+    L.add('filo', 'ventana', 172, 1.3, 120.53, 1.9, 1.2, 0.05);
+    // torre de luz
+    L.add('cil', 'barro2', 132.5, 0.16, 120.4, 0.5, 15, 0.5);
+    L.add('filo', 'barro', 132.5, 15, 120.4, 2.6, 0.24, 0.5, Math.PI / 4);
+    for (const s of [-1, 0, 1]) L.add('caja', 'barro', 132.5 + s * 0.65, 15.25, 120.4 - s * 0.65, 0.7, 0.55, 0.7);
+    for (const z of [82, 88.5]) palma(170.5, z, 6.4);
+    // volteo: cabina y caja de volteo
+    colocar([
+      ['filo', 'oscuro', 0, 0.55, 0, 8.4, 0.34, 1.5],
+      ['caja', 'barro', 3.2, 0.75, 0, 2.2, 2.5, 2.4], ['caja', 'barro', 2.9, 3.25, 0, 1.5, 0.6, 2.2],
+      ['filo', 'ventana', 4.32, 2.05, 0, 0.06, 0.95, 2.0],
+      ['caja', 'barro2', -1.2, 1.0, 0, 5.6, 2.2, 2.5], ['filo', 'barro', -1.2, 3.1, 0, 5.8, 0.18, 2.6],
+      ['rueda', 'oscuro', 3.4, 0.55, 1.0, 1, 1, 1], ['rueda', 'oscuro', 3.4, 0.55, -1.0, 1, 1, 1],
+      ['rueda', 'oscuro', -2.2, 0.55, 1.0, 1, 1, 1], ['rueda', 'oscuro', -2.2, 0.55, -1.0, 1, 1, 1],
+      ['rueda', 'oscuro', -3.4, 0.55, 1.0, 1, 1, 1], ['rueda', 'oscuro', -3.4, 0.55, -1.0, 1, 1, 1],
+    ], 166.5, 110, -Math.PI / 2);
+    colocar(MONTA, 158, 104.5, Math.PI);
+    personas(171, 104, 2);
     L.add('filo', 'barro2', 112, 0, 121.5, 14, 0.3, 4.4);
     L.add('caja', 'barro', 112, 0, 116.5, 3.4, 3, 2.8);
     L.add('filo', 'ventana', 113.72, 1.2, 116.5, 0.05, 1.1, 2);
     reserva(112, 119, 15, 9);
-    letrero(157, 94, 10.6, 11.5, texturaTexto('ACEROS DE SONORA'), 3);
+    letrero(144, 93, 11.4, 11.5, texturaTexto('ACEROS DE SONORA'), 3);
   }
 
   // =============================================================================================================
@@ -707,6 +871,20 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
     camion(184, 276, -Math.PI / 2);
   }
 
+  // ---------- Punta de Lastre: los tanques redondos de la terminal, junto a la plaza del final ----------
+  {
+    predio(146, 293, 30, 24);
+    for (const [tx, tz, r, h] of [[137.5, 286, 5.2, 7.5], [150, 286, 5.2, 7.5], [143.5, 298.5, 4.4, 6.2], [155, 298.5, 4.4, 6.2]]) {
+      L.add('cil', 'barro', tx, 0.16, tz, r * 2, h, r * 2);
+      L.add('esf', 'barro', tx, 0.16 + h, tz, r * 2, r * 0.7, r * 2);
+      L.add('cil', 'barro2', tx, 0.16, tz, r * 2.12, 0.5, r * 2.12);
+      L.add('filo', 'barro2', tx, 0.16 + h * 0.62, tz, r * 2.04, 0.14, r * 2.04);
+      L.add('filo', 'barro2', tx + r * 0.72, 0.16, tz + r * 0.72, 0.16, h + 0.6, 0.16);
+    }
+    L.add('filo', 'barro2', 146, 3.2, 292.3, 0.5, 0.5, 18);
+    for (const z of [285, 292, 299]) L.add('filo', 'barro2', 146, 0.16, z, 0.4, 3.1, 0.4);
+  }
+
   // ---------- la plaza final: el patio se enciende y aparece la marca del grupo ----------
   const losas = [];
   let losaMarca;
@@ -835,7 +1013,7 @@ export async function crearMundo(canvas, { telefono = false } = {}) {
   // (la lista ocupa la izquierda) y la punta del trazo, en su esquina.
   const enPant = (x, z, a, b) => { const [dx, dz] = AB(a, b * (telefono ? 0.7 : 1)); return V(x + dx, z + dz); };
   const ALEJA = 1.7;
-  const PORTADA = { t: V(-8, -10), D: telefono ? 218 : 182, el: 33 };
+  const PORTADA = { t: telefono ? V(-2, -13.5) : V(2, -20), D: telefono ? 206 : 172, el: 33 };
   const paradas = [
     { P: ANCLAS.corporativo, s: 0, t: enPant(0, 4, -6, 10), D: 92, el: 36 },
     { P: ANCLAS.pasos[0], s: sEst[0], t: enPant(0, 64, -10, 14), D: 86, el: 38 },
