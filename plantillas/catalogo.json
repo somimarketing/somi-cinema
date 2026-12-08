@@ -87,5 +87,14 @@
     "grupo": "medida",
     "exclusivo": true,
     "etiqueta": "Proyecto exclusivo"
+  },
+  {
+    "slug": "grupo-vejar-puerto",
+    "nombre": "Grupo Vejar · puerto en 3D",
+    "linea": "Sitio de un grupo de logística del Puerto de Guaymas, con una maqueta 3D que la cámara recorre con el scroll por sus siete empresas, la marca del grupo que se enciende al final y cotización por WhatsApp.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "exclusivo": true,
+    "etiqueta": "Proyecto exclusivo"
   }
 ]
