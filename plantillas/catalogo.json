@@ -87,5 +87,14 @@
     "grupo": "medida",
     "exclusivo": true,
     "etiqueta": "Proyecto exclusivo"
+  },
+  {
+    "slug": "grupo-eco",
+    "nombre": "Grupo Eco · fumigación, extintores y limpieza",
+    "linea": "Sitio de un grupo de Guaymas con tres empresas en una sola página: control de plagas, extintores y cursos de protección civil, y limpieza con jardines, cada una con su color, su lista de servicios y su WhatsApp.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "exclusivo": true,
+    "etiqueta": "Proyecto exclusivo"
   }
 ]

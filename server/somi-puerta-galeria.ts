@@ -32,6 +32,7 @@ const CATEGORIA: Record<string, string> = {
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
   orilla: "Bienes raíces", salitre: "Restaurante", "agente-ia": "Agente de IA", nacar: "Dental y estética",
   ladera: "Casas modulares", "grupo-vejar": "Logística portuaria", "ruta-sonora": "Turismo",
+  "grupo-eco": "Servicios para empresas",
 };
 
 // The hero showcase, in order: the one place to change it. It opens on Altiva (the owner, 3 Dec 2026), then Ladera,
