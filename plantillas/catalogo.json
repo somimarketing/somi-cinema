@@ -44,6 +44,15 @@
     "tipo": "Next.js"
   },
   {
+    "slug": "cactus-carpinteria",
+    "nombre": "Cactus · carpintería de playa",
+    "linea": "Sitio de una carpintería de San Carlos que diseña, fabrica e instala puertas, cocinas, clósets y muebles para casas de playa, con una puerta de madera que se abre al trabajo con el scroll, sus piezas, proceso y cotización por WhatsApp.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "exclusivo": true,
+    "etiqueta": "Proyecto exclusivo"
+  },
+  {
     "slug": "orilla",
     "nombre": "Somi XL · bienes raíces",
     "linea": "Sitio para inmobiliarias y desarrollos de playa, con propiedades filtrables, un desarrollo destacado, la vida en la zona y contacto por WhatsApp.",
