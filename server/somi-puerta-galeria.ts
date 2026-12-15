@@ -30,7 +30,7 @@ const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const CATEGORIA: Record<string, string> = {
   "arquitectura-studio": "Arquitectura e interiores", "altiva-corporativa": "Corporativo",
   "paleta-mercado-arte": "Arte", odonta: "Clínica dental", savia: "Nutrición", verda: "Farmacia", torre: "Oficinas corporativas",
-  orilla: "Bienes raíces", salitre: "Restaurante", "agente-ia": "Agente de IA", nacar: "Dental y estética",
+  orilla: "Bienes raíces", salitre: "Restaurante", "agente-ia": "Agente de IA", nacar: "Dental y estética", "casa-bonita": "Muebles e interiorismo",
   ladera: "Casas modulares", "grupo-vejar": "Logística portuaria", "ruta-sonora": "Turismo",
 };
 
