@@ -68,6 +68,15 @@
     "tipo": "Next.js"
   },
   {
+    "slug": "casa-bonita",
+    "nombre": "Casa Bonita · muebles e interiorismo",
+    "linea": "Sitio de un showroom de muebles, persianas Hunter Douglas y decoración en San Carlos, con su colección, interiorismo de principio a fin, horario y visita por WhatsApp.",
+    "tipo": "HTML",
+    "grupo": "medida",
+    "exclusivo": true,
+    "etiqueta": "Proyecto exclusivo"
+  },
+  {
     "slug": "ladera",
     "nombre": "Ladera · casas modulares",
     "linea": "Sitio para constructoras de casas modulares y cabañas de inversión, con recorrido animado de la casa, rentabilidad, modelos con calculadora de renta, garantías y visita por WhatsApp.",
